@@ -288,6 +288,8 @@ model Pillar {
   icpSegment       String?      @map("icp_segment")
   status           PillarStatus @default(draft)
   proofSources     String[]     @map("proof_sources")
+  enrichment       Json?
+  enrichedAt       DateTime?    @map("enriched_at")
   waterfallStatus  String?      @map("waterfall_status")
   plannedWeek      String?      @map("planned_week")
   ideas            Idea[]

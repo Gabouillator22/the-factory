@@ -8,10 +8,10 @@ export async function GET(request: NextRequest) {
   const where={...(search?{text:{contains:search,mode:'insensitive' as const}}:{}),...(type?{type}:{})};
   const [structures,hooks,ctas,resources,total,types]=await Promise.all([
     p.scriptStructureLib.findMany({where:{active:true},orderBy:[{category:'asc'},{name:'asc'}]}),
-    p.hook.findMany({where,orderBy:[{usesCount:'desc'},{id:'asc'}],skip:(page-1)*50,take:50}),
+    p.hook.findMany({where:{AND:[where,{OR:[{source:null},{source:{not:'manual'}}]}]},orderBy:[{usesCount:'desc'},{id:'asc'}],skip:(page-1)*50,take:50}),
     p.cta.findMany({where:{active:true},include:{resource:true},orderBy:{name:'asc'}}),
     p.resource.findMany({where:{active:true},orderBy:{kind:'asc'}}),
-    p.hook.count({where}),p.hook.findMany({distinct:['type'],select:{type:true}})
+    p.hook.count({where:{AND:[where,{OR:[{source:null},{source:{not:'manual'}}]}]}}),p.hook.findMany({where:{OR:[{source:null},{source:{not:'manual'}}]},distinct:['type'],select:{type:true}})
   ]);
   return NextResponse.json({structures,hooks,ctas,resources,total,page,pages:Math.max(1,Math.ceil(total/50)),types:types.map(x=>x.type).filter(Boolean)});
 }

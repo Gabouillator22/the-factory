@@ -75,6 +75,10 @@ export default function ScriptStudio({
   const [type, setType] = useState("");
   const [hookPage, setHookPage] = useState(1);
   const [moreHooks, setMoreHooks] = useState<Pick[]>([]);
+  const [manualMode, setManualMode] = useState(false);
+  const [manualText, setManualText] = useState("");
+  const [manualName, setManualName] = useState("");
+  const [manualKeyword, setManualKeyword] = useState("");
   useEffect(() => {
     fetch(`/api/pieces/${pieceId}/hooks`)
       .then((r) => (r.ok ? r.json() : []))
@@ -138,6 +142,10 @@ export default function ScriptStudio({
     setDetail(null);
     setQuery("");
     setType("");
+    setManualMode(false);
+    setManualText("");
+    setManualName("");
+    setManualKeyword("");
     if (kind === "hook") loadHooks(1);
   }
   async function linkHook(item: Pick) {
@@ -148,7 +156,10 @@ export default function ScriptStudio({
       headers: { "content-type": "application/json" },
       body: JSON.stringify({ hookId: item.id }),
     });
-    if (!response.ok) return toast.error("Could not link hook");
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      return toast.error(body.error || `Could not link hook (${response.status})`);
+    }
     setHookIds([...hookIds, item.id]);
     setLinkedHooks([...linkedHooks, item]);
     setDetail(null);
@@ -159,7 +170,10 @@ export default function ScriptStudio({
     const response = await fetch(`/api/pieces/${pieceId}/hooks/${id}`, {
       method: "DELETE",
     });
-    if (!response.ok) return toast.error("Could not unlink hook");
+    if (!response.ok) {
+      const body = await response.json().catch(() => ({}));
+      return toast.error(body.error || `Could not unlink hook (${response.status})`);
+    }
     setHookIds(hookIds.filter((x) => x !== id));
     setLinkedHooks(linkedHooks.filter((x) => x.id !== id));
     toast.success("Hook unlinked");
@@ -167,26 +181,49 @@ export default function ScriptStudio({
   async function linkRecord(kind: PickerKind, item: Pick) {
     if (kind === "hook") return linkHook(item);
     if (kind === "framework") {
-      setStructureId(item.id);
-      await fetch(`/api/pieces/${pieceId}`, {
+      const response = await fetch(`/api/pieces/${pieceId}`, {
         method: "PATCH",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ structureId: item.id }),
       });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        return toast.error(body.error || `Could not link framework (${response.status})`);
+      }
+      setStructureId(item.id);
       toast.success("Framework linked");
     }
     if (kind === "cta") {
-      setCtaId(item.id);
-      setResourceId(item.resource?.id || "");
-      await fetch(`/api/pieces/${pieceId}`, {
+      const response = await fetch(`/api/pieces/${pieceId}`, {
         method: "PATCH",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ctaId: item.id }),
       });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        return toast.error(body.error || `Could not link CTA (${response.status})`);
+      }
+      setCtaId(item.id);
+      setResourceId(item.resource?.id || "");
       toast.success("CTA linked");
     }
     setDetail(null);
     setPicker(null);
+  }
+  async function createManualAsset() {
+    if (picker === "hook") {
+      if (!manualText.trim()) return toast.error("Write a hook first");
+      const response = await fetch("/api/hooks", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ text: manualText.trim(), type: "Manual", source: "manual", sourceRef: pieceId, tags: ["manual"] }) });
+      const item = await response.json();
+      if (!response.ok) return toast.error(item.error || "Could not create hook");
+      await linkHook(item);
+      return;
+    }
+    if (!manualName.trim() && !manualText.trim()) return toast.error("Write a CTA first");
+    const response = await fetch("/api/ctas", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ name: manualName.trim() || manualText.trim(), text: manualText.trim() || manualName.trim(), keyword: manualKeyword.trim() }) });
+    const item = await response.json();
+    if (!response.ok) return toast.error(item.error || "Could not create CTA");
+    await linkRecord("cta", item);
   }
   async function generate() {
     if (!hookIds.length)
@@ -462,6 +499,7 @@ export default function ScriptStudio({
                   if (picker === "hook") setTimeout(() => loadHooks(1), 250);
                 }}
               />
+              {(picker === "hook" || picker === "cta") && <div className="manual-asset-box"><button className="button" type="button" onClick={() => setManualMode(!manualMode)}>{manualMode ? "Back to library" : picker === "hook" ? "+ Add manual hook" : "+ Add manual CTA"}</button>{manualMode && <div className="manual-asset-form">{picker === "hook" ? <textarea value={manualText} onChange={(event) => setManualText(event.target.value)} placeholder="Write the hook for this content…" autoFocus /> : <><input value={manualName} onChange={(event) => setManualName(event.target.value)} placeholder="CTA name" autoFocus /><input value={manualKeyword} onChange={(event) => setManualKeyword(event.target.value)} placeholder="Keyword (optional)" /><textarea value={manualText} onChange={(event) => setManualText(event.target.value)} placeholder="CTA text / promise…" /></>}<button className="button primary" type="button" onClick={createManualAsset}>{picker === "hook" ? "Create and link hook" : "Create and link CTA"}</button></div>}</div>}
               <div className="picker-list">
                 {visibleItems.map((item: any) => (
                   <div
