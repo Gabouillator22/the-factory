@@ -14,11 +14,12 @@ import WorkflowProgress, {
   contentWorkflowIndex,
 } from "../../../components/workflow-progress";
 import NextActionCard from "../../../components/next-action-card";
+import MoreActionsMenu from "../../../components/more-actions-menu";
 
 export default async function Page({ params }: { params: { id: string } }) {
   const db = getPrisma();
-  const p = await db.piece.findUnique({
-    where: { id: params.id },
+  const p = await db.piece.findFirst({
+    where: { id: params.id, deletedAt: null },
     include: {
       scripts: { orderBy: { version: "desc" } },
       notes: true,
@@ -107,7 +108,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           href: "#script-workspace",
           label: "Open script workspace",
         }
-      : ["scripted", "backlog", "idea"].includes(p.status)
+      : ["writing", "scripted"].includes(p.status)
         ? {
             title: "Review and validate the script",
             description:
@@ -115,7 +116,7 @@ export default async function Page({ params }: { params: { id: string } }) {
             href: "#content-details",
             label: "Review status",
           }
-        : ["script_validated", "to_shoot"].includes(p.status)
+        : ["script_approved", "ready_to_shoot"].includes(p.status)
           ? {
               title: "Prepare the shoot",
               description:
@@ -147,6 +148,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           </p>
         </div>
         <div className="top-actions">
+          <MoreActionsMenu entity="piece" id={p.id} returnHref="/content" label="Content" />
           <HookEngine pieceId={p.id} />
           <Waterfall sourceType="piece" sourceId={p.id} />
         </div>

@@ -4,7 +4,8 @@ import { runWritingPipeline } from '../../../../lib/writing/pipeline';
 export async function POST(request: NextRequest) {
   try {
     const body = await request.json();
-    const result = await runWritingPipeline({ pieceId: String(body.pieceId || ''), structureLibId: body.structureLibId, hookId: body.hookId || body.hookIds?.[0], ctaId: body.ctaId, modelId: typeof body.modelId === 'string' ? body.modelId : undefined, agentName: typeof body.agentName === 'string' ? body.agentName : undefined, dryRun: Boolean(body.dryRun) });
+    const hookIds: string[] | undefined = Array.isArray(body.hookIds) && body.hookIds.length ? body.hookIds.map(String).slice(0, 3) : typeof body.hookId === 'string' ? [body.hookId] : undefined;
+    const result = await runWritingPipeline({ pieceId: String(body.pieceId || ''), structureLibId: body.structureLibId, hookIds, ctaId: body.ctaId, modelId: typeof body.modelId === 'string' ? body.modelId : undefined, agentName: typeof body.agentName === 'string' ? body.agentName : undefined, dryRun: Boolean(body.dryRun) });
     return NextResponse.json(result);
   } catch (error) {
     const message = String(error);

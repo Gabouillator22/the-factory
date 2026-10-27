@@ -8,14 +8,14 @@ const sentences = (s: string) => s.split(/(?<=[.?!])\s+|\n+/).map((t) => t.trim(
 
 export type LintFinding = { code: string; message: string };
 export type LintResult = { errors: LintFinding[]; warnings: LintFinding[]; stats: { words: number; sentences: number; avg_sentence: number; median_sentence: number; max_sentence: number } };
-export type LintInput = { script: string; hook?: string; ctaKeyword?: string; proof?: string[]; inputText?: string; wordRange?: [number, number]; format?: string; samples?: string[] };
+export type LintInput = { script: string; hook?: string; hooks?: string[]; ctaKeyword?: string; proof?: string[]; inputText?: string; wordRange?: [number, number]; format?: string; samples?: string[] };
 
-export function lintScript({ script, hook = '', ctaKeyword = '', proof = [], inputText = '', wordRange = [150, 330], format = 'reel', samples = [] }: LintInput): LintResult {
+export function lintScript({ script, hook = '', hooks = [], ctaKeyword = '', proof = [], inputText = '', wordRange = [150, 330], format = 'reel', samples = [] }: LintInput): LintResult {
   const errors: LintFinding[] = [], warnings: LintFinding[] = [];
   const E = (code: string, message: string) => errors.push({ code, message });
   const W = (code: string, message: string) => warnings.push({ code, message });
   const text = String(script || ''); const n = norm(text);
-  const bodyNorm = hook ? n.replace(norm(hook), ' ') : n;
+  const bodyNorm = n;
   const paras = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
   if (/[—–]/.test(text)) E('em_dash', 'Em or en dash found. Use a comma or a period.');
   for (const w of BANNED_WORDS) if (new RegExp(`\\b${w.replace(/[-]/g, '[- ]')}(s|ed|ing)?\\b`, 'i').test(text)) E('banned_word', `Banned word: "${w}".`);
@@ -24,7 +24,16 @@ export function lintScript({ script, hook = '', ctaKeyword = '', proof = [], inp
   if (/#\w+|^\s*[-*•]\s|^\s*\d+[.)]\s|^#+\s|\*\*/m.test(text)) E('markup', 'Hashtag, bullet, numbered-list syntax, header or bold found.');
   if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text)) E('emoji', 'Emoji found.');
   if (/!/.test(text)) W('exclamation', 'Exclamation mark found.');
-  if (hook && !n.startsWith(norm(hook))) E('hook_not_verbatim', 'Line 1 does not start with the locked HOOK verbatim.');
+  const allHooks = [hook, ...hooks].filter(Boolean);
+  for (const h of allHooks) {
+    const hWords = norm(h).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+    if (hWords.length < 5) continue;
+    const bodyToks = n.replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean);
+    for (let i = 0; i + 5 <= hWords.length; i++) {
+      const gram = hWords.slice(i, i + 5).join(' ');
+      if (bodyToks.join(' ').includes(gram)) { W('hook_echoed', `Body echoes 5+ words from a hook ("${gram}..."). The body must work after ANY of the hooks, not quote one specifically.`); break; }
+    }
+  }
   if (ctaKeyword) {
     const last = paras[paras.length - 1] || '';
     const re = new RegExp(`comment\\s+"${ctaKeyword}[,.]?"[^.]*\\bi['’]ll\\s+send\\s+you`, 'i');

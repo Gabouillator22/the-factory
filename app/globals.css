@@ -56,3 +56,169 @@
   font-weight: 700;
   padding: 8px 10px;
 }
+
+.workflow-progress {
+  overflow: hidden;
+}
+
+.workflow-progress-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 18px;
+}
+
+.workflow-progress > ol {
+  display: grid;
+  grid-template-columns: repeat(10, minmax(86px, 1fr));
+  gap: 0;
+  list-style: none;
+  margin: 0;
+  padding: 0 8px 4px;
+  min-width: 900px;
+}
+
+.workflow-progress > ol > li {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted, #777);
+  text-align: center;
+}
+
+.workflow-progress > ol > li::before {
+  content: "";
+  position: absolute;
+  top: 13px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: rgba(255, 255, 255, .12);
+  z-index: 0;
+}
+
+.workflow-progress > ol > li:first-child::before { left: 50%; }
+.workflow-progress > ol > li:last-child::before { right: 50%; }
+
+.workflow-dot {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border: 1px solid rgba(255, 255, 255, .18);
+  border-radius: 999px;
+  background: #101319;
+  font-size: 11px;
+}
+
+.workflow-progress > ol > li.complete,
+.workflow-progress > ol > li.current {
+  color: #fff;
+}
+
+.workflow-progress > ol > li.complete::before { background: #20d6a2; }
+.workflow-progress > ol > li.complete .workflow-dot {
+  border-color: #20d6a2;
+  background: #20d6a2;
+  color: #06110d;
+}
+
+.workflow-progress > ol > li.current .workflow-dot {
+  border-color: #20e6e2;
+  background: #20e6e2;
+  color: #06110d;
+  box-shadow: 0 0 16px rgba(32, 230, 226, .35);
+}
+
+.workflow-progress > ol > li small {
+  max-width: 92px;
+  min-height: 28px;
+  font-size: 11px;
+  line-height: 1.25;
+}
+
+@media (max-width: 900px) {
+  .workflow-progress { overflow-x: auto; }
+}
+
+.more-actions { position: relative; }
+.more-actions-popover {
+  position: absolute;
+  z-index: 30;
+  top: calc(100% + 8px);
+  right: 0;
+  min-width: 150px;
+  padding: 6px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 10px;
+  background: #15181f;
+  box-shadow: 0 16px 40px rgba(0,0,0,.45);
+}
+.more-actions-popover button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: 100%;
+  border: 0;
+  border-radius: 7px;
+  padding: 9px 10px;
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.more-actions-popover button:hover { background: rgba(255,255,255,.08); }
+.more-actions-popover button.danger { color: #ff7777; }
+.confirm-backdrop {
+  position: fixed;
+  z-index: 100;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 20px;
+  background: rgba(0,0,0,.68);
+}
+.confirm-dialog {
+  position: relative;
+  width: min(430px, 100%);
+  padding: 24px;
+  border: 1px solid rgba(255,255,255,.14);
+  border-radius: 14px;
+  background: #15181f;
+  box-shadow: 0 24px 80px rgba(0,0,0,.6);
+}
+.confirm-dialog h2 { margin: 8px 0; }
+.confirm-close { position: absolute; top: 14px; right: 14px; border: 0; background: transparent; color: inherit; cursor: pointer; }
+.confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
+.danger-button { border-color: rgba(255,90,90,.5); background: #9d3038; color: white; }
+
+.pillar-graph-overlay { position: fixed; inset: 0; z-index: 80; background: #000; color: var(--text-primary); overflow: hidden; }
+.pillar-graph-toolbar { position: absolute; z-index: 3; top: 24px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: start; pointer-events: none; }
+.pillar-graph-toolbar > * { pointer-events: auto; }
+.pillar-graph-toolbar strong { display: block; margin-top: 8px; max-width: min(600px, 60vw); font-size: 16px; }
+.graph-close { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.16); border-radius: 9px; background: rgba(255,255,255,.06); color: #fff; }
+.pillar-graph-svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
+.pillar-graph-svg:active { cursor: grabbing; }
+.pillar-graph-link { stroke: rgba(255,255,255,.22); stroke-width: 1; }
+.pillar-graph-node { cursor: pointer; }
+.pillar-graph-label { fill: rgba(255,255,255,.76); font-size: 9px; pointer-events: none; }
+.pillar-graph-label.root { fill: #fff; font-size: 12px; font-weight: 600; }
+.pillar-graph-empty-svg { fill: rgba(255,255,255,.58); font-size: 13px; pointer-events: none; }
+.pillar-graph-tooltip { position: absolute; z-index: 4; width: min(270px, calc(100vw - 32px)); display: grid; gap: 5px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.16); border-radius: 9px; background: rgba(18,20,25,.96); box-shadow: 0 12px 36px rgba(0,0,0,.45); pointer-events: none; }
+.pillar-graph-tooltip strong { color: #fff; line-height: 1.35; }
+.pillar-graph-tooltip span { color: var(--text-secondary); font-size: 11px; text-transform: capitalize; }
+.pillar-graph-empty { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center; color: var(--text-secondary); }
+.pillar-graph-empty strong { color: #fff; font-size: 18px; }
+.pillar-graph-drawer { z-index: 5; }
+.pillar-graph-drawer > .icon-button { float: right; }
+.pillar-graph-drawer h2 { clear: both; margin: 28px 0 8px; line-height: 1.2; }
+.pillar-graph-drawer-grid { display: grid; gap: 12px; margin: 26px 0; }
+.pillar-graph-drawer-grid > div, .pillar-graph-drawer-section { padding: 12px 0; border-top: 1px solid var(--border-glass); }
+.pillar-graph-drawer-grid p, .pillar-graph-drawer-section p { margin: 7px 0 0; color: var(--text-secondary); line-height: 1.5; }
+.pillar-graph-drawer .button { margin-top: 20px; }
+@media (max-width: 600px) { .pillar-graph-toolbar { top: 16px; left: 16px; right: 16px; } .pillar-graph-drawer { width: min(100vw, 500px); } }

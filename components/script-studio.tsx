@@ -52,7 +52,7 @@ export default function ScriptStudio({
   initialStructureId?: string | null;
   initialScriptId?: string | null;
   initialFlags?: string[];
-  initialHookCandidates?: Array<{ template_hook_id: string; template: string; filled: Array<{ hook: string; pattern: string }>; fits?: boolean; note?: string }>;
+  initialHookCandidates?: Array<{ hookId: string; template?: string; text: string; pattern?: string; isTemplate?: boolean; note?: string }>;
   initialActiveHook?: string | null;
 }) {
   const { data: lab } = useSWR("/api/script-lab", fetcher);
@@ -62,10 +62,17 @@ export default function ScriptStudio({
     initialHookId ? [initialHookId] : [],
   );
   const [hookCandidates, setHookCandidates] = useState(initialHookCandidates);
-  const [activeHook, setActiveHook] = useState<string | null>(initialActiveHook);
-  const [fillingHooks, setFillingHooks] = useState(false);
-  async function fillHookTemplates() { setFillingHooks(true); try { const response = await fetch(`/api/pieces/${pieceId}/hooks/fill`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ hookIds }) }); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Hook fill failed'); setHookCandidates(data.candidates); setActiveHook(data.activeHook); toast.success('Hook variants generated'); } catch (error) { toast.error(error instanceof Error ? error.message : 'Hook fill failed'); } finally { setFillingHooks(false); } }
-  async function setActive(hook: string) { setActiveHook(hook); try { await fetch(`/api/pieces/${pieceId}/hooks/set-active`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ hookText: hook }) }); toast.success('Active hook updated'); } catch { toast.error('Could not save active hook'); } }
+  const [previewSlot, setPreviewSlot] = useState(0);
+  const [editingSlot, setEditingSlot] = useState<number | null>(null);
+  const [slotDraft, setSlotDraft] = useState('');
+  async function saveSlotText(hookId: string, text: string) {
+    try {
+      const response = await fetch(`/api/pieces/${pieceId}/hooks/candidate`, { method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ hookId, text }) });
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error);
+      setHookCandidates(data.candidates);
+    } catch (error) { toast.error(error instanceof Error ? error.message : 'Could not save hook'); }
+  }
   const [linkedHooks, setLinkedHooks] = useState<Pick[]>([]);
   const [structureId, setStructureId] = useState(initialStructureId || "");
   const [ctaId, setCtaId] = useState(initialCtaId || "");
@@ -239,16 +246,6 @@ export default function ScriptStudio({
       return toast.error("Link a hook before generating the script");
     setBusy(true);
     try {
-      const linked = await fetch(`/api/pieces/${pieceId}`, {
-        method: "PATCH",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({
-          hookId: hookIds[0],
-          ctaId: ctaId || null,
-          structureId: structureId || null,
-        }),
-      });
-      if (!linked.ok) throw new Error("Could not save linked records");
       const response = await fetch("/api/agents/generate-script", {
         method: "POST",
         headers: { "content-type": "application/json" },
@@ -266,7 +263,15 @@ export default function ScriptStudio({
       setScript(result.script.body || "");
       setScriptId(result.script.id);
       setFlags(result.script.flags || []);
-      toast.success("Script generated — review before production");
+      if (Array.isArray(result.hookOptions)) {
+        setHookCandidates(
+          result.hookOptions.map((h: any) => ({ hookId: h.hookId, template: h.text, text: h.text, pattern: "", isTemplate: h.isTemplate })),
+        );
+        setPreviewSlot(0);
+      }
+      toast.success(
+        `Script generated — ${result.hookOptions?.length || hookIds.length} hook${(result.hookOptions?.length || hookIds.length) > 1 ? "s" : ""} filled, review before production`,
+      );
     } catch (error) {
       toast.error(error instanceof Error ? error.message : "Generation failed");
     } finally {
@@ -325,50 +330,93 @@ export default function ScriptStudio({
         </div>
         <div className="script-slots">
           <div className="hook-picker">
-            <label>Hooks · {hookIds.length}/3</label>
-            <button
-              className="picker-trigger"
-              onClick={() => openPicker("hook")}
-            >
-              {hookIds.length
-                ? `${hookIds.length} hook${hookIds.length > 1 ? "s" : ""} linked`
-                : initialHook || "Choose hooks"}
-            </button>
-            <div className="linked-hooks">
-              {linkedHooks.map((item) => (
-                <div className="linked-hook" key={item.id}>
-                  <span>{item.text || item.id}</span>
-                  <button
-                    className="icon-button"
-                    onClick={() => unlinkHook(item.id)}
-                    aria-label="Unlink hook"
+            <label>Hooks · the body works after any one of these</label>
+            <div style={{ display: "grid", gap: 10, marginTop: 6 }}>
+              {[0, 1, 2].map((i) => {
+                const hookId = hookIds[i];
+                const linked = linkedHooks.find((h) => h.id === hookId);
+                const candidate = hookCandidates.find((c) => c.hookId === hookId);
+                const text = candidate?.text || "";
+                if (!hookId)
+                  return (
+                    <button
+                      key={i}
+                      className="picker-trigger"
+                      style={{ borderStyle: "dashed", opacity: 0.7 }}
+                      onClick={() => openPicker("hook")}
+                    >
+                      + Hook {i + 1}: link a hook template
+                    </button>
+                  );
+                return (
+                  <div
+                    key={hookId}
+                    style={{ padding: 10, background: "rgba(255,255,255,.04)", borderRadius: 8 }}
                   >
-                    ×
-                  </button>
-                  <button
-                    className="button button-sm"
-                    onClick={() => {
-                      setPicker("hook");
-                      setDetail(item);
-                    }}
-                  >
-                    View
-                  </button>
-                </div>
-              ))}
+                    <div
+                      style={{
+                        display: "flex",
+                        justifyContent: "space-between",
+                        alignItems: "center",
+                        marginBottom: 6,
+                      }}
+                    >
+                      <small className="muted">
+                        Hook {i + 1} · {linked?.text ? `from "${linked.text.slice(0, 50)}${linked.text.length > 50 ? "…" : ""}"` : "template"}
+                      </small>
+                      <button
+                        className="icon-button"
+                        onClick={() => unlinkHook(hookId)}
+                        aria-label="Unlink hook"
+                      >
+                        ×
+                      </button>
+                    </div>
+                    {editingSlot === i ? (
+                      <textarea
+                        autoFocus
+                        value={slotDraft}
+                        onChange={(event) => setSlotDraft(event.target.value)}
+                        onBlur={() => {
+                          setEditingSlot(null);
+                          if (slotDraft.trim() && slotDraft !== text) saveSlotText(hookId, slotDraft.trim());
+                        }}
+                      />
+                    ) : (
+                      <button
+                        className="inline-edit"
+                        style={{ width: "100%", textAlign: "left" }}
+                        onClick={() => {
+                          setEditingSlot(i);
+                          setSlotDraft(text || linked?.text || "");
+                        }}
+                      >
+                        {text ||
+                          (linked?.text ? `${linked.text} · not filled yet` : "Not filled yet")}
+                      </button>
+                    )}
+                  </div>
+                );
+              })}
             </div>
-            {hookIds.length > 0 && <div style={{ marginTop: 10 }}>
-              <button className="button button-sm" disabled={fillingHooks} onClick={fillHookTemplates}>{fillingHooks ? 'Filling…' : hookCandidates.length ? 'Re-fill hooks for this topic' : 'Fill hooks for this topic'}</button>
-              {hookCandidates.length > 0 && <div style={{ marginTop: 10, display: 'grid', gap: 10 }}>
-                {hookCandidates.map((c, i) => <div key={i} style={{ padding: 10, background: 'rgba(255,255,255,.04)', borderRadius: 8 }}>
-                  <small className="muted" style={{ display: 'block', marginBottom: 6 }}>Template · {c.template.slice(0, 90)}</small>
-                  {(c.filled || []).map((f, j) => <div key={j} style={{ padding: 8, background: activeHook === f.hook ? 'rgba(100,220,160,.14)' : 'rgba(255,255,255,.03)', borderRadius: 6, marginBottom: 6, cursor: 'pointer', border: activeHook === f.hook ? '1px solid rgba(100,220,160,.5)' : '1px solid transparent' }} onClick={() => setActive(f.hook)}>
-                    <small className="muted">{f.pattern} {activeHook === f.hook ? '· active' : '· click to use'}</small>
-                    <p style={{ margin: '4px 0 0', fontSize: 14 }}>{f.hook}</p>
-                  </div>)}
-                </div>)}
-              </div>}
-            </div>}
+            {hookCandidates.length > 0 && (
+              <div style={{ marginTop: 10 }}>
+                <label style={{ fontSize: 11, color: "var(--text-muted)" }}>
+                  Preview full script with:
+                </label>
+                <div style={{ display: "flex", gap: 6, marginTop: 4 }}>
+                  {hookIds.map((id, i) => (
+                    <button
+                      key={id}
+                      className={previewSlot === i ? "chip active" : "chip"}
+                      onClick={() => setPreviewSlot(i)}
+                    >
+                      Hook {i + 1}
+                    </button>
+                  ))}
+                </div>
+              </div>
+            )}
           </div>
           <label>
             Framework
@@ -455,15 +503,36 @@ export default function ScriptStudio({
             </ul>
           </details>
         )}
+        {hookCandidates[previewSlot]?.text && (
+          <div
+            style={{
+              padding: 10,
+              marginBottom: 8,
+              borderRadius: 8,
+              background: "rgba(100,180,255,.06)",
+              border: "1px solid rgba(100,180,255,.2)",
+            }}
+          >
+            <small className="muted" style={{ display: "block", marginBottom: 6 }}>
+              Read-to-camera preview with Hook {previewSlot + 1} (not editable here — edit the hook
+              field or the body below)
+            </small>
+            <p style={{ margin: 0, whiteSpace: "pre-wrap", fontSize: 14 }}>
+              {hookCandidates[previewSlot].text}
+            </p>
+          </div>
+        )}
         <textarea
           className="script-editor"
           value={script}
           onChange={(e) => setScript(e.target.value)}
-          placeholder="Generated script appears here. You can edit it freely; changes auto-save."
+          placeholder="Body + CTA. Continuity script — works read after any of the hooks above. Changes auto-save."
         />
         <div className="script-footer">
           <span>
-            {script.trim() ? script.trim().split(/\s+/).length : 0} words
+            {(hookCandidates[previewSlot]?.text ? hookCandidates[previewSlot].text.trim().split(/\s+/).length : 0) +
+              (script.trim() ? script.trim().split(/\s+/).length : 0)}{" "}
+            words with Hook {previewSlot + 1}
           </span>
           <span>
             {scriptId

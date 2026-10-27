@@ -17,7 +17,7 @@ function jsonSafe(value: any): any {
 }
 
 export async function GET(_: NextRequest, { params }: { params: { id: string } }) {
-  const db: any = getPrisma(); const pillar = await db.pillar.findUnique({ where: { id: params.id }, include: { pillarTheme: true, pieces: { where: { deletedAt: null }, orderBy: { createdAt: 'desc' } } } });
+  const db: any = getPrisma(); const pillar = await db.pillar.findFirst({ where: { id: params.id, deletedAt: null }, include: { pillarTheme: true, pieces: { where: { deletedAt: null }, orderBy: { createdAt: 'desc' } } } });
   if (!pillar) return NextResponse.json({ error: 'Pillar not found' }, { status: 404 });
   const [originScraped, originPiece, stats] = await Promise.all([pillar.originScrapedId ? db.scrapedPost.findUnique({ where: { id: pillar.originScrapedId }, include: { competitor: true, transcript: true } }) : null, pillar.originPieceId ? db.piece.findUnique({ where: { id: pillar.originPieceId }, select: { id: true, title: true, platform: true, format: true } }) : null, db.$queryRaw`SELECT * FROM v_pillar_stats WHERE pillar_id = ${params.id}`]);
   return NextResponse.json(jsonSafe({ pillar: publicPillar(pillar), origin: { scrapedPost: originScraped, piece: originPiece }, stats: stats[0] || null }));

@@ -9,6 +9,9 @@ for (const sample of pack.samples) {
   assert.equal(result.errors.length, 0, `${sample.id}: ${JSON.stringify(result.errors)}`);
 }
 const bad = fs.readFileSync(path.join(process.cwd(), 'db/writing/fixtures/bad-script.txt'), 'utf8');
-const result = lintScript({ script: bad, hook: 'A locked hook that is not here', ctaKeyword: 'MAP', inputText: '', wordRange: [200, 330] });
-for (const code of ['banned_phrase', 'hook_not_verbatim', 'cta_shape', 'word_count']) assert(result.errors.some((item) => item.code === code), `missing ${code}`);
+const result = lintScript({ script: bad, ctaKeyword: 'MAP', inputText: '', wordRange: [200, 330] });
+for (const code of ['banned_phrase', 'cta_shape', 'word_count']) assert(result.errors.some((item) => item.code === code), `missing ${code}`);
+// hook_echoed: the body must not quote a specific hook's wording — construct a body that parrots one.
+const echoed = lintScript({ script: 'This is how you turn messy workflows into one clean system.\n\nHere is the body.\n\nComment "MAP" and I\'ll send you the exact template.', hooks: ['This is how you turn messy workflows into one clean system.'], ctaKeyword: 'MAP', wordRange: [1, 1000] });
+assert(echoed.warnings.some((item) => item.code === 'hook_echoed'), 'missing hook_echoed');
 console.log(`Writing lint tests passed: ${pack.samples.length} voice samples + bad fixture`);

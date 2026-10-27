@@ -13,19 +13,23 @@ export function fixBanned(text: string) {
   return out.replace(/(^|[.?!]\s+|\n)(Imagine|Picture)\s+(that\s+)?/g, (_m, a) => `${a}Say you're looking at `).replace(/\bThink of it as\b/g, 'It works like');
 }
 
-// The model sometimes repeats the locked hook at the top of its body or writes its own CTA inside the body. Code owns both.
+// The model sometimes echoes one of the hooks at the top of its body (quoting it instead of writing
+// hook-agnostic continuity) or writes its own CTA inside the body. Code owns both. `hooks` is the full
+// list of hook options this body must work after any one of, not just a single locked hook.
 const norm = (t: string) => t.toLowerCase().replace(/[’‘]/g, "'").replace(/[^a-z0-9' ]/g, ' ').replace(/\s+/g, ' ').trim();
-export function stripHookAndCta(body: string, hook: string) {
+export function stripHookAndCta(body: string, hooks: string[]) {
   const paras = body.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
-  const hookWords = norm(hook).split(' ').slice(0, 8).join(' ');
-  if (paras.length && hookWords) {
+  if (paras.length) {
     const first = paras[0];
-    if (norm(first).startsWith(hookWords)) {
+    for (const hook of hooks) {
+      const hookWords = norm(hook).split(' ').slice(0, 8).join(' ');
+      if (!hookWords || !norm(first).startsWith(hookWords)) continue;
       const sentences = first.split(/(?<=[.?!])\s+/);
       const hookLen = norm(hook).split(' ').length; let used = 0; let cut = 0;
       for (const s of sentences) { if (used >= hookLen * 0.8) break; used += norm(s).split(' ').length; cut++; }
       const rest = sentences.slice(cut).join(' ').trim();
       if (rest) paras[0] = rest; else paras.shift();
+      break;
     }
   }
   return paras.filter((p) => !/\bcomment\s+["“”'][^"“”']{2,30}["“”']/i.test(p)).join('\n\n');

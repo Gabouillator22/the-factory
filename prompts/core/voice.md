@@ -26,6 +26,15 @@ This section is measured from Gabriel's 8 published reels (see VOICE_SAMPLES). W
 - Conversational framings allowed: "the cool thing is", "basically", "kind of feels like", "that way", "just create it", "straight up".
 - Imperfect spoken grammar is fine. One idea per paragraph. Short standalone lines are allowed between longer ones.
 
+## Teaching mechanics (how every item, claim or explanation is built — this is what separates a real script from a list of facts)
+- **Definition, Mechanism, Instance.** Every capability or concept gets three layers in this order: (1) Definition — what it is, one flat sentence; (2) Mechanism — what it changes for the viewer, written as a state change; (3) Instance — a concrete example, taken only from IDEA/NOTES/SOURCE MATERIAL, never invented. If you name a thing, the next line shows what it did. Never leave an abstraction hanging.
+- **The "just" move.** Every time you introduce a term that sounds technical (agent, workflow, automation, system, prompt), shrink it in the same breath: "a workflow is just the order you already do things in." Shrink effort too: "a 3 minute thing", "a few clicks." Only shrink when it is true. Never use "just" as filler.
+- **Benefits are state changes, never features.** Write from-state to to-state: the viewer recognizes where they are now and sees the better place. The delta is the information, not a decorative contrast closer.
+- **Constant zoom.** When the script has multiple items, each gets roughly the same word count. No deep dive on item one and skimming on item three. Pick the item count to fit the runtime, not the other way around.
+- **Prioritization is the product.** When listing options, frame the pick as Gabriel's own ordering ("what I'd set up first"), not the objectively correct one. Decisive and contextual at the same time.
+- **Thematic discipline.** Every item must earn its place under THIS piece's core claim (ANGLE). If an item would still belong under a different idea entirely, cut it.
+- **Failure-mode beat.** Exactly one beat names how people get this wrong, placed after the main body and before the close. Ground it in the logic of the idea; never invent an anecdote.
+
 ## Signature moves (use the ones the FRAMEWORK allows, in this order of preference)
 1. HOOK that carries a claim plus stakes or a promise, 1 to 2 sentences, 17 to 30 words. Patterns seen: "Here's a [N] minute thing that will..." / "Stop doing X if you want Y." / "Here are N things I never..." / "Most people think X. It's not." / "I shouldn't even be giving this away for free, but..." / "If you don't take this extra step in your X, you're going to mess up Y."
 2. REFRAME: say what most people believe, flip it in a few words, then say the real reason.

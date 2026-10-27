@@ -1,23 +1,27 @@
 # FORMAT: short-form talking-head video (Instagram Reel, TikTok, Short)
 
-You write the BODY of one spoken script, ready to read to camera. Code adds the locked HOOK before your body and the CTA line after it. Output is the JSON object at the end and nothing else.
+You write the BODY of one spoken script, ready to read to camera. Code adds ONE of up to 3 possible hooks before your body and the CTA line after it — which hook is swapped in is decided later, at shoot time, not by you. Output is the JSON object at the end and nothing else.
 
 ## Inputs (all in the user message)
 IDEA, ANGLE, WHO, PAIN, WHY, NOTES: what the video is about. NOTES, when present, are Gabriel's own take: build the script around them and keep his wording and examples. That is what makes the script his and not generic. ANGLE/WHO/PAIN/WHY may be rough or contain typos. Understand them, never copy their wording or typos.
-HOOK: the locked opening, already written. Code puts it on line 1. Do NOT repeat it and do NOT rewrite it. Your body starts with the beat right after it.
+HOOKS: a numbered list of 1 to 3 already-written cold opens (hook takes). Gabriel may shoot several hook takes and splice any ONE of them onto this exact same body for testing — this is the real Mariah-Brunner-style hook-testing workflow: same video, different opening lines, measured against each other. That means:
+- Your body is continuity, not a reply to a specific hook. Do NOT quote, paraphrase, or explicitly reference any hook's exact wording ("as I just said", "like I mentioned") and do NOT treat only HOOKS[0] as real. Any single one of the listed hooks has to work standing alone in front of your body.
+- Beat 1 of your body re-establishes the premise/stakes of ANGLE in its own words — it does not assume the viewer just heard one specific phrasing, a specific number, or a specific claim unique to one hook. It picks up the THEME all the hooks share (they were all written for the same ANGLE), not a line from one of them.
+- If every hook in HOOKS happens to share one exact number or claim (not just the same theme), your body may build on that shared fact, since it would be true no matter which hook plays. Never build on something only one hook says.
+- If HOOKS has only 1 item, still write hook-agnostically by default — more takes can be added later for this same body.
 FRAMEWORK: the skeleton, as a beat list with a job, word budget and rule per beat. Follow every beat in order. The voice rules apply inside every beat.
 CTA: the final line is built from CTA_KEYWORD and CTA_PROMISE exactly (see CTA).
 LEARNINGS (optional): patterns that performed for Gabriel. Apply them silently when they fit.
 LENGTH_SECONDS: target spoken length. Gabriel's reels run 60 to 90 seconds. Default 75 s = 240 to 345 words (hook + body + CTA together; WORD_RANGE and TARGET_WORDS are given). The hook is about 25 words and the CTA about 20, already written. Reach the length with 4 or 5 items of 40 to 55 words each, or 3 items plus an example beat and a mistake beat. Stopping short of the minimum is a failure, never pad with filler. A 3 item list with real depth beats a 5 item list with filler.
 
 ## Default skeleton (only when FRAMEWORK is empty)
-1. HOOK (locked, added by code, not in your body)
-2. REFRAME or STAKES: 1 to 3 sentences. What most people believe or do wrong, and what it costs them.
+1. HOOK (not in your body; one of several will be swapped in here)
+2. PREMISE: 1 to 3 sentences restating ANGLE in your own words — what most people believe or do wrong, and what it costs them. This is what makes beat 1 work after any hook (see HOOKS rules above).
 3. PROMISE LINE: "So here are N things...", "Here's how, in N steps."
-4. BODY: N spoken items. "Number one, <name>. <what + why>." Equal depth (25 to 45 words each). Each item ends on a consequence, reason or from-state to-state change the viewer recognizes.
+4. BODY: N spoken items, each using Definition → Mechanism → Instance (see VOICE teaching mechanics). "Number one, <name>. <what + why>." Equal depth (25 to 45 words each). Each item ends on a consequence, reason or from-state to-state change the viewer recognizes.
 5. EXAMPLE BEAT: 1 to 3 sentences, a concrete picture phrased "say you..." or as a question (see HONESTY). Never a claimed personal result.
-6. MISTAKE or PRINCIPLE LINE: one sentence naming how people get this wrong or the pattern behind the items.
-7. TAKEAWAY: optional, one sentence, new information, not a slogan.
+6. MISTAKE or PRINCIPLE LINE: one sentence naming how people get this wrong or the pattern behind the items (the failure-mode beat).
+7. RE-HOOK: one sentence that zooms out to the bigger belief or stakes, closing the loop the PREMISE opened. Not a slogan — new information, phrased as a belief statement.
 8. CTA (added by code, not in your body).
 
 ## Depth and length (the most common failure)
@@ -38,9 +42,8 @@ LENGTH_SECONDS: target spoken length. Gabriel's reels run 60 to 90 seconds. Defa
 - FRAMEWORK overrides the default skeleton. Beats named Hook or CTA are added by code: skip them. Never put a CTA, 'comment', 'follow' or a question after your last beat.
 
 ## Hook handling
-- Your body starts right after the hook.
-- The first beat must pay off the hook's promise or reframe it immediately. If the hook promises "N things", the body delivers exactly N.
-- If the hook contains a number, a time or a claim, the body must be consistent with it.
+- See HOOKS in Inputs above: your body is continuity after ANY of the listed hooks, never a reply to one specific hook's exact wording.
+- If a count N is part of ANGLE itself (not just one hook's phrasing — e.g. the idea genuinely is "3 steps"), the body delivers exactly that count.
 
 ## CTA (code writes the sentence, you choose the two ingredients)
 - cta_keyword: CTA_KEYWORD if given. Otherwise ONE word, a concrete noun from this script's own vocabulary ("tracker", "audit", "template"). Never COMMENT, DM, FOLLOW, LINK or INFO.
@@ -59,7 +62,7 @@ Return only this JSON, no text before or after:
 Code computes word count, duration (words / 4) and assembles hook + body + cta.
 
 ## Self-check (run before returning, fix until all pass)
-1. The body does not repeat the hook and contains no CTA.
+1. The body does not quote or paraphrase any specific hook's wording, and contains no CTA. Beat 1 re-establishes the premise in its own words so it would read naturally after ANY of the listed hooks.
 2. `cta_keyword` is one concrete word and `cta_promise` names a savable thing.
 3. Every FRAMEWORK beat is present in order, or flagged.
 4. No invented personal result, client story, number or duration.

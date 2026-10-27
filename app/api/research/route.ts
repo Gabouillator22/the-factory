@@ -27,6 +27,7 @@ export async function GET(request: NextRequest) {
   const transformedRows = await db.pillar.findMany({ where: { originScrapedId: { not: null }, deletedAt: null }, select: { originScrapedId: true } });
   const transformedIds = transformedRows.map((row) => row.originScrapedId!).filter(Boolean);
   const where: any = {
+    deletedAt: null,
     ...(platform ? { platform } : {}),
     ...(creator ? { competitorId: creator } : {}),
     ...(since ? { publishedAt: { gte: new Date(Date.now() - Number(since) * 86400000) } } : {}),
