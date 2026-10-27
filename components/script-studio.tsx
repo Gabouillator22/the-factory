@@ -195,36 +195,41 @@ export default function ScriptStudio({
     toast.success("Hook unlinked");
   }
   async function linkRecord(kind: PickerKind, item: Pick) {
-    if (kind === "hook") return linkHook(item);
-    if (kind === "framework") {
-      const response = await fetch(`/api/pieces/${pieceId}`, {
-        method: "PATCH",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ structureId: item.id }),
-      });
-      if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        return toast.error(body.error || `Could not link framework (${response.status})`);
+    try {
+      if (kind === "hook") return await linkHook(item);
+      if (kind === "framework") {
+        const response = await fetch(`/api/pieces/${pieceId}`, {
+          method: "PATCH",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ structureId: item.id }),
+        });
+        if (!response.ok) {
+          const body = await response.json().catch(() => ({}));
+          return toast.error(body.error || `Could not link framework (${response.status})`);
+        }
+        setStructureId(item.id);
+        toast.success("Framework linked");
       }
-      setStructureId(item.id);
-      toast.success("Framework linked");
-    }
-    if (kind === "cta") {
-      const response = await fetch(`/api/pieces/${pieceId}`, {
-        method: "PATCH",
-        headers: { "content-type": "application/json" },
-        body: JSON.stringify({ ctaId: item.id }),
-      });
-      if (!response.ok) {
-        const body = await response.json().catch(() => ({}));
-        return toast.error(body.error || `Could not link CTA (${response.status})`);
+      if (kind === "cta") {
+        const response = await fetch(`/api/pieces/${pieceId}`, {
+          method: "PATCH",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ ctaId: item.id }),
+        });
+        if (!response.ok) {
+          const body = await response.json().catch(() => ({}));
+          return toast.error(body.error || `Could not link CTA (${response.status})`);
+        }
+        setCtaId(item.id);
+        setResourceId(item.resource?.id || "");
+        toast.success("CTA linked");
       }
-      setCtaId(item.id);
-      setResourceId(item.resource?.id || "");
-      toast.success("CTA linked");
+      setDetail(null);
+      setPicker(null);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "Network request failed";
+      toast.error(`Could not link ${kind}: ${reason}. Your selection is still open; try again.`);
     }
-    setDetail(null);
-    setPicker(null);
   }
   async function createManualAsset() {
     if (picker === "hook") {

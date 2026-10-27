@@ -1,5 +1,20 @@
-const BANNED_WORDS = ['unlock','unleash','elevate','supercharge','leverage','harness','seamless','robust','cutting-edge','revolutionary','game-changer','game-changing','game changer','transformative','delve','dive in','dive deep','realm','landscape','tapestry','empower','foster','streamline','next level','insane','incredible','must-have','vibrant','pivotal','testament','underscore','arguably','groundbreaking','paradigm','effortless','effortlessly','seamlessly','ensuring that','maximizing','optimizing'];
-const BANNED_PHRASES = ["in today's fast-paced world",'imagine a world where','the truth is',"let's face it",'at the end of the day','needless to say',"it's worth noting","here's the thing","here's the kicker",'where it gets interesting','more than ever','in many ways','may potentially','essentially limitless','experts say','studies show','research shows',"let's dive","let's fix that",'buckle up','in this video','hey guys','what if i told you'];
+import fs from 'fs';
+import path from 'path';
+
+type VoiceBlacklist = { words?: Array<{ term?: string }>; phrases?: Array<{ text?: string }> };
+function loadVoiceBlacklist(): VoiceBlacklist {
+  try {
+    return JSON.parse(fs.readFileSync(path.join(process.cwd(), 'voice/blacklist.json'), 'utf8')) as VoiceBlacklist;
+  } catch {
+    return {};
+  }
+}
+
+const voiceBlacklist = loadVoiceBlacklist();
+const externalWords = (voiceBlacklist.words || []).map((item) => item.term).filter((term): term is string => Boolean(term));
+const externalPhrases = (voiceBlacklist.phrases || []).map((item) => item.text).filter((text): text is string => Boolean(text));
+const BANNED_WORDS = [...new Set(['unlock','unleash','elevate','supercharge','leverage','harness','seamless','robust','cutting-edge','revolutionary','game-changer','game-changing','game changer','transformative','delve','dive in','dive deep','realm','landscape','tapestry','empower','foster','streamline','next level','insane','incredible','must-have','vibrant','pivotal','testament','underscore','arguably','groundbreaking','paradigm','effortless','effortlessly','seamlessly','ensuring that','maximizing','optimizing', ...externalWords])];
+const BANNED_PHRASES = [...new Set(["in today's fast-paced world",'imagine a world where','the truth is',"let's face it",'at the end of the day','needless to say',"it's worth noting","here's the thing","here's the kicker",'where it gets interesting','more than ever','in many ways','may potentially','essentially limitless','experts say','studies show','research shows',"let's dive","let's fix that",'buckle up','in this video','hey guys','what if i told you', ...externalPhrases])];
 const NUM_WORDS = 'one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|fifty|hundred|thousand';
 // "tends to" deliberately excluded: it appears in Gabriel's own real reel ("AI tends to give you
 // way more time than a task actually needs") as a confident behavioral claim, not a hedge.
@@ -77,8 +92,13 @@ export function lintScript({ script, hook = '', hooks = [], ctaKeyword = '', pro
   if (FIRST_PERSON_CLAIM.test(text)) { const m = text.match(FIRST_PERSON_CLAIM)?.[0] || ''; if (!norm(`${hook} ${inputText}`).includes(norm(m))) W('invented_claim', `First-person claim "${m}": Gabriel's own results are never invented.`); }
   const numRe = new RegExp(`\\b(\\d+[\\d,.]*\\s?(%|x|hours?|minutes?|seconds?|days?|weeks?|months?|times)?|(?:${NUM_WORDS}) (?:hours?|minutes?|seconds?|days?|weeks?|times))\\b`, 'gi'); const unsourced: string[] = [];
   for (const m of text.matchAll(numRe)) { const raw = m[0].trim(); const digits = raw.match(/\d+[\d,.]*/)?.[0] || raw.split(' ')[0]; if (!allowed.includes(norm(digits)) && !/^(1|2|3|4|5|6|7|8|9)$/.test(digits) && !/^(19|20)\d\d$/.test(digits)) unsourced.push(raw); }
-  const small = [...text.matchAll(/\b(\d+)\s(hours?|minutes?|seconds?|days?|weeks?|months?|times|%)/gi)].map((m) => m[0]).filter((x) => !allowed.includes(norm(x.match(/\d+/)?.[0] || ''))); for (const u of new Set([...unsourced, ...small])) W('unsourced_number', `Number "${u}" is not in the inputs or PROOF. Possible fabrication.`);
-  for (const m of text.matchAll(/\b(at least|about|around|over|for)?\s*(a|one|two|three|several|few|\d+)\s+(days?|weeks?|months?|years?)\b/gi)) if (!allowed.includes(norm(m[0].trim()))) W('unsourced_duration', `Duration "${m[0].trim()}" is not in the inputs or PROOF. Possible fabrication.`);
+  const small = [...text.matchAll(/\b(\d+)\s(hours?|minutes?|seconds?|days?|weeks?|months?|times|%)/gi)].map((m) => m[0]).filter((x) => !allowed.includes(norm(x.match(/\d+/)?.[0] || '')));
+  // A hook is one sentence read before anything else: a fabricated number there is maximally visible
+  // and cheap to retry on, so it's a hard error here even though the same pattern is only a warning
+  // in a full script (where the editor rewrite loop, not a full regeneration, fixes it).
+  const numFlag = format === 'hook' ? E : W;
+  for (const u of new Set([...unsourced, ...small])) numFlag('unsourced_number', `Number "${u}" is not in the inputs or PROOF. Possible fabrication.`);
+  for (const m of text.matchAll(/\b(at least|about|around|over|for)?\s*(a|one|two|three|several|few|\d+)\s+(days?|weeks?|months?|years?)\b/gi)) if (!allowed.includes(norm(m[0].trim()))) numFlag('unsourced_duration', `Duration "${m[0].trim()}" is not in the inputs or PROOF. Possible fabrication.`);
   const toks = (t: string) => norm(t).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean), mine = toks(text); for (const sm of samples) { const grams = new Set<string>(), st = toks(sm); for (let i = 0; i + 8 <= st.length; i++) grams.add(st.slice(i, i + 8).join(' ')); for (let i = 0; i + 8 <= mine.length; i++) if (grams.has(mine.slice(i, i + 8).join(' '))) { W('copied_from_sample', `8+ word run copied from a voice sample: "${mine.slice(i, i + 8).join(' ')}...".`); break; } }
   if (/\[PROOF NEEDED/.test(text)) W('proof_needed', 'Script contains a [PROOF NEEDED] marker. Resolve before production.');
   return { errors, warnings, stats: { words: wc, sentences: lens.length, avg_sentence: +avg.toFixed(1), median_sentence: median, max_sentence: Math.max(0, ...lens) } };

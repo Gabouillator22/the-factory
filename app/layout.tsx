@@ -3,10 +3,11 @@ import "./fixes.css";
 import "./mobile-menu.css";
 import "./production.css";
 import "./ux.css";
-import { DM_Mono, DM_Sans } from 'next/font/google';
+import "./studio-theme.css";
+import { DM_Mono, Manrope } from 'next/font/google';
 import AppChrome from '../components/app-chrome';
 import { Toaster } from 'sonner';
-const sans=DM_Sans({subsets:['latin'],variable:'--font-sans'}); const mono=DM_Mono({subsets:['latin'],weight:['400','500'],variable:'--font-mono'});
+const sans=Manrope({subsets:['latin'],variable:'--font-sans',display:'swap'}); const mono=DM_Mono({subsets:['latin'],weight:['400','500'],variable:'--font-mono'});
 
 export const metadata = { title: "The Factory", description: "Content operating system" };
 

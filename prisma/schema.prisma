@@ -366,6 +366,7 @@ model Piece {
   why            String?
   resolution     String?
   archetype      String?
+  deliveryMode   String?     @map("delivery_mode")
   notesText      String?     @map("notes_text")
   promotedPillars Idea[]     @relation("PromotedFromPiece")
   sourceScrapedId  String?     @map("source_scraped_id")

@@ -24,6 +24,7 @@ const groups = [
     name: "Cockpit",
     icon: LayoutDashboard,
     links: [
+      { label: "Studio", href: "/studio" },
       { label: "Dashboard", href: "/" },
       { label: "Today", href: "/today" },
       { label: "Metrics", href: "/analytics" },

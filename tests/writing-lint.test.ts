@@ -25,5 +25,5 @@ const NEGATIVE_HOOKS = [
 const negResults = NEGATIVE_HOOKS.map((h) => lintScript({ script: h, wordRange: [1, 999], format: 'hook' }));
 assert(negResults[0].warnings.some((w) => w.code === 'abstract_metaphor'), 'negative hook 1 should flag abstract_metaphor ("onboarding chaos")');
 assert(negResults[1].warnings.some((w) => w.code === 'abstract_metaphor'), 'negative hook 2 should flag abstract_metaphor ("consistency machine")');
-assert(negResults[2].warnings.some((w) => w.code === 'unsourced_number'), 'negative hook 3 should flag the invented "60 seconds"');
+assert(negResults[2].errors.some((w) => w.code === 'unsourced_number'), 'negative hook 3 should flag the invented "60 seconds" (hard error for hooks)');
 console.log(`Writing lint tests passed: ${pack.samples.length} voice samples + bad fixture`);

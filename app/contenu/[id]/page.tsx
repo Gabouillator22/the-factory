@@ -11,10 +11,12 @@ import PromotePillarButton from "../../../components/promote-pillar-button";
 import ContentBriefEditor from "../../../components/content-brief-editor";
 import PieceTitleEditor from "../../../components/piece-title-editor";
 import WorkflowProgress, {
+  contentStatusLabel,
   contentWorkflowIndex,
 } from "../../../components/workflow-progress";
 import NextActionCard from "../../../components/next-action-card";
 import MoreActionsMenu from "../../../components/more-actions-menu";
+import ProductionChecklist from "../../../components/production-checklist";
 
 export default async function Page({ params }: { params: { id: string } }) {
   const db = getPrisma();
@@ -141,7 +143,7 @@ export default async function Page({ params }: { params: { id: string } }) {
       />
       <div className="page-head">
         <div>
-          <p className="eyebrow">CONTENT · {p.status}</p>
+          <p className="eyebrow">CONTENT · {contentStatusLabel(p.status)}</p>
           <PieceTitleEditor id={p.id} initialTitle={displayTitle(p)} />
           <p className="muted">
             {p.platform.join(" · ")} · {p.format}
@@ -194,6 +196,7 @@ export default async function Page({ params }: { params: { id: string } }) {
               </div>
             </div>
           </section>
+          <ProductionChecklist pieceId={p.id} />
           <ContentBriefEditor
             id={p.id}
             values={{

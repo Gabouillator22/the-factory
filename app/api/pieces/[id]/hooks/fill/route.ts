@@ -21,8 +21,8 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     const found = await db.hook.findMany({ where: { id: { in: linkedHookIds } } });
     const hooks = linkedHookIds.map((id) => found.find((h: any) => h.id === id)).filter(Boolean);
     const context = { title: piece.title, angle: piece.angle || piece.idea?.angle, who: piece.who || piece.idea?.who, pain: piece.pain || piece.idea?.pain, resolution: piece.resolution, notes: piece.notesText, pillar_thesis: piece.pillar?.enrichment?.thesis };
-    const candidates = await Promise.all(hooks.map(async (hook: any) => {
-      const filled = await fillHookTemplate({ id: hook.id, text: hook.text, isTemplate: Boolean(hook.isTemplate) }, context, 'hooks-fill');
+    const candidates = await Promise.all(hooks.map(async (hook: any, index: number) => {
+      const filled = await fillHookTemplate({ id: hook.id, text: hook.text, isTemplate: Boolean(hook.isTemplate) }, context, 'hooks-fill', index);
       return { hookId: filled.hookId, template: hook.text, text: filled.text, pattern: filled.pattern || hook.type || 'direct', isTemplate: filled.isTemplate, score: filled.score ?? null, note: filled.note || '' };
     }));
     const updated = await db.piece.update({ where: { id: piece.id }, data: { hookCandidatesJson: candidates, hookId: candidates[0]?.hookId || null, hookText: candidates[0]?.text || null } });
