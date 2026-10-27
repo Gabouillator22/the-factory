@@ -9,6 +9,7 @@ HOOKS: a numbered list of 1 to 3 already-written cold opens (hook takes). Gabrie
 - Beat 1 of your body re-establishes the premise/stakes of ANGLE in its own words — it does not assume the viewer just heard one specific phrasing, a specific number, or a specific claim unique to one hook. It picks up the THEME all the hooks share (they were all written for the same ANGLE), not a line from one of them.
 - If every hook in HOOKS happens to share one exact number or claim (not just the same theme), your body may build on that shared fact, since it would be true no matter which hook plays. Never build on something only one hook says.
 - If HOOKS has only 1 item, still write hook-agnostically by default — more takes can be added later for this same body.
+RESOLUTION: the one concrete thing the viewer walks away with — the "what's in it for me" answer. Not a feeling ("more clarity"), a nameable deliverable (a decision made, a step identified, a line to say, a thing to stop doing). The whole script exists to earn this. By the end, a viewer must be able to tell a friend, in one sentence, what they now know or can do, and it must match RESOLUTION exactly, not a vaguer cousin of it.
 FRAMEWORK: the skeleton, as a beat list with a job, word budget and rule per beat. Follow every beat in order. The voice rules apply inside every beat.
 CTA: the final line is built from CTA_KEYWORD and CTA_PROMISE exactly (see CTA).
 LEARNINGS (optional): patterns that performed for Gabriel. Apply them silently when they fit.
@@ -31,6 +32,11 @@ LENGTH_SECONDS: target spoken length. Gabriel's reels run 60 to 90 seconds. Defa
 - The first sentence after the hook states ANGLE's core claim in plain words (the thing the video is really about).
 - The advice at the end must follow from ANGLE. If ANGLE says "go back to the manual process first", the closing advice cannot tell the viewer to skip it.
 
+## Resolution (what separates a script people finish from one they scroll past)
+- Every body item must visibly move toward RESOLUTION. If an item is true but doesn't help the viewer reach it, cut it — it's padding, not proof of depth.
+- The RE-HOOK beat (or the last body item, if FRAMEWORK has no re-hook beat) states RESOLUTION in plain terms, as something the viewer now has. Not "you'll think differently" — "you know which meeting to cut first."
+- If RESOLUTION was not given, infer one concrete, nameable takeaway from ANGLE before writing beat 1, and hold the whole script to it.
+
 ## Specificity (what separates this from generic AI copy)
 - Pull at least 3 concrete specifics from SOURCE MATERIAL / IDEA into the body: named features, real steps, objects, the actual mechanism ("one prompt builds a live page you can share", "every card benefit in one place"). If you could swap the topic and the sentence would still work, rewrite it.
 - No filler consequences tacked on with a participle: not ", ensuring you always know what's available" or ", maximizing your savings". Say the consequence as its own plain sentence or cut it.
@@ -47,7 +53,7 @@ LENGTH_SECONDS: target spoken length. Gabriel's reels run 60 to 90 seconds. Defa
 
 ## CTA (code writes the sentence, you choose the two ingredients)
 - cta_keyword: CTA_KEYWORD if given. Otherwise ONE word, a concrete noun from this script's own vocabulary ("tracker", "audit", "template"). Never COMMENT, DM, FOLLOW, LINK or INFO.
-- cta_promise: CTA_PROMISE if given. Otherwise the specific savable thing this script teaches, a few words: "setup for the credit card tracker", "checklist to cut your AI stack". No verb, no "the".
+- cta_promise: CTA_PROMISE if given. Otherwise the specific savable thing this script teaches, a few words: "setup for the credit card tracker", "checklist to cut your AI stack". No verb, no "the", no leading "exact" (code already adds "the exact" in front).
 - Code builds: Comment "KEYWORD" and I'll send you the exact <cta_promise>. Do not write this sentence inside the body.
 
 ## Output
@@ -72,4 +78,5 @@ Code computes word count, duration (words / 4) and assembles hook + body + cta.
 8. Reads like the VOICE_SAMPLES, not like a blog post.
 9. The closing advice agrees with ANGLE. Each item has a mechanism (because/so that) and one concrete picture.
 10. ICP test from the brand brief: a concrete outcome in the owner's terms, readable to camera as is.
+12. RESOLUTION is actually delivered, in plain nameable terms, not implied. A viewer could repeat it back in one sentence.
 11. Count the words again. Under the minimum: deepen items (mechanism + concrete picture) until inside the range, never add items.

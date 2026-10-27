@@ -9,6 +9,7 @@ const fields = [
   { key: "who", label: "Who" },
   { key: "pain", label: "Pain" },
   { key: "why", label: "Why" },
+  { key: "resolution", label: "Resolution — what they walk away with", hint: "The nameable thing they get for watching: a decision made, a step identified, a line to say. Not a feeling." },
   { key: "notesText", label: "Content notes" },
 ] as const;
 type Field = (typeof fields)[number]["key"];
@@ -61,6 +62,7 @@ export default function ContentBriefEditor({
         who: data.piece.who,
         pain: data.piece.pain,
         why: data.piece.why,
+        resolution: data.piece.resolution,
         notesText: data.piece.notesText,
       });
       toast.success(
@@ -104,6 +106,11 @@ export default function ContentBriefEditor({
         {fields.map((field) => (
           <div className="core-idea-field" key={field.key}>
             <span className="eyebrow">{field.label}</span>
+            {"hint" in field && field.hint && (
+              <small className="muted" style={{ display: "block", marginBottom: 4 }}>
+                {field.hint}
+              </small>
+            )}
             {editing === field.key ? (
               <textarea
                 autoFocus

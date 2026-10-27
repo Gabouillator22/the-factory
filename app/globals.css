@@ -197,10 +197,12 @@
 .confirm-actions { display: flex; justify-content: flex-end; gap: 8px; margin-top: 22px; }
 .danger-button { border-color: rgba(255,90,90,.5); background: #9d3038; color: white; }
 
-.pillar-graph-overlay { position: fixed; inset: 0; z-index: 80; background: #000; color: var(--text-primary); overflow: hidden; }
+.pillar-graph-overlay { position: fixed; inset: 0; z-index: 80; background: #000; color: var(--text-primary); overflow: hidden; overscroll-behavior: none; }
 .pillar-graph-toolbar { position: absolute; z-index: 3; top: 24px; left: 28px; right: 28px; display: flex; justify-content: space-between; align-items: start; pointer-events: none; }
 .pillar-graph-toolbar > * { pointer-events: auto; }
 .pillar-graph-toolbar strong { display: block; margin-top: 8px; max-width: min(600px, 60vw); font-size: 16px; }
+.pillar-graph-toolbar-actions { display: flex; align-items: center; gap: 10px; }
+.pillar-graph-level { display: block; margin-top: 6px; color: var(--text-secondary); font-size: 11px; }
 .graph-close { width: 38px; height: 38px; display: grid; place-items: center; border: 1px solid rgba(255,255,255,.16); border-radius: 9px; background: rgba(255,255,255,.06); color: #fff; }
 .pillar-graph-svg { display: block; width: 100%; height: 100%; touch-action: none; cursor: grab; }
 .pillar-graph-svg:active { cursor: grabbing; }
@@ -208,13 +210,16 @@
 .pillar-graph-node { cursor: pointer; }
 .pillar-graph-label { fill: rgba(255,255,255,.76); font-size: 9px; pointer-events: none; }
 .pillar-graph-label.root { fill: #fff; font-size: 12px; font-weight: 600; }
+.pillar-graph-label.platform { fill: #fff; font-size: 15px; font-weight: 650; }
+.pillar-graph-label.piece { fill: rgba(255,255,255,.72); font-size: 9px; }
+.pillar-graph-count { fill: var(--text-secondary); font-size: 11px; pointer-events: none; }
 .pillar-graph-empty-svg { fill: rgba(255,255,255,.58); font-size: 13px; pointer-events: none; }
 .pillar-graph-tooltip { position: absolute; z-index: 4; width: min(270px, calc(100vw - 32px)); display: grid; gap: 5px; padding: 11px 13px; border: 1px solid rgba(255,255,255,.16); border-radius: 9px; background: rgba(18,20,25,.96); box-shadow: 0 12px 36px rgba(0,0,0,.45); pointer-events: none; }
 .pillar-graph-tooltip strong { color: #fff; line-height: 1.35; }
 .pillar-graph-tooltip span { color: var(--text-secondary); font-size: 11px; text-transform: capitalize; }
 .pillar-graph-empty { position: absolute; inset: 0; display: grid; place-content: center; gap: 8px; text-align: center; color: var(--text-secondary); }
 .pillar-graph-empty strong { color: #fff; font-size: 18px; }
-.pillar-graph-drawer { z-index: 5; }
+.pillar-graph-drawer { z-index: 5; overflow-y: auto; overscroll-behavior: contain; max-height: 100vh; scrollbar-gutter: stable; }
 .pillar-graph-drawer > .icon-button { float: right; }
 .pillar-graph-drawer h2 { clear: both; margin: 28px 0 8px; line-height: 1.2; }
 .pillar-graph-drawer-grid { display: grid; gap: 12px; margin: 26px 0; }

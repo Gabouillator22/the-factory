@@ -24,6 +24,7 @@ STEER (optional): a direction from Gabriel for this run.
 - pain: the specific frustration this piece answers.
 - why: why this matters to them now, one sentence.
 - funnel: TOFU, MOFU or BOFU.
+- resolution: the one concrete, nameable thing the viewer walks away with — the "what's in it for me" answer. Not a feeling ("more clarity"), a deliverable (a decision made, a step identified, a line to say, a thing to stop doing). Distinct from every other idea in this batch: no two ideas promise the same resolution.
 - hook_direction: the first-line direction in 10 to 20 words. A direction, not the final hook.
 - notes: optional, one line of anything the writer should know.
 
@@ -33,4 +34,4 @@ STEER (optional): a direction from Gabriel for this run.
 - Output fewer or more than COUNT ideas.
 
 ## Output (JSON only)
-{ "ideas": [ { "title": "", "angle": "", "who": "", "pain": "", "why": "", "funnel": "TOFU", "hook_direction": "", "notes": "" } ] }
+{ "ideas": [ { "title": "", "angle": "", "who": "", "pain": "", "why": "", "resolution": "", "funnel": "TOFU", "hook_direction": "", "notes": "" } ] }

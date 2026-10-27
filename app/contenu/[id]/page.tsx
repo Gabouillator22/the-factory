@@ -201,6 +201,7 @@ export default async function Page({ params }: { params: { id: string } }) {
               who: p.who,
               pain: p.pain,
               why: p.why,
+              resolution: p.resolution,
               notesText: p.notesText,
             }}
             inherited={{
@@ -208,6 +209,7 @@ export default async function Page({ params }: { params: { id: string } }) {
               who: p.idea?.who || null,
               pain: p.idea?.pain || null,
               why: p.idea?.why || null,
+              resolution: null,
               notesText: null,
             }}
             idea={p.idea?.rawText || p.pillar?.beliefStatement || null}

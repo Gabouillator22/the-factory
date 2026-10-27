@@ -15,7 +15,7 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     if (!current) return NextResponse.json({ error: 'Piece not found' }, { status: 404 });
     if ('status' in body) { const next = body.status as PieceStatus; if (Object.keys(body).length === 1) return NextResponse.json(await transitionPiece(params.id, next, 'human')); await transitionPiece(params.id, next, 'human'); }
     const data: Record<string, unknown> = {};
-    for (const key of ['title', 'hookText', 'category', 'postUrl', 'videoUrl', 'thumbnailUrl', 'language', 'durationSec', 'angle', 'who', 'pain', 'why', 'notesText']) if (key in body) data[key] = body[key] ?? null;
+    for (const key of ['title', 'hookText', 'category', 'postUrl', 'videoUrl', 'thumbnailUrl', 'language', 'durationSec', 'angle', 'who', 'pain', 'why', 'resolution', 'notesText', 'archetype', 'funnel']) if (key in body) data[key] = body[key] ?? null;
     const nextPlatform = 'platform' in body ? parsePlatforms(body.platform) : current.platform; const nextFormat = 'format' in body ? parseFormat(body.format) : current.format; assertCompatibleFormat(nextPlatform[0], nextFormat);
     if ('platform' in body) data.platform = nextPlatform; if ('format' in body) data.format = nextFormat;
     if ('hookId' in body) { data.hookId = body.hookId || null; if (body.hookId) { const hook = await db.hook.findUnique({ where: { id: body.hookId } }); if (!hook) return NextResponse.json({ error: 'Hook not found' }, { status: 404 }); data.hookText = hook.text; } else data.hookText = null; }

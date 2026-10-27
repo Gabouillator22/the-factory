@@ -1,15 +1,11 @@
-import fs from 'fs';
-import path from 'path';
 import { NextRequest, NextResponse } from 'next/server';
 import { getPrisma } from '../../../../../../lib/prisma';
-import { runClaude } from '../../../../../../lib/anthropic';
-import { parseJson, cleanDashes } from '../../../../../../lib/writing/layers';
-import { lintScript } from '../../../../../../lib/writing/lint';
-
-const schema = { type: 'object', additionalProperties: false, properties: { hook: { type: 'string' }, pattern: { type: 'string' }, adapted: { type: 'boolean' }, fits: { type: 'boolean' }, note: { type: 'string' }, alternatives: { type: 'array', items: { type: 'object', additionalProperties: false, properties: { hook: { type: 'string' }, pattern: { type: 'string' } }, required: ['hook', 'pattern'] } } }, required: ['hook', 'pattern', 'adapted', 'fits', 'note', 'alternatives'] };
+import { fillHookTemplate } from '../../../../../../lib/writing/hooks';
 
 // One finished, piece-specific hook per linked template, in slot order (slot index = UI field index).
 // A hook that is already finished (not a template) passes through unchanged, no AI call needed.
+// Shares its fill logic (3 scored drafts, self-critiqued, deterministically re-validated) with
+// the generate-script pipeline via lib/writing/hooks.ts — one place to fix hook quality, not two.
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   try {
     const body = await request.json().catch(() => ({})); const db: any = getPrisma();
@@ -24,14 +20,10 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     if (!linkedHookIds.length) return NextResponse.json({ error: 'Link at least one hook template first.' }, { status: 400 });
     const found = await db.hook.findMany({ where: { id: { in: linkedHookIds } } });
     const hooks = linkedHookIds.map((id) => found.find((h: any) => h.id === id)).filter(Boolean);
-    const context = { title: piece.title, angle: piece.angle || piece.idea?.angle, who: piece.who || piece.idea?.who, pain: piece.pain || piece.idea?.pain, notes: piece.notesText, pillar_thesis: piece.pillar?.enrichment?.thesis };
-    const system = fs.readFileSync(path.join(process.cwd(), 'prompts/core/brand.md'), 'utf8') + '\n\n=====\n\n' + fs.readFileSync(path.join(process.cwd(), 'prompts/agents/hook-filler.md'), 'utf8');
-    const candidates: any[] = await Promise.all(hooks.map(async (hook: any) => {
-      if (!hook.isTemplate) return { hookId: hook.id, template: hook.text, text: hook.text, pattern: hook.type || 'direct', isTemplate: false, note: '' };
-      const fill = async (reason = '') => { const out = await runClaude({ model: 'sonnet', agentName: 'hook-filler', trigger: 'hooks-fill', inputRef: { pieceId: piece.id, hookId: hook.id, retry: Boolean(reason) }, prompt: `TEMPLATE: ${hook.text}\nPIECE:\n${JSON.stringify(context)}${reason}`, system, jsonSchema: schema, temperature: .6, maxTokens: 1200 }); return parseJson(out.text); };
-      let filled = await fill(); let check = lintScript({ script: filled.hook || '', wordRange: [1, 99], format: 'hook' });
-      if (check.errors.length) filled = await fill(`\nPREVIOUS ATTEMPT REJECTED: ${check.errors.map((e: any) => e.message).join(' ')}`);
-      return { hookId: hook.id, template: hook.text, text: cleanDashes(String(filled.hook || hook.text).trim()), pattern: String(filled.pattern || 'direct'), isTemplate: true, fits: filled.fits !== false, note: filled.note || '' };
+    const context = { title: piece.title, angle: piece.angle || piece.idea?.angle, who: piece.who || piece.idea?.who, pain: piece.pain || piece.idea?.pain, resolution: piece.resolution, notes: piece.notesText, pillar_thesis: piece.pillar?.enrichment?.thesis };
+    const candidates = await Promise.all(hooks.map(async (hook: any) => {
+      const filled = await fillHookTemplate({ id: hook.id, text: hook.text, isTemplate: Boolean(hook.isTemplate) }, context, 'hooks-fill');
+      return { hookId: filled.hookId, template: hook.text, text: filled.text, pattern: filled.pattern || hook.type || 'direct', isTemplate: filled.isTemplate, score: filled.score ?? null, note: filled.note || '' };
     }));
     const updated = await db.piece.update({ where: { id: piece.id }, data: { hookCandidatesJson: candidates, hookId: candidates[0]?.hookId || null, hookText: candidates[0]?.text || null } });
     return NextResponse.json({ candidates, activeHook: updated.hookText });

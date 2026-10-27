@@ -1,6 +1,13 @@
 const BANNED_WORDS = ['unlock','unleash','elevate','supercharge','leverage','harness','seamless','robust','cutting-edge','revolutionary','game-changer','game-changing','game changer','transformative','delve','dive in','dive deep','realm','landscape','tapestry','empower','foster','streamline','next level','insane','incredible','must-have','vibrant','pivotal','testament','underscore','arguably','groundbreaking','paradigm','effortless','effortlessly','seamlessly','ensuring that','maximizing','optimizing'];
 const BANNED_PHRASES = ["in today's fast-paced world",'imagine a world where','the truth is',"let's face it",'at the end of the day','needless to say',"it's worth noting","here's the thing","here's the kicker",'where it gets interesting','more than ever','in many ways','may potentially','essentially limitless','experts say','studies show','research shows',"let's dive","let's fix that",'buckle up','in this video','hey guys','what if i told you'];
 const NUM_WORDS = 'one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|fifty|hundred|thousand';
+// "tends to" deliberately excluded: it appears in Gabriel's own real reel ("AI tends to give you
+// way more time than a task actually needs") as a confident behavioral claim, not a hedge.
+const HEDGES = ['might', 'could potentially', 'in many cases', 'can help', 'may be able to', 'could help', 'is likely to'];
+// Decorative abstract-metaphor nouns: flag "<word> <noun>" when the noun turns a real thing into a vague metaphor
+// (the exact pattern behind Gabriel's rejected examples: "onboarding chaos", "consistency machine"). Does not ban
+// the real-world word before it (onboarding, process, workflow stay fine on their own).
+const ABSTRACT_METAPHOR_NOUNS = ['chaos', 'machine', 'engine', 'friction', 'flow', 'clarity', 'alignment', 'momentum', 'ecosystem', 'noise', 'signal', 'bandwidth', 'headspace', 'synergy', 'magic'];
 const FIRST_PERSON_CLAIM = /\b(i built|i ran|i used|i tested|i built|i caught|i saved|i set up|i automated|i launched|my client|one of my clients|for a client|a client of mine|my team)\b/i;
 const norm = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 const words = (s: string) => (s.trim().match(/\S+/g) || []).length;
@@ -61,6 +68,11 @@ export function lintScript({ script, hook = '', hooks = [], ctaKeyword = '', pro
   const antithesis = (text.match(/\b(it['’]?s|that['’]?s|this is) not\b[^.?!]*[.?!]\s*(it['’]?s|that['’]?s|this is)\b/gi) || []).length; if (antithesis > 2) W('antithesis', `"It's not X. It's Y." used ${antithesis} times.`);
   const beforeCta = paras.length > 1 ? paras[paras.length - 2] : '', slogan = sentences(beforeCta).pop() || ''; if (slogan && words(slogan) <= 5 && !/,/.test(slogan) && format === 'reel') W('slogan_close', `Closing line before the CTA looks like a slogan: "${slogan}".`);
   if (/\bhe\b/i.test(text) && /\bClaude\b/.test(text)) W('claude_he', 'Claude referred to as "he".');
+  for (const h of HEDGES) if (bodyNorm.includes(norm(h))) E('hedge', `Hedge word: "${h}". State it, don't soften it.`);
+  const metaphorRe = new RegExp(`\\b([a-z]+)\\s+(${ABSTRACT_METAPHOR_NOUNS.join('|')})\\b`, 'gi');
+  for (const m of text.matchAll(metaphorRe)) W('abstract_metaphor', `Decorative abstract phrase "${m[0]}". Name the real thing instead (what document, what step, what tool).`);
+  const threeRe = /\b([a-z]+),\s+([a-z]+),?\s+and\s+([a-z]+)\b/gi;
+  for (const m of text.matchAll(threeRe)) { const [, a, b, c] = m; if ([a, b, c].every((w) => w.split(' ').length === 1 && w.length <= 12)) W('rule_of_three', `Possible decorative rule-of-three: "${m[0]}". Keep only if each item is a distinct concrete action.`); }
   const allowed = norm(`${hook} ${inputText} ${(proof || []).join(' ')}`);
   if (FIRST_PERSON_CLAIM.test(text)) { const m = text.match(FIRST_PERSON_CLAIM)?.[0] || ''; if (!norm(`${hook} ${inputText}`).includes(norm(m))) W('invented_claim', `First-person claim "${m}": Gabriel's own results are never invented.`); }
   const numRe = new RegExp(`\\b(\\d+[\\d,.]*\\s?(%|x|hours?|minutes?|seconds?|days?|weeks?|months?|times)?|(?:${NUM_WORDS}) (?:hours?|minutes?|seconds?|days?|weeks?|times))\\b`, 'gi'); const unsourced: string[] = [];

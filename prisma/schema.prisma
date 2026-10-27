@@ -364,6 +364,7 @@ model Piece {
   who            String?
   pain           String?
   why            String?
+  resolution     String?
   archetype      String?
   notesText      String?     @map("notes_text")
   promotedPillars Idea[]     @relation("PromotedFromPiece")
