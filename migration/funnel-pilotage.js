@@ -1,0 +1,3 @@
+// Idempotent: (re)create public.funnel_pilotage() from supabase/funnel-rpc.sql. Reads only pieces and pillars (Factory tables).
+const fs = require('fs'); const path = require('path'); const { connect } = require('./_db');
+(async () => { const db = await connect(); try { await db.query(fs.readFileSync(path.join(__dirname, '..', 'supabase', 'funnel-rpc.sql'), 'utf8')); const { rows } = await db.query('SELECT public.funnel_pilotage() AS f'); console.log('funnel_pilotage ok:', JSON.stringify(rows[0].f.totals)); } finally { await db.end(); } })().catch((e) => { console.error(e); process.exit(1); });

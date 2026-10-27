@@ -23,7 +23,7 @@ export async function POST(_: NextRequest, { params }: { params: { id: string } 
       agentName: 'pillar-analyzer',
       trigger: 'research:analyze-transcript',
       inputRef: { scrapedPostId: post.id },
-      system: fs.readFileSync(path.join(process.cwd(), 'prompts/pillar/analyze-scraped.md'), 'utf8'),
+      system: fs.readFileSync(path.join(process.cwd(), 'prompts/core/brand.md'), 'utf8') + '\n\n=====\n\n' + fs.readFileSync(path.join(process.cwd(), 'prompts/pillar/analyze-scraped.md'), 'utf8'),
       prompt: `Analyze this competitor transcript for Gabriel's content research. This analysis is required before the source can become a pillar. Separate these three levels carefully:
 
 1. ANGLE: the original editorial angle or premise of the source, usually the announcement, belief, capability, tension, or claim introduced by the creator. Do not describe the example implementation as the angle. In this example, the angle should be that Claude Code can now create live, shareable artefacts from a prompt, not that someone built a credit-card tracker.

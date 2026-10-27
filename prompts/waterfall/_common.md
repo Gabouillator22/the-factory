@@ -8,6 +8,7 @@ ORIGIN: the original content or idea the pillar came from (summary). Use it to u
 EXISTING_TITLES: contents already under this pillar. Do not repeat or paraphrase them.
 FORMAT: the platform format you write for (see the format section).
 COUNT: exactly N ideas.
+START_ANGLE: the angle type your rotation begins with. Other formats of the same run begin elsewhere, so the batch as a whole stays diverse. Never open on the same core idea another format would obviously pick first.
 STEER (optional): a direction from Gabriel for this run.
 
 ## What a good content idea is
