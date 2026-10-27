@@ -427,6 +427,7 @@ model Script {
   hookType      String?  @map("hook_type")
   flags         String[] @default([])
   hookOptionsJson Json?  @default("[]") @map("hook_options")
+  reviewReport  Json?    @map("review_report")
   createdAt     DateTime @default(now()) @map("created_at")
 
   @@map("scripts")

@@ -1,0 +1,53 @@
+import fs from 'fs';
+import path from 'path';
+import { runClaude } from '../anthropic';
+
+const readPrompt = (file: string) => fs.readFileSync(path.join(process.cwd(), 'prompts', file), 'utf8');
+const readVoiceDoc = (file: string) => { try { return fs.readFileSync(path.join(process.cwd(), 'voice', file), 'utf8'); } catch { return ''; } };
+const parse = (text: string): any => { const clean = String(text || '').replace(/```json|```/g, '').trim(); try { return JSON.parse(clean); } catch { const match = clean.match(/\{[\s\S]*\}/); return match ? JSON.parse(match[0]) : {}; } };
+
+const schema = {
+  type: 'object',
+  additionalProperties: false,
+  properties: {
+    approved: { type: 'boolean' },
+    violations: {
+      type: 'array',
+      items: {
+        type: 'object',
+        additionalProperties: false,
+        properties: {
+          rule: { type: 'string' },
+          severity: { type: 'string' },
+          quote: { type: 'string' },
+          why: { type: 'string' },
+          fix_direction: { type: 'string' },
+        },
+        required: ['rule', 'severity', 'quote', 'why', 'fix_direction'],
+      },
+    },
+    read_aloud_note: { type: 'string' },
+  },
+  required: ['approved', 'violations', 'read_aloud_note'],
+};
+
+export type ReviewViolation = { rule: string; severity: 'blocking' | 'minor' | string; quote: string; why: string; fix_direction: string };
+export type ReviewResult = { approved: boolean; violations: ReviewViolation[]; readAloudNote: string; runId: string };
+
+// The second agent Gabriel asked for: reads the finished script cold, once, against the full rule
+// set, and reports violations with exact quotes for a separate rewrite pass. This is a real second
+// opinion (semantic judgment: did Definition->Mechanism->Instance actually happen, was RESOLUTION
+// delivered, does a sentence sound like something no one would say) — not a rerun of the
+// deterministic lint, which only catches pattern-matchable things.
+export async function reviewScript(input: {
+  script: string; hooks: string[]; angle: string; who: string; pain: string; why: string; resolution: string; framework: string; deterministicFlags: string[];
+}): Promise<ReviewResult> {
+  const brand = readPrompt('core/brand.md');
+  const reviewerPrompt = readPrompt('agents/script-reviewer.md');
+  const system = [brand, readVoiceDoc('OPINION_DNA.md'), readVoiceDoc('VOICE_DNA.md'), reviewerPrompt].filter(Boolean).join('\n\n=====\n\n');
+  const prompt = `SCRIPT:\n${input.script}\n\nHOOKS:\n${input.hooks.map((h, i) => `${i + 1}. ${h}`).join('\n')}\n\nANGLE: ${input.angle}\nWHO: ${input.who}\nPAIN: ${input.pain}\nWHY: ${input.why}\nRESOLUTION: ${input.resolution}\n\nFRAMEWORK:\n${input.framework}\n\nDETERMINISTIC_FLAGS (already caught by code lint, don't re-report):\n${input.deterministicFlags.join(', ') || '(none)'}`;
+  const out = await runClaude({ model: 'sonnet', agentName: 'script-reviewer', trigger: 'writing-pipeline:review', inputRef: {}, system, prompt, jsonSchema: schema, temperature: 0.3, maxTokens: 2000 });
+  const r = parse(out.text);
+  const violations: ReviewViolation[] = Array.isArray(r.violations) ? r.violations : [];
+  return { approved: Boolean(r.approved) && !violations.some((v) => v.severity === 'blocking'), violations, readAloudNote: String(r.read_aloud_note || ''), runId: out.runId };
+}

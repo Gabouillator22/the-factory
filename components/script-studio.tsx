@@ -246,17 +246,35 @@ export default function ScriptStudio({
     if (!response.ok) return toast.error(item.error || "Could not create CTA");
     await linkRecord("cta", item);
   }
-  async function generate() {
-    if (!hookIds.length)
-      return toast.error("Link a hook before generating the script");
+  async function generate(regenerateHooks = false) {
+    let activeHookIds = hookIds;
+    let hooksUpdated = false;
     setBusy(true);
     try {
+      if (regenerateHooks) {
+        const hooksResponse = await fetch("/api/agents/hook-engine", {
+          method: "POST",
+          headers: { "content-type": "application/json" },
+          body: JSON.stringify({ pieceId, replaceLinked: true }),
+        });
+        const hooksResult = await hooksResponse.json();
+        if (!hooksResponse.ok) throw new Error(hooksResult.error || "Hook regeneration failed");
+        const freshHooks = Array.isArray(hooksResult.variants) ? hooksResult.variants : [];
+        activeHookIds = freshHooks.map((hook: any) => hook.hookId).filter(Boolean);
+        if (!activeHookIds.length) throw new Error("No new hooks were returned. Your existing hooks are unchanged.");
+        setHookIds(activeHookIds);
+        setLinkedHooks(freshHooks.map((hook: any) => ({ id: hook.hookId, text: hook.text, type: hook.type })));
+        setHookCandidates(freshHooks.map((hook: any) => ({ hookId: hook.hookId, template: hook.text, text: hook.text, pattern: hook.type || "", isTemplate: false })));
+        setPreviewSlot(0);
+        hooksUpdated = true;
+      }
+      if (!activeHookIds.length) throw new Error("Link a hook before generating the script");
       const response = await fetch("/api/agents/generate-script", {
         method: "POST",
         headers: { "content-type": "application/json" },
         body: JSON.stringify({
           pieceId,
-          hookIds,
+          hookIds: activeHookIds,
           ctaId: ctaId || undefined,
           structureLibId: structureId || undefined,
           agentName,
@@ -274,11 +292,14 @@ export default function ScriptStudio({
         );
         setPreviewSlot(0);
       }
-      toast.success(
-        `Script generated — ${result.hookOptions?.length || hookIds.length} hook${(result.hookOptions?.length || hookIds.length) > 1 ? "s" : ""} filled, review before production`,
-      );
+      toast.success(regenerateHooks
+        ? `Fresh hooks and a new script generated — review both before production`
+        : `New script generated with ${result.hookOptions?.length || activeHookIds.length} hook${(result.hookOptions?.length || activeHookIds.length) > 1 ? "s" : ""} — review before production`);
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Generation failed");
+      const detail = error instanceof Error ? error.message : "Unknown error";
+      toast.error(hooksUpdated
+        ? `Hooks were regenerated, but script generation failed: ${detail}. Your previous script is still saved.`
+        : `${regenerateHooks ? "Regeneration" : "Script generation"} failed: ${detail}. Existing hooks and script were left unchanged.`, { duration: 10000 });
     } finally {
       setBusy(false);
     }
@@ -488,13 +509,13 @@ export default function ScriptStudio({
           </div>
           <button
             className="button primary"
-            onClick={generate}
-            disabled={busy || !hookIds.length}
+            onClick={() => generate(Boolean(script))}
+            disabled={busy || (!hookIds.length && !script)}
           >
             {busy
               ? "Generating…"
               : script
-                ? "Regenerate script"
+                ? "Regenerate hooks + script"
                 : "Generate with AI"}
           </button>
         </div>
