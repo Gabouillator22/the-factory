@@ -1,7 +1,7 @@
 import { getPrisma } from '../prisma';
 import { runClaude } from '../anthropic';
 import { lintScript, LintResult } from './lint';
-import { buildWriterSystemPrompt, getVoiceSamples } from './prompt';
+import { buildWriterSystemPrompt, buildEditorSystemPrompt, getVoiceSamples } from './prompt';
 import { fixBanned, stripHookAndCta } from './fix';
 import { transitionPiece } from '../piece-transitions';
 import { fillHookTemplate } from './hooks';
@@ -92,7 +92,7 @@ export async function runWritingPipeline(input: WritingPipelineInput) {
   let lintResult: LintResult = lint(); const soft = new Set(['word_count_soft','fragment_chain','slogan_close','unsourced_number','unsourced_duration','antithesis','copied_from_sample','rhythm_staccato','ing_tail','rhythm_flat','imagine_opener','icp_outcome','hook_echoed','abstract_metaphor','rule_of_three']);
   let editorCalls = 0; const needsEdit = () => lintResult.errors.length > 0 || lintResult.warnings.some((warning) => soft.has(warning.code));
   for (let pass = 1; pass <= 2 && needsEdit(); pass++) {
-    const editor = await runClaude({ model: 'sonnet', agentName: 'editor', trigger: 'writing-pipeline', inputRef: { pieceId: piece.id, lint: lintResult, pass }, prompt: `BODY:\n${body}\n\nLINT_FINDINGS:\n${[...lintResult.errors, ...lintResult.warnings].map((item) => `- ${item.code}: ${item.message}`).join('\n')}\n\nINPUT_FACTS: ${json(context)}\nWORD_RANGE: ${wordRange.join('-')}\nWORDS_TO_ADD: ${Math.max(0, Math.round((wordRange[0] + wordRange[1]) / 2) - lintResult.stats.words)}\nCURRENT_WORDS: ${lintResult.stats.words}\n\nVOICE_SAMPLES:\n${samples.slice(0, 2).join('\n\n')}`, system: readPrompt('agents/editor.md'), jsonSchema: editorSchema, temperature: .4, maxTokens: 3000 }); editorCalls++;
+    const editor = await runClaude({ model: 'sonnet', agentName: 'editor', trigger: 'writing-pipeline', inputRef: { pieceId: piece.id, lint: lintResult, pass }, prompt: `BODY:\n${body}\n\nLINT_FINDINGS:\n${[...lintResult.errors, ...lintResult.warnings].map((item) => `- ${item.code}: ${item.message}`).join('\n')}\n\nINPUT_FACTS: ${json(context)}\nWORD_RANGE: ${wordRange.join('-')}\nWORDS_TO_ADD: ${Math.max(0, Math.round((wordRange[0] + wordRange[1]) / 2) - lintResult.stats.words)}\nCURRENT_WORDS: ${lintResult.stats.words}\n\nVOICE_SAMPLES:\n${samples.slice(0, 2).join('\n\n')}`, system: buildEditorSystemPrompt(agentName, structure?.id), jsonSchema: editorSchema, temperature: .4, maxTokens: 3000 }); editorCalls++;
     body = stripHookAndCta(fixBanned(String(parse(editor.text).body || body)), hookTexts).trim(); lintResult = lint();
   }
   // Second agent, always runs (not conditional on lint being clean): reads the finished script cold
@@ -103,7 +103,7 @@ export async function runWritingPipeline(input: WritingPipelineInput) {
   let reviewCalls = 1;
   if (!reviewResult.approved) {
     const blocking = reviewResult.violations.filter((v) => v.severity === 'blocking');
-    const editor = await runClaude({ model: 'sonnet', agentName: 'editor', trigger: 'writing-pipeline:review-fix', inputRef: { pieceId: piece.id, violations: blocking }, prompt: `BODY:\n${body}\n\nLINT_FINDINGS:\n${blocking.map((v) => `- review_${v.rule}: "${v.quote}" — ${v.why} Fix: ${v.fix_direction}`).join('\n')}\n\nINPUT_FACTS: ${json(context)}\nWORD_RANGE: ${wordRange.join('-')}\nWORDS_TO_ADD: ${Math.max(0, Math.round((wordRange[0] + wordRange[1]) / 2) - lintResult.stats.words)}\nCURRENT_WORDS: ${lintResult.stats.words}\n\nVOICE_SAMPLES:\n${samples.slice(0, 2).join('\n\n')}`, system: readPrompt('agents/editor.md'), jsonSchema: editorSchema, temperature: .4, maxTokens: 3000 });
+    const editor = await runClaude({ model: 'sonnet', agentName: 'editor', trigger: 'writing-pipeline:review-fix', inputRef: { pieceId: piece.id, violations: blocking }, prompt: `BODY:\n${body}\n\nLINT_FINDINGS:\n${blocking.map((v) => `- review_${v.rule}: "${v.quote}" — ${v.why} Fix: ${v.fix_direction}`).join('\n')}\n\nINPUT_FACTS: ${json(context)}\nWORD_RANGE: ${wordRange.join('-')}\nWORDS_TO_ADD: ${Math.max(0, Math.round((wordRange[0] + wordRange[1]) / 2) - lintResult.stats.words)}\nCURRENT_WORDS: ${lintResult.stats.words}\n\nVOICE_SAMPLES:\n${samples.slice(0, 2).join('\n\n')}`, system: buildEditorSystemPrompt(agentName, structure?.id), jsonSchema: editorSchema, temperature: .4, maxTokens: 3000 });
     editorCalls++;
     body = stripHookAndCta(fixBanned(String(parse(editor.text).body || body)), hookTexts).trim(); lintResult = lint();
     reviewResult = await reviewScript({ script: `${body}\n\n${ctaText}`, hooks: hookTexts, angle: context.angle, who: context.who, pain: context.pain, why: context.why, resolution: context.resolution, framework: frameworkText, deterministicFlags: [...lintResult.errors, ...lintResult.warnings].map((f) => f.code) });

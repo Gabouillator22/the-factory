@@ -2,7 +2,7 @@ import {NextRequest,NextResponse} from 'next/server';
 import {getPrisma} from '../../../../../lib/prisma';
 export async function GET(_:Request,{params}:{params:{id:string}}){
   const db=getPrisma();
-  const rows=await db.$queryRaw<Array<{id:string;text:string;type:string|null}>>`SELECT h.id,h.text,h.type FROM piece_hooks ph JOIN hooks h ON h.id=ph.hook_id WHERE ph.piece_id=${params.id} ORDER BY ph.position`;
+  const rows=await db.$queryRaw<Array<{id:string;text:string;type:string|null;isTemplate:boolean}>>`SELECT h.id,h.text,h.type,h.is_template AS "isTemplate" FROM piece_hooks ph JOIN hooks h ON h.id=ph.hook_id WHERE ph.piece_id=${params.id} ORDER BY ph.position`;
   if(rows.length)return NextResponse.json(rows);
   const piece=await db.piece.findUnique({where:{id:params.id},include:{hook:true}});
   return NextResponse.json(piece?.hook?[piece.hook]:[]);
@@ -41,7 +41,10 @@ export async function POST(req:NextRequest,{params}:{params:{id:string}}){
    if(rows.some(x=>x.hook_id===hookId))return hook;
    if(rows.length>=3)throw new Error('Maximum three hooks per piece');
    await db.$executeRaw`INSERT INTO piece_hooks(piece_id,hook_id,position) VALUES(${params.id},${hookId},${rows.length})`;
-   if(!piece.hookId)await db.piece.update({where:{id:params.id},data:{hookId,hookText:hook.text}});
+   const candidates: any[] = Array.isArray(piece.hookCandidatesJson) ? piece.hookCandidatesJson as any[] : [];
+   if(!candidates.some((candidate) => candidate.hookId === hookId)) candidates.push({ hookId, template: hook.text, text: hook.text, isTemplate: hook.isTemplate, pattern: hook.type || '' });
+   if(!piece.hookId)await db.piece.update({where:{id:params.id},data:{hookId,hookText:hook.text,hookCandidatesJson:candidates}});
+   else await db.piece.update({where:{id:params.id},data:{hookCandidatesJson:candidates}});
    return hook;
  })();return NextResponse.json(result);
  }catch(e){return NextResponse.json({error:String(e)},{status:400})}

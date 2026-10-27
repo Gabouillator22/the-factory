@@ -26,7 +26,7 @@ function voiceSamples(frameworkId?: string) {
 }
 
 // Compact, generation-time version of the blacklist: lint.ts catches violations AFTER the fact and
-// sends them to the editor rewrite loop, which costs a pass. Telling the writer up front cuts that
+// sends them to the editor rewrite loop, which costs a pass. Telling every agent up front cuts that
 // loop down for the words/phrases we already know are banned.
 let blacklistBlock = '';
 function getBlacklistBlock() {
@@ -39,25 +39,43 @@ function getBlacklistBlock() {
   return blacklistBlock;
 }
 
-export function buildWriterSystemPrompt(agentName: string, frameworkId?: string, additiveOverride?: string) {
-  const samples = voiceSamples(frameworkId);
-  const layers = [
+// The full rule stack every agent that touches final wording must see — writer, editor, carousel,
+// everything except the hook agent (which has its own equivalent in lib/writing/hooks.ts, scoped
+// to one-line hooks) and the reviewer (which has its own narrower judgment-only stack in review.ts).
+// Centralized so a rule added here reaches every writing surface, not just whichever one someone
+// remembered to update.
+export function buildRulesLayer(agentName: string) {
+  return [
     read('core/brand.md'),
     read('core/voice.md'),
     read('core/honesty.md'),
     read('core/ai-tells.md'),
     readVoice('avoid-ai-writing.md'),
     getBlacklistBlock(),
-    // OPINION_DNA and VOICE_DNA ground every writer; MARIAH's structural/rhythm patterns are added
-    // only for talking-head formats (reel/TikTok) where "sounds human when spoken out loud" is the
-    // actual bar — they don't apply to carousel/X/LinkedIn copy, which have their own format files.
     readVoice('OPINION_DNA.md'),
     readVoice('VOICE_DNA.md'),
     ...(isTalkingHead(agentName) ? [readVoice('MARIAH_BRUNNER_VOICE_PATTERNS.md')] : []),
+  ].filter(Boolean).join('\n\n=====\n\n');
+}
+
+export function buildWriterSystemPrompt(agentName: string, frameworkId?: string, additiveOverride?: string) {
+  const samples = voiceSamples(frameworkId);
+  const layers = [
+    buildRulesLayer(agentName),
     read(formatFor(agentName)),
     '# VOICE_SAMPLES\n' + samples.map((sample) => `## ${sample.id}\n${sample.script}`).join('\n\n'),
   ].filter(Boolean);
   if (additiveOverride?.trim()) layers.push(`# EXTRA INSTRUCTIONS FROM GABRIEL\n${additiveOverride.trim()}`);
+  return layers.join('\n\n=====\n\n');
+}
+
+// The editor (the agent that actually rewrites text when lint or the reviewer flags something)
+// needs the same rule stack the writer had, plus its own rewrite-specific instructions and 2 voice
+// samples for rhythm — otherwise it rewrites blind to rules it's never seen and can reintroduce a
+// violation nobody is checking for in that pass.
+export function buildEditorSystemPrompt(agentName: string, frameworkId?: string) {
+  const samples = voiceSamples(frameworkId).slice(0, 2);
+  const layers = [buildRulesLayer(agentName), read('agents/editor.md'), '# VOICE_SAMPLES\n' + samples.map((sample) => `## ${sample.id}\n${sample.script}`).join('\n\n')].filter(Boolean);
   return layers.join('\n\n=====\n\n');
 }
 

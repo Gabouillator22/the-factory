@@ -26,6 +26,7 @@ type Pick = {
   beats?: string;
   category?: string;
   usesCount?: number;
+  isTemplate?: boolean;
 };
 type PickerKind = "hook" | "framework" | "cta";
 export default function ScriptStudio({
@@ -101,6 +102,15 @@ export default function ScriptStudio({
       .then((items: Pick[]) => {
         setLinkedHooks(items);
         setHookIds(items.map((x) => x.id));
+        setHookCandidates((current) => {
+          const next = [...current];
+          for (const item of items) {
+            if (!next.some((candidate) => candidate.hookId === item.id)) {
+              next.push({ hookId: item.id, template: item.text || "", text: item.text || "", pattern: item.type || "", isTemplate: item.isTemplate });
+            }
+          }
+          return next.filter((candidate) => items.some((item) => item.id === candidate.hookId));
+        });
       })
       .catch(() => {});
   }, [pieceId]);
@@ -178,6 +188,9 @@ export default function ScriptStudio({
     }
     setHookIds([...hookIds, item.id]);
     setLinkedHooks([...linkedHooks, item]);
+    setHookCandidates((current) => current.some((candidate) => candidate.hookId === item.id)
+      ? current
+      : [...current, { hookId: item.id, template: item.text || "", text: item.text || "", pattern: item.type || "", isTemplate: item.isTemplate }]);
     setDetail(null);
     setPicker(null);
     toast.success("Hook linked");
@@ -192,6 +205,7 @@ export default function ScriptStudio({
     }
     setHookIds(hookIds.filter((x) => x !== id));
     setLinkedHooks(linkedHooks.filter((x) => x.id !== id));
+    setHookCandidates((current) => current.filter((candidate) => candidate.hookId !== id));
     toast.success("Hook unlinked");
   }
   async function linkRecord(kind: PickerKind, item: Pick) {

@@ -1,7 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPrisma } from '../../../../lib/prisma';
 import { runClaude } from '../../../../lib/anthropic';
-import { voiceCore, readPrompt, parseJson, cleanDashes } from '../../../../lib/writing/layers';
+import { readPrompt, parseJson, cleanDashes } from '../../../../lib/writing/layers';
+import { buildRulesLayer } from '../../../../lib/writing/prompt';
 
 export async function POST(request: NextRequest) {
   try {
@@ -19,7 +20,7 @@ export async function POST(request: NextRequest) {
       agentName: 'carousel-slide-writer',
       trigger: 'carousel-slide-writer',
       inputRef: { carouselId, slideId },
-      system: `${voiceCore()}\n\n=====\n\n${readPrompt('formats/carousel.md')}\n\n=====\n\n# TASK (single slide)\nRewrite or complete ONLY the CURRENT slide. Keep it concrete, one idea, distinct from the other slides. Return JSON only: {"headline":string,"body":string,"beat":string}.`,
+      system: `${buildRulesLayer("instagram-carousel-writer")}\n\n=====\n\n${readPrompt('formats/carousel.md')}\n\n=====\n\n# TASK (single slide)\nRewrite or complete ONLY the CURRENT slide. Keep it concrete, one idea, distinct from the other slides. Return JSON only: {"headline":string,"body":string,"beat":string}.`,
       prompt: `Rewrite or complete the CURRENT slide in this carousel. Carousel: ${carousel.title || 'Untitled'}\nArchetype: ${carousel.archetype || 'System'}\nPiece context: ${carousel.piece?.title || ''}\nInstruction: ${instruction || 'Make this slide sharper and more useful.'}\n\n${context}`,
     });
     const parsed = parseJson(output.text);
