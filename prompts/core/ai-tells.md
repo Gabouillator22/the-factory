@@ -20,6 +20,12 @@ unlock, unleash, elevate, supercharge, leverage (verb), harness, seamless, robus
 - Hedging seesaw: "on the one hand / on the other". Pick a side or use the "right tool for the workload" take.
 - Exclamation marks (max 0), emojis, bold, headers, bullets.
 
+## Hook-specific bans (apply to the HOOK as well as the body)
+- No "could" or "might" or "may" hedging in the hook. The hook states what IS, not what could be. "This AI workflow could get founders to market faster" fails. "This is how you turn your dumb AI tools into a productivity machine" works.
+- No stacked rule-of-three in the hook ("faster to market, stress-test weak ideas, and stop low-value tasks"). ONE claim per hook, period.
+- The hook is a transformation ("turn X into Y"), a bold stat, a disqualification, or a mistake callout. Never a feature list.
+- No subtitle lines ("3 levels of X") that read like a chapter heading. The second paragraph is the problem, not a heading.
+
 ## Allowed on purpose (do not "fix" these)
 - The reframe "X isn't the problem, Y is" / "It's not." when Y is more specific and falsifiable than X. Max 2 per script. Never as the last line before the CTA.
 - Short punch lines of 2 to 6 words, isolated, max 3 per script.

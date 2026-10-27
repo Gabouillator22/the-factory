@@ -4,7 +4,7 @@
     {
       "id": "map-process",
       "format": "reel",
-      "framework": "numbered-steps",
+      "framework": "ss_gl_numbered_steps",
       "hook": "Here's a 3 minute thing that will drastically improve every automation and AI process in your business.",
       "cta_keyword": "MAP",
       "script": "Here's a 3 minute thing that will drastically improve every automation and AI process in your business.\n\nStart by writing the process by hand, in detail.\n\nI'm talking each step, each role, each tool, in a bullet list, in as much detail as you can.\n\nWhy? Because most people try to automate a process they don't even understand themselves.\n\nYou want to automate content production? Cool. Who does what? What kind of content? Where does the information come from? Where do you store it?\n\nSo before I build anything for a client, we map the human process first.\n\nA process map is basically every input and output of your task, written out in order.\n\nHere's how you do it.\n\nNumber one, list every action involved, even the small ones you'd normally skip, we don't care about the order, it's just a brain dump.\n\nNumber two, tag each action with the function it belongs to, so marketing, production, content, finance.\n\nNumber three, write down the actual goal of that action, not just what it is, what it's supposed to accomplish.\n\nNumber four, list each tool and recipient. What I mean by that is if a doc has to go through an email, a drive, an AI tool, or whatever, it should be written down.\n\nNumber five, put everything back in the right order, and now you've got a real system map, not a guess.\n\nEvery time someone skipped this step, they usually ended up automating the wrong thing in the wrong way.\n\nMost of the mistakes happen in the understanding of a process, way before you ever touch a tool.\n\nIf you comment \"MAP,\" I'll send you the system map template I use before every build."
@@ -12,7 +12,7 @@
     {
       "id": "sop-to-agent",
       "format": "reel",
-      "framework": "reframe-then-steps",
+      "framework": "ss_gl_reframe_steps",
       "hook": "Most people who have problems with their AI agents think it's because the model they use isn't smart enough. It's not.",
       "cta_keyword": "SOP",
       "script": "Most people who have problems with their AI agents think it's because the model they use isn't smart enough.\n\nIt's not.\n\nSo let me show you the actual reason most agents end up dumb, and how you fix it in four steps.\n\nAn agent doesn't get better just because you gave it a fancier model. It's only as good as the process you actually handed it.\n\nNumber one, write the SOP first. Not a vague description, the real step by step of how you do the task today, so the agent has zero guessing left to do.\n\nNumber two, pick the platform it's going to run in. Can be Claude Code, Hermes, or whatever tool you're comfortable with. Doesn't need to be fancy, it just needs to be somewhere you'll actually maintain it.\n\nNumber three, give it tools with specific access, never full access. So it can only touch what the task actually needs, and nothing else.\n\nNumber four, test it in a sandbox and refine before it ever goes live. So you catch the mistakes while it's still cheap to fix them, not after it's already made a decision for you or taken an action in your business.\n\nFor example I ran this exact setup on one of my Hermes agents. It scrapes Reddit and Twitter for AI news every morning and lays it out for me automatically. And the reason I don't have to babysit it has nothing to do with the model. It's that the SOP behind it is airtight.\n\nIf you're re-explaining the same context every single time, you skipped step one. Write the SOP once, and the agent stops asking you the same question twice.\n\nComment \"SOP\" and I'll send you the exact template I use to turn any process into an agent."
@@ -20,7 +20,7 @@
     {
       "id": "tools-in-sync",
       "format": "reel",
-      "framework": "problem-fix-proof",
+      "framework": "ss_gl_problem_fix_rehook",
       "hook": "This is how you turn your dumb AI tools with no memory into a productivity machine that knows everything about you and your business.",
       "cta_keyword": "SPACE",
       "script": "This is how you turn your dumb AI tools with no memory into a productivity machine that knows everything about you and your business.\n\nMost people use Claude, GPT, Gemini and all their tools with no shared memory.\n\nSo every time you open a new session, you're starting from zero. It kind of feels like you have to teach your AI everything all the time.\n\nHere's the fix. Pick one shared space your agents and tools can actually see into. It could be as simple as a synced Drive folder or whatever you already use day to day.\n\nThis is why I love working inside tools like VS Code, and use Claude Code and Codex. Because it actually allows you to work inside a folder that is stored locally on your computer. That way even when I start a new session, the documentation is there. My systems, process, brand, model, client projects.\n\nEven if you're non technical, the cool thing is that our day to day tools have so many plugins and connectors that it literally takes 10 seconds to create a shared workspace.\n\nJust create it, then point whatever AI tool you use straight at that folder as its working directory, so it's reading and writing to the exact same place you are, in real time.\n\nThe moment you update a doc in one tool, all of them see the update.\n\nIn 2026 it's time you start thinking about AI ecosystems, not just single AI tools.\n\nComment \"SPACE\" and I'll send you the exact folder setup I run mine on."
@@ -28,7 +28,7 @@
     {
       "id": "delegate-models",
       "format": "reel",
-      "framework": "numbered-list-with-mistake",
+      "framework": "ss_gl_list_mistake",
       "hook": "Stop giving all your tasks to your best AI models if you actually want to be productive with AI.",
       "cta_keyword": "DELEGATE",
       "script": "Stop giving all your tasks to your best AI models if you actually want to be productive with AI.\n\nIf you're sending every single task to your top model, you're wasting the most expensive tool you have on jobs a cheaper model could do in half the time.\n\nSo here are five things I stopped asking the best models to do, and what I hand off instead.\n\nNumber one, formatting and cleanup. Reformatting a doc or cleaning up a spreadsheet doesn't need your smartest model thinking about it, it's just basic numbers and formulas.\n\nNumber two, first drafts. Writing an email, a script or anything requiring copywriting takes a lot of usage, and small models are good enough to do it.\n\nNumber three, running a process I've already written out. Once the steps are defined, executing them doesn't take reasoning, it takes following instructions, so that's a sub-agent job on a cheaper model every time.\n\nNumber four, basic lookups. Pulling a stat, checking a fact, finding something in a doc, that's just research, not thinking, and a cheap model gets it just as fast with less usage. I sometimes use smarter models to double check sources, but it's rare.\n\nNumber five, high-volume small decisions. Sorting an inbox, tagging tickets, categorizing leads, a cheaper model can sort all of it.\n\nYou should always keep your smartest models for the think and plan part of your work, because they cost at least 5 times more. Personally I use them to plan my projects, define the architecture of my builds, or challenge my beliefs and opinions on specific subjects. They're the engineers, and smaller models are the workers.\n\nThe mistake is treating your top model like a one-size tool. The second you use it for everything, you're burning your limit on stuff a cheaper model could've handled in the background.\n\nComment \"DELEGATE\" and I'll send you the exact breakdown of what I hand to which model."
@@ -36,7 +36,7 @@
     {
       "id": "setup-a-skill",
       "format": "reel",
-      "framework": "walkthrough",
+      "framework": "ss_gl_walkthrough",
       "hook": "In the next 60 seconds, I'm going to show you how to set up a Claude skill even if you don't know what a skill is in the first place.",
       "cta_keyword": "SKILL",
       "script": "In the next 60 seconds, I'm going to show you how to set up a Claude skill even if you don't know what a skill is in the first place.\n\nBut first, a skill is simply a text file with a set of instructions to teach Claude to do one task the exact same way every single time, instead of you re-explaining it in every new chat.\n\nAnd you can call them by using the slash command inside Claude.\n\nSo first, open Claude and go into your settings.\n\nFind the skills section, sometimes it's under capabilities, and there's already a whole library sitting in there waiting for you.\n\nSo browse through it, find the one that actually matches something you do on repeat. Could be writing in your brand voice, could be building a specific kind of doc, whatever it is.\n\nTap it, hit add, and it's on. That's genuinely the whole setup.\n\nNow the cool thing is you can create your own skills.\n\nIf there is a task you did more than once, ask Claude to create a skill from this task, and it will generate the skill file in your chat, and you can straight up add it to your skills.\n\nNow every time you ask for that task, Claude does it the exact same way, because you taught it once.\n\nThere are literally thousands of skills on the internet to help you make more money and be more productive.\n\nComment \"SKILL\" and I'll send you my 5 favorite ones, ready to install in seconds."
@@ -44,7 +44,7 @@
     {
       "id": "never-hand-to-agent",
       "format": "reel",
-      "framework": "numbered-list-with-principle",
+      "framework": "ss_gl_list_mistake",
       "hook": "Here are four things I never hand to an AI agent without checking it first.",
       "cta_keyword": "REVIEW",
       "script": "Here are four things I never hand to an AI agent without checking it first.\n\nNumber one, creative decisions. It can generate a hundred options, but the final call on what fits your brand stays human, because taste isn't something you can hand off.\n\nNumber two, talking to clients directly. Drafting the reply, fine. Sending it unsupervised, no. One wrong tone costs you more trust than the time you saved.\n\nNumber three, briefs and architecture. AI can write you a full project brief or a system design in minutes, but ship it unread, and every mistake in it gets built into everything downstream.\n\nNumber four, deadlines. AI tends to give you way more time than a task actually needs, so if you let it set your timeline unchecked, you're building in slack you never meant to have.\n\nThe pattern behind all four is the same. The moment a task needs judgment instead of output, that's where you stay in the loop.\n\nComment \"REVIEW\" and I'll send you the checklist I check before anything ships."
@@ -52,7 +52,7 @@
     {
       "id": "cost-reducer-audit",
       "format": "reel",
-      "framework": "skill-showcase",
+      "framework": "ss_gl_skill_showcase",
       "hook": "I shouldn't even be giving this away for free, but here's how to audit your entire finances in under 60 seconds using a Claude skill.",
       "cta_keyword": "AUDIT",
       "script": "I shouldn't even be giving this away for free, but here's how to audit your entire finances in under 60 seconds using a Claude skill.\n\nSo I built one called Cost Reducer Audit, and all it does is look at every tool and subscription you're paying for and tell you what's actually worth keeping.\n\nYou point it at wherever you already track your spend, a doc, a sheet, whatever it is. The skill reads through it, cross-checks what each tool actually does, and flags anything unused or doing the same job twice.\n\nWhen I ran mine this morning, it caught two tools doing basically the same thing. That's real money back every month, and it helps curate what I really need in my business.\n\nMost people never catch this, because manually auditing your own subscriptions is boring, so nobody does it until the bill spikes.\n\nComment \"AUDIT\" and I'll send you this exact skill."
@@ -60,7 +60,7 @@
     {
       "id": "3-part-onboarding",
       "format": "reel",
-      "framework": "three-parts-analogy",
+      "framework": "ss_gl_three_parts",
       "hook": "If you can't get consistent results from AI, it's probably not because you're bad at onboarding them.",
       "cta_keyword": "ONBOARD",
       "script": "If you can't get consistent results from AI, it's probably not because you're bad at onboarding them.\n\nAnd yes I mean onboarding, like a real employee.\n\nMost people start a new chat in Claude every time they need to do something and get frustrated because the result is not perfect on the first try.\n\nYou'd never do that with a new hire, and AI needs the same three things a new hire does.\n\nFirst, context. Who you are, what you do, your standards, given once, so it carries into every chat instead of you repeating yourself forever.\n\nSecond, tools. Connect it to where you actually work, your docs, your inbox, so it's not guessing at information it could just have.\n\nThird, skills. Give it the exact way you want a repeated task done, once, so it does it the same way every time instead of reinventing it.\n\nOnboard it like this, and it stops acting like a generic chatbot and starts acting like someone who actually works for you.\n\nComment \"ONBOARD\" and I'll send you the full 3-part system."

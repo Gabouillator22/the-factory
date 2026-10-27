@@ -39,7 +39,9 @@ export async function runWritingPipeline(input: WritingPipelineInput) {
   const cta: any = input.ctaId ? await db.cta.findUnique({ where: { id: input.ctaId }, include: { resource: true } }) : piece.cta;
   let structure: any = input.structureLibId ? await db.scriptStructureLib.findUnique({ where: { id: input.structureLibId } }) : piece.structure;
   if (!structure) {
-    const preferred = piece.format?.startsWith('carousel') || piece.format === 'x_thread' ? ['ss_gl_numbered_steps'] : ['ss_gl_reframe_steps', 'ss_gl_numbered_steps'];
+    const title = String(piece.title || '').toLowerCase(); const notes = String(piece.notesText || piece.idea?.rawText || '').toLowerCase();
+    const toolTopic = /\b(claude|codex|gpt|chatgpt|ai|ai agent|automat\w*|tool|notion|make|n8n|workflow|system|hermes|cursor|skill|prompt|mcp|artifact)\b/.test(title) || /\b(claude|codex|gpt|automat\w*|workflow|system)\b/.test(notes.slice(0, 500));
+    const preferred = piece.format?.startsWith('carousel') || piece.format === 'x_thread' ? ['ss_gl_numbered_steps'] : toolTopic ? ['ss_gl_problem_fix_rehook', 'ss_gl_reframe_steps'] : ['ss_gl_reframe_steps', 'ss_gl_numbered_steps'];
     structure = await db.scriptStructureLib.findFirst({ where: { id: { in: preferred }, active: true }, orderBy: { usesCount: 'asc' } });
   }
   const agentName = input.agentName || defaultAgent(piece.platform?.[0], piece.format);

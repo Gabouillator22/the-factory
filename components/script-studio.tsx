@@ -39,6 +39,8 @@ export default function ScriptStudio({
   initialStructureId,
   initialScriptId,
   initialFlags = [],
+  initialHookCandidates = [],
+  initialActiveHook = null,
 }: {
   pieceId: string;
   platform: string;
@@ -50,6 +52,8 @@ export default function ScriptStudio({
   initialStructureId?: string | null;
   initialScriptId?: string | null;
   initialFlags?: string[];
+  initialHookCandidates?: Array<{ template_hook_id: string; template: string; filled: Array<{ hook: string; pattern: string }>; fits?: boolean; note?: string }>;
+  initialActiveHook?: string | null;
 }) {
   const { data: lab } = useSWR("/api/script-lab", fetcher);
   const { data: aiSettings } = useSWR("/api/settings/ai", fetcher);
@@ -57,6 +61,11 @@ export default function ScriptStudio({
   const [hookIds, setHookIds] = useState<string[]>(
     initialHookId ? [initialHookId] : [],
   );
+  const [hookCandidates, setHookCandidates] = useState(initialHookCandidates);
+  const [activeHook, setActiveHook] = useState<string | null>(initialActiveHook);
+  const [fillingHooks, setFillingHooks] = useState(false);
+  async function fillHookTemplates() { setFillingHooks(true); try { const response = await fetch(`/api/pieces/${pieceId}/hooks/fill`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ hookIds }) }); const data = await response.json(); if (!response.ok) throw new Error(data.error || 'Hook fill failed'); setHookCandidates(data.candidates); setActiveHook(data.activeHook); toast.success('Hook variants generated'); } catch (error) { toast.error(error instanceof Error ? error.message : 'Hook fill failed'); } finally { setFillingHooks(false); } }
+  async function setActive(hook: string) { setActiveHook(hook); try { await fetch(`/api/pieces/${pieceId}/hooks/set-active`, { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ hookText: hook }) }); toast.success('Active hook updated'); } catch { toast.error('Could not save active hook'); } }
   const [linkedHooks, setLinkedHooks] = useState<Pick[]>([]);
   const [structureId, setStructureId] = useState(initialStructureId || "");
   const [ctaId, setCtaId] = useState(initialCtaId || "");
@@ -348,6 +357,18 @@ export default function ScriptStudio({
                 </div>
               ))}
             </div>
+            {hookIds.length > 0 && <div style={{ marginTop: 10 }}>
+              <button className="button button-sm" disabled={fillingHooks} onClick={fillHookTemplates}>{fillingHooks ? 'Filling…' : hookCandidates.length ? 'Re-fill hooks for this topic' : 'Fill hooks for this topic'}</button>
+              {hookCandidates.length > 0 && <div style={{ marginTop: 10, display: 'grid', gap: 10 }}>
+                {hookCandidates.map((c, i) => <div key={i} style={{ padding: 10, background: 'rgba(255,255,255,.04)', borderRadius: 8 }}>
+                  <small className="muted" style={{ display: 'block', marginBottom: 6 }}>Template · {c.template.slice(0, 90)}</small>
+                  {(c.filled || []).map((f, j) => <div key={j} style={{ padding: 8, background: activeHook === f.hook ? 'rgba(100,220,160,.14)' : 'rgba(255,255,255,.03)', borderRadius: 6, marginBottom: 6, cursor: 'pointer', border: activeHook === f.hook ? '1px solid rgba(100,220,160,.5)' : '1px solid transparent' }} onClick={() => setActive(f.hook)}>
+                    <small className="muted">{f.pattern} {activeHook === f.hook ? '· active' : '· click to use'}</small>
+                    <p style={{ margin: '4px 0 0', fontSize: 14 }}>{f.hook}</p>
+                  </div>)}
+                </div>)}
+              </div>}
+            </div>}
           </div>
           <label>
             Framework

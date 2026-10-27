@@ -15,8 +15,10 @@ const formatFor = (agentName: string) => {
 type VoiceSample = { id: string; framework?: string; script: string };
 function voiceSamples(frameworkId?: string) {
   const data = JSON.parse(fs.readFileSync(path.join(root, 'db/writing/voice-samples.json'), 'utf8')) as { samples: VoiceSample[] };
-  const defaults = ['sop-to-agent', 'delegate-models', 'map-process'];
-  const matching = frameworkId ? data.samples.filter((sample) => sample.framework === frameworkId || sample.framework?.includes(frameworkId)) : [];
+  const defaults = frameworkId === 'ss_gl_problem_fix_rehook'
+    ? ['tools-in-sync', 'sop-to-agent', 'delegate-models']
+    : ['sop-to-agent', 'delegate-models', 'map-process'];
+  const matching = frameworkId ? data.samples.filter((sample) => sample.framework === frameworkId) : [];
   const selected = [...matching, ...defaults.map((id) => data.samples.find((sample) => sample.id === id)).filter(Boolean) as VoiceSample[]];
   return selected.filter((sample, index, all) => all.findIndex((item) => item.id === sample.id) === index).slice(0, 3);
 }

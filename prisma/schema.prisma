@@ -314,6 +314,7 @@ model Piece {
   platform       Platform[]
   title          String?
   hookText       String?     @map("hook_text")
+  hookCandidatesJson Json?    @default("[]") @map("hook_candidates")
   hookId         String?     @map("hook_id")
   hook           Hook?       @relation(fields: [hookId], references: [id])
   ctaId          String?     @map("cta_id")

@@ -7,7 +7,6 @@ import ScriptStudio from "../../../components/script-studio";
 import { RelatedPanel } from "../../../components/related-panel";
 import { displayTitle } from "../../../lib/display";
 import PieceControls from "../../../components/piece-controls";
-import AiFieldsPanel from "../../../components/ai-fields-panel";
 import PromotePillarButton from "../../../components/promote-pillar-button";
 import ContentBriefEditor from "../../../components/content-brief-editor";
 import SourcePreview from "../../../components/source-preview";
@@ -226,8 +225,9 @@ export default async function Page({ params }: { params: { id: string } }) {
             initialStructureId={p.structureId}
             initialScriptId={latest?.id}
             initialFlags={latest?.flags || []}
+            initialHookCandidates={(p as any).hookCandidatesJson || []}
+            initialActiveHook={p.hookText || null}
           />
-          <AiFieldsPanel entity="piece" entityId={p.id} />
         </div>
         <div>
           <RelatedPanel items={related} />

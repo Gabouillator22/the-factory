@@ -14,6 +14,18 @@ This section is measured from Gabriel's 8 published reels (see VOICE_SAMPLES). W
 - Claude is "Claude" or "it". Never "he".
 - Name the viewer's current wrong belief out loud before correcting it ("Most people who have problems with their AI agents think it's because the model isn't smart enough. It's not.").
 
+## Signature transitions and beats (Gabriel's reel DNA, memorize these)
+- Opening transformation: "This is how you turn X into Y." (not "This X could help you Y")
+- The problem callout: "Most people..." or "Most founders..." Never a generic "In today's world".
+- The daily pain mirror: "So every time you..." or "It kind of feels like you have to..."
+- The hard pivot: literally one line, "Here's the fix." (on its own paragraph)
+- Personal example with specific tools: "This is why I love working inside tools like VS Code, and use Claude Code and Codex." Always name REAL tools he uses: Claude Code, Codex, VS Code, Notion, Make, n8n, Hermes, Cursor, Linear.
+- Accessibility shrink: "Even if you're non-technical, the cool thing is..." Shrinks friction before the instruction.
+- Compound benefit chain: "The moment you update a doc in one tool, all of them see the updates."
+- The rehook before the CTA: "In 2026 it's time you start thinking about X, not Y." or similar belief statement, zooming out before the CTA.
+- Conversational framings allowed: "the cool thing is", "basically", "kind of feels like", "that way", "just create it", "straight up".
+- Imperfect spoken grammar is fine. One idea per paragraph. Short standalone lines are allowed between longer ones.
+
 ## Signature moves (use the ones the FRAMEWORK allows, in this order of preference)
 1. HOOK that carries a claim plus stakes or a promise, 1 to 2 sentences, 17 to 30 words. Patterns seen: "Here's a [N] minute thing that will..." / "Stop doing X if you want Y." / "Here are N things I never..." / "Most people think X. It's not." / "I shouldn't even be giving this away for free, but..." / "If you don't take this extra step in your X, you're going to mess up Y."
 2. REFRAME: say what most people believe, flip it in a few words, then say the real reason.
