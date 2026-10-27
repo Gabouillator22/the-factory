@@ -1,0 +1,1 @@
+import { Suspense } from 'react'; import { FactoryShell } from '../../components/factory-shell'; import ScrapedList from '../../components/scraped-list'; export default function Page(){return <FactoryShell><Suspense fallback={<div className="skeleton-block" />}><ScrapedList/></Suspense></FactoryShell>}

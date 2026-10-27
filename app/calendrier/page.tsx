@@ -1,0 +1,1 @@
+import { FactoryShell } from '../../components/factory-shell'; import { Header } from '../../components/data-view'; export default function Page(){return <FactoryShell><Header eyebrow="PLANNING" title="Calendar"/><div className="empty"><div className="empty-icon">□</div><h3>Editorial calendar</h3><p className="muted">Planned pieces will appear here.</p></div></FactoryShell>}

@@ -1,0 +1,4 @@
+// Idempotent: every agent that calls an LLM has an explicit OpenAI binding (post-mortem and learnings-update had none and failed).
+const { connect } = require('./_db');
+const rows = [['post-mortem','openai_gpt4o_mini',.3,800],['learnings-update','openai_gpt4o',.3,2500],['platform-insights','openai_gpt4o',.5,2500],['hook-rewriter','openai_gpt54',.7,800],['search-transcripts','openai_gpt4o_mini',.2,1500],['suggest-resource','openai_gpt4o_mini',.3,800],['helios-chat','openai_gpt4o',.5,1500]];
+(async () => { const db = await connect(); try { for (const [a, m, t, k] of rows) await db.query(`INSERT INTO agent_model_bindings (agent_name, model_id, temperature, max_tokens) VALUES ($1,$2,$3,$4) ON CONFLICT (agent_name) DO NOTHING`, [a, m, t, k]); console.log('Remaining agent bindings ensured'); } finally { await db.end(); } })().catch((e) => { console.error(e); process.exit(1); });

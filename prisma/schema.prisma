@@ -1,0 +1,1054 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+// ── Enums ──────────────────────────────────────────────
+
+enum Platform {
+  instagram
+  linkedin
+  youtube
+  x
+  tiktok
+  email
+}
+
+enum Funnel {
+  TOFU
+  MOFU
+  BOFU
+}
+
+enum Tier {
+  TOFU
+  ICP
+}
+
+enum SourceType {
+  organic
+  ai
+  scraped
+  transcript
+  voice_memo
+  client_work
+  recycled
+}
+
+// deprecated: pillars do not have a workflow status; retained for legacy column compatibility.
+enum IdeaStatus {
+  captured
+  scored
+  validated
+  promoted
+  parked
+  killed
+}
+
+enum PillarStatus {
+  draft
+  validated
+  cascading
+  active
+  exhausted
+  archived
+}
+
+enum PieceFormat {
+  caviar
+  yapping
+  broll_tofu
+  carousel_designed
+  carousel_thread
+  tweet
+  x_thread
+  youtube_long
+  short
+  newsletter
+  linkedin_post
+}
+
+enum PieceStatus {
+  idea
+  writing
+  backlog
+  scripted
+  script_validated
+  script_approved
+  to_shoot
+  ready_to_shoot
+  shot
+  in_edit
+  ready_to_edit
+  editing
+  edited
+  in_review
+  ready_to_post
+  approved
+  scheduled
+  posted
+  analyzed
+  recycled
+}
+
+enum NoteType {
+  idea
+  feedback
+  revision
+}
+
+enum LinkType {
+  source
+  published
+  drive
+  other
+}
+
+enum TaskType {
+  ideate
+  hook
+  script
+  shoot
+  edit
+  caption
+  design
+  review
+  schedule
+  post
+  reply_comments
+  analyze
+  custom
+}
+
+enum TaskStatus {
+  backlog
+  scheduled
+  in_progress
+  blocked
+  done
+  skipped
+}
+
+enum Energy {
+  deep
+  light
+}
+
+enum BatchType {
+  sunday_batch
+  daily_shoot
+  edit_session
+  carousel_batch
+  scheduling_batch
+}
+
+enum AssetType {
+  rush
+  broll
+  audio
+  image
+  export
+  thumbnail
+  screenshot
+  doc
+}
+
+enum AssetSource {
+  upload
+  device
+  drive
+  import_url
+  generated
+}
+
+enum EditJobStatus {
+  queued
+  transcribing
+  deciding
+  cutting
+  captioning
+  rendered
+  failed
+}
+
+enum TranscriptSourceType {
+  own_rush
+  competitor
+  youtube
+  podcast
+  call
+}
+
+enum GoalPeriod {
+  day
+  week
+  month
+}
+
+enum AgentModel {
+  haiku
+  sonnet
+  gpt_4o
+}
+
+enum AgentAutonomy {
+  suggest
+  act_with_approval
+  auto
+}
+
+enum AgentRunStatus {
+  queued
+  running
+  done
+  failed
+}
+
+enum CreatedBy {
+  human
+  agent
+}
+
+// ── Cœur éditorial ──────────────────────────────────────
+
+model Idea {
+  id               String     @id @default(cuid())
+  title            String
+  rawText          String?    @map("raw_text")
+  sourceType       SourceType @default(organic) @map("source_type")
+  platform         Platform?
+  sourceRef        String?    @map("source_ref")
+  funnel           Funnel?
+  who              String?
+  pain             String?
+  why              String?
+  coreBelief       String?    @map("core_belief")
+  strongIdea       String?    @map("strong_idea")
+  suggestedDestiny String?    @map("suggested_destiny")
+  score            Int?
+  scoreBreakdown   Json?      @map("score_breakdown")
+  status           IdeaStatus @default(captured)
+  parentIdeaId     String?    @map("parent_idea_id")
+  parentIdea       Idea?      @relation("IdeaChildren", fields: [parentIdeaId], references: [id])
+  children         Idea[]     @relation("IdeaChildren")
+  pillarId         String?    @map("pillar_id")
+  pillar           Pillar?    @relation(fields: [pillarId], references: [id])
+  sourceScrapedId  String?    @map("source_scraped_id")
+  sourceScraped    ScrapedPost? @relation(fields: [sourceScrapedId], references: [id])
+  waterfallRunId   String?     @map("waterfall_run_id")
+  waterfallRun     WaterfallRun? @relation(fields: [waterfallRunId], references: [id])
+  angle              String?
+  hookCandidates     String[]    @default([]) @map("hook_candidates")
+  primaryPlatform    String?     @map("primary_platform")
+  priority           String?
+  formatHint         String?     @map("format_hint")
+  contentLevel       String?     @map("content_level")
+  sourceLabel        String?     @map("source_label")
+  sourceCompetitorId String?     @map("source_competitor_id")
+  sourceCompetitor   Competitor? @relation(fields: [sourceCompetitorId], references: [id])
+  promotedFromPieceId String?    @map("promoted_from_piece_id")
+  promotedFromPiece   Piece?     @relation("PromotedFromPiece", fields: [promotedFromPieceId], references: [id])
+  pieces           Piece[]     @relation("IdeaPieces")
+  tags             String[]
+  notes            String?
+  createdBy        CreatedBy  @default(human) @map("created_by")
+  deletedAt        DateTime?  @map("deleted_at")
+  createdAt        DateTime   @default(now()) @map("created_at")
+  updatedAt        DateTime   @updatedAt @map("updated_at")
+
+  @@map("ideas")
+}
+
+model PillarTheme {
+  id          String   @id @default(cuid())
+  name        String
+  description String?
+  color       String?
+  targetShare Int?     @map("target_share")
+  pillars     Pillar[]
+
+  @@map("pillar_themes")
+}
+
+model Pillar {
+  id               String       @id @default(cuid())
+  title            String
+  beliefStatement  String?      @map("belief_statement")
+  angle            String?
+  originType       String       @default("manual") @map("origin_type")
+  originScrapedId  String?      @map("origin_scraped_id")
+  originPieceId    String?      @map("origin_piece_id")
+  enemy            String?
+  cost             String?
+  pillarThemeId    String?      @map("pillar_theme_id")
+  pillarTheme      PillarTheme? @relation(fields: [pillarThemeId], references: [id])
+  icpSegment       String?      @map("icp_segment")
+  status           PillarStatus @default(draft)
+  proofSources     String[]     @map("proof_sources")
+  waterfallStatus  String?      @map("waterfall_status")
+  plannedWeek      String?      @map("planned_week")
+  ideas            Idea[]
+  pieces           Piece[]
+  tags             String[]
+  notes            String?
+  createdAt        DateTime     @default(now()) @map("created_at")
+  updatedAt        DateTime     @updatedAt @map("updated_at")
+  deletedAt        DateTime?    @map("deleted_at")
+
+  @@map("pillars")
+}
+
+model Piece {
+  id             String      @id @default(cuid())
+  pillarId       String?     @map("pillar_id")
+  pillar         Pillar?     @relation(fields: [pillarId], references: [id])
+  ideaId         String?     @map("idea_id")
+  idea           Idea?       @relation("IdeaPieces", fields: [ideaId], references: [id])
+  parentPieceId  String?     @map("parent_piece_id")
+  format         PieceFormat
+  platform       Platform[]
+  title          String?
+  hookText       String?     @map("hook_text")
+  hookId         String?     @map("hook_id")
+  hook           Hook?       @relation(fields: [hookId], references: [id])
+  ctaId          String?     @map("cta_id")
+  cta            Cta?        @relation(fields: [ctaId], references: [id])
+  structureId    String?     @map("structure_id")
+  structure      ScriptStructureLib? @relation(fields: [structureId], references: [id])
+  category       String?
+  status         PieceStatus @default(backlog)
+  funnel         Funnel?
+  tier           Tier?
+  language       String      @default("EN")
+  ctaText        String?     @map("cta_text")
+  proofSource    String?     @map("proof_source")
+  isIllustrative Boolean     @default(false) @map("is_illustrative")
+  lintReport     Json?       @map("lint_report")
+  plannedPublishAt DateTime? @map("planned_publish_at")
+  publishedAt    DateTime?   @map("published_at")
+  postUrl        String?     @map("post_url")
+
+  // pipeline média (Cloudinary)
+  videoUrl       String?     @map("video_url")
+  thumbnailUrl   String?     @map("thumbnail_url")
+  durationSec    Int?        @map("duration_sec")
+
+  hashtags       String?
+  likes          Int?        @default(0)
+  comments       Int?        @default(0)
+  shares         Int?        @default(0)
+  saves          Int?        @default(0)
+  views          Int?        @default(0)
+
+  batchId        String?     @map("batch_id")
+  batch          Batch?      @relation(fields: [batchId], references: [id])
+  shootSessionId String?     @map("shoot_session_id")
+  shootSession   ShootSession? @relation(fields: [shootSessionId], references: [id])
+
+  owner          String?
+  priority       Int?
+  qualityScore   Float?      @map("quality_score")
+  humanRating    Int?        @map("human_rating")
+
+  airtableRecId  String?     @map("airtable_rec_id")
+  legacyIdeaId   String?     @unique @map("legacy_idea_id")
+  waterfallRunId  String?     @map("waterfall_run_id")
+  waterfallRun    WaterfallRun? @relation(fields: [waterfallRunId], references: [id])
+  angle          String?
+  who            String?
+  pain           String?
+  why            String?
+  archetype      String?
+  notesText      String?     @map("notes_text")
+  promotedPillars Idea[]     @relation("PromotedFromPiece")
+  sourceScrapedId  String?     @map("source_scraped_id")
+  sourceScraped    ScrapedPost? @relation(fields: [sourceScrapedId], references: [id])
+  productionWeekId String?     @map("production_week_id")
+  productionWeek   WeeklyPlan? @relation(fields: [productionWeekId], references: [id])
+
+  scripts        Script[]
+  carousels      Carousel[]
+  notes          Note[]
+  links          ContentLink[]
+  assets         Asset[]
+  takes          Take[]
+  editJobs       EditJob[]
+  tasks          Task[]
+  posts          Post[]
+  pointsEvents   PointsLedger[]
+  outcomes       PieceOutcome[]
+  recycleItems   RecycleQueue[]
+  statusEvents   PieceStatusEvent[]
+
+  tags           String[]
+  createdBy      CreatedBy   @default(human) @map("created_by")
+  deletedAt      DateTime?   @map("deleted_at")
+  createdAt      DateTime    @default(now()) @map("created_at")
+  updatedAt      DateTime    @updatedAt @map("updated_at")
+
+  @@map("pieces")
+}
+
+model PieceStatusEvent {
+  id         String   @id @default(cuid())
+  pieceId    String   @map("piece_id")
+  piece      Piece   @relation(fields: [pieceId], references: [id], onDelete: Cascade)
+  fromStatus String?  @map("from_status")
+  toStatus   String   @map("to_status")
+  actor      String   @default("human")
+  reason     String?
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([pieceId, createdAt])
+  @@map("piece_status_events")
+}
+
+model Script {
+  id            String   @id @default(cuid())
+  pieceId       String   @map("piece_id")
+  piece         Piece    @relation(fields: [pieceId], references: [id])
+  structureLibId String?  @map("structure_lib_id")
+  structureLib   ScriptStructureLib? @relation(fields: [structureLibId], references: [id])
+  body          String?
+  beats         Json?
+  onScreenText  String[] @map("on_screen_text")
+  brollNotes    String?  @map("broll_notes")
+  wordCount     Int?     @map("word_count")
+  estDurationS  Int?     @map("est_duration_s")
+  version       Int      @default(1)
+  hookType      String?  @map("hook_type")
+  flags         String[] @default([])
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@map("scripts")
+}
+
+model Hook {
+  id               String   @id @default(cuid())
+  text             String
+  type             String?
+  funnelFit        Funnel?  @map("funnel_fit")
+  source           String?
+  sourceRef        String?  @map("source_ref")
+  sourceScrapedId  String?  @map("source_scraped_id")
+  sourceScraped    ScrapedPost? @relation(fields: [sourceScrapedId], references: [id])
+  category         String?
+  isTemplate       Boolean  @default(false) @map("is_template")
+  placeholders     String[] @default([])
+  performanceScore Float?   @map("performance_score")
+  usesCount        Int      @default(0) @map("uses_count")
+  avgRetention     Float?   @map("avg_retention")
+  tags             String[]
+  pieces           Piece[]
+  createdAt        DateTime @default(now()) @map("created_at")
+
+  @@map("hooks")
+}
+
+model Note {
+  id        String   @id @default(cuid())
+  pieceId   String   @map("piece_id")
+  piece     Piece    @relation(fields: [pieceId], references: [id])
+  type      NoteType @default(idea)
+  body      String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("notes")
+}
+
+model ContentLink {
+  id      String   @id @default(cuid())
+  pieceId String   @map("piece_id")
+  piece   Piece    @relation(fields: [pieceId], references: [id])
+  type    LinkType
+  url     String
+  label   String?
+
+  @@map("content_links")
+}
+
+// ── Production ──────────────────────────────────────────
+
+model Task {
+  id           String     @id @default(cuid())
+  pieceId      String?    @map("piece_id")
+  piece        Piece?     @relation(fields: [pieceId], references: [id])
+  batchId      String?    @map("batch_id")
+  batch        Batch?     @relation(fields: [batchId], references: [id])
+  type         TaskType
+  title        String
+  owner        String?
+  status       TaskStatus @default(backlog)
+  dueAt        DateTime?  @map("due_at")
+  estimateMin  Int?       @map("estimate_min")
+  actualMin    Int?       @map("actual_min")
+  parentTaskId String?    @map("parent_task_id")
+  blockedBy    String[]   @map("blocked_by")
+  energy       Energy?
+  source       String?
+  createdAt    DateTime   @default(now()) @map("created_at")
+  updatedAt    DateTime   @updatedAt @map("updated_at")
+
+  @@map("tasks")
+}
+
+model TaskTemplate {
+  id          String   @id @default(cuid())
+  format      PieceFormat
+  status      PieceStatus
+  tasks       Json
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("task_templates")
+}
+
+model Batch {
+  id          String    @id @default(cuid())
+  name        String
+  type        BatchType
+  date        DateTime
+  capacityMin Int?      @map("capacity_min")
+  checklist   Json?
+  pieces      Piece[]
+  tasks       Task[]
+  createdAt   DateTime  @default(now()) @map("created_at")
+
+  @@map("batches")
+}
+
+model ShootSession {
+  id             String   @id @default(cuid())
+  date           DateTime
+  location       String?
+  setup          String?
+  takesExpected  Int?     @map("takes_expected")
+  status         String?
+  pieces         Piece[]
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("shoot_sessions")
+}
+
+model Asset {
+  id            String      @id @default(cuid())
+  pieceId       String?     @map("piece_id")
+  piece         Piece?      @relation(fields: [pieceId], references: [id])
+  type          AssetType
+  cloudinaryUrl String?     @map("cloudinary_url")
+  thumbnailUrl  String?     @map("thumbnail_url")
+  duration      Int?
+  transcriptId  String?     @map("transcript_id")
+  tags          String[]
+  usable        Boolean     @default(true)
+  source        AssetSource @default(upload)
+  takes         Take[]
+  createdAt     DateTime    @default(now()) @map("created_at")
+
+  @@map("assets")
+}
+
+model Take {
+  id             String   @id @default(cuid())
+  assetId        String   @map("asset_id")
+  asset          Asset    @relation(fields: [assetId], references: [id])
+  pieceId        String?  @map("piece_id")
+  piece          Piece?   @relation(fields: [pieceId], references: [id])
+  takeNumber     Int      @map("take_number")
+  transcriptText String?  @map("transcript_text")
+  kept           Boolean  @default(false)
+  keepReason     String?  @map("keep_reason")
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("takes")
+}
+
+model EditJob {
+  id             String        @id @default(cuid())
+  pieceId        String        @map("piece_id")
+  piece          Piece         @relation(fields: [pieceId], references: [id])
+  inputAssetIds  String[]      @map("input_asset_ids")
+  status         EditJobStatus @default(queued)
+  cutListJson    Json?         @map("cut_list_json")
+  outputAssetId  String?       @map("output_asset_id")
+  logs           String?
+  errors         String?
+  createdAt      DateTime      @default(now()) @map("created_at")
+  updatedAt      DateTime      @updatedAt @map("updated_at")
+
+  @@map("edit_jobs")
+}
+
+model Transcript {
+  id         String               @id @default(cuid())
+  assetId    String?              @map("asset_id")
+  externalRef String?             @map("external_ref")
+  language   String?
+  words      Json?
+  text       String?
+  summary    String?
+  topics     String[]
+  sourceType TranscriptSourceType @default(own_rush) @map("source_type")
+  scrapedPosts ScrapedPost[]
+  createdAt  DateTime             @default(now()) @map("created_at")
+
+  @@map("transcripts")
+}
+
+// ── Publication & stats (V1 minimal) ──────────────────────
+
+model Post {
+  id           String    @id @default(cuid())
+  pieceId      String    @map("piece_id")
+  piece        Piece     @relation(fields: [pieceId], references: [id])
+  platform     Platform
+  externalId   String?   @map("external_id")
+  url          String?
+  publishedAt  DateTime? @map("published_at")
+  caption      String?
+  thumbnailUrl String?   @map("thumbnail_url")
+  status       String?
+  metrics      PostMetric[]
+  createdAt    DateTime  @default(now()) @map("created_at")
+
+  @@map("posts")
+}
+
+model PostMetric {
+  id             String   @id @default(cuid())
+  postId         String   @map("post_id")
+  post           Post     @relation(fields: [postId], references: [id])
+  capturedAt     DateTime @map("captured_at")
+  horizon        String?
+  views          Int?
+  reach          Int?
+  likes          Int?
+  comments       Int?
+  saves          Int?
+  shares         Int?
+  profileVisits  Int?     @map("profile_visits")
+  follows        Int?
+  completionRate Float?   @map("completion_rate")
+
+  @@map("post_metrics")
+}
+
+// ── Objectifs & gamification ──────────────────────────────
+
+model Goal {
+  id        String     @id @default(cuid())
+  period    GoalPeriod
+  platform  Platform?
+  target    Int
+  startDate DateTime   @map("start_date")
+  endDate   DateTime   @map("end_date")
+
+  @@map("goals")
+}
+
+model PointsLedger {
+  id        String   @id @default(cuid())
+  pieceId   String?  @map("piece_id")
+  piece     Piece?   @relation(fields: [pieceId], references: [id])
+  points    Int
+  reason    String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("points_ledger")
+}
+
+model StreakDay {
+  date      DateTime @id
+  published Boolean  @default(false)
+  graceUsed Boolean  @default(false) @map("grace_used")
+
+  @@map("streak_days")
+}
+
+// ── Agents & système ───────────────────────────────────────
+
+model Agent {
+  id            String        @id @default(cuid())
+  name          String        @unique
+  role          String?
+  systemPromptId String?      @map("system_prompt_id")
+  defaultModel  AgentModel    @default(haiku) @map("default_model")
+  allowedTools  String[]      @map("allowed_tools")
+  autonomyLevel AgentAutonomy @default(suggest) @map("autonomy_level")
+  budgetDaily   Float?        @map("budget_daily")
+  status        String?
+  lastRunAt     DateTime?     @map("last_run_at")
+  runs          AgentRun[]
+
+  @@map("agents")
+}
+
+model AgentRun {
+  id         String         @id @default(cuid())
+  agentId    String         @map("agent_id")
+  agent      Agent          @relation(fields: [agentId], references: [id])
+  trigger    String?
+  inputRef   Json?          @map("input_ref")
+  outputRef  Json?          @map("output_ref")
+  model      AgentModel
+  tokensIn   Int?           @map("tokens_in")
+  tokensOut  Int?           @map("tokens_out")
+  cost       Float?
+  duration   Int?
+  status     AgentRunStatus @default(queued)
+  error      String?
+  chainId    String?        @map("chain_id")
+  providerId String?        @map("provider_id")
+  modelName  String?         @map("model_name")
+  createdAt  DateTime       @default(now()) @map("created_at")
+
+  @@map("agent_runs")
+}
+
+model ScriptStructureLib {
+  id            String   @id
+  name          String
+  category      String?
+  beats         String?
+  template      String?
+  bestForFormats String[] @map("best_for_formats")
+  usesCount     Int      @default(0) @map("uses_count")
+  active        Boolean  @default(true)
+  spec          Json?
+  airtableId    String?  @map("airtable_id")
+  createdAt     DateTime @default(now()) @map("created_at")
+  scripts       Script[]
+  pieces        Piece[]
+  @@map("script_structures_lib")
+}
+
+model Resource {
+  id         String   @id
+  name       String
+  kind       String
+  description String?
+  url        String?
+  keyword    String?
+  tags       String[]
+  usesCount  Int      @default(0) @map("uses_count")
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now()) @map("created_at")
+  ctas       Cta[]
+  @@map("resources")
+}
+
+model Cta {
+  id          String    @id
+  name        String
+  kind        String    @default("general")
+  keyword     String?
+  text        String?
+  destination String?
+  trackingTag String?   @map("tracking_tag")
+  promise     String?
+  active      Boolean   @default(true)
+  resourceId  String?   @map("resource_id")
+  resource    Resource? @relation(fields: [resourceId], references: [id])
+  pieces      Piece[]
+  createdAt   DateTime  @default(now()) @map("created_at")
+  @@map("ctas")
+}
+
+model AiProvider {
+  id              String    @id
+  displayName     String    @map("display_name")
+  enabled         Boolean   @default(false)
+  apiKeyEnvVar    String?   @map("api_key_env_var")
+  baseUrl         String?   @map("base_url")
+  monthlyBudgetUsd Float     @default(0) @map("monthly_budget_usd")
+  createdAt       DateTime  @default(now()) @map("created_at")
+  models          AiModel[]
+  @@map("ai_providers")
+}
+
+model AiModel {
+  id              String     @id
+  providerId      String     @map("provider_id")
+  provider        AiProvider @relation(fields: [providerId], references: [id])
+  modelName       String     @map("model_name")
+  displayName     String     @map("display_name")
+  inputPricePer1m Float?     @map("input_price_per_1m")
+  outputPricePer1m Float?    @map("output_price_per_1m")
+  contextWindow   Int?       @map("context_window")
+  tier            String?
+  active          Boolean    @default(true)
+  bindings        AgentModelBinding[]
+  @@map("ai_models")
+}
+
+model AgentModelBinding {
+  agentName    String  @id @map("agent_name")
+  modelId      String  @map("model_id")
+  model        AiModel @relation(fields: [modelId], references: [id])
+  temperature  Float   @default(0.7)
+  maxTokens    Int     @default(2000) @map("max_tokens")
+  @@map("agent_model_bindings")
+}
+
+model Channel {
+  id              String   @id @default(cuid())
+  platform        Platform
+  accountName     String?  @map("account_name")
+  followers       Int?
+  totalPosts      Int?     @map("total_posts")
+  engagementRate  Float?   @map("engagement_rate")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@map("channels")
+}
+
+model Setting {
+  key       String   @id
+  value     Json
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("settings")
+}
+
+// ── Veille / scraping / carrousels (import Helios Content OS) ──
+
+model Competitor {
+  id         String   @id @default(cuid())
+  name       String
+  handle     String?
+  profileUrl String?  @map("profile_url")
+  website    String?
+  notes      String?
+  airtableId String?  @map("airtable_id")
+  scraped    ScrapedPost[]
+  ideas      Idea[]
+  accounts   CompetitorAccount[]
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("competitors")
+}
+
+model ScrapedPost {
+  id           String      @id @default(cuid())
+  competitorId String?     @map("competitor_id")
+  competitor   Competitor? @relation(fields: [competitorId], references: [id])
+  platform     Platform
+  title        String?
+  url          String?
+  summary      String?
+  reusableAngle String?     @map("reusable_angle")
+  aiAnalysis   Json?        @map("ai_analysis")
+  aiAnalyzedAt DateTime?    @map("ai_analyzed_at")
+  views        Int?
+  likes        Int?
+  comments     Int?
+  publishedAt  DateTime?  @map("published_at")
+  airtableId   String?     @map("airtable_id")
+  transcriptId String?     @map("transcript_id")
+  transcript   Transcript? @relation(fields: [transcriptId], references: [id])
+  ideas        Idea[]
+  sourceHooks  Hook[]
+  derivedPieces Piece[]
+  createdAt    DateTime    @default(now()) @map("created_at")
+
+  @@map("scraped_posts")
+}
+
+model Playbook {
+  id        String   @id @default(cuid())
+  name      String
+  channel   String?
+  format    String?
+  version   String?
+  active    Boolean  @default(true)
+  prompt    String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("playbooks")
+}
+
+model Carousel {
+  id         String   @id @default(cuid())
+  pieceId    String?  @map("piece_id")
+  piece      Piece?   @relation(fields: [pieceId], references: [id])
+  title      String?
+  archetype  String?
+  caption    String?
+  airtableId String?  @map("airtable_id")
+  slides     Slide[]
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("carousels")
+}
+
+model Slide {
+  id          String   @id @default(cuid())
+  carouselId  String   @map("carousel_id")
+  carousel    Carousel @relation(fields: [carouselId], references: [id])
+  position    Int?
+  headline    String?
+  body        String?
+  beat        String?
+  status      String?
+  layoutNotes String?  @map("layout_notes")
+
+  @@map("slides")
+}
+
+model WeeklyPlan {
+  id             String   @id @default(cuid())
+  weekLabel      String?  @map("week_label")
+  startDate      DateTime? @map("start_date")
+  endDate        DateTime? @map("end_date")
+  postingGoal    Int?     @map("posting_goal")
+  instagramGoal  Int?     @map("instagram_goal")
+  instagramDone  Int?     @map("instagram_done")
+  airtableId     String?  @map("airtable_id")
+  productionPieces Piece[]
+
+  @@map("weekly_plans")
+}
+
+model PieceOutcome {
+  id          String   @id @default(cuid())
+  pieceId     String   @map("piece_id")
+  piece       Piece    @relation(fields: [pieceId], references: [id])
+  publishedAt DateTime @map("published_at")
+  views       Int      @default(0)
+  likes       Int      @default(0)
+  saves       Int      @default(0)
+  shares      Int      @default(0)
+  retention   Float?
+  verdict     String
+  reasons     String[]
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("piece_outcomes")
+}
+
+model WaterfallRun {
+  id         String   @id
+  sourceType String   @map("source_type")
+  sourceId   String   @map("source_id")
+  agentRunId String?  @map("agent_run_id")
+  createdBy  String   @default("human") @map("created_by")
+  params     Json     @default("{}")
+  createdAt  DateTime @default(now()) @map("created_at")
+  ideas      Idea[]
+  pieces     Piece[]
+
+  @@index([sourceType, sourceId])
+  @@map("waterfall_runs")
+}
+
+model CompetitorAccount {
+  id           String     @id
+  competitorId String     @map("competitor_id")
+  competitor   Competitor @relation(fields: [competitorId], references: [id], onDelete: Cascade)
+  platform     String
+  handle       String
+  profileUrl   String?    @map("profile_url")
+  followers    Int?
+  createdAt    DateTime   @default(now()) @map("created_at")
+
+  @@unique([competitorId, platform, handle])
+  @@map("competitor_accounts")
+}
+
+model ActivityLog {
+  id          String   @id
+  at          DateTime @default(now())
+  actor       String   @default("human")
+  action      String
+  relationKey String?  @map("relation_key")
+  fromId      String?  @map("from_id")
+  toId        String?  @map("to_id")
+  metadata    Json     @default("{}")
+
+  @@index([relationKey, fromId])
+  @@map("activity_log")
+}
+
+model LinkSuggestion {
+  id          String   @id
+  relationKey String   @map("relation_key")
+  fromType    String   @map("from_type")
+  fromId      String   @map("from_id")
+  toType      String   @map("to_type")
+  toId        String   @map("to_id")
+  score       Float
+  status      String   @default("pending")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@unique([relationKey, fromId, toId])
+  @@map("link_suggestions")
+}
+
+model Notification {
+  id        String    @id @default(cuid())
+  kind      String
+  payload   Json
+  readAt    DateTime? @map("read_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+
+  @@map("notifications")
+}
+
+model AgentMemory {
+  id        String   @id @default(cuid())
+  scope     String
+  key       String
+  value     String
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([scope, key])
+  @@map("agent_memory")
+}
+
+model RecycleQueue {
+  id        String   @id @default(cuid())
+  pieceId   String   @map("piece_id")
+  piece     Piece    @relation(fields: [pieceId], references: [id])
+  payload   Json
+  status    String   @default("suggested")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("recycle_queue")
+}
+
+// ── AI fields engine (Airtable-style AI fields, apply on one row or a selection) ──
+
+model AiFieldDefinition {
+  id         String   @id
+  entity     String
+  key        String
+  label      String
+  outputType String   @map("output_type")
+  options    String[] @default([])
+  prompt     String
+  model      String   @default("haiku")
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now()) @map("created_at")
+  values     AiFieldValue[]
+
+  @@unique([entity, key])
+  @@map("ai_field_definitions")
+}
+
+model AiFieldValue {
+  fieldId    String   @map("field_id")
+  field      AiFieldDefinition @relation(fields: [fieldId], references: [id], onDelete: Cascade)
+  entity     String
+  entityId   String   @map("entity_id")
+  value      Json?
+  reason     String?
+  status     String?  @default("done")
+  agentRunId String?  @map("agent_run_id")
+  computedAt DateTime @default(now()) @map("computed_at")
+
+  @@id([fieldId, entityId])
+  @@index([entity, entityId])
+  @@map("ai_field_values")
+}

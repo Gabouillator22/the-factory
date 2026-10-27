@@ -1,0 +1,6 @@
+import { NextResponse } from 'next/server';
+import { getPrisma } from '../../../../../lib/prisma';
+
+export async function POST(_: Request, { params }: { params: { id: string } }) {
+  try { const db = getPrisma(); const piece = await db.piece.findUnique({ where: { id: params.id }, include: { pillar: true, idea: true } }); if (!piece) return NextResponse.json({ error: 'Content not found' }, { status: 404 }); const existing = await db.pillar.findFirst({ where: { originPieceId: piece.id, deletedAt: null } }); if (existing) return NextResponse.json({ pillar: existing, existing: true }); const pillar = await db.pillar.create({ data: { title: piece.title || 'Promoted content idea', beliefStatement: piece.angle || piece.idea?.strongIdea || piece.idea?.rawText || piece.hookText || null, angle: piece.angle || piece.idea?.angle || null, icpSegment: [piece.who, piece.pain].filter(Boolean).join(' — ') || null, originType: 'piece', originPieceId: piece.id, tags: ['promoted-from-content'], proofSources: [] } }); await db.piece.update({ where: { id: piece.id }, data: { pillarId: piece.pillarId || pillar.id } }); return NextResponse.json({ pillar }, { status: 201 }); } catch (error) { return NextResponse.json({ error: String(error) }, { status: 500 }); }
+}

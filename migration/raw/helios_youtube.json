@@ -1,0 +1,12 @@
+[
+  {"id":"rec3EfmCGfE78RVDv","title":"How to build AI systems so good your business runs itself","hook":"How to build AI systems so good your business runs itself","description":"The one thing missing from every automation isn't more automation — it's ownership. Give agents ownership of processes, not just tasks. Framework: The Ownership Loop (Map, Assign, Prompt, Audit).","url":"https://youtu.be/GetUViFjCOM","status":"Produced"},
+  {"id":"recJbduwhEOQcJfTw","title":"[Long-form] the full onboarding teardown","idea":"The complete story end to end: the failed months, the employee analogy, the 3-part system in full technical detail, and the proof (10-20x, 60 founders) — with a soft pitch toward the done-for-you build.","status":"Produced"},
+  {"id":"recL2n1bPcaPglWwh","title":"[Short] better prompting is the wrong fix","idea":"Argues 'better prompting' is the wrong fix — the real gap is memory and context, not phrasing.","status":"Produced"},
+  {"id":"recRCbh3y3LZ2KcFN","title":"the planner/executor split — why your best model should stop touching grunt work","hook":"your top model isn't there to do the work. it's there to plan it and grade it.","status":"Draft"},
+  {"id":"recZJrZAFGlONmH3W","title":"[Short] the new employee with zero onboarding","idea":"Expand the 'new employee with zero onboarding' analogy.","status":"Produced"},
+  {"id":"recbjdQy6mhXZJ6EX","title":"(archived vlog)","status":"Archived"},
+  {"id":"receGccpRTKs80vIz","title":"[Short] cold chat vs. onboarded project (demo)","idea":"Screen-recorded before/after: a cold new chat re-explaining context vs. a properly onboarded project.","status":"Produced"},
+  {"id":"recpBizWbY5m4trvL","title":"You're not behind ( yet )","status":"Ready To Shoot"},
+  {"id":"recs8RMS4C2grmumz","title":"How to automate your work with Claude ( beginer Breakdown )","status":"In Writing"},
+  {"id":"rectJ8yusg8dbxYaW","title":"How the most productive builders actually work with AI agents now","hook":"How the most productive builders actually work with AI agents now","description":"The bottleneck was never how much work you could do. Framework: The Fleet Manager System (Capture, Workspace, Evals, Q&A).","status":"Produced"}
+]

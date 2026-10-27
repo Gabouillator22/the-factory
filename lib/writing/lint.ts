@@ -1,0 +1,65 @@
+const BANNED_WORDS = ['unlock','unleash','elevate','supercharge','leverage','harness','seamless','robust','cutting-edge','revolutionary','game-changer','game-changing','game changer','transformative','delve','dive in','dive deep','realm','landscape','tapestry','empower','foster','streamline','next level','insane','incredible','must-have','vibrant','pivotal','testament','underscore','arguably','groundbreaking','paradigm','effortless','effortlessly','seamlessly','ensuring that','maximizing','optimizing'];
+const BANNED_PHRASES = ["in today's fast-paced world",'imagine a world where','the truth is',"let's face it",'at the end of the day','needless to say',"it's worth noting","here's the thing","here's the kicker",'where it gets interesting','more than ever','in many ways','may potentially','essentially limitless','experts say','studies show','research shows',"let's dive","let's fix that",'buckle up','in this video','hey guys','what if i told you'];
+const NUM_WORDS = 'one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|fifty|hundred|thousand';
+const FIRST_PERSON_CLAIM = /\b(i built|i ran|i used|i tested|i built|i caught|i saved|i set up|i automated|i launched|my client|one of my clients|for a client|a client of mine|my team)\b/i;
+const norm = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
+const words = (s: string) => (s.trim().match(/\S+/g) || []).length;
+const sentences = (s: string) => s.split(/(?<=[.?!])\s+|\n+/).map((t) => t.trim()).filter(Boolean);
+
+export type LintFinding = { code: string; message: string };
+export type LintResult = { errors: LintFinding[]; warnings: LintFinding[]; stats: { words: number; sentences: number; avg_sentence: number; median_sentence: number; max_sentence: number } };
+export type LintInput = { script: string; hook?: string; ctaKeyword?: string; proof?: string[]; inputText?: string; wordRange?: [number, number]; format?: string; samples?: string[] };
+
+export function lintScript({ script, hook = '', ctaKeyword = '', proof = [], inputText = '', wordRange = [150, 330], format = 'reel', samples = [] }: LintInput): LintResult {
+  const errors: LintFinding[] = [], warnings: LintFinding[] = [];
+  const E = (code: string, message: string) => errors.push({ code, message });
+  const W = (code: string, message: string) => warnings.push({ code, message });
+  const text = String(script || ''); const n = norm(text);
+  const bodyNorm = hook ? n.replace(norm(hook), ' ') : n;
+  const paras = text.split(/\n\s*\n/).map((p) => p.trim()).filter(Boolean);
+  if (/[—–]/.test(text)) E('em_dash', 'Em or en dash found. Use a comma or a period.');
+  for (const w of BANNED_WORDS) if (new RegExp(`\\b${w.replace(/[-]/g, '[- ]')}(s|ed|ing)?\\b`, 'i').test(text)) E('banned_word', `Banned word: "${w}".`);
+  for (const p of BANNED_PHRASES) if (bodyNorm.includes(norm(p))) E('banned_phrase', `Banned phrase: "${p}".`);
+  if (/\[[^\]]*\]|\(insert[^)]*\)/i.test(text.replace(/\[PROOF NEEDED:[^\]]*\]/g, ''))) E('placeholder', 'Unfilled placeholder in brackets.');
+  if (/#\w+|^\s*[-*•]\s|^\s*\d+[.)]\s|^#+\s|\*\*/m.test(text)) E('markup', 'Hashtag, bullet, numbered-list syntax, header or bold found.');
+  if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text)) E('emoji', 'Emoji found.');
+  if (/!/.test(text)) W('exclamation', 'Exclamation mark found.');
+  if (hook && !n.startsWith(norm(hook))) E('hook_not_verbatim', 'Line 1 does not start with the locked HOOK verbatim.');
+  if (ctaKeyword) {
+    const last = paras[paras.length - 1] || '';
+    const re = new RegExp(`comment\\s+"${ctaKeyword}[,.]?"[^.]*\\bi['’]ll\\s+send\\s+you`, 'i');
+    if (!re.test(norm(last))) E('cta_shape', `Last paragraph must contain: Comment "${ctaKeyword}" and I'll send you ...`);
+    if ((text.match(new RegExp(`"${ctaKeyword}`, 'gi')) || []).length > 1) W('cta_repeated', 'CTA keyword appears more than once.');
+    if (last.split(/(?<=[.?!])\s+/).length > 2) W('cta_long', 'CTA paragraph is more than 2 sentences.');
+  }
+  const wc = words(text);
+  if (wc < wordRange[0] * 0.85 || wc > wordRange[1] * 1.25) E('word_count', `Word count ${wc} far outside ${wordRange[0]}-${wordRange[1]}.`);
+  else if (wc < wordRange[0] || wc > wordRange[1]) W('word_count_soft', `Word count ${wc} outside ${wordRange[0]}-${wordRange[1]}.`);
+  const sents = sentences(text), lens = sents.map(words), avg = lens.reduce((a, b) => a + b, 0) / (lens.length || 1), sorted = [...lens].sort((a, b) => a - b), median = sorted[Math.floor(sorted.length / 2)] || 0;
+  if (format === 'reel') {
+    if (median < 9) W('rhythm_staccato', `Median sentence is ${median} words (Gabriel's is about 15). Too choppy.`);
+    if (median > 22) W('rhythm_long', `Median sentence is ${median} words. Too long for speech.`);
+    let run = 0, maxRun = 0; for (const l of lens) { run = l <= 6 ? run + 1 : 0; maxRun = Math.max(maxRun, run); } if (maxRun >= 3) W('fragment_chain', `${maxRun} short fragments in a row.`); if (!lens.some((l) => l >= 22)) W('rhythm_flat', 'No long explanatory sentence (22+ words).');
+  }
+  const ingTails = (text.match(/,\s+(ensuring|maximizing|optimizing|enabling|allowing|helping|making sure)\b[^.?!]*/gi) || []);
+  if (ingTails.length) W('ing_tail', `Filler "-ing" tail: "${(ingTails[0] || '').trim()}". State the consequence as its own plain sentence or cut it.`);
+  if (/(^|[.?!]\s+|\n)(imagine|picture)\b/i.test(text)) W('imagine_opener', '"Imagine" / "Picture" opener found. Use a direct "say you..." example.');
+  const lines = text.split(/\n/).map((l) => l.trim()).filter(Boolean);
+  if (lines.some((l) => /^\(.*\)$/.test(l) || /^\[.*\]$/.test(l) || /^[A-Z][A-Z ]{2,20}:/.test(l)) || /\((pause|beat|cut|b-?roll|look|smile|point)[^)]*\)/i.test(text)) E('stage_direction', 'Stage direction, label or camera note found. The script must be pure spoken text.');
+  if (format === 'reel' && !/\b(time|hours?|minutes?|leads?|money|revenue|clients?|customers?|systems?|automat\w*|admin|onboarding|roi|headaches?|faster|speed|simple|save|saves|saving|cash|sales|pipeline|workflow|process)\b/i.test(text)) W('icp_outcome', 'No business outcome in the ICP\'s terms (time, leads, money, simplicity, fewer headaches) found. Add the concrete outcome.');
+  if (/\bliterally\b/gi.test(text) && (text.match(/\bliterally\b/gi) || []).length > 1) W('literally', '"literally" used more than once.');
+  if (/\b(honestly|genuinely)\b.*\b(honestly|genuinely)\b/i.test(text)) W('filler_adverbs', 'honestly/genuinely repeated.');
+  const antithesis = (text.match(/\b(it['’]?s|that['’]?s|this is) not\b[^.?!]*[.?!]\s*(it['’]?s|that['’]?s|this is)\b/gi) || []).length; if (antithesis > 2) W('antithesis', `"It's not X. It's Y." used ${antithesis} times.`);
+  const beforeCta = paras.length > 1 ? paras[paras.length - 2] : '', slogan = sentences(beforeCta).pop() || ''; if (slogan && words(slogan) <= 5 && !/,/.test(slogan) && format === 'reel') W('slogan_close', `Closing line before the CTA looks like a slogan: "${slogan}".`);
+  if (/\bhe\b/i.test(text) && /\bClaude\b/.test(text)) W('claude_he', 'Claude referred to as "he".');
+  const allowed = norm(`${hook} ${inputText} ${(proof || []).join(' ')}`);
+  if (FIRST_PERSON_CLAIM.test(text)) { const m = text.match(FIRST_PERSON_CLAIM)?.[0] || ''; if (!norm(`${hook} ${inputText}`).includes(norm(m))) W('invented_claim', `First-person claim "${m}": Gabriel's own results are never invented.`); }
+  const numRe = new RegExp(`\\b(\\d+[\\d,.]*\\s?(%|x|hours?|minutes?|seconds?|days?|weeks?|months?|times)?|(?:${NUM_WORDS}) (?:hours?|minutes?|seconds?|days?|weeks?|times))\\b`, 'gi'); const unsourced: string[] = [];
+  for (const m of text.matchAll(numRe)) { const raw = m[0].trim(); const digits = raw.match(/\d+[\d,.]*/)?.[0] || raw.split(' ')[0]; if (!allowed.includes(norm(digits)) && !/^(1|2|3|4|5|6|7|8|9)$/.test(digits) && !/^(19|20)\d\d$/.test(digits)) unsourced.push(raw); }
+  const small = [...text.matchAll(/\b(\d+)\s(hours?|minutes?|seconds?|days?|weeks?|months?|times|%)/gi)].map((m) => m[0]).filter((x) => !allowed.includes(norm(x.match(/\d+/)?.[0] || ''))); for (const u of new Set([...unsourced, ...small])) W('unsourced_number', `Number "${u}" is not in the inputs or PROOF. Possible fabrication.`);
+  for (const m of text.matchAll(/\b(at least|about|around|over|for)?\s*(a|one|two|three|several|few|\d+)\s+(days?|weeks?|months?|years?)\b/gi)) if (!allowed.includes(norm(m[0].trim()))) W('unsourced_duration', `Duration "${m[0].trim()}" is not in the inputs or PROOF. Possible fabrication.`);
+  const toks = (t: string) => norm(t).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean), mine = toks(text); for (const sm of samples) { const grams = new Set<string>(), st = toks(sm); for (let i = 0; i + 8 <= st.length; i++) grams.add(st.slice(i, i + 8).join(' ')); for (let i = 0; i + 8 <= mine.length; i++) if (grams.has(mine.slice(i, i + 8).join(' '))) { W('copied_from_sample', `8+ word run copied from a voice sample: "${mine.slice(i, i + 8).join(' ')}...".`); break; } }
+  if (/\[PROOF NEEDED/.test(text)) W('proof_needed', 'Script contains a [PROOF NEEDED] marker. Resolve before production.');
+  return { errors, warnings, stats: { words: wc, sentences: lens.length, avg_sentence: +avg.toFixed(1), median_sentence: median, max_sentence: Math.max(0, ...lens) } };
+}
+export default lintScript;

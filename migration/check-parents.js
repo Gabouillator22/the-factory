@@ -1,0 +1,20 @@
+require("dotenv").config();
+const fs = require("fs");
+const { Client } = require("pg");
+const F = "/Users/gabriellecot/.claude/projects/-Users-gabriellecot-Desktop-GAB-SECOND-BRAIN/90172367-af43-45f5-85b3-ce8005733b3e/tool-results/mcp-airtable-list_records-1792235795250.txt";
+(async () => {
+  const recs = JSON.parse(fs.readFileSync(F, "utf8")).records;
+  const parentIds = [...new Set(recs.map((r) => r.fields["Parent Idea Record ID"]).filter((x) => typeof x === "string"))];
+  const c = new Client({ connectionString: process.env.DIRECT_URL });
+  await c.connect();
+  const asIdea = await c.query(`SELECT count(*) FROM ideas WHERE id = ANY($1)`, [parentIds.map((p) => "idea_" + p)]);
+  const asPiece = await c.query(`SELECT count(*) FROM pieces WHERE airtable_rec_id = ANY($1)`, [parentIds]);
+  const asScraped = await c.query(`SELECT count(*) FROM scraped_posts WHERE airtable_id = ANY($1)`, [parentIds]);
+  console.log("distinct parent ids:", parentIds.length, "sample:", parentIds.slice(0, 3));
+  console.log("match ideas:", asIdea.rows[0].count, "| match pieces:", asPiece.rows[0].count, "| match scraped:", asScraped.rows[0].count);
+  const src = [...new Set(recs.map((r) => r.fields["Source Video"]).filter((x) => typeof x === "string"))];
+  console.log("distinct source videos:", src.length, "sample:", src.slice(0, 3));
+  const lvl = [...new Set(recs.map((r) => r.fields["Content Level"]).filter(Boolean).map((x) => typeof x === "string" ? x : JSON.stringify(x)))];
+  console.log("content levels:", lvl.slice(0, 8));
+  await c.end();
+})();

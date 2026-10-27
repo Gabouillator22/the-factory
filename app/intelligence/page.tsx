@@ -1,0 +1,1 @@
+import { FactoryShell } from '../../components/factory-shell'; import IntelligenceDashboard from '../../components/intelligence-dashboard'; export default function Page(){return <FactoryShell><IntelligenceDashboard/></FactoryShell>}

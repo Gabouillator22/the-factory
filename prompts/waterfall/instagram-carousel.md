@@ -1,0 +1,4 @@
+# FORMAT: Instagram Carousel (6 to 10 slides)
+One idea that earns a save. Pick one archetype per idea and never mix: System (full numbered process), Formula (one skill in named parts), Teardown (before/after, one variable changed), Vault (10+ item collection), Template (fill-in artifact), Confession (admission from a healed scar, only if the pillar supports it).
+Every idea names its archetype, and the single save-worthy slide (the framework, the prompt, the fill-in-the-blank). Spread archetypes across the batch; do not use the same archetype more than twice. Fit test: if fewer than 5 of 6 slide positions can be filled honestly for this archetype, pick another.
+Output: put the archetype in `notes` as "archetype: System" and the save-worthy slide idea in `hook_direction`. The title is the cover promise (8 words or fewer works best, never above 12).

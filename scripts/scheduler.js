@@ -1,0 +1,22 @@
+require('dotenv').config({ path: '.env.local' });
+const cron = require('node-cron');
+
+const baseUrl = process.env.FACTORY_URL || 'http://localhost:3001';
+const secret = process.env.CRON_SECRET;
+if (!secret) { console.error('CRON_SECRET is required in .env.local'); process.exit(1); }
+
+async function trigger(path) {
+  const response = await fetch(`${baseUrl}${path}`, { headers: { authorization: `Bearer ${secret}` } });
+  const body = await response.text();
+  console.log(new Date().toISOString(), path, response.status, body.slice(0, 300));
+}
+
+const jobs = [
+  ['0 6 * * *', '/api/cron/daily-brief'],
+  ['*/15 * * * *', '/api/cron/score-pending-ideas'],
+  ['*/30 * * * *', '/api/cron/analyze-fresh-scrapes'],
+  ['0 20 * * 0', '/api/cron/recycle-winners'],
+  ['0 * * * *', '/api/cron/schedule-approved'],
+];
+for (const [schedule, path] of jobs) cron.schedule(schedule, () => trigger(path).catch((error) => console.error(path, error)), { timezone: 'Asia/Bangkok' });
+console.log(`The Factory scheduler running at ${baseUrl} (Asia/Bangkok). ${jobs.length} jobs registered.`);

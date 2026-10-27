@@ -1,0 +1,4 @@
+import { NextRequest, NextResponse } from 'next/server'; import { getPrisma } from '../../../../lib/prisma';
+export async function GET(_:NextRequest,{params}:{params:{id:string}}){const item=await getPrisma().carousel.findUnique({where:{id:params.id},include:{slides:{orderBy:{position:'asc'}},piece:true}});return item?NextResponse.json(item):NextResponse.json({error:'Carousel not found'},{status:404});}
+export async function PATCH(r:NextRequest,{params}:{params:{id:string}}){const b=await r.json();return NextResponse.json(await getPrisma().carousel.update({where:{id:params.id},data:{title:b.title,archetype:b.archetype,caption:b.caption}}));}
+export async function DELETE(_:NextRequest,{params}:{params:{id:string}}){await getPrisma().carousel.delete({where:{id:params.id}});return NextResponse.json({ok:true});}

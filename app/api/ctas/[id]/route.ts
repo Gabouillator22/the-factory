@@ -1,0 +1,2 @@
+import {NextRequest,NextResponse} from 'next/server'; import {getPrisma} from '../../../../lib/prisma';
+export async function PATCH(req:NextRequest,{params}:{params:{id:string}}){const body=await req.json();if(!('resourceId'in body))return NextResponse.json({error:'resourceId is required'},{status:400});return NextResponse.json(await getPrisma().cta.update({where:{id:params.id},data:{resourceId:body.resourceId||null}}));}

@@ -1,0 +1,3 @@
+# FORMAT: YouTube long-form (8 to 15 minutes)
+A video people search for or click on a promise. Each idea needs a title with a clear search intent or a strong promise, and a chapter outline.
+Output: title = the YouTube title (6 to 14 words, a promise or a "how to", concrete). In `notes`, give the outline as 3 to 5 chapter titles separated by " | " and one line on what the viewer can do at the end. Ideas must be deep enough to hold 8+ minutes without padding: processes, full teardowns, build-alongs, "everything you need to know about X" for the target. Few ideas per batch, each clearly different in scope.

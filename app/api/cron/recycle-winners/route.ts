@@ -1,0 +1,5 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getPrisma } from '../../../../lib/prisma';
+import { cronError } from '../../../../lib/cron';
+export const dynamic = 'force-dynamic';
+export async function GET(request: NextRequest) { const denied = await cronError(request); if (denied) return denied; const prisma = getPrisma(); const now = new Date(); const from = new Date(now); from.setDate(from.getDate() - 14); const until = new Date(now); until.setDate(until.getDate() - 7); const avg = await prisma.piece.aggregate({ where: { status: 'posted', views: { gt: 0 } }, _avg: { views: true } }); const winners = await prisma.piece.findMany({ where: { status: 'posted', publishedAt: { gte: from, lte: until }, views: { gt: Math.round((avg._avg.views || 0) * 2) } } }); for (const piece of winners) await prisma.recycleQueue.upsert({ where: { id: `recycle-${piece.id}` }, create: { id: `recycle-${piece.id}`, pieceId: piece.id, payload: { title: piece.title, views: piece.views, reason: 'More than 2x average views' } }, update: { status: 'suggested' } }); return NextResponse.json({ suggested: winners.length }); }

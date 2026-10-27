@@ -1,0 +1,809 @@
+{
+ "_note": "Enriched framework specs. ids of the 11 library frameworks are unchanged so pieces.structure_id stays valid; 7 new ids (ss_gl_*) come from Gabriel's real reels. Word budgets are for a ~240 word reel; scale proportionally to LENGTH_SECONDS. Story frameworks (About Me, Challenge to Victory, Hero's Journey, Big Goal, The Lesson) need a real personal story in the IDEA/NOTES; otherwise they are written as 'say you...' examples or flagged framework_beat_skipped.",
+ "frameworks": [
+  {
+   "id": "ss_gl_numbered_steps",
+   "name": "Numbered Steps (how-to)",
+   "category": "Educational",
+   "is_new": true,
+   "use_when": "One process the viewer can run today, 3 to 5 steps. Best default for tool/process topics.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Hook",
+     "job": "Locked HOOK: claim plus promise (time saved, outcome).",
+     "words": "20-30",
+     "rule": "Verbatim."
+    },
+    {
+     "name": "Why it matters",
+     "job": "Name what most people do wrong and why that fails, in 2 to 4 sentences.",
+     "words": "40-60",
+     "rule": "Say the viewer's excuse out loud, then dismantle it."
+    },
+    {
+     "name": "Bridge",
+     "job": "One line: how many steps and that you use it yourself.",
+     "words": "10-20",
+     "rule": "'This is how I'd map it' only as a habit, never a client claim."
+    },
+    {
+     "name": "Steps",
+     "job": "'Number one, <name>. <what to do + why it works>.' x N.",
+     "words": "N x 25-45",
+     "rule": "Equal weight. Each step ends on a reason or consequence."
+    },
+    {
+     "name": "Mistake line",
+     "job": "What happens when people skip this.",
+     "words": "20-35",
+     "rule": "'Every time someone skipped this, they ended up ...'"
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" and I'll send you the exact template.",
+     "words": "15-25",
+     "rule": "Last line."
+    }
+   ],
+   "example_sample": "map-process"
+  },
+  {
+   "id": "ss_gl_reframe_steps",
+   "name": "Reframe then Fix in Steps",
+   "category": "Educational",
+   "is_new": true,
+   "use_when": "The viewer blames the wrong cause (the model, the tool, the prompt). Flip it, then give the real fix.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Hook + reframe",
+     "job": "Hook states the common belief; 'It's not.' flips it.",
+     "words": "25-45",
+     "rule": "The flip is 2 to 5 words."
+    },
+    {
+     "name": "Promise",
+     "job": "'So let me show you the actual reason ... and how you fix it in N steps.'",
+     "words": "20-30",
+     "rule": ""
+    },
+    {
+     "name": "Thesis",
+     "job": "One sentence stating the real cause.",
+     "words": "20-35",
+     "rule": "Falsifiable, specific."
+    },
+    {
+     "name": "Steps",
+     "job": "'Number one,...' x N, each with a mechanism ('so that', 'because').",
+     "words": "N x 30-50",
+     "rule": ""
+    },
+    {
+     "name": "Example",
+     "job": "'For example, say you...' one concrete picture of the step working.",
+     "words": "35-55",
+     "rule": "Illustrative, not a claimed result."
+    },
+    {
+     "name": "Consequence line",
+     "job": "'If you're doing X every time, you skipped step one.'",
+     "words": "20-35",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" and I'll send you the exact template I use.",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": "sop-to-agent"
+  },
+  {
+   "id": "ss_gl_problem_fix_proof",
+   "name": "Problem, Fix, Example",
+   "category": "Educational",
+   "is_new": true,
+   "use_when": "A pain everyone shares (no memory, repeating yourself) with one simple fix and a personal setup.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Hook",
+     "job": "Locked HOOK: from-state to-state transformation.",
+     "words": "20-30",
+     "rule": ""
+    },
+    {
+     "name": "Problem",
+     "job": "What most people do and the daily cost, in the viewer's own experience.",
+     "words": "40-70",
+     "rule": "'So every time you ... you're starting from zero.'"
+    },
+    {
+     "name": "The fix",
+     "job": "'Here's the fix.' One concrete action, with a plain example.",
+     "words": "30-50",
+     "rule": ""
+    },
+    {
+     "name": "How I do it",
+     "job": "A concrete setup picture, 'say you...'.",
+     "words": "40-70",
+     "rule": "No claimed personal results."
+    },
+    {
+     "name": "Why it's easy",
+     "job": "Shrink the effort honestly ('it takes 10 seconds' only if supported).",
+     "words": "30-50",
+     "rule": ""
+    },
+    {
+     "name": "Principle",
+     "job": "One sentence of the bigger idea.",
+     "words": "15-25",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" and I'll send you the exact setup I run.",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": "tools-in-sync"
+  },
+  {
+   "id": "ss_gl_list_mistake",
+   "name": "List with Principle",
+   "category": "Educational",
+   "is_new": true,
+   "use_when": "N things to do / never do / delegate. Ends with the principle behind the list.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Hook",
+     "job": "Locked HOOK: 'Here are N things I never / Stop doing...'",
+     "words": "15-30",
+     "rule": ""
+    },
+    {
+     "name": "Stakes",
+     "job": "What it costs to get this wrong.",
+     "words": "25-45",
+     "rule": ""
+    },
+    {
+     "name": "Items",
+     "job": "'Number one, <name>. <what + why>.' x N.",
+     "words": "N x 25-45",
+     "rule": "Equal weight, each ends with the reason."
+    },
+    {
+     "name": "Principle or mistake",
+     "job": "'The pattern behind all N is the same.' or 'The mistake is treating X like Y.'",
+     "words": "30-55",
+     "rule": "One idea."
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" and I'll send you the exact checklist / breakdown.",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": "never-hand-to-agent"
+  },
+  {
+   "id": "ss_gl_skill_showcase",
+   "name": "Tool Showcase",
+   "category": "Educational",
+   "is_new": true,
+   "use_when": "Show one tool, skill or setup and what it does for the viewer, in plain concrete terms.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Hook",
+     "job": "'I shouldn't even give this away for free, but...' or outcome promise with a time.",
+     "words": "20-30",
+     "rule": ""
+    },
+    {
+     "name": "What it is",
+     "job": "'So I built one called X, and all it does is ...'",
+     "words": "30-50",
+     "rule": "Name it. One job only."
+    },
+    {
+     "name": "How it works",
+     "job": "Input, what it does, output, in 2 to 3 sentences.",
+     "words": "40-70",
+     "rule": "Concrete nouns."
+    },
+    {
+     "name": "Result",
+     "job": "One concrete 'say you...' run of the idea.",
+     "words": "25-40",
+     "rule": "Never a claimed personal result."
+    },
+    {
+     "name": "Why nobody does it",
+     "job": "The mistake or friction that makes people skip it.",
+     "words": "20-35",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" and I'll send you this exact <thing>.",
+     "words": "10-20",
+     "rule": ""
+    }
+   ],
+   "example_sample": "cost-reducer-audit"
+  },
+  {
+   "id": "ss_gl_three_parts",
+   "name": "Three Parts + Analogy",
+   "category": "Educational",
+   "is_new": true,
+   "use_when": "A system of exactly 3 parts, explained with an analogy the viewer already knows (new hire, employee, kitchen).",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Hook",
+     "job": "Locked HOOK: reframe 'it's not X, it's that you never Y'.",
+     "words": "20-35",
+     "rule": ""
+    },
+    {
+     "name": "Analogy",
+     "job": "The familiar comparison and the common mistake.",
+     "words": "40-70",
+     "rule": ""
+    },
+    {
+     "name": "Parts",
+     "job": "'First, ... Second, ... Third, ...' each: what it is + what it changes.",
+     "words": "3 x 25-40",
+     "rule": ""
+    },
+    {
+     "name": "Payoff",
+     "job": "The from-state to-state change, one sentence.",
+     "words": "20-30",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" and I'll send you the full system.",
+     "words": "10-20",
+     "rule": ""
+    }
+   ],
+   "example_sample": "3-part-onboarding"
+  },
+  {
+   "id": "ss_gl_walkthrough",
+   "name": "Walkthrough (follow along)",
+   "category": "Educational",
+   "is_new": true,
+   "use_when": "Beginner-friendly how-to with literal clicks. Time promise in the hook.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Hook",
+     "job": "'In the next 60 seconds I'm going to show you how to...'",
+     "words": "20-35",
+     "rule": ""
+    },
+    {
+     "name": "Define",
+     "job": "One-sentence plain definition of the term, shrunk with 'simply'.",
+     "words": "30-50",
+     "rule": ""
+    },
+    {
+     "name": "Steps",
+     "job": "Spoken in order, 'So first, ...'. One action per beat.",
+     "words": "80-120",
+     "rule": "Real UI words only."
+    },
+    {
+     "name": "Upgrade",
+     "job": "'Now the cool thing is you can ...' one level up.",
+     "words": "50-80",
+     "rule": ""
+    },
+    {
+     "name": "Close",
+     "job": "One line of reach or stakes.",
+     "words": "15-25",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" and I'll send you my N favorites / the file.",
+     "words": "10-20",
+     "rule": ""
+    }
+   ],
+   "example_sample": "setup-a-skill"
+  },
+  {
+   "id": "ss_recIxnR6kkGajsCU0",
+   "name": "2 People",
+   "category": "Educational",
+   "is_new": false,
+   "use_when": "Two people chasing the same goal; the myth-follower loses, the contrarian wins. Needs a time skip.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Setup",
+     "job": "'2 people are trying to <goal>.' Specific goal from the IDEA.",
+     "words": "15-25",
+     "rule": ""
+    },
+    {
+     "name": "Person A",
+     "job": "3 actions that each look like the right thing (the common myths).",
+     "words": "50-70",
+     "rule": "Each action is something the viewer currently does."
+    },
+    {
+     "name": "Person B",
+     "job": "3 actions that look wrong but are correct.",
+     "words": "50-70",
+     "rule": "Mirror A's structure."
+    },
+    {
+     "name": "Time skip",
+     "job": "'<Period> later...' A got bad results, B got good results.",
+     "words": "30-45",
+     "rule": "Results from logic, no invented numbers."
+    },
+    {
+     "name": "Explain why",
+     "job": "The mechanism in 2 sentences. What this means for the viewer.",
+     "words": "30-50",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_recyerPmj4KTYJKGI",
+   "name": "3 Levels",
+   "category": "Educational",
+   "is_new": false,
+   "use_when": "One skill with 3 maturity levels (beginner, operator, advanced).",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Title line",
+     "job": "'3 levels of <noun>.' after the hook.",
+     "words": "10-20",
+     "rule": ""
+    },
+    {
+     "name": "Level 1",
+     "job": "Name in 1 to 3 words, then what you do and the limit of this level.",
+     "words": "40-55",
+     "rule": "Each level names what it still can't do."
+    },
+    {
+     "name": "Level 2",
+     "job": "Same depth. What it unlocks over level 1 (say 'adds', not 'unlocks').",
+     "words": "40-55",
+     "rule": ""
+    },
+    {
+     "name": "Level 3",
+     "job": "Same depth. Where most people never get to and why.",
+     "words": "40-55",
+     "rule": ""
+    },
+    {
+     "name": "Where to start",
+     "job": "Tell the viewer which level to start at, based on the PAIN.",
+     "words": "20-35",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_recCc3HRSsxCEGlmR",
+   "name": "Action → Result",
+   "category": "Educational",
+   "is_new": false,
+   "use_when": "Rapid cause-effect pairs. 4 to 6 pairs.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Frame",
+     "job": "One line promising the pairs.",
+     "words": "15-25",
+     "rule": ""
+    },
+    {
+     "name": "Pairs",
+     "job": "'If you <action>, you <result>.' x N, each followed by one clause saying why.",
+     "words": "N x 20-30",
+     "rule": "Results are mechanisms, not guarantees. No invented numbers."
+    },
+    {
+     "name": "Mistake line",
+     "job": "What happens if you do the opposite.",
+     "words": "20-35",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_recGWORVlitAMDv5E",
+   "name": "Did You Know",
+   "category": "Educational",
+   "is_new": false,
+   "use_when": "One surprising mechanism explained as a chain of steps leading to a result.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Hook",
+     "job": "'Did you know that if you ...' compressed to one sentence.",
+     "words": "20-30",
+     "rule": ""
+    },
+    {
+     "name": "Steps",
+     "job": "Each step unpacked in 1 to 2 sentences, in order.",
+     "words": "N x 25-40",
+     "rule": ""
+    },
+    {
+     "name": "Result",
+     "job": "What the viewer gets, from-state to-state.",
+     "words": "20-35",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_rec1eFIWOl7z4eDv7",
+   "name": "X vs X / Best & Worst",
+   "category": "Educational",
+   "is_new": false,
+   "use_when": "Compare two options or two behaviors with consequences for each.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Setup",
+     "job": "Offer both options. 'You can choose X or Y.'",
+     "words": "20-30",
+     "rule": ""
+    },
+    {
+     "name": "Option A",
+     "job": "3 actions and the result of each.",
+     "words": "50-70",
+     "rule": ""
+    },
+    {
+     "name": "Option B",
+     "job": "Same structure and depth.",
+     "words": "50-70",
+     "rule": ""
+    },
+    {
+     "name": "Verdict",
+     "job": "Which fits which workload. Contextual, not 'the best' (HONESTY, two-sided topics).",
+     "words": "30-45",
+     "rule": "Right tool for the workload."
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_recaOUPZt0gh0cgWz",
+   "name": "About Me",
+   "category": "Storytelling",
+   "is_new": false,
+   "use_when": "Origin story for new audiences. Needs real biographical PROOF.",
+   "proof_needs": "story",
+   "beats": [
+    {
+     "name": "Intro",
+     "job": "Where the story starts, who you were.",
+     "words": "30-45",
+     "rule": ""
+    },
+    {
+     "name": "Conflict",
+     "job": "The event that changed things.",
+     "words": "30-45",
+     "rule": ""
+    },
+    {
+     "name": "Epiphany",
+     "job": "What you realized.",
+     "words": "25-40",
+     "rule": ""
+    },
+    {
+     "name": "Change",
+     "job": "What you did, and where you are now.",
+     "words": "40-60",
+     "rule": ""
+    },
+    {
+     "name": "Purpose",
+     "job": "Who you help and from what to what.",
+     "words": "25-40",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_recWvaSPvNcP3e4xX",
+   "name": "Challenge to Victory",
+   "category": "Storytelling",
+   "is_new": false,
+   "use_when": "Told with a real story from PROOF. If PROOF has none, do not use.",
+   "proof_needs": "story",
+   "beats": [
+    {
+     "name": "Doubt",
+     "job": "The limiting belief or challenge, with who said it.",
+     "words": "25-40",
+     "rule": ""
+    },
+    {
+     "name": "Initial struggle",
+     "job": "What you did and the bad result.",
+     "words": "35-55",
+     "rule": ""
+    },
+    {
+     "name": "Turning point",
+     "job": "The one realization.",
+     "words": "25-40",
+     "rule": ""
+    },
+    {
+     "name": "Solution",
+     "job": "The method as 3 to 5 named steps.",
+     "words": "60-90",
+     "rule": "Named framework, capitalized."
+    },
+    {
+     "name": "Transformation",
+     "job": "Before to after.",
+     "words": "30-45",
+     "rule": "No invented numbers."
+    },
+    {
+     "name": "Myth bust",
+     "job": "The belief the viewer holds, challenged.",
+     "words": "25-40",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_recSJK5wkDhg7ttEb",
+   "name": "Hero's Journey",
+   "category": "Storytelling",
+   "is_new": false,
+   "use_when": "Client or personal story arc with the solution. Needs PROOF; never invent a client.",
+   "proof_needs": "story",
+   "beats": [
+    {
+     "name": "Intro",
+     "job": "The hero (you, or 'a client' described without a name) and the problem.",
+     "words": "30-45",
+     "rule": ""
+    },
+    {
+     "name": "Inflection",
+     "job": "The symptoms and cost.",
+     "words": "30-45",
+     "rule": ""
+    },
+    {
+     "name": "Rising action",
+     "job": "What was tried and failed.",
+     "words": "35-55",
+     "rule": ""
+    },
+    {
+     "name": "Climax",
+     "job": "The one thing that worked.",
+     "words": "30-45",
+     "rule": ""
+    },
+    {
+     "name": "Falling action",
+     "job": "The results, kept plain, no invented numbers.",
+     "words": "30-45",
+     "rule": ""
+    },
+    {
+     "name": "Resolution",
+     "job": "Why this led to the offer. Soft, no pitch unless asked.",
+     "words": "25-40",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_rec0GdmXVANLG18oW",
+   "name": "The Big Goal/Dream",
+   "category": "Storytelling",
+   "is_new": false,
+   "use_when": "Public-goal series. Needs real goal and progress in PROOF.",
+   "proof_needs": "story",
+   "beats": [
+    {
+     "name": "Dream",
+     "job": "The goal and its origin.",
+     "words": "40-60",
+     "rule": ""
+    },
+    {
+     "name": "Pursuit",
+     "job": "When you started and the honest feeling.",
+     "words": "40-60",
+     "rule": ""
+    },
+    {
+     "name": "Progress",
+     "job": "Where you are, no invented numbers.",
+     "words": "35-55",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Invite the audience to follow the attempt, then Comment \"KEYWORD\" ...",
+     "words": "25-40",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_recoRVImLTkW9zek7",
+   "name": "The Breakthrough",
+   "category": "Storytelling",
+   "is_new": false,
+   "use_when": "Problem, realization, concrete fix. Works as a build story.",
+   "proof_needs": "none",
+   "beats": [
+    {
+     "name": "Problem",
+     "job": "What you were doing and the bad result.",
+     "words": "35-55",
+     "rule": ""
+    },
+    {
+     "name": "Breakthrough",
+     "job": "The realization or result.",
+     "words": "30-45",
+     "rule": ""
+    },
+    {
+     "name": "Fix",
+     "job": "The concrete steps or setup.",
+     "words": "60-100",
+     "rule": "Instruction form if PROOF is thin."
+    },
+    {
+     "name": "Takeaway",
+     "job": "One new sentence.",
+     "words": "15-25",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  },
+  {
+   "id": "ss_recrEoUHjKoH30Nvh",
+   "name": "The Lesson",
+   "category": "Storytelling",
+   "is_new": false,
+   "use_when": "A setback with a transferable lesson (scar, not wound).",
+   "proof_needs": "story",
+   "beats": [
+    {
+     "name": "Setback",
+     "job": "The bold event, stated flat.",
+     "words": "15-30",
+     "rule": ""
+    },
+    {
+     "name": "Pain points",
+     "job": "What you tried that failed.",
+     "words": "40-60",
+     "rule": ""
+    },
+    {
+     "name": "Resolution",
+     "job": "What worked and the result.",
+     "words": "40-60",
+     "rule": "Real result only."
+    },
+    {
+     "name": "Lesson",
+     "job": "'This taught me ...' one transferable line.",
+     "words": "20-35",
+     "rule": ""
+    },
+    {
+     "name": "CTA",
+     "job": "Comment \"KEYWORD\" ...",
+     "words": "15-25",
+     "rule": ""
+    }
+   ],
+   "example_sample": null
+  }
+ ]
+}

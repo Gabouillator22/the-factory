@@ -1,0 +1,31 @@
+Most automations fail because they rely on tasks you never did manually.
+
+Let’s fix that.
+
+Automation needs a solid manual base.
+Test your process without tools.
+If it breaks, your automation will too.
+
+Level 1: Manual Mastery.
+Run the task yourself.
+Note every step.
+Get familiar with the problems.
+
+Level 2: Semi-Automation.
+Use AI like Claude to handle repetitive parts.
+He’s great for tasks like data entry.
+Keep an eye on it.
+
+Level 3: Full Automation.
+Lock in your workflow.
+Automate end-to-end.
+Set alerts for failures.
+
+I built a client system this way.
+It saved 10 hours a week.
+Zero breakdowns.
+
+Failure happens when you skip manual testing.
+You build on shaky ground.
+
+Build a stable base.

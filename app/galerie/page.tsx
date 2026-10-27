@@ -1,0 +1,1 @@
+import { FactoryShell } from '../../components/factory-shell'; import { GalleryView } from '../../components/data-view'; export default function Page(){return <FactoryShell><GalleryView/></FactoryShell>}

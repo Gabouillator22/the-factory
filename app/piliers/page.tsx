@@ -1,0 +1,1 @@
+import { FactoryShell } from '../../components/factory-shell'; import { PillarsView } from '../../components/data-view'; import CockpitVisuals from '../../components/cockpit-visuals'; export default function Page(){return <FactoryShell><CockpitVisuals title="Pillar cockpit" compact/><PillarsView/></FactoryShell>}

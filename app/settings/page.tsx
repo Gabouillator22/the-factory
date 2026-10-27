@@ -1,0 +1,1 @@
+import { FactoryShell } from '../../components/factory-shell'; import SettingsPanel from '../../components/settings-panel'; export default function Page(){return <FactoryShell><SettingsPanel/></FactoryShell>}

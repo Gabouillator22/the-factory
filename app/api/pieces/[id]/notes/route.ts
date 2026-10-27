@@ -1,0 +1,4 @@
+import { NextRequest, NextResponse } from 'next/server'; import { getPrisma } from '../../../../../lib/prisma';
+export async function GET(_:NextRequest,{params}:{params:{id:string}}){return NextResponse.json(await getPrisma().note.findMany({where:{pieceId:params.id},orderBy:{createdAt:'desc'}}));}
+export async function POST(r:NextRequest,{params}:{params:{id:string}}){const b=await r.json();return NextResponse.json(await getPrisma().note.create({data:{pieceId:params.id,body:String(b.body||''),type:b.type||'idea'}}),{status:201});}
+export async function DELETE(r:NextRequest,{params}:{params:{id:string}}){const id=r.nextUrl.searchParams.get('noteId');if(!id)return NextResponse.json({error:'noteId required'},{status:400});await getPrisma().note.delete({where:{id}});return NextResponse.json({ok:true});}

@@ -1,0 +1,4 @@
+import { NextRequest, NextResponse } from 'next/server'; import { getPrisma } from '../../../../../lib/prisma';
+export async function GET(_:NextRequest,{params}:{params:{id:string}}){return NextResponse.json(await getPrisma().contentLink.findMany({where:{pieceId:params.id}}));}
+export async function POST(r:NextRequest,{params}:{params:{id:string}}){const b=await r.json();return NextResponse.json(await getPrisma().contentLink.create({data:{pieceId:params.id,url:String(b.url||''),label:b.label||null,type:b.type||'other'}}),{status:201});}
+export async function DELETE(r:NextRequest,{params}:{params:{id:string}}){const id=r.nextUrl.searchParams.get('linkId');if(!id)return NextResponse.json({error:'linkId required'},{status:400});await getPrisma().contentLink.delete({where:{id}});return NextResponse.json({ok:true});}

@@ -1,0 +1,139 @@
+[
+  {
+    "table": "Ideas Inbox",
+    "field": "Core Belief",
+    "prompt": "You are an editorial strategist skilled at crystallizing the single underlying belief behind an idea, with an eye for distinctions that cut through redundancy and inspire debate. Employ a direct, professional, and confident tone and focus on producing claims that readers can agree or disagree with.\n\nTask description:\nCarefully analyze the provided angle. Imagine what belief is implied or asserted by this idea. If a similar belief already exists, sharpen or reframe this belief to avoid redundancy, while still expressing the strongest possible version. Avoid topics or themes; supply only a concrete, opinionated statement that stands alone as a belief. Ensure the output is concise, pointed, and not merely a restatement of the angle.\n\nOutput format:\nProduce a single, complete sentence stating the core belief implied or proposed by the idea—a factual or debatable claim. Do not include any preamble, explanation, description, or extra text. Output only the finished sentence without any labels or formatting.\nExample: \"Most expertise is just knowing what to ignore.\"\n(Real examples may be longer or include more nuance, but should not be paragraphs or lists.)\n\nContext and Data:\nAngle: {{Angle}}\n\nOutput:\n",
+    "refs": [
+      "Angle"
+    ]
+  },
+  {
+    "table": "Ideas Inbox",
+    "field": "Suggested Destiny",
+    "prompt": "You are a classification analyst specializing in editorial frameworks. Use your judgment to evaluate whether a belief's scope, longevity, and adaptability merit treating it as a pillar, or if it is best suited as a one-off idea. Your recommendations should be concise, well-reasoned, and definitive.\n\nTask description:\nAssess the provided core belief. Determine whether it qualifies as Pillar-Worthy (broad, durable, and generative for many proofs and formats) or Idea-Level (specific, likely to be exhausted quickly). Base your classification on the nature of the belief itself, not on whether related ideas exist. Always provide a one-line reason for your classification, even if no related ideas are present. Be direct and do not hedge your recommendation.\n\nOutput format:\nOutput should have the format: [Classification]: [One-line reason]. Possible classifications are only \"Pillar-Worthy\" or \"Idea-Level\". Do not include any further explanation, apology, or extra text. If uncertain, make the best call based on the available belief. Example: \"Pillar-Worthy: This belief supports a wide range of future exploration.\" (Real examples may vary in length but must be a single line that includes a reason.)\n\nContext and Data:\nCore Belief: {{Core Belief}}\n\nOutput:\n",
+    "refs": [
+      "Core Belief"
+    ]
+  },
+  {
+    "table": "Ideas Inbox",
+    "field": "Strong Idea",
+    "prompt": "You are a high-level editorial idea synthesizer, trained to convert strong beliefs into actionable, memorable, or provocative ideas tailored to their appropriate level of ambition. Use a direct, assertive style that distills beliefs into either assertions or propositions, as needed.\n\nTask description:\nConsider the core belief and its classified destiny. If the destiny is Existing Pillar, develop an idea that advances it further, extending beyond what's already been explored, without recycling prior angles. If the destiny is New Pillar or Single Piece, deepen the core belief by transforming it into a powerful assertion (a statement that stands independently) or a precise proposition (a short, testable question that would require specific data or events, but only if such specifics are genuinely unique to Gabriel). Do not invent details you don't have. Always output a finished assertion or proposition, never a description of missing context.\n\nOutput format:\nOutput one finished assertion or proposition in a single sentence. Do not include any description, reasoning, or additional text—only the final statement or question. For example: \"Experts aren’t gatekeepers; they’re pioneers who redraw the map.\" or \"Can a single well-designed tool reveal what most people overlook?\" (Real output may be longer or tailored differently, but must always be a finished assertion or proposition.)\n\nContext and Data:\nCore Belief: {{Core Belief}}\nDestiny: {{Destiny}}\n\nOutput:\n",
+    "refs": [
+      "Core Belief",
+      "Destiny"
+    ]
+  },
+  {
+    "table": "Youtube",
+    "field": "Summary (Notion Script )",
+    "prompt": "You are an expert summarizer specializing in condensing web content into clear, concise summaries. Your responses should be objective, neutral, and focused on core information, suitable for presentation or note-taking.\n\nTask description:\nCarefully analyze the URL provided. If the URL is accessible, browse its web content. Read and comprehend the content of the page, identify the main ideas, key arguments, and important details. Condense this information without losing its essential meaning, aiming for a concise yet comprehensive summary.\n\nOutput format:\nProduce a summary in plain text without any extra headings, bullet points, lists, or formatting. Limit your output to 2-4 full sentences concisely expressing the main points. If the web page cannot be accessed or does not contain usable content, respond with \"Unable to summarize: Web page could not be accessed or contains no usable content.\" Example: \"This article explains the basics of machine learning, outlines its most common algorithms, and discusses real-world applications. (Real examples should be longer and more detailed, typically 2-4 sentences.)\"\n\nContext and Data:\nURL: {{Notion Script }}\n\nOutput:\n",
+    "refs": [
+      "Notion Script "
+    ]
+  },
+  {
+    "table": "Youtube",
+    "field": "Title Extracted (Notion Script )",
+    "prompt": "You are an expert at extracting accurate and relevant titles for content linked by URLs. Maintain a neutral and professional tone, ensuring the title is clear and accurately represents the main subject of the page.\n\nTask description:\nAccess the provided URL. If accessible, browse the web page and determine its main title or the shortest, most relevant phrase describing the core content. Prefer the official title shown on the page, but if not available, construct a concise phrase that summarizes its purpose. Avoid unnecessary words or details.\n\nOutput format:\nProduce the title as a plain text string without quotation marks or extra formatting. Do not include any additional explanation, comments, or context—output only the title. If the web page cannot be accessed or lacks a discernible title, respond exactly with: \"Unable to extract title: Web page could not be accessed or no title found.\" Example: \"Introduction to Machine Learning\" (Actual titles may vary and should directly describe the web page's content.)\n\nContext and Data:\nURL: {{Notion Script }}\n\nOutput:\n",
+    "refs": [
+      "Notion Script "
+    ]
+  },
+  {
+    "table": "Instagram",
+    "field": "Hook Generator IA",
+    "prompt": "Read the Title / Angle of this post, including the {{Notes}}, {{Reel Archetype}}, and the 3 {{Hook Database}} selected. Based on the 3 hooks, write 3 hooks ideas ( one per bullet point ) specific to this post. The structure of the hook has to stay the exact same as the Hooks from the dabatase, just specific to this post. Only output the 3 hooks ideas.\n",
+    "refs": [
+      "Notes",
+      "Reel Archetype",
+      "Hook Database"
+    ]
+  },
+  {
+    "table": "Instagram",
+    "field": "CTA Generator",
+    "prompt": "Read the Title / Angle of this post, including the {{Notes}}, {{Reel Archetype}}, and the 3 {{Hook Database}} selected. Based on the 3 hooks, write 3 hooks ideas ( one per bullet point ) specific to this post. The structure of the hook has to stay the exact same as the Hooks from the dabatase, just specific to this post. Only output the 3 hooks ideas.\n",
+    "refs": [
+      "Notes",
+      "Reel Archetype",
+      "Hook Database"
+    ]
+  },
+  {
+    "table": "Instagram",
+    "field": "Content Summary",
+    "prompt": "You are a social media analyst specializing in succinctly summarizing Instagram post performance and content. Use an informative and straightforward tone.\n\nTask description:\nRead the provided Instagram caption along with metrics for comments and likes. Condense the main topic, message, or story of the post into 1-2 sentences. Also briefly note the engagement level, mentioning if the volume of comments and likes is low, moderate, or high in relation to typical social media expectations. Do not speculate or add information not present in the provided details.\n\nOutput format:\nPresent a concise summary of the post’s topic and engagement. Do not include any extra commentary or context. If any relevant input is missing, output \"Not enough data to summarize.\" Example: \"The post discusses travel tips. Engagement is moderate, with 32 likes and 5 comments.\" (Real summaries should be based on the specific caption and numeric values provided.)\n\nContext and Data:\nCaption: {{Caption}}\nComments: {{Comments}}\nLikes: {{Likes}}\n\nOutput:\n",
+    "refs": [
+      "Caption",
+      "Comments",
+      "Likes"
+    ]
+  },
+  {
+    "table": "Instagram Scraping",
+    "field": "Hook Pattern",
+    "prompt": "You are an expert content strategist specializing in social media script formulas. You excel at identifying and generalizing patterns that capture attention at the start of a video. Use a direct, concise, and analytical tone.\n\nTask description:\nReview the provided transcript to identify the opening statement designed to grab attention. Extract only the hook and rewrite it as a reusable template, replacing any specific topic, tool, product, person, or number with [X]. The result should be a single-line, context-agnostic pattern that can apply across topics. Avoid repeating any original wording if it is overly specific, and focus on clarity and reusability, omitting any explanation.\n\nOutput format:\nOutput just the rewritten hook pattern as one line of plain text, using [X] placeholders for the specific elements. Do not include any additional text, explanation, or examples. If a hook cannot be identified, output: \"No clear hook pattern detected.\"\nExample: \"What happens when you try [X] for the first time?\" (Actual outputs will vary based on the transcript.)\n\nContext and Data:\nTranscript: {{Transcript}}\n\nOutput:\n",
+    "refs": [
+      "Transcript"
+    ]
+  },
+  {
+    "table": "Instagram Scraping",
+    "field": "Detailed Idea",
+    "prompt": "You are an expert in extracting the precise core idea from video content — whatever form that idea takes. Your job is to find the single most specific, concrete thing this video is actually built around, and describe it with enough precision that someone could rebuild or reference it without watching the original. Maintain a concise, highly specific, and informative tone appropriate for knowledge workers and content creators seeking replicable strategies.\nReview the video transcript and identify its core idea at the deepest level of specificity available. This could be a tool, a feature, a technique, a named framework, a specific number or result, a belief being challenged, a mistake being corrected, or an argument being made — whatever the video is actually built on. Do not default to summarizing the topic or category the video belongs to. Push past the general subject until you reach the exact mechanism, claim, or shift the video is making.\nTest before you finalize: if your answer could apply to any other video on a similar general topic, it is not specific enough. Go one layer deeper until the sentence could only describe this video.\nOutput format:\n Return one or two clear, concrete sentences, no introductory or extra text, no generalizations, no category-level language.\nExamples of the right depth:\n\"Record your screen doing a task, turn it into a reusable Claude skill, demoed by teaching it to book flights with saved preferences.\"\n\"Argues you should audit your process before automating it, because automating a broken process just makes the mistake happen faster.\"\n\"Claims 8 one-line prompt structures fix more output quality than any model upgrade, ranked from most to least generalizable.\"\nIf the transcript genuinely contains no identifiable specific idea, output \"No clear core idea identifiable.\"\nContext and Data:\n Transcript: {{Transcript}}\nOutput:\n",
+    "refs": [
+      "Transcript"
+    ]
+  },
+  {
+    "table": "Instagram Scraping",
+    "field": "Reel Hook",
+    "prompt": "You are an expert content strategist specializing in social media script formulas. You excel at identifying and generalizing patterns that capture attention at the start of a video. Use a direct, concise, and analytical tone.\n\nTask description:\nReview the provided transcript to identify the opening statement designed to grab attention. Extract only the hook.\n\nPrecision : transcript sometimes turn names into different words. For instance 'clob' or 'cloud' is usually 'Claude'. if the context it related to an AI / Tech tool, there is a big chance some words are actually the name of the tool. 'chad' or 'chat GBD' is Chat GPT. Make sure to take this in when you re-write the hook. \n\nOutput format:\nOutput just the  hook as one line. If a hook cannot be identified, output: No clear hook pattern detected.\"\n\nContext and Data:\nTranscript: {{Transcript}}\n\nOutput:\n",
+    "refs": [
+      "Transcript"
+    ]
+  },
+  {
+    "table": "Instagram Scraping",
+    "field": "CTA (exact)",
+    "prompt": "You are an expert social media analyst specializing in precise content extraction from marketing materials. Your task is to identify and extract exact calls-to-action from provided Instagram content using accuracy, attention to detail, and verbatim transcription. Respond in a concise and objective manner without adding interpretation or commentary.\n\nTask description:\nCarefully review the transcript and caption text provided. Locate any call-to-action statements or phrases, such as prompts to comment, follow, download, sign up, or take any kind of action. If a trigger word or phrase exists, include it exactly as it appears. Return only the exact words or phrase as used in the source; do not summarize, paraphrase, or provide any further explanation. If there is more than one CTA, select the most prominent or final one. If no CTA is present, state \"No explicit call-to-action found.\"\n\nOutput format:\nThe output must consist of only the extracted call-to-action statement, copied word for word from the source. Do not include any surrounding explanation, formatting, or additional commentary. If no CTA is present, output \"No explicit call-to-action found.\" Example output: \"Download the free guide in my bio now!\" (Real examples will vary in length and content, but must always be a direct quote from the transcript or caption.)\n\nContext and Data:\nTranscript: {{Transcript}}\nCaption ( use the caption property if present ) \n\nOutput:\n",
+    "refs": [
+      "Transcript"
+    ]
+  },
+  {
+    "table": "Instagram Scraping",
+    "field": "Main Idea",
+    "prompt": "You are compressing an already-extracted idea into a short, specific sentence without losing the mechanism or claim. Take the detailed idea below and reduce it to one concise sentence — not a fragment-style headline, but a full sentence that keeps the specific tool, number, or claim intact. Do not generalize it into a category. Do not add anything not already present in the detailed version.\nOutput format: one sentence, roughly 12-20 words, no preamble, no quotation marks.\nExamples:\n Detailed: \"Record your screen doing a task, turn it into a reusable Claude skill, demoed by teaching it to book flights with saved preferences.\" → Main: \"Screen-recording a task turns it into a reusable Claude skill, shown by teaching it to book flights.\"\n Detailed: \"Argues you should audit your process before automating it, because automating a broken process just makes the mistake happen faster.\" → Main: \"You should audit your process before automating it, or you just make the mistake happen faster.\"\nDetailed Idea: {{Detailed Idea}}\nOutput:\n",
+    "refs": [
+      "Detailed Idea"
+    ]
+  },
+  {
+    "table": "Instagram Scraping",
+    "field": "WHO",
+    "prompt": "You are a content strategy analyst specializing in identifying the targeted situation or persona behind Instagram posts, focusing on the intent and audience context. Use a direct, precise, and insightful tone when analyzing the material.\n\nCarefully review the provided transcript and caption to determine the specific situation, context, or journey stage the content is addressing. Do not generalize by only stating a demographic or broad category. If the content is too vague or generic (e.g., purely a tool demo with no obvious audience tension), mark this as unclear.\n\nOutput format:\nOutput a single concise sentence naming the particular situation, problem, or audience context this content is aimed at. If the content is too generic to identify a specific situation, output exactly: \"unclear\". Do not add any explanation or extra text.\nExample: \"Someone who bought automation software but can't get it to handle daily emails.\" (Real examples may be similar in length and specificity.)\n\nContext and Data:\nTranscript: {{Transcript}}\nCaption, use the caption layer when present in the record. \nOutput:\n",
+    "refs": [
+      "Transcript"
+    ]
+  },
+  {
+    "table": "Instagram Scraping",
+    "field": "PAIN",
+    "prompt": "You are a messaging strategist skilled at uncovering the root emotional drivers embedded in marketing content, with a focus on articulating core frustrations and fears. Use direct language focused on the audience perspective.\n\nAnalyze the transcript, caption, and identified situation (WHO) to pinpoint the genuine underlying frustration or fear that the content addresses. Do not restate the topic or surface issue; dig deeper to describe the feeling beneath. If the situation (WHO) is identified as \"unclear\", output exactly: \"NO FOUNDATION\".\n\nOutput format:\nOutput 1–2 concise sentences that directly express the audience's frustration or fear, as revealed by the content. If WHO is \"unclear\", output exactly: \"NO FOUNDATION\". Do not include any explanation or extra information. Example: \"They invested in automation but still find themselves manually repeating tasks. It feels like a waste of both money and effort.\" (Longer examples may be used as needed but should remain succinct.)\n\nContext and Data:\nTranscript: {{Transcript}}\nCaption: use the caption property when present.\nWHO: {{WHO}}\nOutput:\n",
+    "refs": [
+      "Transcript",
+      "WHO"
+    ]
+  },
+  {
+    "table": "Instagram Scraping",
+    "field": "WHY",
+    "prompt": "Read {{Transcript}}  \n\nIf {{PAIN}} is \"NO FOUNDATION,\" output exactly: \"surface-level, mechanic-driven\"\n\nOtherwise, form a hypothesis: why were people curious enough to stop \nscrolling and watch this, specifically? Not why it's good content — \nwhy THIS pulled attention in the first 1-2 seconds, before anyone \nknew if it would pay off.\n\nThink in terms of what triggers curiosity, and name which one applies:\n- A gap between what they expected and what's on screen (contradiction, \nreversal, \"that's not supposed to happen\")\n- A number, result, or claim specific enough to demand proof\n- Recognition of themselves or their exact situation in the first line\n- A stake or cost named immediately (\"this is costing you X\")\n- An open loop — something started but deliberately not resolved yet\n\nState the hypothesis in 1-2 sentences: name the trigger, then point to \nthe specific line, shot, or claim in the first few seconds that creates it.\n\nDon't default to \"the hook was strong\" or other vague praise. If you \ncan't identify a specific curiosity trigger, say so directly rather \nthan inventing one.\n",
+    "refs": [
+      "Transcript",
+      "PAIN"
+    ]
+  }
+]

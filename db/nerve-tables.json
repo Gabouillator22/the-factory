@@ -1,0 +1,25 @@
+{
+  "owner": "nerve",
+  "note": "NE JAMAIS LIRE NI ÉCRIRE DEPUIS THE FACTORY",
+  "generatedAt": "2026-10-22T11:51:09.055Z",
+  "tables": [
+    "nerve_agent_runs",
+    "nerve_ai_suggestions",
+    "nerve_content_items",
+    "nerve_daily_capacity",
+    "nerve_daily_plans",
+    "nerve_key_results",
+    "nerve_memory",
+    "nerve_notifications",
+    "nerve_objectives",
+    "nerve_outreach_sessions",
+    "nerve_project_notes",
+    "nerve_project_resources",
+    "nerve_projects",
+    "nerve_tasks",
+    "nerve_time_entries",
+    "nerve_weekly_capacity",
+    "nerve_weekly_summaries",
+    "nerve_workload_alerts"
+  ]
+}
