@@ -4,7 +4,6 @@ import { getPrisma } from "../../../lib/prisma";
 import PillarActions from "../../../components/pillar-actions";
 import CoreIdeaCard from "../../../components/core-idea-card";
 import AiFieldsPanel from "../../../components/ai-fields-panel";
-import WorkflowProgress from "../../../components/workflow-progress";
 import Link from "next/link";
 export const dynamic = "force-dynamic";
 export default async function Page({ params }: { params: { id: string } }) {
@@ -46,7 +45,6 @@ export default async function Page({ params }: { params: { id: string } }) {
         </div>
         <PillarActions pillarId={pillar.id} />
       </div>
-      <WorkflowProgress current={1} label="Pillar workflow" />
       <CoreIdeaCard
         id={pillar.id}
         values={{

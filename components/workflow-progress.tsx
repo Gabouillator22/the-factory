@@ -1,28 +1,12 @@
 import { Check } from "lucide-react";
 
-const steps = ["Research", "Pillar", "Brief", "Script", "Shoot", "Publish"];
+const steps = ["Idea", "Writing", "Scripted", "Script approved", "Ready to shoot", "Shot", "Ready to edit", "Editing", "Ready to post", "Posted"];
 
 export function contentWorkflowIndex(
   status: string,
-  hasBrief = false,
-  hasScript = false,
 ) {
-  if (["posted", "analyzed", "recycled"].includes(status)) return 5;
-  if (
-    [
-      "to_shoot",
-      "shot",
-      "in_edit",
-      "edited",
-      "in_review",
-      "approved",
-      "scheduled",
-    ].includes(status)
-  )
-    return 4;
-  if (hasScript || ["scripted", "script_validated"].includes(status)) return 3;
-  if (hasBrief || status === "backlog") return 2;
-  return 1;
+  const index = ["idea", "writing", "scripted", "script_approved", "ready_to_shoot", "shot", "ready_to_edit", "editing", "ready_to_post", "posted"].indexOf(status);
+  return index < 0 ? 0 : index;
 }
 
 export default function WorkflowProgress({

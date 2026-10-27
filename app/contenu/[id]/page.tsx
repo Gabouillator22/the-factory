@@ -9,7 +9,7 @@ import { displayTitle } from "../../../lib/display";
 import PieceControls from "../../../components/piece-controls";
 import PromotePillarButton from "../../../components/promote-pillar-button";
 import ContentBriefEditor from "../../../components/content-brief-editor";
-import SourcePreview from "../../../components/source-preview";
+import PieceTitleEditor from "../../../components/piece-title-editor";
 import WorkflowProgress, {
   contentWorkflowIndex,
 } from "../../../components/workflow-progress";
@@ -67,8 +67,8 @@ export default async function Page({ params }: { params: { id: string } }) {
           {
             type: "pillar",
             title: p.pillar.title,
-            href: "/themes",
-            meta: "Theme",
+            href: `/pillars/${p.pillar.id}`,
+            meta: "Pillar",
           },
         ]
       : []),
@@ -86,15 +86,11 @@ export default async function Page({ params }: { params: { id: string } }) {
     })),
   ];
   const latest = p.scripts[0];
-  const source = p.sourceScraped || p.idea?.sourceScraped;
+  const pillarId = p.pillar?.id || null;
   const hasBrief = Boolean(
     p.angle || p.who || p.pain || p.why || p.idea?.angle || p.idea?.rawText,
   );
-  const workflowIndex = contentWorkflowIndex(
-    p.status,
-    hasBrief,
-    Boolean(latest?.body),
-  );
+  const workflowIndex = contentWorkflowIndex(p.status);
   const nextAction = !hasBrief
     ? {
         title: "Define the content angle",
@@ -145,7 +141,7 @@ export default async function Page({ params }: { params: { id: string } }) {
       <div className="page-head">
         <div>
           <p className="eyebrow">CONTENT · {p.status}</p>
-          <h1>{displayTitle(p)}</h1>
+          <PieceTitleEditor id={p.id} initialTitle={displayTitle(p)} />
           <p className="muted">
             {p.platform.join(" · ")} · {p.format}
           </p>
@@ -179,8 +175,8 @@ export default async function Page({ params }: { params: { id: string } }) {
               <div>
                 <small>Pillar</small>
                 <strong>
-                  {p.idea ? (
-                    <Link href={`/pillars/${p.idea.id}`}>Open pillar</Link>
+                  {p.pillar ? (
+                    <Link href={`/pillars/${p.pillar.id}`}>Open pillar</Link>
                   ) : (
                     "Not linked"
                   )}
@@ -206,13 +202,15 @@ export default async function Page({ params }: { params: { id: string } }) {
               notesText: p.notesText,
             }}
             inherited={{
-              angle: p.idea?.angle || p.idea?.coreBelief || null,
+              angle: p.idea?.angle || p.idea?.coreBelief || p.pillar?.angle || null,
               who: p.idea?.who || null,
               pain: p.idea?.pain || null,
               why: p.idea?.why || null,
               notesText: null,
             }}
-            idea={p.idea?.rawText || null}
+            idea={p.idea?.rawText || p.pillar?.beliefStatement || null}
+            pillarId={p.pillar?.id || null}
+            hasPillarEnrichment={Boolean(p.pillar?.enrichedAt)}
           />
           <ScriptStudio
             pieceId={p.id}
@@ -231,13 +229,6 @@ export default async function Page({ params }: { params: { id: string } }) {
         </div>
         <div>
           <RelatedPanel items={related} />
-          {source && (
-            <SourcePreview
-              url={source.url}
-              title={displayTitle(source)}
-              postId={source.id}
-            />
-          )}
           <section className="glass-card">
             <p className="eyebrow">MORE ACTIONS</p>
             <p className="muted">

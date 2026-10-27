@@ -3,6 +3,7 @@ import { Breadcrumbs } from "../../../../components/breadcrumbs";
 import { getPrisma } from "../../../../lib/prisma";
 import { displayCreator, displayTitle } from "../../../../lib/display";
 import CreatorIntelligenceActions from "../../../../components/creator-intelligence-actions";
+import CreatorContentList from "../../../../components/creator-content-list";
 import Link from "next/link";
 export const dynamic = "force-dynamic";
 export default async function Page({ params }: { params: { id: string } }) {
@@ -63,6 +64,16 @@ export default async function Page({ params }: { params: { id: string } }) {
           </div>
         ))}
       </div>
+      <section className="glass-card creator-content-section">
+        <div className="section-head">
+          <div>
+            <p className="eyebrow">CONTENT PRODUCED</p>
+            <h2>{displayCreator(c)} content</h2>
+            <p className="muted">Content ideas and pieces created from this creator’s source material.</p>
+          </div>
+        </div>
+        <CreatorContentList competitorId={c.id} />
+      </section>
       <div className="dashboard-grid">
         <section className="glass-card">
           <p className="eyebrow">SIGNAL</p>

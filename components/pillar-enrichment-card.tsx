@@ -43,7 +43,7 @@ export default function PillarEnrichmentCard({ pillarId, initial, initialEnriche
     <section className="glass-card">
       <div className="section-head">
         <div>
-          <p className="eyebrow">AI ENRICHMENT{enrichedAt ? ` · ${new Date(enrichedAt).toLocaleDateString()}` : ''}</p>
+          <p className="eyebrow">AI ENRICHMENT{enrichedAt ? ` · ${new Date(enrichedAt).toISOString().slice(0, 10)}` : ''}</p>
           <h2>Thinking map</h2>
         </div>
         <div style={{ display: 'flex', gap: 8 }}>
