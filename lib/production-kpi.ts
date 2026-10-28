@@ -5,6 +5,7 @@ export type Bucket = { key: string; label: string; color: string; statuses: stri
 
 export const BUCKETS: Bucket[] = [
   { key: 'idea', label: 'Idea', color: '#D9B33C', statuses: ['idea'] },
+  { key: 'idea_validated', label: 'Idea validated', color: '#B7C23C', statuses: ['idea_validated'] },
   { key: 'writing_scripted', label: 'Writing / Scripted', color: '#D9A23C', statuses: ['writing', 'scripted', 'script_approved'] },
   { key: 'ready_to_shoot', label: 'Ready to shoot', color: '#D97A3C', statuses: ['ready_to_shoot'] },
   { key: 'shot_editing', label: 'Shot / Editing', color: '#5B9BD5', statuses: ['shot', 'ready_to_edit', 'editing'] },

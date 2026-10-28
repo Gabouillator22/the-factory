@@ -1,24 +1,13 @@
 "use client";
 import { useMemo, useState } from "react";
 import useSWR from "swr";
+import { useFormats } from "../lib/use-formats";
+import { Select } from "./ui/select";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json());
 const tooltipStyle = { background: "#10141c", border: "1px solid #313744", borderRadius: 10 };
 
-const piecePlatformFormat: Record<string, string[]> = {
-  instagram: ["caviar", "yapping", "broll_tofu", "carousel_designed", "short"],
-  youtube: ["youtube_long", "short"],
-  x: ["tweet", "x_thread"],
-  linkedin: ["linkedin_post", "carousel_thread"],
-  tiktok: ["short", "yapping", "caviar"],
-  email: ["newsletter"],
-};
-const formatLabels: Record<string, string> = {
-  short: "Reel / short", carousel_designed: "Designed carousel", carousel_thread: "Thread carousel",
-  tweet: "Single post", x_thread: "Thread", youtube_long: "Long-form", linkedin_post: "LinkedIn post",
-  newsletter: "Newsletter", caviar: "Caviar", yapping: "Talking-head", broll_tofu: "B-roll",
-};
 
 function monthKey(date: string) {
   const d = new Date(date);
@@ -30,8 +19,9 @@ function monthLabel(key: string) {
 }
 
 export default function ProductionGoalTrend() {
-  const [platform, setPlatform] = useState("instagram");
-  const [format, setFormat] = useState("short");
+  const fm = useFormats();
+  const [platform, setPlatform] = useState("");
+  const [format, setFormat] = useState("");
   const [unit, setUnit] = useState<"week" | "month">("week");
   const trendWeeks = unit === "week" ? 8 : 24;
   const { data } = useSWR(`/api/production/kpi?platform=${platform}&format=${format}&trendWeeks=${trendWeeks}`, fetcher, { refreshInterval: 120000 });
@@ -63,12 +53,14 @@ export default function ProductionGoalTrend() {
           <h2>Production trend</h2>
         </div>
         <div className="goal-trend-controls">
-          <select value={platform} onChange={(event) => { const p = event.target.value; setPlatform(p); setFormat(piecePlatformFormat[p][0]); }}>
-            {Object.keys(piecePlatformFormat).map((p) => <option key={p} value={p}>{p}</option>)}
-          </select>
-          <select value={format} onChange={(event) => setFormat(event.target.value)}>
-            {(piecePlatformFormat[platform] || []).map((f) => <option key={f} value={f}>{formatLabels[f] || f}</option>)}
-          </select>
+          <Select aria-label="Platform" value={platform} onChange={(event) => { setPlatform(event.target.value); setFormat(""); }}>
+            <option value="">All platforms</option>
+            {Object.keys(fm.map).map((p) => <option key={p} value={p}>{p.charAt(0).toUpperCase() + p.slice(1)}</option>)}
+          </Select>
+          <Select aria-label="Content type" value={format} onChange={(event) => setFormat(event.target.value)}>
+            <option value="">All content types</option>
+            {fm.options(platform).map((f) => <option key={f.value} value={f.value}>{f.label}</option>)}
+          </Select>
           <div className="goal-trend-unit-toggle">
             <button type="button" className={unit === "week" ? "active" : ""} onClick={() => setUnit("week")}>Week</button>
             <button type="button" className={unit === "month" ? "active" : ""} onClick={() => setUnit("month")}>Month</button>
@@ -95,7 +87,7 @@ export default function ProductionGoalTrend() {
           </ResponsiveContainer>
         </div>
       ) : (
-        <div className="competitor-chart-empty">No goal set for this platform + content type yet.</div>
+        <div className="competitor-chart-empty">No goal set here yet. Set targets in Settings → Production goals.</div>
       )}
     </section>
   );

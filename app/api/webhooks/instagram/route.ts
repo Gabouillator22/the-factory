@@ -1,6 +1,7 @@
-import { createHmac, timingSafeEqual } from "node:crypto";
+import { createHash, randomUUID } from "node:crypto";
 import { NextRequest, NextResponse } from "next/server";
 import { getPrisma } from "../../../../lib/prisma";
+import { verifyMetaWebhookSignature } from "../../../../lib/dm/webhook-signature";
 
 export const runtime = "nodejs";
 
@@ -17,9 +18,7 @@ export async function POST(request: NextRequest) {
   if (!appSecret) return NextResponse.json({ error: "Webhook signing is not configured" }, { status: 503 });
   const raw = Buffer.from(await request.arrayBuffer());
   const supplied = request.headers.get("x-hub-signature-256") || "";
-  const expected = `sha256=${createHmac("sha256", appSecret).update(raw).digest("hex")}`;
-  const suppliedBuffer = Buffer.from(supplied); const expectedBuffer = Buffer.from(expected);
-  if (suppliedBuffer.length !== expectedBuffer.length || !timingSafeEqual(suppliedBuffer, expectedBuffer)) return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
+  if (!verifyMetaWebhookSignature(raw, supplied, appSecret)) return NextResponse.json({ error: "Invalid signature" }, { status: 401 });
   let payload: any;
   try { payload = JSON.parse(raw.toString("utf8")); } catch { return NextResponse.json({ error: "Invalid JSON" }, { status: 400 }); }
   const prisma = getPrisma();
@@ -27,9 +26,12 @@ export async function POST(request: NextRequest) {
   for (const entry of Array.isArray(payload.entry) ? payload.entry : []) {
     const changes = [...(entry.changes || []), ...(entry.messaging || []).map((message: any) => ({ field: "messages", value: message }))];
     for (const change of changes) {
-      const externalId = String(change?.value?.id || change?.value?.mid || `${entry.id || "ig"}:${change.field}:${change.value?.timestamp || Date.now()}:${change.value?.from?.id || change.value?.sender?.id || "unknown"}`);
+      const providerId = change?.value?.id || change?.value?.mid || change?.value?.message?.mid;
+      // Some comment/reaction webhook shapes omit an event ID. Hash the exact event
+      // content rather than adding Date.now(), so Meta retries remain idempotent.
+      const externalId = String(providerId || createHash("sha256").update(JSON.stringify(change)).digest("hex"));
       try {
-        await prisma.webhookEvent.create({ data: { id: `ig_${externalId}`.slice(0, 190), source: "instagram", externalId, payload: change as any, status: "received" } });
+        await prisma.webhookEvent.create({ data: { id: randomUUID(), source: "instagram", externalId, payload: change as any, status: "received" } });
         accepted++;
       } catch (error: any) {
         if (error?.code !== "P2002") throw error;

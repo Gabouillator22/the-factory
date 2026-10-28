@@ -3,19 +3,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import MenuSelect, { type MenuOption } from "./menu-select";
+import { useFormats } from "../lib/use-formats";
 const platforms = ["instagram", "youtube", "x", "linkedin", "tiktok"];
-const formats = [
-  "short",
-  "carousel_designed",
-  "carousel_thread",
-  "tweet",
-  "x_thread",
-  "youtube_long",
-  "linkedin_post",
-  "newsletter",
-];
 const statuses = [
   "idea",
+  "idea_validated",
   "writing",
   "scripted",
   "script_approved",
@@ -26,9 +18,9 @@ const statuses = [
   "ready_to_post",
   "posted",
 ];
-const labels: Record<string, string> = { idea: "Idea", writing: "Writing", scripted: "Scripted", script_approved: "Script approved", ready_to_shoot: "Ready to shoot", shot: "Shot", ready_to_edit: "Ready to edit", editing: "Editing", ready_to_post: "Ready to post", posted: "Posted" };
+const labels: Record<string, string> = { idea: "Idea", idea_validated: "Idea validated", writing: "Writing", scripted: "Scripted", script_approved: "Script approved", ready_to_shoot: "Ready to shoot", shot: "Shot", ready_to_edit: "Ready to edit", editing: "Editing", ready_to_post: "Ready to post", posted: "Posted" };
 const legacyLabels: Record<string, string> = { backlog: "Backlog (legacy)", script_validated: "Script validated (legacy)", to_shoot: "To shoot (legacy)", in_edit: "In edit (legacy)", edited: "Edited (legacy)", in_review: "In review (legacy)", approved: "Approved (legacy)", scheduled: "Scheduled (legacy)", analyzed: "Analyzed (legacy)", recycled: "Recycled (legacy)" };
-const statusColors: Record<string, string> = { idea: "#C9A84C", writing: "#D88949", scripted: "#5B9BD5", script_approved: "#8589D8", ready_to_shoot: "#55A980", shot: "#3F9E9A", ready_to_edit: "#A77AC4", editing: "#D2769D", ready_to_post: "#8CA74C", posted: "#55A36B" };
+const statusColors: Record<string, string> = { idea: "#D9B33C", idea_validated: "#B7C23C", writing: "#D9A23C", scripted: "#D9A23C", script_approved: "#D9A23C", ready_to_shoot: "#D97A3C", shot: "#5B9BD5", ready_to_edit: "#5B9BD5", editing: "#5B9BD5", ready_to_post: "#55A36B", posted: "#55A36B" };
 const platformColors: Record<string, string> = { instagram: "#D6487A", youtube: "#E5484D", x: "#A7AAA7", linkedin: "#3B82C4", tiktok: "#2DD9CC" };
 export default function PieceControls({
   pieceId,
@@ -53,7 +45,10 @@ export default function PieceControls({
     : statuses;
   const statusOptions: MenuOption[] = availableStatuses.map((value) => ({ value, label: labels[value] || legacyLabels[value] || value.replaceAll("_", " "), color: statusColors[value] || "#8b9690" }));
   const platformOptions: MenuOption[] = platforms.map((value) => ({ value, label: value, color: platformColors[value] }));
-  const formatOptions: MenuOption[] = formats.map((value) => ({ value, label: value.replaceAll("_", " ") }));
+  const fm = useFormats();
+  const platformFormats = fm.options(state.platform);
+  // A piece keeps its format even if it was archived in Settings.
+  const formatOptions: MenuOption[] = platformFormats.some((o) => o.value === state.format) ? platformFormats : [{ value: state.format, label: fm.labelOf(state.platform, state.format) }, ...platformFormats];
   async function save(patch: Record<string, string>) {
     setBusy(true);
     try {

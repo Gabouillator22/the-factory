@@ -1,6 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPrisma } from '../../../../lib/prisma';
-import { platforms, formats } from '../../../../lib/validation';
+import { platforms } from '../../../../lib/validation';
+import { assertCompatibleFormat } from '../../../../lib/formats';
 
 export async function GET(request: NextRequest) {
   const db: any = getPrisma();
@@ -19,7 +20,7 @@ export async function PUT(request: NextRequest) {
     const weeklyTarget = Number(body.weeklyTarget);
     const weekId = body.weekId ? String(body.weekId) : null;
     if (!platforms.includes(platform as any)) return NextResponse.json({ error: 'Invalid platform' }, { status: 400 });
-    if (!formats.includes(format as any)) return NextResponse.json({ error: 'Invalid format' }, { status: 400 });
+    try { await assertCompatibleFormat(platform, format); } catch (e) { return NextResponse.json({ error: String((e as Error).message) }, { status: 400 }); }
     if (!Number.isFinite(weeklyTarget) || weeklyTarget < 0) return NextResponse.json({ error: 'weeklyTarget must be a non-negative number' }, { status: 400 });
     const existing = await db.productionGoal.findFirst({ where: { platform, format, weeklyPlanId: weekId } });
     const goal = existing

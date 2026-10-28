@@ -16,7 +16,7 @@ const platformStyles: Record<string, { color: string; glow: string }> = {
 };
 const laneOrder = ['instagram', 'youtube', 'tiktok', 'x', 'linkedin', 'email'];
 const statusLabels: Record<string, string> = {
-  idea: 'Idea', writing: 'Writing', backlog: 'Backlog', scripted: 'Scripted', script_validated: 'Script approved', script_approved: 'Script approved',
+  idea: 'Idea', idea_validated: 'Idea validated', writing: 'Writing', backlog: 'Backlog', scripted: 'Scripted', script_validated: 'Script approved', script_approved: 'Script approved',
   to_shoot: 'Ready to shoot', ready_to_shoot: 'Ready to shoot', shot: 'Shot', in_edit: 'Ready to edit', ready_to_edit: 'Ready to edit', editing: 'Editing',
   edited: 'Ready to post', in_review: 'Ready to post', ready_to_post: 'Ready to post', approved: 'Ready to post', scheduled: 'Ready to post', posted: 'Posted', analyzed: 'Analyzed', recycled: 'Recycled',
 };

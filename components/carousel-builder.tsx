@@ -1,5 +1,5 @@
 "use client";
-import ViewportBackdrop from "./viewport-backdrop";
+import { Select } from './ui/select'; import ViewportBackdrop from "./viewport-backdrop";
 import { useState } from "react";
 import useSWR from "swr";
 import Link from "next/link";
@@ -42,7 +42,7 @@ export function CarouselList() {
           <p className="eyebrow">CAROUSEL STUDIO</p>
           <h1>Carousels</h1>
         </div>
-        <button className="button primary" onClick={() => setOpen(true)}>
+        <button className="button primary" onClick={() => router.push('/carrousels/new')}>
           ＋ New carousel
         </button>
       </div>
@@ -50,7 +50,7 @@ export function CarouselList() {
         <div className="cards-grid">
           {data.map((c: any) => (
             <Link
-              href={`/carrousels/${c.id}`}
+              href={`/carrousels/${c.id}/studio`}
               className="glass-card"
               key={c.id}
             >
@@ -100,7 +100,7 @@ export function CarouselList() {
             </label>
             <label className="eyebrow">
               ARCHETYPE
-              <select
+              <Select
                 value={archetype}
                 onChange={(e) => setArchetype(e.target.value)}
               >
@@ -114,7 +114,7 @@ export function CarouselList() {
                 ].map((value) => (
                   <option key={value}>{value}</option>
                 ))}
-              </select>
+              </Select>
             </label>
             <div className="top-actions">
               <button className="button" onClick={() => setOpen(false)}>

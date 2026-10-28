@@ -2,14 +2,11 @@
 
 The Automation UI is available at `/automation`. Incoming webhooks are stored idempotently and processed by the Factory scheduler. Outbound delivery is simulator-only unless `META_DM_LIVE=true` is deliberately set after testing and approval.
 
-## Local-only secrets
+## Local integration configuration
 
 Set these in the ignored `.env.local`; never commit or paste the secret values into source files:
 
 ```dotenv
-FACTORY_AUTH_USER=your-login
-FACTORY_AUTH_PASSWORD=use-a-long-unique-password
-FACTORY_AUTH_SECRET=use-at-least-32-random-characters
 CRON_SECRET=use-a-separate-random-secret
 META_APP_ID=your-meta-app-id
 META_APP_SECRET=your-meta-app-secret
@@ -19,7 +16,7 @@ META_IG_REDIRECT_URI=https://your-approved-host/api/integrations/instagram/callb
 META_DM_LIVE=false
 ```
 
-Restart the app and scheduler after changing environment values. Until the three `FACTORY_AUTH_*` values exist, the workspace fails closed and `/login` displays setup instructions.
+Restart the app and scheduler after changing environment values. The Factory is intentionally local-only and has no login gate; do not add one as part of DM setup. Do not expose the app through a public tunnel unless you first add an explicitly approved access-control design.
 
 ## Meta setup checklist
 

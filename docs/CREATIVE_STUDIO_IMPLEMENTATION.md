@@ -38,3 +38,13 @@
 - Continue in dependency order; implement usable manual states wherever provider credentials are unavailable.
 - No destructive database operations, external publishing, or outbound messages.
 - The build was run without a concurrent dev server; the dev server was restarted afterward and is listening at `http://127.0.0.1:3001`.
+
+## Lot 14 status workflow — 2026-10-29
+- [x] Added `idea_validated` after `idea` in the PieceStatus enum through `migration/add-idea-validated-status.js`; migration was run twice successfully and Prisma Client regenerated.
+- [x] Human-only validation and un-validation; automated actors receive the existing 403 gate. Writer-start exception remains limited to `idea` or `idea_validated` → `writing`.
+- [x] Added status labels/colors and pipeline column/filter/bulk action; six KPI buckets include validated ideas; dashboard status matrix, creator-content status filter/badge, and pillar-graph label updated.
+- [x] Ideas list now has the validated filter, visible validated badge, row multi-select, and bulk validate/un-validate actions.
+- [x] Corrected legacy transition positions after inserting the new stage and included `posted` in the production API's default pipeline statuses.
+- [x] Verification: Prisma migration twice; `npx prisma generate`; `npx tsc --noEmit -p tsconfig.json`; `npx tsx tests/writing-lint.test.ts`; `npx tsx tests/status-sync.test.ts`; `npm run db:check-boundary` all pass. Live browser/API state verification is pending this pass.
+- [ ] Lot 14 Part 1 (script + frame together) is explicitly superseded by Lot 15 in the prompt. Do not treat its paired-generation path as the target; the staged Core idea flow remains the intended architecture and needs separate end-to-end UX verification.
+- Note: repository-wide `git diff --check` reports a pre-existing blank line at EOF in unrelated `FACTORY-PROMPT-LOT13-CAROUSEL-HIGGSFIELD-STUDIO.md`; that file was not changed here.

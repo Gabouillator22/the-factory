@@ -1,5 +1,5 @@
 "use client";
-import useSWR from "swr";
+import { Select } from './ui/select'; import useSWR from "swr";
 import { GlassCard, Skeleton } from "./ui";
 const fetcher = (url: string) => fetch(url).then((r) => r.json());
 export default function AiSettings() {
@@ -91,7 +91,7 @@ export default function AiSettings() {
                 <tr key={b.agentName}>
                   <td>{b.agentName}</td>
                   <td>
-                    <select
+                    <Select
                       value={b.modelId}
                       onChange={(e) =>
                         patch({
@@ -109,7 +109,7 @@ export default function AiSettings() {
                           </option>
                         )),
                       )}
-                    </select>
+                    </Select>
                   </td>
                   <td>{b.model.tier}</td>
                   <td>

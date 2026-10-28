@@ -1,4 +1,5 @@
 'use client';
+import { useFormats } from '../lib/use-formats';
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { toast } from 'sonner';
@@ -9,11 +10,6 @@ import MenuSelect from './menu-select';
 
 type Enrichment = any;
 
-const formatsByPlatform: Record<string, string[]> = {
-  instagram: ['short', 'carousel_designed', 'caviar', 'yapping', 'broll_tofu'], youtube: ['youtube_long', 'short'],
-  x: ['tweet', 'x_thread'], linkedin: ['linkedin_post', 'carousel_thread'], tiktok: ['short', 'caviar', 'yapping', 'broll_tofu'], email: ['newsletter'],
-};
-const formatLabels: Record<string, string> = { short: 'Reel / short video', carousel_designed: 'Designed carousel', carousel_thread: 'Thread-style carousel', tweet: 'Single post', x_thread: 'Thread', youtube_long: 'Long-form video', linkedin_post: 'LinkedIn post', newsletter: 'Newsletter', caviar: 'Caviar', yapping: 'Talking-head / yap', broll_tofu: 'B-roll / voiceover' };
 const statusOptions = [
   { value: 'idea', label: 'Idea', color: '#C9A84C' }, { value: 'writing', label: 'Writing', color: '#D88949' },
   { value: 'scripted', label: 'Scripted', color: '#5B9BD5' }, { value: 'ready_to_shoot', label: 'Ready to shoot', color: '#55A980' },
@@ -32,6 +28,9 @@ export default function PillarEnrichmentCard({ pillarId, initial, initialEnriche
   const [seed, setSeed] = useState<{ kind: string; title: string; detail: string } | null>(null);
   const [seedTitle, setSeedTitle] = useState('');
   const [seedIdea, setSeedIdea] = useState('');
+  const fm = useFormats();
+  const formatsByPlatform: Record<string, string[]> = Object.fromEntries(Object.entries(fm.map).map(([p, list]) => [p, list.map((f) => f.slug)]));
+  const formatLabels: Record<string, string> = {}; for (const f of fm.formats) formatLabels[f.slug] ||= f.label;
   const [seedPlatform, setSeedPlatform] = useState('instagram');
   const [seedFormat, setSeedFormat] = useState('short');
   const [seedStatus, setSeedStatus] = useState('idea');

@@ -61,11 +61,11 @@ export function buildRulesLayer(agentName: string) {
   ].filter(Boolean).join('\n\n=====\n\n');
 }
 
-export function buildWriterSystemPrompt(agentName: string, frameworkId?: string, additiveOverride?: string, outputMode?: 'script' | 'frame') {
+export function buildWriterSystemPrompt(agentName: string, frameworkId?: string, additiveOverride?: string) {
   const samples = voiceSamples(frameworkId);
   const layers = [
     buildRulesLayer(agentName),
-    read(outputMode === 'frame' ? 'formats/frame.md' : formatFor(agentName)),
+    read(formatFor(agentName)),
     '# VOICE_SAMPLES\n' + samples.map((sample) => `## ${sample.id}\n${sample.script}`).join('\n\n'),
   ].filter(Boolean);
   if (additiveOverride?.trim()) layers.push(`# EXTRA INSTRUCTIONS FROM GABRIEL\n${additiveOverride.trim()}`);

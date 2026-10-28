@@ -20,7 +20,7 @@ Plain text, one short line per cue, grouped under a beat header. Each cue is a f
 - Good cue: "cost: 3 days chasing someone who already left"
 - Bad cue (vague filler): "the real cost of this problem"
 
-Per beat: 2 to 4 cues max, each under 10 words, each naming a specific thing (a step, a number if genuinely in the source material, an object, a decision point) — never an abstract instruction like "explain why this matters."
+Per beat: 2 to 4 cues max, each under 10 words, each naming a specific thing (a step, a number if genuinely in the source material, an object, a decision point) — never an abstract instruction like "explain why this matters." The cues must expose the actual main ideas and useful details of THIS content, not generic reminders to explain or discuss them.
 
 ## Structure
 1. HOOK OPTIONS: list the given hooks as-is, labeled "pick one to open with."
@@ -36,9 +36,12 @@ Per beat: 2 to 4 cues max, each under 10 words, each naming a specific thing (a 
 5. Specific nouns only — if a cue could apply to any video on any topic, cut it or make it concrete.
 
 ## Output
-Return only this JSON, no text before or after:
+Return only this JSON, no text before or after. Put each main idea in a separate cue string; never put paragraph prose in the cues:
 {
-  "body": "the full talking frame as plain text, beat headers and cues, blank line between beats",
+  "beats": [
+    { "name": "short beat header", "cues": ["specific main idea", "supporting detail or example"] }
+  ],
+  "resolution_cue": "the concrete takeaway Gabriel must land",
   "cta_keyword": "ONEWORD",
   "cta_promise": "short savable thing"
 }

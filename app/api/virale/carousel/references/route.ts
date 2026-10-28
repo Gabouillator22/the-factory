@@ -1,0 +1,4 @@
+import { NextRequest, NextResponse } from 'next/server';
+import { getPrisma } from '../../../../../lib/prisma';
+export async function GET(request: NextRequest) { const kind = request.nextUrl.searchParams.get('kind'); return NextResponse.json(await getPrisma().referenceAsset.findMany({ where: kind ? { kind } : undefined, orderBy: { createdAt: 'desc' } })); }
+export async function POST(request: NextRequest) { const body = await request.json(); if (!body.kind) return NextResponse.json({ error: 'kind is required' }, { status: 400 }); return NextResponse.json(await getPrisma().referenceAsset.create({ data: { kind: String(body.kind), url: body.url ? String(body.url) : null, localPath: body.localPath ? String(body.localPath) : null, notes: body.notes ? String(body.notes) : null } }), { status: 201 }); }

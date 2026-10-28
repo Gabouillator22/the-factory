@@ -17,7 +17,7 @@ export async function POST(request: NextRequest){
     const hasPillar=Boolean(body.ideaId||body.pillarId); const draftWithoutPillar=body.draftWithoutPillar===true;
     if(!hasPillar&&!draftWithoutPillar)return NextResponse.json({error:'Choose a pillar or explicitly mark this as a draft without a pillar.'},{status:400});
     const title=String(body.title||'').trim(); if(!title)return NextResponse.json({error:'Give this content a working title.'},{status:400});
-    const platform=parsePlatforms(body.platform||['instagram']); const format=parseFormat(body.format||'short'); assertCompatibleFormat(platform[0],format);
+    const platform=parsePlatforms(body.platform||['instagram']); const format=parseFormat(body.format||'short'); await assertCompatibleFormat(platform[0],format);
     const requestedStatus=String(body.status||'idea') as PieceStatus;
     const creatableStatuses: PieceStatus[]=['idea','writing','scripted','ready_to_shoot','shot','ready_to_edit','editing'];
     if(!creatableStatuses.includes(requestedStatus))return NextResponse.json({error:'Choose a valid starting status. Approval and publishing stages require their production checks first.'},{status:400});

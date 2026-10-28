@@ -3,7 +3,7 @@ import { FactoryShell } from "../../../components/factory-shell";
 import { getPrisma } from "../../../lib/prisma";
 import { HookEngine, Waterfall } from "../../../components/agent-dialogs";
 import { Breadcrumbs } from "../../../components/breadcrumbs";
-import ScriptStudio from "../../../components/script-studio";
+import StagedContentStudio from "../../../components/staged-content-studio";
 import { RelatedPanel } from "../../../components/related-panel";
 import { displayTitle } from "../../../lib/display";
 import PieceControls from "../../../components/piece-controls";
@@ -18,6 +18,8 @@ import NextActionCard from "../../../components/next-action-card";
 import MoreActionsMenu from "../../../components/more-actions-menu";
 import ProductionChecklist from "../../../components/production-checklist";
 import ProductionSchedule from "../../../components/production-schedule";
+import OpenCarouselStudio from "../../../components/open-carousel-studio";
+import ValidateIdeaButton from "../../../components/validate-idea-button";
 
 export default async function Page({ params }: { params: { id: string } }) {
   const db = getPrisma();
@@ -89,13 +91,20 @@ export default async function Page({ params }: { params: { id: string } }) {
       meta: "Derived content",
     })),
   ];
-  const latest = p.scripts[0];
+  const latestScript = p.scripts.find((script: any) => script.body);
   const pillarId = p.pillar?.id || null;
   const hasBrief = Boolean(
     p.angle || p.who || p.pain || p.why || p.idea?.angle || p.idea?.rawText,
   );
   const workflowIndex = contentWorkflowIndex(p.status);
-  const nextAction = !hasBrief
+  const nextAction = p.status === "idea"
+    ? {
+        title: "Validate this idea",
+        description: "Shape the angle, then validate it when you want it in production. Validated ideas can be filtered in the pipeline.",
+        href: "#content-details",
+        label: "Validate idea",
+      }
+    : !hasBrief
     ? {
         title: "Define the content angle",
         description:
@@ -103,7 +112,7 @@ export default async function Page({ params }: { params: { id: string } }) {
         href: "#content-brief",
         label: "Complete brief",
       }
-    : !latest?.body
+    : !latestScript?.body
       ? {
           title: "Build the first script",
           description:
@@ -149,6 +158,12 @@ export default async function Page({ params }: { params: { id: string } }) {
           <p className="muted">
             {p.platform.join(" · ")} · {p.format}
           </p>
+          <div className="piece-stage-chips" aria-label="Content stages">
+            <span className={(p as any).coreIdea ? "complete" : ""}>Idea</span>
+            <span className={(p as any).hookCandidatesJson?.length || p.hookText ? "complete" : ""}>Hooks</span>
+            <span className={p.ctaText ? "complete" : ""}>CTA</span>
+            <span className={latestScript?.body ? "complete" : ""}>Script</span>
+          </div>
         </div>
         <div className="top-actions">
           <MoreActionsMenu entity="piece" id={p.id} returnHref="/content" label="Content" />
@@ -188,6 +203,12 @@ export default async function Page({ params }: { params: { id: string } }) {
                 </strong>
               </div>
             </div>
+            <div style={{ marginTop: 14 }}><ValidateIdeaButton pieceId={p.id} status={p.status} /></div>
+            {String(p.format).startsWith("carousel") && (
+              <div style={{ marginTop: 14 }}>
+                <OpenCarouselStudio pieceId={p.id} />
+              </div>
+            )}
             <ProductionSchedule
               pieceId={p.id}
               productionDate={p.productionDate}
@@ -217,20 +238,21 @@ export default async function Page({ params }: { params: { id: string } }) {
             pillarId={p.pillar?.id || null}
             hasPillarEnrichment={Boolean(p.pillar?.enrichedAt)}
           />
-          <ScriptStudio
+          <StagedContentStudio
             pieceId={p.id}
             platform={p.platform[0] || "instagram"}
             format={p.format}
-            initialHook={p.hook?.text || p.hookText}
-            initialScript={latest?.body || null}
-            initialHookId={p.hookId}
-            initialCtaId={p.ctaId}
-            initialStructureId={p.structureId}
-            initialScriptId={latest?.id}
-            initialFlags={latest?.flags || []}
+            initialCoreIdea={(p as any).coreIdea}
+            initialCoreIdeaVersion={(p as any).coreIdeaVersion || 0}
+            initialHooksIdeaVersion={(p as any).hooksIdeaVersion}
+            initialScript={latestScript?.body || undefined}
+            initialCtaText={p.ctaText || undefined}
+            initialResolution={p.resolution || undefined}
+            initialStructureId={p.structureId || undefined}
+            initialScriptId={latestScript?.id}
+            initialScriptIdeaVersion={latestScript?.basedOnIdeaVersion}
+            initialFlags={latestScript?.flags || []}
             initialHookCandidates={(p as any).hookCandidatesJson || []}
-            initialActiveHook={p.hookText || null}
-            initialOutputMode={latest?.outputMode === "frame" ? "frame" : "script"}
           />
         </div>
         <div>

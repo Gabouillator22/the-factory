@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "../../../../lib/prisma";
 import { cronError } from "../../../../lib/cron";
-import { processInstagramEvent } from "../../../../lib/dm/engine";
+import { processInstagramEvent, resumeDelayedConversationStates } from "../../../../lib/dm/engine";
 
 export async function GET(request: Request) {
   const denied = await cronError(request); if (denied) return denied;
@@ -14,5 +14,6 @@ export async function GET(request: Request) {
     try { await processInstagramEvent(event); await prisma.webhookEvent.update({ where: { id: event.id }, data: { status: "processed", processedAt: new Date(), error: null } }); processed++; }
     catch (error) { await prisma.webhookEvent.update({ where: { id: event.id }, data: { status: "failed", error: error instanceof Error ? error.message.slice(0, 1000) : "Unknown event failure" } }); failed++; }
   }
-  return NextResponse.json({ processed, failed, received: events.length });
+  const delayed = await resumeDelayedConversationStates(50);
+  return NextResponse.json({ processed, failed, received: events.length, delayed });
 }

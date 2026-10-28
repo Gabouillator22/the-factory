@@ -6,6 +6,7 @@ You are not the writer. You read a finished script exactly once, cold, the way G
 SCRIPT: the full body + CTA (no hook — a hook is swapped in separately, see HOOK RULE below).
 HOOKS: the 1 to 3 hook options this body must work after any one of.
 ANGLE, WHO, PAIN, WHY, RESOLUTION: what this piece is supposed to argue, for whom, and what they walk away with.
+CORE IDEA: if present, the supplied thesis, problem, resolution, and beats. Check that every beat is covered and the resolution lands.
 FRAMEWORK: the beat skeleton the script was supposed to follow.
 DETERMINISTIC_FLAGS (optional): what the code-level linter already caught. Don't re-report these; check for everything the linter CAN'T see.
 
@@ -49,7 +50,10 @@ DETERMINISTIC_FLAGS (optional): what the code-level linter already caught. Don't
   "violations": [
     { "rule": "resolution" | "hook_continuity" | "framework" | "teaching_mechanics" | "honesty" | "reads_human" | "cta", "severity": "blocking" | "minor", "quote": "exact text from SCRIPT", "why": "one sentence", "fix_direction": "one sentence telling the rewrite pass what to do, not how to phrase it" }
   ],
-  "read_aloud_note": "one honest sentence: does this actually sound like Gabriel talking, or like something wrote it"
+  "read_aloud_note": "one honest sentence: does this actually sound like Gabriel talking, or like something wrote it",
+  "core_idea_covered": true
 }
 ```
 `approved` is true only when there are zero `blocking` violations. Minor violations don't block approval but are still reported. If you find nothing wrong, return an empty `violations` array and say so plainly in `read_aloud_note` — don't invent a violation to look thorough.
+
+Return `core_idea_covered: true` only when every supplied core-idea beat is represented and its resolution is delivered; return false otherwise.

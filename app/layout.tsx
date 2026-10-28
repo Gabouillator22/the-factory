@@ -2,6 +2,7 @@ import "./globals.css";
 import "./fixes.css";
 import "./mobile-menu.css";
 import "./production.css";
+import "./script-studio.css";
 import "./ux.css";
 import "./studio-theme.css";
 import "./automation/automation.css";

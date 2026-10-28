@@ -1,8 +1,8 @@
 import { PieceStatus } from '@prisma/client';
 import { getPrisma } from './prisma';
 
-export const statusOrder: PieceStatus[] = ['idea', 'writing', 'scripted', 'script_approved', 'ready_to_shoot', 'shot', 'ready_to_edit', 'editing', 'ready_to_post', 'posted'];
-const legacyStatusPosition: Record<string, number> = { backlog: 0, script_validated: 3, to_shoot: 4, in_edit: 7, edited: 7, in_review: 8, approved: 8, scheduled: 8, analyzed: 0, recycled: 0 };
+export const statusOrder: PieceStatus[] = ['idea', 'idea_validated', 'writing', 'scripted', 'script_approved', 'ready_to_shoot', 'shot', 'ready_to_edit', 'editing', 'ready_to_post', 'posted'];
+const legacyStatusPosition: Record<string, number> = { backlog: 0, script_validated: 4, to_shoot: 5, in_edit: 8, edited: 9, in_review: 9, approved: 9, scheduled: 9, analyzed: 0, recycled: 0 };
 export class WorkflowError extends Error { constructor(public message: string, public status = 400) { super(message); } }
 
 export async function transitionPiece(id: string, nextStatus: PieceStatus, actor = 'human', reason?: string) {
@@ -10,7 +10,8 @@ export async function transitionPiece(id: string, nextStatus: PieceStatus, actor
   const piece = await db.piece.findUnique({ where: { id }, include: { scripts: { orderBy: { version: 'desc' }, take: 1 }, cta: true } });
   if (!piece) throw new WorkflowError('Piece not found', 404);
   if (!statusOrder.includes(nextStatus)) throw new WorkflowError('Invalid status');
-  if (actor !== 'human' && ['script_approved', 'posted'].includes(nextStatus)) throw new WorkflowError('This transition requires human approval', 403);
+  // Validating an idea is a human decision, like approving a script or marking content posted.
+  if (actor !== 'human' && ['idea_validated', 'script_approved', 'posted'].includes(nextStatus)) throw new WorkflowError('This transition requires human approval', 403);
   if (nextStatus === 'script_approved' && !piece.scripts[0]?.body?.trim()) throw new WorkflowError('A script is required before approval');
   if (nextStatus === 'ready_to_post') {
     if (!piece.scripts[0]?.body?.trim()) throw new WorkflowError('A script is required before scheduling');
@@ -25,7 +26,10 @@ export async function transitionPiece(id: string, nextStatus: PieceStatus, actor
   // appropriate pipeline stage. Automated writers remain strictly sequential.
   if (actor !== 'human') {
     const effectiveCurrent = currentIndex >= 0 ? currentIndex : (legacyStatusPosition[piece.status] ?? -1);
-    if (nextIndex > effectiveCurrent + 1) throw new WorkflowError(`Transition ${piece.status} → ${nextStatus} is not allowed`);
+    // Explicit exception: the writing pipeline may start writing from a raw idea or a validated idea, so a
+    // script can be generated before the idea is validated (Gabriel may want to test one first).
+    const writerStart = nextStatus === 'writing' && ['idea', 'idea_validated'].includes(piece.status);
+    if (!writerStart && nextIndex > effectiveCurrent + 1) throw new WorkflowError(`Transition ${piece.status} → ${nextStatus} is not allowed`);
   }
   return db.$transaction(async (tx) => {
     const updated = await tx.piece.update({ where: { id }, data: { status: nextStatus } });

@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from 'next/server';
-import { PieceFormat, Platform } from '@prisma/client';
+import { Platform } from '@prisma/client';
 import { getPrisma } from '../../../../../lib/prisma';
 import { assertCompatibleFormat, parseFormat, parsePlatforms } from '../../../../../lib/validation';
 
@@ -12,8 +12,8 @@ export async function POST(request: NextRequest, { params }: { params: { id: str
     if (!original) return NextResponse.json({ error: 'Content not found' }, { status: 404 });
 
     const platform = parsePlatforms(body.platform ?? original.platform) as Platform[];
-    const format = parseFormat(body.format ?? original.format) as PieceFormat;
-    assertCompatibleFormat(platform[0], format);
+    const format = parseFormat(body.format ?? original.format);
+    await assertCompatibleFormat(platform[0], format, { allowArchived: format === original.format });
     const duplicate = await db.piece.create({
       data: {
         parentPieceId: original.id,

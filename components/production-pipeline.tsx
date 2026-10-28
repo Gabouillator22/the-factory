@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import useSWR from "swr";
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { ArrowUpRight, Copy, ExternalLink, Kanban, List, MoreHorizontal, Plus, Search, Trash2, X } from "lucide-react";
+import { ArrowUpRight, CheckCircle2, Undo2, Copy, ExternalLink, Kanban, List, MoreHorizontal, Plus, Search, Trash2, X } from "lucide-react";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { toast } from "sonner";
 import { Breadcrumbs } from "./breadcrumbs";
@@ -12,6 +12,7 @@ import { EmptyState, Skeleton } from "./ui";
 import ViewportBackdrop from "./viewport-backdrop";
 import MenuSelect, { type MenuOption } from "./menu-select";
 import ProductionKpiBar from "./production-kpi-bar";
+import { useFormats } from "../lib/use-formats";
 
 const fetcher = async (url: string) => {
   const response = await fetch(url);
@@ -20,34 +21,21 @@ const fetcher = async (url: string) => {
 };
 
 const platforms = ["instagram", "youtube", "x", "linkedin", "tiktok", "email"];
-const statuses = ["idea", "writing", "scripted", "script_approved", "ready_to_shoot", "shot", "ready_to_edit", "editing", "ready_to_post", "posted"];
+const statuses = ["idea", "idea_validated", "writing", "scripted", "script_approved", "ready_to_shoot", "shot", "ready_to_edit", "editing", "ready_to_post", "posted"];
 const labels: Record<string, string> = {
-  idea: "Idea", writing: "Writing", scripted: "Scripted", script_approved: "Script approved",
+  idea: "Idea", idea_validated: "Idea validated", writing: "Writing", scripted: "Scripted", script_approved: "Script approved",
   ready_to_shoot: "Ready to shoot", shot: "Shot", ready_to_edit: "Ready to edit",
   editing: "Editing", ready_to_post: "Ready to post", posted: "Posted",
 };
 const statusColors: Record<string, string> = {
-  idea: "#C9A84C", writing: "#D88949", scripted: "#5B9BD5", script_approved: "#8589D8",
+  idea: "#D9B33C", idea_validated: "#B7C23C", writing: "#D9A23C", scripted: "#D9A23C", script_approved: "#D9A23C",
   ready_to_shoot: "#55A980", shot: "#3F9E9A", ready_to_edit: "#A77AC4",
   editing: "#D2769D", ready_to_post: "#8CA74C", posted: "#55A36B",
 };
 const platformColors: Record<string, string> = {
   instagram: "#D6487A", youtube: "#E5484D", x: "#A7AAA7", linkedin: "#3B82C4", tiktok: "#2DD9CC", email: "#8CA78E",
 };
-const formatsByPlatform: Record<string, string[]> = {
-  instagram: ["short", "carousel_designed", "carousel_thread", "caviar", "yapping", "broll_tofu"],
-  youtube: ["youtube_long", "short"],
-  x: ["tweet", "x_thread"],
-  linkedin: ["linkedin_post", "newsletter"],
-  tiktok: ["short", "caviar", "yapping", "broll_tofu"],
-  email: ["newsletter"],
-};
-const formatLabels: Record<string, string> = {
-  short: "Reel / short video", carousel_designed: "Designed carousel", carousel_thread: "Thread-style carousel",
-  tweet: "Single post", x_thread: "Thread", youtube_long: "Long-form video", linkedin_post: "LinkedIn post",
-  newsletter: "Newsletter", caviar: "Caviar", yapping: "Talking-head / yap", broll_tofu: "B-roll / voiceover",
-};
-const quickCreateStatuses = ["idea", "writing", "scripted", "ready_to_shoot", "shot", "ready_to_edit", "editing"];
+const quickCreateStatuses = ["idea", "idea_validated", "writing", "scripted", "ready_to_shoot", "shot", "ready_to_edit", "editing"];
 
 // A script can fail the reviewer agent's checks (resolution not delivered, AI-tell phrasing, framework
 // beat shape) and still get saved after the one capped retry — the pipeline ships the best attempt
@@ -68,6 +56,10 @@ function allowedStatuses(current: string): MenuOption[] {
 export default function ProductionPipeline() {
   const params = useSearchParams();
   const router = useRouter();
+  const fm = useFormats();
+  // Live from Settings > Production goals (content_formats): adding or removing a type updates every list below.
+  const formatsByPlatform: Record<string, string[]> = Object.fromEntries(Object.entries(fm.map).map(([p, list]) => [p, list.map((f) => f.slug)]));
+  const formatLabels: Record<string, string> = {}; for (const f of fm.formats) formatLabels[f.slug] ||= f.label;
   const platform = params.get("platform") || "";
   const status = params.get("status") || "";
   const selectedFormat = params.get("format") || "";
@@ -82,6 +74,7 @@ export default function ProductionPipeline() {
   const [duplicatePlatform, setDuplicatePlatform] = useState("instagram");
   const [duplicateFormat, setDuplicateFormat] = useState("short");
   const [actionBusy, setActionBusy] = useState(false);
+  const [checked, setChecked] = useState<string[]>([]);
   const [createOpen, setCreateOpen] = useState(false);
   const [createBusy, setCreateBusy] = useState(false);
   const [newTitle, setNewTitle] = useState("");
@@ -244,6 +237,16 @@ export default function ProductionPipeline() {
     }
   }
 
+  async function bulkStatus(next: string) {
+    const ids = checked.filter((id) => { const p = pieces.find((x: any) => x.id === id); return p && (next === "idea_validated" ? p.status === "idea" : p.status === "idea_validated"); });
+    if (!ids.length) return toast.error(next === "idea_validated" ? "Select ideas that are still in Idea" : "Select validated ideas");
+    const results = await Promise.all(ids.map((id) => fetch(`/api/pieces/${id}/transition`, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ status: next, createdBy: "human" }) }).then((r) => r.ok)));
+    const done = results.filter(Boolean).length;
+    toast[done === ids.length ? "success" : "error"](`${done} of ${ids.length} ${next === "idea_validated" ? "validated" : "moved back to Idea"}`);
+    setChecked([]);
+    await mutate();
+  }
+
   const openPreview = (piece: any) => { setSelected(piece); setSelectedDetails(null); };
   const filterBar = (
     <div className="pipeline-filter-bar">
@@ -278,16 +281,18 @@ export default function ProductionPipeline() {
       </div>
       <ProductionKpiBar platform={platform} format={selectedFormat} weekId={week} />
       {filterBar}
+      {view === "list" && checked.length > 0 && <div className="pipeline-bulk-bar"><strong>{checked.length} selected</strong><button className="button primary" onClick={() => void bulkStatus("idea_validated")}><CheckCircle2 size={14} /> Validate selected</button><button className="button" onClick={() => void bulkStatus("idea")}>Un-validate</button><button className="button" onClick={() => setChecked([])}>Clear</button></div>}
       {view === "list" ? (
         !pieces.length ? <EmptyState title="No content matches these filters" /> :
-          <div className="table-wrap glass-card pipeline-list-view"><table><thead><tr><th>Title</th><th>Platform</th><th>Content type</th><th>Status</th><th>Script</th><th>Planned</th><th><span className="sr-only">Actions</span></th></tr></thead>
-            <tbody>{pieces.map((piece: any) => <tr key={piece.id}>
+          <div className="table-wrap glass-card pipeline-list-view"><table><thead><tr><th className="pipeline-check-cell"><input type="checkbox" aria-label="Select all" checked={pieces.length > 0 && checked.length === pieces.length} onChange={(e) => setChecked(e.target.checked ? pieces.map((p: any) => p.id) : [])} /></th><th>Title</th><th>Platform</th><th>Content type</th><th>Status</th><th>Script</th><th>Planned</th><th><span className="sr-only">Actions</span></th></tr></thead>
+            <tbody>{pieces.map((piece: any) => <tr key={piece.id} className={checked.includes(piece.id) ? "is-checked" : ""}>
+              <td className="pipeline-check-cell"><input type="checkbox" aria-label={`Select ${piece.title || "content"}`} checked={checked.includes(piece.id)} onChange={(e) => setChecked((cur) => e.target.checked ? [...cur, piece.id] : cur.filter((id) => id !== piece.id))} /></td>
               <td><button className="pipeline-title-link" onClick={() => openPreview(piece)}>{piece.title || "Untitled content"}</button></td>
               <td><PlatformMarks platforms={piece.platform || []} /></td><td>{formatLabels[piece.format] || piece.format}</td>
               <td><MenuSelect value={piece.status} ariaLabel={`Change status for ${piece.title || "content"}`} className="pipeline-status-select" options={allowedStatuses(piece.status)} onChange={(next) => { void updateStatus(piece.id, next); }} /></td>
               <td>{piece.scripts?.length ? `${piece.scripts[0]?.wordCount || 0} words` : "No script"}{needsRework(piece).length > 0 && <span className="pipeline-rework-badge" title={`Failed review: ${needsRework(piece).map((f) => f.replace('review_', '')).join(', ')}`}>Needs rework</span>}</td>
               <td>{piece.plannedPublishAt ? new Date(piece.plannedPublishAt).toLocaleDateString("en-GB") : "—"}</td>
-              <td className="pipeline-actions-cell"><PieceActions piece={piece} onDuplicate={() => startAction(piece, "duplicate")} onDelete={() => startAction(piece, "delete")} /></td>
+              <td className="pipeline-actions-cell"><PieceActions piece={piece} onDuplicate={() => startAction(piece, "duplicate")} onDelete={() => startAction(piece, "delete")} onStatus={(next) => { void updateStatus(piece.id, next); }} /></td>
             </tr>)}</tbody></table></div>
       ) : (
         <div className="pipeline-board" aria-label="Content kanban board">
@@ -303,7 +308,7 @@ export default function ProductionPipeline() {
                   {needsRework(piece).length > 0 && <span className="pipeline-rework-badge" title={`Failed review: ${needsRework(piece).map((f) => f.replace('review_', '')).join(', ')}`}>Needs rework</span>}
                 </button>
                 <MenuSelect value={piece.status} ariaLabel={`Move ${piece.title || "content"} to another status`} className="pipeline-piece-status" options={allowedStatuses(piece.status)} onChange={(next) => { void updateStatus(piece.id, next); }} />
-                <div className="pipeline-piece-menu"><PieceActions piece={piece} onDuplicate={() => startAction(piece, "duplicate")} onDelete={() => startAction(piece, "delete")} /></div>
+                <div className="pipeline-piece-menu"><PieceActions piece={piece} onDuplicate={() => startAction(piece, "duplicate")} onDelete={() => startAction(piece, "delete")} onStatus={(next) => { void updateStatus(piece.id, next); }} /></div>
               </article>) : <p className="pipeline-stage-empty">Nothing here yet</p>}</div>
             </section>;
           })}
@@ -317,6 +322,7 @@ export default function ProductionPipeline() {
             {(selectedDetails?.pillar || selectedDetails?.idea) && <p className="pipeline-peek-pillar">Pillar · <Link href={`/pillars/${(selectedDetails.pillar || selectedDetails.idea).id}`}>{(selectedDetails.pillar || selectedDetails.idea).title}</Link></p>}
             <div className="pipeline-peek-brief">{[["Angle", selectedDetails?.angle], ["Who", selectedDetails?.who], ["Pain", selectedDetails?.pain], ["Why", selectedDetails?.why]].map(([label, value]) => <div key={String(label)}><span className="eyebrow">{label}</span><p>{value || "Not defined yet"}</p></div>)}</div>
             <section className="pipeline-peek-script"><div><h3>Latest script</h3>{selectedDetails?.scripts?.[0]?.version && <span>v{selectedDetails.scripts[0].version}</span>}</div><p>{selectedDetails?.scripts?.[0]?.body || "No script saved yet."}</p></section>
+            {selectedDetails?.coreIdea && <section className="pipeline-peek-script"><h3>Core idea</h3><p><strong>{selectedDetails.coreIdea.thesis}</strong></p>{selectedDetails.coreIdea.beats?.map((beat: any) => <div key={beat.name}><b>{beat.name}</b><p>{beat.cues?.join(" · ")}</p></div>)}</section>}
             {needsRework(selectedDetails || selected).length > 0 && (
               <section className="pipeline-peek-script pipeline-peek-rework">
                 <h3>Failed review</h3>
@@ -368,10 +374,12 @@ export default function ProductionPipeline() {
   );
 }
 
-function PieceActions({ piece, onDuplicate, onDelete }: { piece: any; onDuplicate: () => void; onDelete: () => void }) {
+function PieceActions({ piece, onDuplicate, onDelete, onStatus }: { piece: any; onDuplicate: () => void; onDelete: () => void; onStatus: (next: string) => void }) {
   return <DropdownMenu.Root>
     <DropdownMenu.Trigger asChild><button type="button" className="pipeline-piece-actions-trigger" aria-label={`Actions for ${piece.title || "untitled content"}`} onClick={(event) => event.stopPropagation()}><MoreHorizontal size={17} /></button></DropdownMenu.Trigger>
     <DropdownMenu.Portal><DropdownMenu.Content className="saas-menu-content pipeline-piece-actions-menu" align="end" sideOffset={5} collisionPadding={10} onClick={(event) => event.stopPropagation()}>
+      {piece.status === "idea" && <DropdownMenu.Item className="saas-menu-item" onSelect={() => onStatus("idea_validated")}><CheckCircle2 size={14} /><span>Validate idea</span></DropdownMenu.Item>}
+      {piece.status === "idea_validated" && <DropdownMenu.Item className="saas-menu-item" onSelect={() => onStatus("idea")}><Undo2 size={14} /><span>Un-validate (back to Idea)</span></DropdownMenu.Item>}
       <DropdownMenu.Item className="saas-menu-item" onSelect={onDuplicate}><Copy size={14} /><span>Duplicate idea</span></DropdownMenu.Item>
       <DropdownMenu.Separator className="pipeline-actions-separator" />
       <DropdownMenu.Item className="saas-menu-item pipeline-delete-item" onSelect={onDelete}><Trash2 size={14} /><span>Delete content…</span></DropdownMenu.Item>

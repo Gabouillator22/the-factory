@@ -7,7 +7,7 @@ import path from 'path';
 // skill). The Factory runs locally on his Mac, so shelling out is valid. Auth is only ever checked
 // through `higgsfield account status`; credentials and .env files are never read here.
 
-export type CliStatus = { installed: boolean; authenticated: boolean; binary: string | null; version: string | null; detail: string };
+export type CliStatus = { installed: boolean; authenticated: boolean; needsWorkspace?: boolean; binary: string | null; version: string | null; detail: string };
 export type CliResult = { code: number | null; stdout: string; stderr: string; error?: string };
 
 const candidates = () => [
@@ -52,8 +52,23 @@ export async function cliStatus(): Promise<CliStatus> {
   const version = (v.stdout || v.stderr).trim().split('\n')[0] || null;
   const a = await run(bin, ['account', 'status'], { timeoutMs: 20_000 });
   const text = `${a.stdout}\n${a.stderr}`;
-  const authenticated = a.code === 0 && !/session expired|not authenticated|not logged in/i.test(text);
-  return { installed: true, authenticated, binary: bin, version, detail: authenticated ? text.trim().slice(0, 400) : 'Not authenticated. Run: higgsfield auth login' };
+  const needsWorkspace = /no workspace selected/i.test(text);
+  const loggedOut = /session expired|not authenticated|not logged in|no response received|auth login/i.test(text);
+  const authenticated = !loggedOut && (a.code === 0 || needsWorkspace);
+  const detail = authenticated ? (needsWorkspace ? 'Logged in, but no workspace selected. Run: higgsfield workspace list, then higgsfield workspace set <id>' : text.trim().slice(0, 400)) : 'Not authenticated. Run: higgsfield auth login';
+  return { installed: true, authenticated, needsWorkspace, binary: bin, version, detail };
+}
+
+export async function listWorkspaces(): Promise<CliResult> {
+  const bin = await findBinary();
+  if (!bin) return { code: null, stdout: '', stderr: '', error: 'not_installed' };
+  return run(bin, ['workspace', 'list'], { timeoutMs: 20_000 });
+}
+
+export async function setWorkspace(id: string): Promise<CliResult> {
+  const bin = await findBinary();
+  if (!bin) return { code: null, stdout: '', stderr: '', error: 'not_installed' };
+  return run(bin, ['workspace', 'set', id], { timeoutMs: 20_000 });
 }
 
 export async function listModels(): Promise<{ ok: boolean; models: any[]; error?: string }> {
@@ -84,6 +99,12 @@ function collect(node: unknown, urls: Set<string>, ids: Set<string>, state: { cr
   if (Array.isArray(node)) { node.forEach((n) => collect(n, urls, ids, state, key)); return; }
   if (node && typeof node === 'object') {
     for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+      // Verified against a real run: each job has `result_url` (full PNG) and `min_result_url` (small
+      // webp thumbnail). Only the full-size one is a deliverable.
+      if (/^min_|thumb|preview/i.test(k)) continue;
+      // Verified: with reference images attached, `params.medias[].url` holds the UPLOADED REFERENCE,
+      // which looks exactly like a result URL. Never read inputs, only the job's own result.
+      if (k === 'params' || k === 'medias' || k === 'reference_elements' || k === 'input' || k === 'inputs') continue;
       if ((k === 'id' || k === 'job_id' || k === 'jobId') && typeof v === 'string') ids.add(v);
       if (/^(cost|credits|credit_cost)$/i.test(k) && typeof v === 'number') state.credits = (state.credits || 0) + v;
       collect(v, urls, ids, state, k);

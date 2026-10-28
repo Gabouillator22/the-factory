@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { Select } from './ui/select'; import { useMemo, useState } from 'react';
 import useSWR from 'swr';
 import Link from 'next/link';
 import { ArrowRight, Clapperboard, Mic2, Sparkles } from 'lucide-react';
@@ -46,8 +46,8 @@ export default function StudioWorkspace() {
       <section className="studio-capture">
         <div className="studio-section-title"><span className="studio-icon"><Mic2 size={17}/></span><div><h2>Capture a raw take</h2><p>Write it the way you’d tell a friend. Rough is useful.</p></div></div>
         {isLoading ? <p className="muted">Loading your ideas…</p> : !pieces.length ? <div className="studio-empty"><p>No idea pieces yet. Start with a pillar, then capture your take here.</p><Link className="button primary" href="/pillars">Open pillars <ArrowRight size={15}/></Link></div> : <>
-          <label className="studio-label">Content idea<select value={selected?.id || ''} onChange={(event) => setPieceId(event.target.value)}>{pieces.map((piece: any) => <option key={piece.id} value={piece.id}>{piece.title || 'Untitled content'}</option>)}</select></label>
-          <label className="studio-label">How do you want to tell it?<select value={mode} onChange={(event) => setMode(event.target.value)}>{deliveryModes.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</select></label>
+          <label className="studio-label">Content idea<Select value={selected?.id || ''} onChange={(event) => setPieceId(event.target.value)}>{pieces.map((piece: any) => <option key={piece.id} value={piece.id}>{piece.title || 'Untitled content'}</option>)}</Select></label>
+          <label className="studio-label">How do you want to tell it?<Select value={mode} onChange={(event) => setMode(event.target.value)}>{deliveryModes.map(([value, label]) => <option key={value} value={value}>{label}</option>)}</Select></label>
           <label className="studio-label">Your raw take<textarea value={take} onChange={(event) => setTake(event.target.value)} placeholder="What happened? What did you try? What surprised you? What can you actually show?" rows={9}/></label>
           <div className="studio-capture-footer"><span>Keep the original details. We’ll shape the story from your material.</span><button className="button primary" onClick={saveTake} disabled={saving || !take.trim()}>{saving ? 'Saving…' : 'Save raw take'}</button></div>
         </>}

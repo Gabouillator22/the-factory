@@ -57,6 +57,7 @@ enum PillarStatus {
   archived
 }
 
+// Legacy: formats are now rows in content_formats and the columns are text. Kept so old imports compile.
 enum PieceFormat {
   caviar
   yapping
@@ -73,6 +74,7 @@ enum PieceFormat {
 
 enum PieceStatus {
   idea
+  idea_validated
   writing
   backlog
   scripted
@@ -310,7 +312,7 @@ model Piece {
   ideaId         String?     @map("idea_id")
   idea           Idea?       @relation("IdeaPieces", fields: [ideaId], references: [id])
   parentPieceId  String?     @map("parent_piece_id")
-  format         PieceFormat
+  format         String
   platform       Platform[]
   title          String?
   hookText       String?     @map("hook_text")
@@ -369,6 +371,11 @@ model Piece {
   archetype      String?
   deliveryMode   String?     @map("delivery_mode")
   notesText      String?     @map("notes_text")
+  coreIdea       Json?       @map("core_idea")
+  coreIdeaVersion Int        @default(0) @map("core_idea_version")
+  coreIdeaUpdatedAt DateTime? @map("core_idea_updated_at")
+  hooksIdeaVersion Int?      @map("hooks_idea_version")
+  hooksGeneratedAt DateTime? @map("hooks_generated_at")
   promotedPillars Idea[]     @relation("PromotedFromPiece")
   sourceScrapedId  String?     @map("source_scraped_id")
   sourceScraped    ScrapedPost? @relation(fields: [sourceScrapedId], references: [id])
@@ -429,7 +436,10 @@ model Script {
   flags         String[] @default([])
   hookOptionsJson Json?  @default("[]") @map("hook_options")
   reviewReport  Json?    @map("review_report")
+  basedOnIdeaVersion Int? @map("based_on_idea_version")
   outputMode    String   @default("script") @map("output_mode")
+  frame         Json?
+  frameText     String?  @map("frame_text")
   createdAt     DateTime @default(now()) @map("created_at")
 
   @@map("scripts")
@@ -506,7 +516,7 @@ model Task {
 
 model TaskTemplate {
   id          String   @id @default(cuid())
-  format      PieceFormat
+  format      String
   status      PieceStatus
   tasks       Json
   createdAt   DateTime @default(now()) @map("created_at")
@@ -1077,7 +1087,7 @@ model ProductionGoal {
   weeklyPlanId String?     @map("weekly_plan_id")
   weeklyPlan   WeeklyPlan? @relation(fields: [weeklyPlanId], references: [id])
   platform     Platform
-  format       PieceFormat
+  format       String
   weeklyTarget Int         @map("weekly_target")
   createdAt    DateTime    @default(now()) @map("created_at")
   updatedAt    DateTime    @updatedAt @map("updated_at")
@@ -1519,4 +1529,20 @@ model AiFieldValue {
   @@id([fieldId, entityId])
   @@index([entity, entityId])
   @@map("ai_field_values")
+}
+
+// Formats a platform offers (Settings > Production goals). slug is stored on pieces, goals and tasks.
+model ContentFormat {
+  id        String   @id @default(cuid())
+  platform  Platform
+  slug      String
+  label     String
+  kind      String   @default("reel")
+  position  Int      @default(0)
+  archived  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@unique([platform, slug])
+  @@map("content_formats")
 }

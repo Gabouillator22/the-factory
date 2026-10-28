@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { getPrisma } from '../../../lib/prisma';
 
-const defaultStatuses = ['idea', 'writing', 'scripted', 'script_approved', 'ready_to_shoot', 'shot', 'ready_to_edit', 'editing', 'ready_to_post'];
+const defaultStatuses = ['idea', 'idea_validated', 'writing', 'scripted', 'script_approved', 'ready_to_shoot', 'shot', 'ready_to_edit', 'editing', 'ready_to_post', 'posted'];
 
 export async function GET(request: NextRequest) {
   const query = request.nextUrl.searchParams;
@@ -23,7 +23,7 @@ export async function GET(request: NextRequest) {
       pillar: { select: { id: true, title: true } },
     },
     orderBy: { updatedAt: 'desc' },
-    take: 500,
+    take: 3000,
   });
   return NextResponse.json({ pieces });
 }

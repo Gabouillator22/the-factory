@@ -19,6 +19,8 @@ export type ImageRequest = {
   carouselId?: string;
   label?: string;               // e.g. slide-03
   referenceAssetIds?: string[];
+  params?: Record<string, string | number>; // extra model params, e.g. { quality: 'low' }
+  existingGenerationId?: string; // reuse a row created up front (async studio runs)
 };
 export type ImageResult = { generationId: string; provider: ProviderId; localPath: string; remoteUrl: string | null; credits: number | null };
 
@@ -43,7 +45,9 @@ export async function generateImage(provider: ProviderId, req: ImageRequest): Pr
   const db: any = getPrisma();
   const dir = path.join(storageRoot(), req.carouselId || '_scratch');
   const base = `${req.label || 'image'}-${Date.now()}`;
-  const gen = await db.imageGeneration.create({ data: { provider, model: req.model || DEFAULT_IMAGE_MODEL, prompt: req.prompt, params: { aspect: req.aspect, resolution: req.resolution, soulId: req.soulId || null }, referenceAssetIds: req.referenceAssetIds || [], status: 'running' } });
+  const gen = req.existingGenerationId
+    ? await db.imageGeneration.update({ where: { id: req.existingGenerationId }, data: { status: 'running' } })
+    : await db.imageGeneration.create({ data: { provider, model: req.model || DEFAULT_IMAGE_MODEL, prompt: req.prompt, params: { aspect: req.aspect, resolution: req.resolution, soulId: req.soulId || null, ...(req.params || {}) }, referenceAssetIds: req.referenceAssetIds || [], status: 'running' } });
   try {
     if (provider === 'mock') {
       const [w, h] = dimsFor(req.aspect);
@@ -53,7 +57,13 @@ export async function generateImage(provider: ProviderId, req: ImageRequest): Pr
       await db.imageGeneration.update({ where: { id: gen.id }, data: { status: 'done', localPath } });
       return { generationId: gen.id, provider, localPath, remoteUrl: null, credits: 0 };
     }
-    const r = await cliGenerate({ jobSetType: req.model || DEFAULT_IMAGE_MODEL, prompt: req.prompt, imagePaths: req.referencePaths, soulId: req.soulId, params: { ...(req.aspect ? { aspect_ratio: req.aspect } : {}), ...(req.resolution ? { resolution: req.resolution } : {}) } });
+    const callBase = { jobSetType: req.model || DEFAULT_IMAGE_MODEL, prompt: req.prompt, imagePaths: req.referencePaths, soulId: req.soulId };
+    const full = { ...(req.aspect ? { aspect_ratio: req.aspect } : {}), ...(req.resolution ? { resolution: req.resolution } : {}), ...(req.params || {}) };
+    // Models accept different params (only the gpt_image family takes quality/resolution). If the CLI
+    // rejects an unknown param, retry with progressively fewer params instead of failing the slide.
+    let r = await cliGenerate({ ...callBase, params: full });
+    if (!r.ok && /unknown param/i.test(r.error || '')) r = await cliGenerate({ ...callBase, params: req.aspect ? { aspect_ratio: req.aspect } : {} });
+    if (!r.ok && /unknown param/i.test(r.error || '')) r = await cliGenerate({ ...callBase, params: {} });
     if (!r.ok) throw new Error(r.error || 'generation failed');
     const localPath = await downloadTo(r.urls[0], dir, base);
     await db.imageGeneration.update({ where: { id: gen.id }, data: { status: 'done', remoteJobId: r.jobIds[0] || null, remoteUrl: r.urls[0], localPath, credits: r.credits } });

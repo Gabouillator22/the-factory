@@ -1,15 +1,15 @@
 import { Check } from "lucide-react";
 
-const steps = ["Idea", "Writing", "Scripted", "Script approved", "Ready to shoot", "Shot", "Ready to edit", "Editing", "Ready to post", "Posted"];
+const steps = ["Idea", "Idea validated", "Writing", "Scripted", "Script approved", "Ready to shoot", "Shot", "Ready to edit", "Editing", "Ready to post", "Posted"];
 const statusIndex: Record<string, number> = {
-  idea: 0, backlog: 0, analyzed: 0, recycled: 0,
-  writing: 1, scripted: 2, script_validated: 3, script_approved: 3,
-  to_shoot: 4, ready_to_shoot: 4, shot: 5, in_edit: 7, editing: 7,
-  edited: 8, in_review: 8, approved: 8, scheduled: 8, ready_to_edit: 6,
-  ready_to_post: 8, posted: 9,
+  idea: 0, backlog: 0, analyzed: 0, recycled: 0, idea_validated: 1,
+  writing: 2, scripted: 3, script_validated: 4, script_approved: 4,
+  to_shoot: 5, ready_to_shoot: 5, shot: 6, ready_to_edit: 7, in_edit: 8, editing: 8,
+  edited: 9, in_review: 9, approved: 9, scheduled: 9,
+  ready_to_post: 9, posted: 10,
 };
 const statusLabel: Record<string, string> = {
-  idea: "Idea", writing: "Writing", scripted: "Scripted", script_validated: "Script approved",
+  idea: "Idea", idea_validated: "Idea validated", writing: "Writing", scripted: "Scripted", script_validated: "Script approved",
   script_approved: "Script approved", to_shoot: "Ready to shoot", ready_to_shoot: "Ready to shoot",
   shot: "Shot", in_edit: "Editing", editing: "Editing", ready_to_edit: "Ready to edit",
   edited: "Ready to post", in_review: "Ready to post", approved: "Ready to post",

@@ -16,7 +16,7 @@ export default function AutomationHub() {
   async function createFrom(template?: any) {
     setBusy(template?.id || "blank"); setNotice("");
     try {
-      const response = await fetch("/api/automation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: template?.name || "New Instagram automation", triggerType: template?.triggerType || "keyword", triggerConfig: template?.triggerConfig || { keywords: [] }, flow: template?.flow || { nodes: [], edges: [] } }) });
+      const response = await fetch("/api/automation", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ name: template?.name || "New Instagram automation", triggerType: template?.triggerType || "keyword", triggerConfig: template?.triggerConfig || { keywords: [] }, followerGate: template?.followerGate || false, flow: template?.flow || { nodes: [], edges: [] } }) });
       const result = await response.json(); if (!response.ok) throw new Error(result.error || "Could not create automation");
       window.location.href = `/automation/${result.automation.id}`;
     } catch (error) { setNotice(error instanceof Error ? error.message : "Could not create automation"); }

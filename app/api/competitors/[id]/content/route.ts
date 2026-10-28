@@ -64,7 +64,7 @@ export async function GET(request: NextRequest, { params }: { params: { id: stri
     db.$queryRaw<Array<any>>`
       SELECT COUNT(DISTINCT p.id) AS total,
         COUNT(DISTINCT p.id) FILTER (WHERE p.status::text = 'posted') AS published,
-        COUNT(DISTINCT p.id) FILTER (WHERE p.status::text IN ('scripted', 'script_approved', 'ready_to_shoot', 'shot', 'ready_to_edit', 'editing', 'ready_to_post')) AS in_production,
+        COUNT(DISTINCT p.id) FILTER (WHERE p.status::text IN ('idea_validated', 'writing', 'scripted', 'script_approved', 'ready_to_shoot', 'shot', 'ready_to_edit', 'editing', 'ready_to_post')) AS in_production,
         COALESCE(SUM(p.views), 0) AS views,
         COALESCE(SUM(p.comments), 0) AS comments
       FROM pieces p
