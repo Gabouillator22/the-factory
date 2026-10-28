@@ -331,6 +331,7 @@ model Piece {
   isIllustrative Boolean     @default(false) @map("is_illustrative")
   lintReport     Json?       @map("lint_report")
   plannedPublishAt DateTime? @map("planned_publish_at")
+  productionDate DateTime?   @map("production_date")
   publishedAt    DateTime?   @map("published_at")
   postUrl        String?     @map("post_url")
 
@@ -428,6 +429,7 @@ model Script {
   flags         String[] @default([])
   hookOptionsJson Json?  @default("[]") @map("hook_options")
   reviewReport  Json?    @map("review_report")
+  outputMode    String   @default("script") @map("output_mode")
   createdAt     DateTime @default(now()) @map("created_at")
 
   @@map("scripts")
@@ -702,6 +704,8 @@ model AgentRun {
   model      AgentModel
   tokensIn   Int?           @map("tokens_in")
   tokensOut  Int?           @map("tokens_out")
+  cacheWriteTokens Int?     @map("cache_write_tokens")
+  cacheReadTokens  Int?     @map("cache_read_tokens")
   cost       Float?
   duration   Int?
   status     AgentRunStatus @default(queued)
@@ -886,6 +890,12 @@ model Carousel {
   caption    String?
   airtableId String?  @map("airtable_id")
   slides     Slide[]
+  designSystemId String? @map("design_system_id")
+  status     String?
+  aspect     String?
+  creditsSpent Float   @default(0) @map("credits_spent")
+  runs       CarouselRun[]
+  chatMessages CarouselChatMessage[]
   createdAt  DateTime @default(now()) @map("created_at")
 
   @@map("carousels")
@@ -901,10 +911,149 @@ model Slide {
   beat        String?
   status      String?
   layoutNotes String?  @map("layout_notes")
+  mode        String?
+  locked      Boolean  @default(false)
+  currentVersionId String? @map("current_version_id")
+  versions    SlideVersion[]
 
   @@map("slides")
 }
 
+// ── Carousel Studio (LOT 13) ──────────────────────────────
+
+model DesignSystem {
+  id             String   @id @default(cuid())
+  name           String
+  version        Int      @default(1)
+  spec           Json     @default("{}")
+  sourceAssetIds String[] @default([]) @map("source_asset_ids")
+  isDefault      Boolean  @default(false) @map("is_default")
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("design_systems")
+}
+
+model ReferenceAsset {
+  id        String   @id @default(cuid())
+  kind      String
+  url       String?
+  localPath String?  @map("local_path")
+  notes     String?
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("reference_assets")
+}
+
+model CarouselRun {
+  id           String   @id @default(cuid())
+  carouselId   String   @map("carousel_id")
+  carousel     Carousel @relation(fields: [carouselId], references: [id])
+  mode         String   @default("gated-production")
+  stage        String   @default("intake")
+  status       String   @default("draft")
+  state        Json     @default("{}")
+  settings     Json     @default("{}")
+  creditsSpent Float    @default(0) @map("credits_spent")
+  steps        CarouselRunStep[]
+  artifacts    CarouselArtifact[]
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  @@map("carousel_runs")
+}
+
+model CarouselRunStep {
+  id         String      @id @default(cuid())
+  runId      String      @map("run_id")
+  run        CarouselRun @relation(fields: [runId], references: [id])
+  agent      String
+  status     String      @default("queued")
+  inputRef   Json?       @map("input_ref")
+  outputRef  Json?       @map("output_ref")
+  durationMs Int?        @map("duration_ms")
+  credits    Float?
+  error      String?
+  createdAt  DateTime    @default(now()) @map("created_at")
+
+  @@map("carousel_run_steps")
+}
+
+model CarouselArtifact {
+  id        String      @id @default(cuid())
+  runId     String      @map("run_id")
+  run       CarouselRun @relation(fields: [runId], references: [id])
+  kind      String
+  version   Int         @default(1)
+  content   String?
+  approved  Boolean     @default(false)
+  createdAt DateTime    @default(now()) @map("created_at")
+
+  @@map("carousel_artifacts")
+}
+
+model ImageGeneration {
+  id                String   @id @default(cuid())
+  provider          String
+  model             String?
+  prompt            String?
+  params            Json?
+  referenceAssetIds String[] @default([]) @map("reference_asset_ids")
+  remoteJobId       String?  @map("remote_job_id")
+  remoteUrl         String?  @map("remote_url")
+  localPath         String?  @map("local_path")
+  credits           Float?
+  status            String   @default("queued")
+  error             String?
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  @@map("image_generations")
+}
+
+model SlideVersion {
+  id                String   @id @default(cuid())
+  slideId           String   @map("slide_id")
+  slide             Slide    @relation(fields: [slideId], references: [id])
+  version           Int      @default(1)
+  copy              Json?
+  jsonPrompt        Json?    @map("json_prompt")
+  imageGenerationId String?  @map("image_generation_id")
+  renderPath        String?  @map("render_path")
+  textMode          String?  @map("text_mode")
+  qa                Json?
+  createdBy         String   @default("user") @map("created_by")
+  note              String?
+  createdAt         DateTime @default(now()) @map("created_at")
+
+  @@map("slide_versions")
+}
+
+model CarouselChatMessage {
+  id         String   @id @default(cuid())
+  carouselId String   @map("carousel_id")
+  carousel   Carousel @relation(fields: [carouselId], references: [id])
+  role       String
+  content    String
+  toolCalls  Json?    @map("tool_calls")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("carousel_chat_messages")
+}
+
+model CarouselMemory {
+  id        String   @id @default(cuid())
+  kind      String
+  content   String
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("carousel_memory")
+}
+
+// No unique constraint on startDate: legacy Airtable-imported rows already contain one duplicate
+// pair for the same week with pieces linked to only one of them. lib/production-weeks.ts handles
+// get-or-create defensively instead (prefers an existing row with linked pieces over creating a new
+// one) rather than requiring a DB-level cleanup of historical import data.
 model WeeklyPlan {
   id             String   @id @default(cuid())
   weekLabel      String?  @map("week_label")
@@ -915,8 +1064,25 @@ model WeeklyPlan {
   instagramDone  Int?     @map("instagram_done")
   airtableId     String?  @map("airtable_id")
   productionPieces Piece[]
+  goals          ProductionGoal[]
 
   @@map("weekly_plans")
+}
+
+// Recurring weekly content quota per platform+format, with optional per-week overrides.
+// weeklyPlanId: null = the default template; set = an override for that specific week.
+// Resolution: prefer the row scoped to the target week, fall back to the template row.
+model ProductionGoal {
+  id           String      @id @default(cuid())
+  weeklyPlanId String?     @map("weekly_plan_id")
+  weeklyPlan   WeeklyPlan? @relation(fields: [weeklyPlanId], references: [id])
+  platform     Platform
+  format       PieceFormat
+  weeklyTarget Int         @map("weekly_target")
+  createdAt    DateTime    @default(now()) @map("created_at")
+  updatedAt    DateTime    @updatedAt @map("updated_at")
+
+  @@map("production_goals")
 }
 
 model PieceOutcome {
@@ -1013,6 +1179,300 @@ model AgentMemory {
 
   @@unique([scope, key])
   @@map("agent_memory")
+}
+
+// ── DM automation ─────────────────────────────────────────
+
+model Contact {
+  id                 String   @id @default(cuid())
+  channel            String
+  externalId         String   @map("external_id")
+  username           String?
+  name               String?
+  avatarUrl          String?  @map("avatar_url")
+  isFollower         Boolean? @map("is_follower")
+  followerCheckedAt  DateTime? @map("follower_checked_at")
+  email              String?
+  phone              String?
+  tags               String[] @default([])
+  customFields       Json     @default("{}") @map("custom_fields")
+  points             Int      @default(0)
+  referralCode       String?  @unique @map("referral_code")
+  referredById       String?  @map("referred_by_id")
+  lastInboundAt      DateTime? @map("last_inbound_at")
+  humanTakeover      Boolean  @default(false) @map("human_takeover")
+  optedOut           Boolean  @default(false) @map("opted_out")
+  trustScore         Int      @default(100) @map("trust_score")
+  sourceAutomationId String?  @map("source_automation_id")
+  sourcePieceId      String?  @map("source_piece_id")
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  @@unique([channel, externalId])
+  @@index([createdAt])
+  @@index([lastInboundAt])
+  @@map("contacts")
+}
+
+model Automation {
+  id             String   @id @default(cuid())
+  name           String
+  channel        String   @default("instagram")
+  status         String   @default("draft")
+  triggerType    String   @map("trigger_type")
+  triggerConfig  Json     @default("{}") @map("trigger_config")
+  flow           Json     @default("{\"nodes\":[],\"edges\":[]}")
+  ctaId          String?  @map("cta_id")
+  pieceId        String?  @map("piece_id")
+  followerGate   Boolean  @default(false) @map("follower_gate")
+  triggered      Int      @default(0)
+  delivered      Int      @default(0)
+  converted      Int      @default(0)
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@index([status, channel])
+  @@map("automations")
+}
+
+model ConversationState {
+  id            String   @id @default(cuid())
+  contactId     String   @map("contact_id")
+  automationId  String   @map("automation_id")
+  currentNodeId String?  @map("current_node_id")
+  vars          Json     @default("{}")
+  status        String   @default("waiting_input")
+  resumeAt      DateTime? @map("resume_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
+  @@index([contactId, status])
+  @@index([status, resumeAt])
+  @@map("conversation_states")
+}
+
+model DmMessage {
+  id                 String   @id @default(cuid())
+  contactId          String   @map("contact_id")
+  direction          String
+  channel             String
+  text               String?
+  payload            Json     @default("{}")
+  externalMessageId  String?  @unique @map("external_message_id")
+  automationId       String?  @map("automation_id")
+  aiGenerated        Boolean  @default(false) @map("ai_generated")
+  status             String   @default("queued")
+  error              String?
+  createdAt          DateTime @default(now()) @map("created_at")
+
+  @@index([contactId, createdAt])
+  @@map("dm_messages")
+}
+
+model WebhookEvent {
+  id          String   @id @default(cuid())
+  source      String
+  externalId  String   @map("external_id")
+  payload     Json
+  status      String   @default("received")
+  error       String?
+  receivedAt  DateTime @default(now()) @map("received_at")
+  processedAt DateTime? @map("processed_at")
+
+  @@unique([source, externalId])
+  @@index([status, receivedAt])
+  @@map("webhook_events")
+}
+
+model OutboundQueue {
+  id        String   @id @default(cuid())
+  contactId String   @map("contact_id")
+  channel   String
+  payload   Json
+  notBefore DateTime @default(now()) @map("not_before")
+  attempts  Int      @default(0)
+  status    String   @default("pending")
+  lastError String?  @map("last_error")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@index([status, notBefore])
+  @@map("outbound_queue")
+}
+
+model KnowledgeDoc {
+  id         String   @id @default(cuid())
+  title      String
+  content    String
+  sourceUrl  String?  @map("source_url")
+  resourceId String?  @map("resource_id")
+  active     Boolean  @default(true)
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@map("knowledge_docs")
+}
+
+model Contest {
+  id        String   @id @default(cuid())
+  name      String
+  rules     Json     @default("{}")
+  startAt   DateTime? @map("start_at")
+  endAt     DateTime? @map("end_at")
+  prize     String?
+  publicSlug String? @unique @map("public_slug")
+  active    Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("contests")
+}
+
+model PointsEvent {
+  id        String   @id @default(cuid())
+  contactId String   @map("contact_id")
+  contestId String   @map("contest_id")
+  kind      String
+  points    Int
+  ref       String   @default("")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([contactId, contestId, kind, ref])
+  @@index([contactId, createdAt])
+  @@map("points_events")
+}
+
+model Broadcast {
+  id            String   @id @default(cuid())
+  name          String
+  audience      Json     @default("{}")
+  message       Json     @default("{}")
+  scheduledAt   DateTime? @map("scheduled_at")
+  status        String   @default("draft")
+  eligibleCount Int      @default(0) @map("eligible_count")
+  sentCount     Int      @default(0) @map("sent_count")
+  createdAt     DateTime @default(now()) @map("created_at")
+
+  @@index([status, scheduledAt])
+  @@map("broadcasts")
+}
+
+model Quiz {
+  id           String   @id @default(cuid())
+  automationId String   @map("automation_id")
+  questions    Json     @default("[]")
+  scoring      Json     @default("{}")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("quizzes")
+}
+
+model Course {
+  id        String   @id @default(cuid())
+  name      String
+  lessons   Json     @default("[]")
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("courses")
+}
+
+model CourseEnrollment {
+  id        String   @id @default(cuid())
+  contactId String   @map("contact_id")
+  courseId  String   @map("course_id")
+  progress  Json     @default("{}")
+  nextAt    DateTime? @map("next_at")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@unique([contactId, courseId])
+  @@map("course_enrollments")
+}
+
+model Affiliate {
+  id             String   @id @default(cuid())
+  contactId      String   @unique @map("contact_id")
+  code           String   @unique
+  commissionRule Json     @default("{}") @map("commission_rule")
+  balance        Decimal  @default(0) @db.Decimal(12, 2)
+  createdAt      DateTime @default(now()) @map("created_at")
+
+  @@map("affiliates")
+}
+
+model AffiliateConversion {
+  id          String   @id @default(cuid())
+  affiliateId String   @map("affiliate_id")
+  paymentId   String?  @map("payment_id")
+  amount      Decimal  @db.Decimal(12, 2)
+  status      String   @default("pending")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("affiliate_conversions")
+}
+
+model Payout {
+  id          String   @id @default(cuid())
+  affiliateId String   @map("affiliate_id")
+  amount      Decimal  @db.Decimal(12, 2)
+  status      String   @default("pending")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  @@map("payouts")
+}
+
+model FlowImport {
+  id           String   @id @default(cuid())
+  source       String
+  raw          Json     @default("{}")
+  report       Json     @default("{}")
+  automationId String?  @map("automation_id")
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("flow_imports")
+}
+
+model OutboundWebhook {
+  id        String   @id @default(cuid())
+  name      String
+  url       String
+  secret    String?
+  events    String[] @default([])
+  active    Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("outbound_webhooks")
+}
+
+model PaymentLink {
+  id           String   @id @default(cuid())
+  name         String
+  stripePriceId String? @map("stripe_price_id")
+  url          String
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+
+  @@map("payment_links")
+}
+
+model Payment {
+  id              String   @id @default(cuid())
+  contactId       String   @map("contact_id")
+  stripeSessionId String?  @unique @map("stripe_session_id")
+  amount          Decimal  @default(0) @db.Decimal(12, 2)
+  currency        String   @default("usd")
+  status          String   @default("pending")
+  createdAt       DateTime @default(now()) @map("created_at")
+
+  @@index([contactId, createdAt])
+  @@map("payments")
+}
+
+model EmailCampaign {
+  id        String   @id @default(cuid())
+  subject   String
+  body      String
+  audience  Json     @default("{}")
+  status    String   @default("draft")
+  sentCount Int      @default(0) @map("sent_count")
+  createdAt DateTime @default(now()) @map("created_at")
+
+  @@map("email_campaigns")
 }
 
 model RecycleQueue {

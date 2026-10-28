@@ -10,7 +10,7 @@ const fields = [
   { key: "pain", label: "Pain" },
   { key: "why", label: "Why" },
   { key: "resolution", label: "Resolution — what they walk away with", hint: "The nameable thing they get for watching: a decision made, a step identified, a line to say. Not a feeling." },
-  { key: "notesText", label: "Content notes" },
+  { key: "notesText", label: "Your take", hint: "Write your own ideas, framing, or what you specifically want to say here before generating. This goes straight to the writer as your primary source — it's how you put your own take into the script instead of getting a generic one." },
 ] as const;
 type Field = (typeof fields)[number]["key"];
 type Values = Record<Field, string | null>;

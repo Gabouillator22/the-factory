@@ -11,12 +11,14 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     const db: any = getPrisma();
     const piece = await db.piece.findUnique({ where: { id: params.id } });
     if (!piece) return NextResponse.json({ error: 'Piece not found' }, { status: 404 });
-    const linked = await db.$queryRaw<Array<{ id: string; text: string; type: string | null; is_template: boolean }>>`SELECT h.id,h.text,h.type,h.is_template FROM hooks h WHERE h.id=${hookId} AND (EXISTS (SELECT 1 FROM piece_hooks ph WHERE ph.piece_id=${params.id} AND ph.hook_id=h.id) OR EXISTS (SELECT 1 FROM pieces p WHERE p.id=${params.id} AND p.hook_id=h.id))`;
-    if (!linked.length) return NextResponse.json({ error: 'This hook is no longer linked to this piece. Refresh the page and link it again if needed.' }, { status: 409 });
     const candidates: any[] = Array.isArray(piece.hookCandidatesJson) ? piece.hookCandidatesJson : [];
+    const linked = await db.$queryRaw<Array<{ id: string; text: string; type: string | null; is_template: boolean }>>`SELECT h.id,h.text,h.type,h.is_template FROM hooks h WHERE h.id=${hookId} AND (EXISTS (SELECT 1 FROM piece_hooks ph WHERE ph.piece_id=${params.id} AND ph.hook_id=h.id) OR EXISTS (SELECT 1 FROM pieces p WHERE p.id=${params.id} AND p.hook_id=h.id))`;
+    const existingCandidate = candidates.find((candidate) => candidate.hookId === hookId);
+    const hook = linked[0] || (existingCandidate ? await db.hook.findUnique({ where: { id: hookId } }) : null);
+    if (!hook) return NextResponse.json({ error: 'This hook is no longer linked to this piece. Refresh the page and link it again if needed.' }, { status: 409 });
     let index = candidates.findIndex((c) => c.hookId === hookId);
     if (index === -1) {
-      candidates.push({ hookId, template: linked[0].text, text: linked[0].text, isTemplate: linked[0].is_template, pattern: linked[0].type || '' });
+      candidates.push({ hookId, template: hook.text, text: hook.text, isTemplate: hook.isTemplate ?? hook.is_template, pattern: hook.type || '' });
       index = candidates.length - 1;
     }
     candidates[index] = { ...candidates[index], text, edited: true };

@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { Command } from "cmdk";
 import { motion } from "framer-motion";
 import { MessageCircle, Send, X } from "lucide-react";
@@ -31,6 +31,7 @@ const pages = [
 ];
 export default function AppChrome({ children }: { children: React.ReactNode }) {
   const router = useRouter();
+  const pathname = usePathname();
   const [palette, setPalette] = useState(false);
   const [query, setQuery] = useState("");
   const [chat, setChat] = useState("");
@@ -62,6 +63,7 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
     return () => window.removeEventListener("factory:open-search", open);
   }, []);
   useEffect(() => {
+    if (pathname === "/login") return;
     fetch("/api/settings")
       .then((r) => r.json())
       .then((s) =>
@@ -71,7 +73,7 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
         ),
       )
       .catch(() => {});
-  }, []);
+  }, [pathname]);
   async function send() {
     if (!chat.trim()) return;
     const text = chat;
@@ -91,6 +93,7 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
       },
     ]);
   }
+  if (pathname === "/login") return <>{children}</>;
   return (
     <div>
       {children}

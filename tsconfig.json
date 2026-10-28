@@ -33,7 +33,13 @@
     ".next-v3/types/**/*.ts",
     ".next-v5/types/**/*.ts",
     ".next-v7/types/**/*.ts",
-    ".next-v8/types/**/*.ts"
+    ".next-v8/types/**/*.ts",
+    ".next-v13/types/**/*.ts",
+    ".next-v14/types/**/*.ts",
+    ".next-v15/types/**/*.ts",
+    ".next-v16/types/**/*.ts",
+    ".next-v17/types/**/*.ts",
+    ".next-v18/types/**/*.ts"
   ],
   "exclude": [
     "node_modules"

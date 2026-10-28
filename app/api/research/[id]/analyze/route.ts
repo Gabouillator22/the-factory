@@ -65,3 +65,39 @@ ${transcript.slice(0, 12000)}`,
     return NextResponse.json({ error: String(error) }, { status: 500 });
   }
 }
+
+export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+  try {
+    const db = getPrisma();
+    const post = await db.scrapedPost.findUnique({ where: { id: params.id } });
+    if (!post) return NextResponse.json({ error: 'Scraped post not found' }, { status: 404 });
+    const incoming = (await request.json()).analysis;
+    if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) return NextResponse.json({ error: 'Analysis edits are required' }, { status: 400 });
+    const current = post.aiAnalysis && typeof post.aiAnalysis === 'object' ? post.aiAnalysis as Record<string, any> : {};
+    const textFields = ['title', 'bigIdea', 'specificExample', 'summary', 'angle', 'who', 'audience', 'pain', 'why', 'hook', 'hookPattern', 'cta', 'recommendation'];
+    const analysis: Record<string, any> = { ...current };
+    for (const key of textFields) if (typeof incoming[key] === 'string') analysis[key] = incoming[key].slice(0, 12000);
+    for (const key of ['contentFormats', 'keyClaims']) if (Array.isArray(incoming[key])) analysis[key] = incoming[key].filter((value: unknown): value is string => typeof value === 'string').slice(0, 100).map((value: string) => value.slice(0, 2000));
+    const incomingPillar = incoming.pillar && typeof incoming.pillar === 'object' ? incoming.pillar : {};
+    const oldPillar = current.pillar && typeof current.pillar === 'object' ? current.pillar : {};
+    const pillar = { ...oldPillar };
+    for (const key of ['title', 'idea', 'angle', 'target']) if (typeof incomingPillar[key] === 'string') pillar[key] = incomingPillar[key].slice(0, 12000);
+    // Keep the proposal and the visible analysis aligned so pillar creation uses the user's corrections.
+    const choose = (flatKey: string, pillarKey: string, fallback: string) => {
+      const flatChanged = typeof incoming[flatKey] === 'string' && incoming[flatKey] !== current[flatKey];
+      const proposalChanged = typeof incomingPillar[pillarKey] === 'string' && incomingPillar[pillarKey] !== oldPillar[pillarKey];
+      if (flatChanged) return incoming[flatKey].slice(0, 12000);
+      if (proposalChanged) return incomingPillar[pillarKey].slice(0, 12000);
+      return String(current[flatKey] ?? oldPillar[pillarKey] ?? fallback);
+    };
+    pillar.title = analysis.title = choose('title', 'title', '');
+    pillar.idea = analysis.bigIdea = choose('bigIdea', 'idea', '');
+    pillar.angle = analysis.angle = choose('angle', 'angle', '');
+    pillar.target = analysis.who = choose('who', 'target', '');
+    analysis.pillar = pillar;
+    const updated = await db.scrapedPost.update({ where: { id: post.id }, data: { aiAnalysis: analysis, reusableAngle: analysis.angle || null } });
+    return NextResponse.json({ analysis: updated.aiAnalysis });
+  } catch (error) {
+    return NextResponse.json({ error: String(error) }, { status: 400 });
+  }
+}

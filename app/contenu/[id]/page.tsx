@@ -17,6 +17,7 @@ import WorkflowProgress, {
 import NextActionCard from "../../../components/next-action-card";
 import MoreActionsMenu from "../../../components/more-actions-menu";
 import ProductionChecklist from "../../../components/production-checklist";
+import ProductionSchedule from "../../../components/production-schedule";
 
 export default async function Page({ params }: { params: { id: string } }) {
   const db = getPrisma();
@@ -186,15 +187,12 @@ export default async function Page({ params }: { params: { id: string } }) {
                   )}
                 </strong>
               </div>
-              <div>
-                <small>Scheduled</small>
-                <strong>
-                  {p.plannedPublishAt
-                    ? new Date(p.plannedPublishAt).toLocaleDateString("en-US")
-                    : "—"}
-                </strong>
-              </div>
             </div>
+            <ProductionSchedule
+              pieceId={p.id}
+              productionDate={p.productionDate}
+              plannedPublishAt={p.plannedPublishAt}
+            />
           </section>
           <ProductionChecklist pieceId={p.id} />
           <ContentBriefEditor
@@ -232,6 +230,7 @@ export default async function Page({ params }: { params: { id: string } }) {
             initialFlags={latest?.flags || []}
             initialHookCandidates={(p as any).hookCandidatesJson || []}
             initialActiveHook={p.hookText || null}
+            initialOutputMode={latest?.outputMode === "frame" ? "frame" : "script"}
           />
         </div>
         <div>

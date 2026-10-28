@@ -82,6 +82,13 @@ export async function fillHookTemplate(hook: { id: string; text: string; isTempl
     best = pickBest(filled); check = lintScript({ script: best.hook || '', wordRange: [1, 99], format: 'hook', inputText: JSON.stringify(context) });
     negativeMatch = best.hook ? matchesNegativeExample(best.hook) : undefined;
   }
+  // A correct refusal (the model found a blank it can't fill from PIECE without inventing, per
+  // hook-filler.md rule 7) returns an empty hook with fits=false. Falling back to hook.text here
+  // would silently ship the raw bracketed template ("(insert item)") as if it were a real hook —
+  // surface the refusal instead so the caller can pick a different template rather than shoot garbage.
+  if (!best.hook && filled.fits === false) {
+    throw new Error(`Hook filler could not fill "${hook.text.slice(0, 60)}..." from this piece without inventing: ${filled.note || 'no reason given'}`);
+  }
   const text = cleanDashes(String(best.hook || hook.text).trim());
   if (check.errors.length) throw new Error(`Hook filler returned an invalid hook for "${hook.text.slice(0, 40)}...": ${check.errors.map((e) => e.message).join(' ')}`);
   return { hookId: hook.id, text, isTemplate: true, pattern: best.pattern, score: best.score, note: filled.note, calls };

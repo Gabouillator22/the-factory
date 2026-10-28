@@ -12,6 +12,7 @@ import {
   ChevronLeft,
   Clapperboard,
   SlidersHorizontal,
+  MessageSquareText,
   Menu,
   X,
 } from "lucide-react";
@@ -51,6 +52,16 @@ const groups = [
       { label: "X", href: "/platforms?p=x" },
       { label: "LinkedIn", href: "/platforms?p=linkedin" },
       { label: "TikTok", href: "/platforms?p=tiktok" },
+    ],
+  },
+  {
+    name: "Automation",
+    icon: MessageSquareText,
+    links: [
+      { label: "Instagram flows", href: "/automation" },
+      { label: "Inbox", href: "/automation/inbox" },
+      { label: "Contacts", href: "/automation/contacts" },
+      { label: "AI Manager", href: "/automation/ai" },
     ],
   },
   {

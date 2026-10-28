@@ -54,15 +54,18 @@ export function buildRulesLayer(agentName: string) {
     getBlacklistBlock(),
     readVoice('OPINION_DNA.md'),
     readVoice('VOICE_DNA.md'),
-    ...(isTalkingHead(agentName) ? [readVoice('MARIAH_BRUNNER_VOICE_PATTERNS.md')] : []),
+    // Mariah's file gives structure (the beat skeleton); spoken-rhythm.md gives sentence mechanics
+    // and explicitly scopes down VOICE_DNA's carousel-measured short-sentence rule for these two
+    // talking-head formats, where core/voice.md's reel-measured rhythm governs instead.
+    ...(isTalkingHead(agentName) ? [readVoice('MARIAH_BRUNNER_VOICE_PATTERNS.md'), read('formats/spoken-rhythm.md')] : []),
   ].filter(Boolean).join('\n\n=====\n\n');
 }
 
-export function buildWriterSystemPrompt(agentName: string, frameworkId?: string, additiveOverride?: string) {
+export function buildWriterSystemPrompt(agentName: string, frameworkId?: string, additiveOverride?: string, outputMode?: 'script' | 'frame') {
   const samples = voiceSamples(frameworkId);
   const layers = [
     buildRulesLayer(agentName),
-    read(formatFor(agentName)),
+    read(outputMode === 'frame' ? 'formats/frame.md' : formatFor(agentName)),
     '# VOICE_SAMPLES\n' + samples.map((sample) => `## ${sample.id}\n${sample.script}`).join('\n\n'),
   ].filter(Boolean);
   if (additiveOverride?.trim()) layers.push(`# EXTRA INSTRUCTIONS FROM GABRIEL\n${additiveOverride.trim()}`);

@@ -13,6 +13,8 @@ A separate body of raw notes (private journaling, goal-setting, business plannin
 
 **Confidence tags used throughout:** `[BOTH]` = present in both samples, high confidence · `[A]` = Sample A only · `[B]` = Sample B only · `[ONCE]` = single observation, use sparingly, not a rule.
 
+**Scope note (reel / TikTok only):** this file is loaded for every format, but its short-sentence rhythm rule ("rarely more than 15-20 words, most under 10," section 3) is specific to carousel, a written slide format. For instagram-reel-writer and tiktok-short-writer, sentence length is governed instead by core/voice.md's measured reel rhythm and prompts/formats/spoken-rhythm.md — this file still governs diction, directness, hedging and the blacklist for those formats, just not sentence length. See prompts/formats/spoken-rhythm.md for the resolution.
+
 ---
 
 ## 1. Voice Summary

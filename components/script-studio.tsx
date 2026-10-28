@@ -42,6 +42,7 @@ export default function ScriptStudio({
   initialFlags = [],
   initialHookCandidates = [],
   initialActiveHook = null,
+  initialOutputMode = "script",
 }: {
   pieceId: string;
   platform: string;
@@ -55,9 +56,9 @@ export default function ScriptStudio({
   initialFlags?: string[];
   initialHookCandidates?: Array<{ hookId: string; template?: string; text: string; pattern?: string; isTemplate?: boolean; note?: string }>;
   initialActiveHook?: string | null;
+  initialOutputMode?: "script" | "frame";
 }) {
   const { data: lab } = useSWR("/api/script-lab", fetcher);
-  const { data: aiSettings } = useSWR("/api/settings/ai", fetcher);
   const { data: writerSettings } = useSWR("/api/agents/writers", fetcher);
   const [hookIds, setHookIds] = useState<string[]>(
     initialHookId ? [initialHookId] : [],
@@ -75,18 +76,27 @@ export default function ScriptStudio({
     } catch (error) { toast.error(error instanceof Error ? error.message : 'Could not save hook'); }
   }
   const [linkedHooks, setLinkedHooks] = useState<Pick[]>([]);
+  const [linkedTemplates, setLinkedTemplates] = useState<Pick[]>([]);
   const [structureId, setStructureId] = useState(initialStructureId || "");
   const [ctaId, setCtaId] = useState(initialCtaId || "");
   const [resourceId, setResourceId] = useState("");
   const [script, setScript] = useState(initialScript || "");
   const [scriptId, setScriptId] = useState(initialScriptId || "");
   const [flags, setFlags] = useState(initialFlags);
+  const [outputMode, setOutputMode] = useState<"script" | "frame">(initialOutputMode);
   const [busy, setBusy] = useState(false);
   const [saveState, setSaveState] = useState("");
   const [picker, setPicker] = useState<PickerKind | null>(null);
   const defaultAgent = format === "youtube_long" || platform === "youtube" ? "youtube-long-form-writer" : format.startsWith("carousel") ? "instagram-carousel-writer" : format === "x_thread" ? "x-thread-writer" : format === "tweet" || platform === "x" ? "x-post-writer" : format === "linkedin_post" || platform === "linkedin" ? "linkedin-post-writer" : platform === "tiktok" ? "tiktok-short-writer" : "instagram-reel-writer";
   const [agentName, setAgentName] = useState(defaultAgent);
-  const [modelId, setModelId] = useState("openai_gpt4o");
+  const [modelId, setModelId] = useState("");
+  // The provider actually bound to this agent, not a hardcoded guess — agents can be bound to
+  // any configured provider (Anthropic, OpenAI, etc), and forcing openai_gpt4o here used to
+  // silently override a non-OpenAI binding every time a script was generated.
+  useEffect(() => {
+    const current = writerSettings?.agents?.find((a: any) => a.name === agentName);
+    if (current?.binding?.modelId) setModelId(current.binding.modelId);
+  }, [agentName, writerSettings]);
   const [detail, setDetail] = useState<Pick | null>(null);
   const [query, setQuery] = useState("");
   const [type, setType] = useState("");
@@ -101,7 +111,11 @@ export default function ScriptStudio({
       .then((r) => (r.ok ? r.json() : []))
       .then((items: Pick[]) => {
         setLinkedHooks(items);
-        setHookIds(items.map((x) => x.id));
+        setLinkedTemplates(items.filter((item) => item.isTemplate));
+        setHookIds((current) => {
+          const generatedIds = hookCandidates.filter((candidate) => !candidate.isTemplate).map((candidate) => candidate.hookId);
+          return (generatedIds.length ? generatedIds : current.length ? current : items.map((item) => item.id)).slice(0, 3);
+        });
         setHookCandidates((current) => {
           const next = [...current];
           for (const item of items) {
@@ -109,7 +123,7 @@ export default function ScriptStudio({
               next.push({ hookId: item.id, template: item.text || "", text: item.text || "", pattern: item.type || "", isTemplate: item.isTemplate });
             }
           }
-          return next.filter((candidate) => items.some((item) => item.id === candidate.hookId));
+          return next;
         });
       })
       .catch(() => {});
@@ -188,6 +202,7 @@ export default function ScriptStudio({
     }
     setHookIds([...hookIds, item.id]);
     setLinkedHooks([...linkedHooks, item]);
+    if (item.isTemplate) setLinkedTemplates((current) => current.some((template) => template.id === item.id) ? current : [...current, item]);
     setHookCandidates((current) => current.some((candidate) => candidate.hookId === item.id)
       ? current
       : [...current, { hookId: item.id, template: item.text || "", text: item.text || "", pattern: item.type || "", isTemplate: item.isTemplate }]);
@@ -205,6 +220,7 @@ export default function ScriptStudio({
     }
     setHookIds(hookIds.filter((x) => x !== id));
     setLinkedHooks(linkedHooks.filter((x) => x.id !== id));
+    setLinkedTemplates(linkedTemplates.filter((x) => x.id !== id));
     setHookCandidates((current) => current.filter((candidate) => candidate.hookId !== id));
     toast.success("Hook unlinked");
   }
@@ -277,7 +293,6 @@ export default function ScriptStudio({
         activeHookIds = freshHooks.map((hook: any) => hook.hookId).filter(Boolean);
         if (!activeHookIds.length) throw new Error("No new hooks were returned. Your existing hooks are unchanged.");
         setHookIds(activeHookIds);
-        setLinkedHooks(freshHooks.map((hook: any) => ({ id: hook.hookId, text: hook.text, type: hook.type })));
         setHookCandidates(freshHooks.map((hook: any) => ({ hookId: hook.hookId, template: hook.text, text: hook.text, pattern: hook.type || "", isTemplate: false })));
         setPreviewSlot(0);
         hooksUpdated = true;
@@ -293,6 +308,7 @@ export default function ScriptStudio({
           structureLibId: structureId || undefined,
           agentName,
           modelId: modelId || undefined,
+          outputMode,
         }),
       });
       const result = await response.json();
@@ -300,15 +316,17 @@ export default function ScriptStudio({
       setScript(result.script.body || "");
       setScriptId(result.script.id);
       setFlags(result.script.flags || []);
+      setOutputMode(result.script.outputMode === "frame" ? "frame" : "script");
       if (Array.isArray(result.hookOptions)) {
         setHookCandidates(
           result.hookOptions.map((h: any) => ({ hookId: h.hookId, template: h.text, text: h.text, pattern: "", isTemplate: h.isTemplate })),
         );
         setPreviewSlot(0);
       }
+      const kindLabel = outputMode === "frame" ? "talking frame" : "script";
       toast.success(regenerateHooks
-        ? `Fresh hooks and a new script generated — review both before production`
-        : `New script generated with ${result.hookOptions?.length || activeHookIds.length} hook${(result.hookOptions?.length || activeHookIds.length) > 1 ? "s" : ""} — review before production`);
+        ? `Fresh hooks and a new ${kindLabel} generated — review both before production`
+        : `New ${kindLabel} generated with ${result.hookOptions?.length || activeHookIds.length} hook${(result.hookOptions?.length || activeHookIds.length) > 1 ? "s" : ""} — review before production`);
     } catch (error) {
       const detail = error instanceof Error ? error.message : "Unknown error";
       toast.error(hooksUpdated
@@ -402,7 +420,7 @@ export default function ScriptStudio({
                       }}
                     >
                       <small className="muted">
-                        Hook {i + 1} · {linked?.text ? `from "${linked.text.slice(0, 50)}${linked.text.length > 50 ? "…" : ""}"` : "template"}
+                        Hook {i + 1} · {candidate?.isTemplate ? (linked?.type || candidate.pattern || "Template") : (candidate?.pattern || "Generated option")}
                       </small>
                       <button
                         className="icon-button"
@@ -478,6 +496,25 @@ export default function ScriptStudio({
             </button>
           </label>
         </div>
+        {linkedTemplates.length > 0 && (
+          <section className="hook-template-inspiration" aria-label="Linked hook templates">
+            <div className="hook-template-heading">
+              <div>
+                <h3>Linked hook templates</h3>
+                <p>Original templates stay unchanged. Use them as inspiration while you shape the generated hooks above.</p>
+              </div>
+              <span>{linkedTemplates.length} linked</span>
+            </div>
+            <div className="hook-template-list">
+              {linkedTemplates.map((template) => (
+                <article className="hook-template-row" key={template.id}>
+                  <span className="hook-template-type">{template.type || "Hook template"}</span>
+                  <p>{template.text || "Template text unavailable"}</p>
+                </article>
+              ))}
+            </div>
+          </section>
+        )}
         {resourceNeeded && (
           <label className="resource-select">
             Value asset
@@ -503,6 +540,27 @@ export default function ScriptStudio({
             </select>
           </label>
         )}
+        <div className="output-mode-toggle" role="group" aria-label="Output mode">
+          <button
+            type="button"
+            className={outputMode === "script" ? "chip active" : "chip"}
+            onClick={() => setOutputMode("script")}
+          >
+            Full script
+          </button>
+          <button
+            type="button"
+            className={outputMode === "frame" ? "chip active" : "chip"}
+            onClick={() => setOutputMode("frame")}
+          >
+            Talking frame
+          </button>
+          <small className="muted">
+            {outputMode === "frame"
+              ? "Bullet-point cues to talk from on camera, not a verbatim script."
+              : "A full written script, ready to read to camera."}
+          </small>
+        </div>
         <div className="script-toolbar">
           <div className="script-generation-settings">
             <label>
@@ -512,9 +570,9 @@ export default function ScriptStudio({
               </select>
             </label>
             <label>
-              OpenAI model
+              Model
               <select value={modelId} onChange={(event) => setModelId(event.target.value)}>
-                {(aiSettings?.providers?.find((provider: any) => provider.id === "openai")?.models || []).map((model: any) => <option value={model.id} key={model.id}>{model.displayName}</option>)}
+                {(writerSettings?.models || []).map((model: any) => <option value={model.id} key={model.id}>{model.provider?.displayName || model.providerId} — {model.displayName}</option>)}
               </select>
             </label>
             <a className="text-link agent-settings-link" href="/agents/settings">Agent settings ↗</a>
@@ -529,8 +587,8 @@ export default function ScriptStudio({
             {busy
               ? "Generating…"
               : script
-                ? "Regenerate hooks + script"
-                : "Generate with AI"}
+                ? `Regenerate hooks + ${outputMode === "frame" ? "frame" : "script"}`
+                : `Generate ${outputMode === "frame" ? "talking frame" : "script"} with AI`}
           </button>
         </div>
         {flags.length > 0 && (
@@ -566,7 +624,7 @@ export default function ScriptStudio({
           className="script-editor"
           value={script}
           onChange={(e) => setScript(e.target.value)}
-          placeholder="Body + CTA. Continuity script — works read after any of the hooks above. Changes auto-save."
+          placeholder={outputMode === "frame" ? "Bullet-point talking frame + CTA cue. Notes to speak from, not a verbatim script. Changes auto-save." : "Body + CTA. Continuity script — works read after any of the hooks above. Changes auto-save."}
         />
         <div className="script-footer">
           <span>

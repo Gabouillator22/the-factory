@@ -20,8 +20,8 @@ export async function POST(r: NextRequest) {
       if (variants.length < 1) return NextResponse.json({ error: 'The hook engine returned no usable hooks. Your current hooks were left unchanged.' }, { status: 502 });
       const saved = await db.$transaction(async (tx: any) => {
         const hooks = await Promise.all(variants.slice(0, 3).map((variant) => tx.hook.create({ data: { text: variant.text, type: variant.type, source: 'hook-engine', sourceRef: pieceId, tags: ['generated'], placeholders: [], isTemplate: false } })));
-        await tx.$executeRaw`DELETE FROM piece_hooks WHERE piece_id=${pieceId}`;
-        for (let i = 0; i < hooks.length; i++) await tx.$executeRaw`INSERT INTO piece_hooks(piece_id,hook_id,position) VALUES(${pieceId},${hooks[i].id},${i})`;
+        // Generated options are alternatives for this piece, not replacements for its
+        // linked library templates. Keep the original piece_hooks associations intact.
         const candidates = hooks.map((hook: any, i: number) => ({ hookId: hook.id, text: hook.text, isTemplate: false, pattern: variants[i].type, score: variants[i].score }));
         await tx.piece.update({ where: { id: pieceId }, data: { hookId: hooks[0].id, hookText: hooks[0].text, hookCandidatesJson: candidates } });
         return hooks.map((hook: any, i: number) => ({ hookId: hook.id, text: hook.text, type: variants[i].type, score: variants[i].score }));

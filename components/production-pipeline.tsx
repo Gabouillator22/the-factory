@@ -3,290 +3,382 @@
 import Link from "next/link";
 import { useSearchParams, useRouter } from "next/navigation";
 import useSWR from "swr";
-import { useEffect, useMemo, useState } from "react";
-import { List, Kanban, Search } from "lucide-react";
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { ArrowUpRight, Copy, ExternalLink, Kanban, List, MoreHorizontal, Plus, Search, Trash2, X } from "lucide-react";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { toast } from "sonner";
 import { Breadcrumbs } from "./breadcrumbs";
 import { EmptyState, Skeleton } from "./ui";
+import ViewportBackdrop from "./viewport-backdrop";
+import MenuSelect, { type MenuOption } from "./menu-select";
+import ProductionKpiBar from "./production-kpi-bar";
 
 const fetcher = async (url: string) => {
   const response = await fetch(url);
   if (!response.ok) throw new Error("Could not load the production pipeline");
   return response.json();
 };
-const platforms = ["instagram", "youtube", "x", "linkedin", "tiktok"];
-const statuses = [
-  "idea",
-  "writing",
-  "scripted",
-  "script_approved",
-  "ready_to_shoot",
-  "shot",
-  "ready_to_edit",
-  "editing",
-  "ready_to_post",
-];
+
+const platforms = ["instagram", "youtube", "x", "linkedin", "tiktok", "email"];
+const statuses = ["idea", "writing", "scripted", "script_approved", "ready_to_shoot", "shot", "ready_to_edit", "editing", "ready_to_post", "posted"];
 const labels: Record<string, string> = {
-  idea: "Idea",
-  writing: "Writing",
-  scripted: "Scripted",
-  script_approved: "Script approved",
-  ready_to_shoot: "Ready to shoot",
-  shot: "Shot",
-  ready_to_edit: "Ready to edit",
-  editing: "Editing",
-  ready_to_post: "Ready to post",
+  idea: "Idea", writing: "Writing", scripted: "Scripted", script_approved: "Script approved",
+  ready_to_shoot: "Ready to shoot", shot: "Shot", ready_to_edit: "Ready to edit",
+  editing: "Editing", ready_to_post: "Ready to post", posted: "Posted",
 };
+const statusColors: Record<string, string> = {
+  idea: "#C9A84C", writing: "#D88949", scripted: "#5B9BD5", script_approved: "#8589D8",
+  ready_to_shoot: "#55A980", shot: "#3F9E9A", ready_to_edit: "#A77AC4",
+  editing: "#D2769D", ready_to_post: "#8CA74C", posted: "#55A36B",
+};
+const platformColors: Record<string, string> = {
+  instagram: "#D6487A", youtube: "#E5484D", x: "#A7AAA7", linkedin: "#3B82C4", tiktok: "#2DD9CC", email: "#8CA78E",
+};
+const formatsByPlatform: Record<string, string[]> = {
+  instagram: ["short", "carousel_designed", "carousel_thread", "caviar", "yapping", "broll_tofu"],
+  youtube: ["youtube_long", "short"],
+  x: ["tweet", "x_thread"],
+  linkedin: ["linkedin_post", "newsletter"],
+  tiktok: ["short", "caviar", "yapping", "broll_tofu"],
+  email: ["newsletter"],
+};
+const formatLabels: Record<string, string> = {
+  short: "Reel / short video", carousel_designed: "Designed carousel", carousel_thread: "Thread-style carousel",
+  tweet: "Single post", x_thread: "Thread", youtube_long: "Long-form video", linkedin_post: "LinkedIn post",
+  newsletter: "Newsletter", caviar: "Caviar", yapping: "Talking-head / yap", broll_tofu: "B-roll / voiceover",
+};
+const quickCreateStatuses = ["idea", "writing", "scripted", "ready_to_shoot", "shot", "ready_to_edit", "editing"];
+
+// A script can fail the reviewer agent's checks (resolution not delivered, AI-tell phrasing, framework
+// beat shape) and still get saved after the one capped retry — the pipeline ships the best attempt
+// rather than blocking forever. Nothing in the UI used to show that, so a rejected script looked
+// identical to a clean one. This surfaces it: any review_* flag means the reviewer's last word on this
+// script was "no," and a human should read it before it moves further.
+function needsRework(piece: any): string[] {
+  const flags: string[] = piece.scripts?.[0]?.flags || [];
+  return flags.filter((f) => f.startsWith('review_'));
+}
+
+function allowedStatuses(current: string): MenuOption[] {
+  const index = statuses.indexOf(current);
+  const max = index < 0 ? 0 : Math.min(index + 1, statuses.length - 1);
+  return statuses.slice(0, max + 1).map((value) => ({ value, label: labels[value], color: statusColors[value] }));
+}
 
 export default function ProductionPipeline() {
   const params = useSearchParams();
   const router = useRouter();
   const platform = params.get("platform") || "";
   const status = params.get("status") || "";
+  const selectedFormat = params.get("format") || "";
+  const week = params.get("week") || "";
   const [query, setQuery] = useState(params.get("q") || "");
+  const [selected, setSelected] = useState<any>(null);
+  const [selectedDetails, setSelectedDetails] = useState<any>(null);
+  const [detailsLoading, setDetailsLoading] = useState(false);
+  const [actionPiece, setActionPiece] = useState<any>(null);
+  const [actionMode, setActionMode] = useState<"duplicate" | "delete" | null>(null);
+  const [duplicateTitle, setDuplicateTitle] = useState("");
+  const [duplicatePlatform, setDuplicatePlatform] = useState("instagram");
+  const [duplicateFormat, setDuplicateFormat] = useState("short");
+  const [actionBusy, setActionBusy] = useState(false);
+  const [createOpen, setCreateOpen] = useState(false);
+  const [createBusy, setCreateBusy] = useState(false);
+  const [newTitle, setNewTitle] = useState("");
+  const [newIdea, setNewIdea] = useState("");
+  const [newPlatform, setNewPlatform] = useState(platform || "instagram");
+  const [newFormat, setNewFormat] = useState(selectedFormat && (formatsByPlatform[platform] || []).includes(selectedFormat) ? selectedFormat : "short");
+  const [newStatus, setNewStatus] = useState("idea");
+  const [newPillarId, setNewPillarId] = useState("");
+  const [pillarOptions, setPillarOptions] = useState<any[]>([]);
   const view = params.get("view") === "kanban" ? "kanban" : "list";
-  const url = `/api/production?${platform ? `platform=${encodeURIComponent(platform)}&` : ""}${status ? `status=${encodeURIComponent(status)}&` : ""}${query ? `q=${encodeURIComponent(query)}` : ""}`;
-  const { data, isLoading, mutate } = useSWR(url, fetcher, {
-    refreshInterval: 30000,
-  });
+  const queryParams = new URLSearchParams();
+  if (platform) queryParams.set("platform", platform);
+  if (status) queryParams.set("status", status);
+  if (selectedFormat) queryParams.set("format", selectedFormat);
+  if (query) queryParams.set("q", query);
+  const { data, isLoading, mutate } = useSWR(`/api/production?${queryParams.toString()}`, fetcher, { refreshInterval: 30000 });
+  const { data: weeksData } = useSWR("/api/production/weeks?before=2&after=6", fetcher);
+  const weeks: any[] = weeksData?.weeks || [];
   const pieces = data?.pieces || [];
-  const counts = useMemo(
-    () =>
-      Object.fromEntries(
-        statuses.map((s) => [
-          s,
-          pieces.filter((p: any) => p.status === s).length,
-        ]),
-      ),
-    [pieces],
-  );
+  const formatOptions = useMemo(() => {
+    const preset = platform ? formatsByPlatform[platform] || [] : Object.values(formatsByPlatform).flat();
+    const discovered = pieces.filter((piece: any) => !platform || (piece.platform || []).includes(platform)).map((piece: any) => piece.format).filter(Boolean);
+    return [...new Set([...preset, ...discovered])].map((value) => ({ value, label: formatLabels[value] || value.replaceAll("_", " ") }));
+  }, [platform, pieces]);
+  const counts = useMemo(() => Object.fromEntries(statuses.map((s) => [s, pieces.filter((p: any) => p.status === s).length])), [pieces]);
+
+  const setFilters = useCallback((changes: Record<string, string>) => {
+    const next = new URLSearchParams(params.toString());
+    for (const [key, value] of Object.entries(changes)) {
+      if (value) next.set(key, value); else next.delete(key);
+    }
+    router.replace(`/production/pipeline${next.size ? `?${next.toString()}` : ""}`, { scroll: false });
+  }, [params, router]);
+  const setFilter = useCallback((key: string, value: string) => setFilters({ [key]: value }), [setFilters]);
+
   useEffect(() => {
     const timer = setTimeout(() => {
       const current = params.get("q") || "";
       if (query !== current) setFilter("q", query);
     }, 300);
     return () => clearTimeout(timer);
-  }, [query]);
+  }, [query, params, setFilter]);
+
+  useEffect(() => {
+    if (!selected) return;
+    const controller = new AbortController();
+    setDetailsLoading(true);
+    fetch(`/api/pieces/${selected.id}`, { signal: controller.signal })
+      .then(async (response) => {
+        const json = await response.json();
+        if (!response.ok) throw new Error(json.error || "Could not load content");
+        setSelectedDetails(json);
+      })
+      .catch((error) => { if (error.name !== "AbortError") toast.error(error.message || "Could not load content preview"); })
+      .finally(() => { if (!controller.signal.aborted) setDetailsLoading(false); });
+    return () => controller.abort();
+  }, [selected?.id]);
+
+  useEffect(() => {
+    if (!selected) return;
+    const onKeyDown = (event: KeyboardEvent) => { if (event.key === "Escape") setSelected(null); };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [selected]);
+
+  useEffect(() => {
+    if (platform && selectedFormat && !formatOptions.some((option) => option.value === selectedFormat)) setFilter("format", "");
+  }, [formatOptions, platform, selectedFormat, setFilter]);
+
+  useEffect(() => {
+    if (!createOpen) return;
+    setNewPlatform(platform || "instagram");
+    const currentFormats = formatsByPlatform[platform || "instagram"] || ["short"];
+    setNewFormat(selectedFormat && currentFormats.includes(selectedFormat) ? selectedFormat : currentFormats[0]);
+    fetch("/api/pillars?limit=100")
+      .then(async (response) => { const result = await response.json(); if (response.ok) setPillarOptions(result.items || []); })
+      .catch(() => toast.error("Could not load pillars. You can still create this as a standalone draft."));
+  }, [createOpen, platform, selectedFormat]);
+
   if (isLoading || !data) return <Skeleton />;
+
   async function updateStatus(id: string, next: string) {
     const previous = data;
-    mutate(
-      {
-        ...data,
-        pieces: pieces.map((piece: any) =>
-          piece.id === id ? { ...piece, status: next } : piece,
-        ),
-      },
-      false,
-    );
-    const response = await fetch(`/api/pieces/${id}/transition`, {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ status: next, createdBy: "human" }),
-    });
-    if (!response.ok) {
-      const body = await response.json().catch(() => ({}));
+    mutate({ ...data, pieces: pieces.map((piece: any) => piece.id === id ? { ...piece, status: next } : piece) }, false);
+    try {
+      const response = await fetch(`/api/pieces/${id}/transition`, {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ status: next, createdBy: "human" }),
+      });
+      if (!response.ok) {
+        const body = await response.json().catch(() => ({}));
+        mutate(previous, false);
+        toast.error(body.error || "Could not update status");
+        return;
+      }
+      setSelected((current: any) => current?.id === id ? { ...current, status: next } : current);
+      setSelectedDetails((current: any) => current?.id === id ? { ...current, status: next } : current);
+      toast.success(`Moved to ${labels[next] || next}`);
+      mutate();
+    } catch {
       mutate(previous, false);
-      toast.error(body.error || "Could not update status");
-      return;
+      toast.error("Status could not be saved. Check your connection and try again.");
     }
-    toast.success("Status updated");
-    mutate();
   }
-  function setFilter(key: string, value: string) {
-    const next = new URLSearchParams(params.toString());
-    if (value) next.set(key, value);
-    else next.delete(key);
-    router.replace(`/production/pipeline?${next.toString()}`, {
-      scroll: false,
-    });
+
+  function startAction(piece: any, mode: "duplicate" | "delete") {
+    setActionPiece(piece);
+    setActionMode(mode);
+    if (mode === "duplicate") {
+      const sourcePlatform = piece.platform?.[0] || "instagram";
+      setDuplicateTitle(`${piece.title || "Untitled content"} (copy)`);
+      setDuplicatePlatform(sourcePlatform);
+      setDuplicateFormat(piece.format || (formatsByPlatform[sourcePlatform] || ["short"])[0]);
+    }
   }
-  return (
-    <div>
-      <Breadcrumbs
-        items={[
-          { label: "Production", href: "/production" },
-          { label: "Pipeline" },
-        ]}
-      />
-      <div className="page-head">
-        <div>
-          <p className="eyebrow">PRODUCTION PIPELINE</p>
-          <h1>Content pipe</h1>
-          <p className="muted">
-            Every piece moves from idea to publication here. Filters and view
-            are saved in the URL.
-          </p>
-        </div>
-        <div className="view-toggle">
-          <button
-            className={`button ${view === "list" ? "primary" : ""}`}
-            onClick={() => setFilter("view", "list")}
-          >
-            <List size={15} />
-            List
-          </button>
-          <button
-            className={`button ${view === "kanban" ? "primary" : ""}`}
-            onClick={() => setFilter("view", "kanban")}
-          >
-            <Kanban size={15} />
-            Kanban
-          </button>
-        </div>
+
+  async function submitPieceAction() {
+    if (!actionPiece || !actionMode || actionBusy) return;
+    setActionBusy(true);
+    try {
+      const response = actionMode === "duplicate"
+        ? await fetch(`/api/pieces/${actionPiece.id}/duplicate`, {
+            method: "POST", headers: { "content-type": "application/json" },
+            body: JSON.stringify({ title: duplicateTitle, platform: duplicatePlatform, format: duplicateFormat }),
+          })
+        : await fetch(`/api/pieces/${actionPiece.id}/archive`, { method: "POST" });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || `Could not ${actionMode} content`);
+      toast.success(actionMode === "duplicate" ? "Content duplicated" : "Content deleted" );
+      if (actionMode === "delete" && selected?.id === actionPiece.id) setSelected(null);
+      setActionMode(null);
+      setActionPiece(null);
+      await mutate();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not complete that action");
+    } finally {
+      setActionBusy(false);
+    }
+  }
+
+  async function createPiece() {
+    if (createBusy || !newTitle.trim()) return;
+    setCreateBusy(true);
+    try {
+      const response = await fetch("/api/pieces", {
+        method: "POST", headers: { "content-type": "application/json" },
+        body: JSON.stringify({ title: newTitle.trim(), idea: newIdea.trim(), platform: [newPlatform], format: newFormat, status: newStatus, ...(newPillarId ? { pillarId: newPillarId } : { draftWithoutPillar: true }) }),
+      });
+      const result = await response.json().catch(() => ({}));
+      if (!response.ok) throw new Error(result.error || "Could not create content");
+      toast.success("Content created");
+      setCreateOpen(false);
+      setNewTitle(""); setNewIdea(""); setNewPillarId("");
+      setFilters({ platform: newPlatform, format: newFormat, status: "", q: "" });
+      await mutate();
+    } catch (error) {
+      toast.error(error instanceof Error ? error.message : "Could not create content");
+    } finally {
+      setCreateBusy(false);
+    }
+  }
+
+  const openPreview = (piece: any) => { setSelected(piece); setSelectedDetails(null); };
+  const filterBar = (
+    <div className="pipeline-filter-bar">
+      <div className="pipeline-platform-filter" role="group" aria-label="Filter by platform">
+        <button className={!platform ? "active" : ""} onClick={() => setFilters({ platform: "", format: "" })}>All</button>
+        {platforms.map((item) => <button key={item} className={platform === item ? "active" : ""} style={{ "--platform-color": platformColors[item] } as React.CSSProperties} onClick={() => { const next = platform === item ? "" : item; setFilters({ platform: next, format: selectedFormat && next && !(formatsByPlatform[next] || []).includes(selectedFormat) ? "" : selectedFormat }); }}><i />{item}</button>)}
       </div>
-      <div className="filter-bar pipeline-filters">
-        <button
-          className={`filter-tab ${!platform ? "active" : ""}`}
-          onClick={() => setFilter("platform", "")}
-        >
-          All
-        </button>
-        {platforms.map((p) => (
-          <button
-            className={`filter-tab ${platform === p ? "active" : ""}`}
-            key={p}
-            onClick={() => setFilter("platform", p)}
-          >
-            {p}
-          </button>
-        ))}
-        <select
-          value={status}
-          onChange={(e) => setFilter("status", e.target.value)}
-        >
-          <option value="">All statuses</option>
-          {statuses.map((s) => (
-            <option key={s} value={s}>
-              {labels[s]}
-            </option>
-          ))}
-        </select>
-        <label className="pipeline-search">
-          <Search size={14} />
-          <input
-            value={query}
-            onChange={(e) => setQuery(e.target.value)}
-            placeholder="Search content…"
-          />
-        </label>
-      </div>
-      <div className="kpis production-kpis">
-        {[
-          "idea",
-          "writing",
-          "scripted",
-          "ready_to_shoot",
-          "editing",
-          "ready_to_post",
-        ].map((s) => (
-          <Link
-            href={`/production/pipeline?status=${s}${platform ? `&platform=${platform}` : ""}`}
-            className="tremor-metric"
-            key={s}
-          >
-            <small className="muted">{labels[s]}</small>
-            <strong>{counts[s] || 0}</strong>
-            <span className="muted">Open filtered view →</span>
-          </Link>
-        ))}
-      </div>
-      {!pieces.length ? (
-        <EmptyState title="No content matches these filters" />
-      ) : view === "list" ? (
-        <div className="table-wrap glass-card">
-          <table>
-            <thead>
-              <tr>
-                <th>Title</th>
-                <th>Platform</th>
-                <th>Format</th>
-                <th>Status</th>
-                <th>Script</th>
-                <th>Planned</th>
-              </tr>
-            </thead>
-            <tbody>
-              {pieces.map((p: any) => (
-                <tr key={p.id}>
-                  <td>
-                    <Link href={`/content/${p.id}`}>
-                      <strong>{p.title || "Untitled content"}</strong>
-                    </Link>
-                  </td>
-                  <td>{(p.platform || []).join(" · ")}</td>
-                  <td>{p.format}</td>
-                  <td>
-                    <select
-                      value={p.status}
-                      onChange={(e) => updateStatus(p.id, e.target.value)}
-                    >
-                      {statuses.map((s) => (
-                        <option key={s} value={s}>
-                          {labels[s]}
-                        </option>
-                      ))}
-                    </select>
-                  </td>
-                  <td>
-                    {p.scripts?.length
-                      ? `${p.scripts[0]?.wordCount || 0} words`
-                      : "No script"}
-                  </td>
-                  <td>
-                    {p.plannedPublishAt
-                      ? new Date(p.plannedPublishAt).toLocaleDateString("en-GB")
-                      : "—"}
-                  </td>
-                </tr>
-              ))}
-            </tbody>
-          </table>
-        </div>
-      ) : (
-        <div className="production-board">
-          {statuses.map((s) => (
-            <section className="platform-column" key={s}>
-              <div className="column-title">
-                <span>{labels[s]}</span>
-                <b>{counts[s] || 0}</b>
-              </div>
-              {pieces
-                .filter((p: any) => p.status === s)
-                .map((p: any) => (
-                  <Link
-                    className="platform-piece"
-                    href={`/content/${p.id}`}
-                    key={p.id}
-                  >
-                    <strong>{p.title || "Untitled content"}</strong>
-                    <small>
-                      {(p.platform || []).join(" · ")} · {p.format}
-                    </small>
-                    <button
-                      className="button button-sm"
-                      onClick={(e) => {
-                        e.preventDefault();
-                        e.stopPropagation();
-                        updateStatus(
-                          p.id,
-                          statuses[
-                            Math.min(
-                              statuses.indexOf(s) + 1,
-                              statuses.length - 1,
-                            )
-                          ],
-                        );
-                      }}
-                    >
-                      Move →
-                    </button>
-                  </Link>
-                ))}
-            </section>
-          ))}
-        </div>
-      )}
+      <MenuSelect value={selectedFormat || "__all__"} ariaLabel="Filter by content type" className="pipeline-filter-select" options={[{ value: "__all__", label: "All content types" }, ...formatOptions]} onChange={(value) => setFilter("format", value === "__all__" ? "" : value)} />
+      <MenuSelect value={status || "__all__"} ariaLabel="Filter by status" className="pipeline-filter-select" options={[{ value: "__all__", label: "All statuses" }, ...statuses.map((value) => ({ value, label: labels[value], color: statusColors[value] }))]} onChange={(value) => setFilter("status", value === "__all__" ? "" : value)} />
+      <MenuSelect value={week || "__current__"} ariaLabel="Filter by production week" className="pipeline-filter-select" options={[{ value: "__current__", label: "This week" }, ...weeks.map((w) => ({ value: w.id, label: w.weekLabel || w.id }))]} onChange={(value) => setFilter("week", value === "__current__" ? "" : value)} />
+      <label className="pipeline-search"><Search size={15} /><input value={query} onChange={(event) => setQuery(event.target.value)} placeholder="Search content…" /></label>
+      <span className="pipeline-result-count">{pieces.length} pieces</span>
     </div>
   );
+
+  return (
+    <div className={`production-pipeline ${view === "kanban" ? "production-pipeline--board" : ""}`}>
+      {view === "list" && <Breadcrumbs items={[{ label: "Production", href: "/production" }, { label: "Pipeline" }]} />}
+      <div className="pipeline-heading">
+        <div className="pipeline-title-wrap">
+          {view === "list" && <p className="eyebrow">PRODUCTION PIPELINE</p>}
+          <h1>Content pipeline</h1>
+          {view === "list" && <p className="muted">Every piece moves from idea to publication here. Filters and view are saved in the URL.</p>}
+        </div>
+        <div className="pipeline-heading-actions">
+          <button className="button primary pipeline-new-content" onClick={() => setCreateOpen(true)}><Plus size={16} />New content</button>
+          <div className="view-toggle" aria-label="Pipeline view">
+            <button className={view === "list" ? "active" : ""} onClick={() => setFilter("view", "list")}><List size={15} />List</button>
+            <button className={view === "kanban" ? "active" : ""} onClick={() => setFilter("view", "kanban")}><Kanban size={15} />Board</button>
+          </div>
+        </div>
+      </div>
+      <ProductionKpiBar platform={platform} format={selectedFormat} weekId={week} />
+      {filterBar}
+      {view === "list" ? (
+        !pieces.length ? <EmptyState title="No content matches these filters" /> :
+          <div className="table-wrap glass-card pipeline-list-view"><table><thead><tr><th>Title</th><th>Platform</th><th>Content type</th><th>Status</th><th>Script</th><th>Planned</th><th><span className="sr-only">Actions</span></th></tr></thead>
+            <tbody>{pieces.map((piece: any) => <tr key={piece.id}>
+              <td><button className="pipeline-title-link" onClick={() => openPreview(piece)}>{piece.title || "Untitled content"}</button></td>
+              <td><PlatformMarks platforms={piece.platform || []} /></td><td>{formatLabels[piece.format] || piece.format}</td>
+              <td><MenuSelect value={piece.status} ariaLabel={`Change status for ${piece.title || "content"}`} className="pipeline-status-select" options={allowedStatuses(piece.status)} onChange={(next) => { void updateStatus(piece.id, next); }} /></td>
+              <td>{piece.scripts?.length ? `${piece.scripts[0]?.wordCount || 0} words` : "No script"}{needsRework(piece).length > 0 && <span className="pipeline-rework-badge" title={`Failed review: ${needsRework(piece).map((f) => f.replace('review_', '')).join(', ')}`}>Needs rework</span>}</td>
+              <td>{piece.plannedPublishAt ? new Date(piece.plannedPublishAt).toLocaleDateString("en-GB") : "—"}</td>
+              <td className="pipeline-actions-cell"><PieceActions piece={piece} onDuplicate={() => startAction(piece, "duplicate")} onDelete={() => startAction(piece, "delete")} /></td>
+            </tr>)}</tbody></table></div>
+      ) : (
+        <div className="pipeline-board" aria-label="Content kanban board">
+          {statuses.map((stage) => {
+            const columnPieces = pieces.filter((piece: any) => piece.status === stage);
+            return <section className="pipeline-stage" key={stage} aria-label={`${labels[stage]}: ${columnPieces.length} pieces`}>
+              <header className="pipeline-stage-head"><span className="pipeline-stage-dot" style={{ background: statusColors[stage], "--stage-color": statusColors[stage] } as React.CSSProperties} /><h2>{labels[stage]}</h2><b>{counts[stage] || 0}</b></header>
+              <div className="pipeline-stage-scroll">{columnPieces.length ? columnPieces.map((piece: any) => <article className="pipeline-piece" key={piece.id}>
+                <button className="pipeline-piece-open" onClick={() => openPreview(piece)} aria-label={`Preview ${piece.title || "untitled content"}`}>
+                  <strong>{piece.title || "Untitled content"}</strong>
+                  <span className="pipeline-piece-platforms"><PlatformMarks platforms={piece.platform || []} />{formatLabels[piece.format] || piece.format}</span>
+                  {piece.scripts?.[0]?.wordCount ? <small>{piece.scripts[0].wordCount} words</small> : null}
+                  {needsRework(piece).length > 0 && <span className="pipeline-rework-badge" title={`Failed review: ${needsRework(piece).map((f) => f.replace('review_', '')).join(', ')}`}>Needs rework</span>}
+                </button>
+                <MenuSelect value={piece.status} ariaLabel={`Move ${piece.title || "content"} to another status`} className="pipeline-piece-status" options={allowedStatuses(piece.status)} onChange={(next) => { void updateStatus(piece.id, next); }} />
+                <div className="pipeline-piece-menu"><PieceActions piece={piece} onDuplicate={() => startAction(piece, "duplicate")} onDelete={() => startAction(piece, "delete")} /></div>
+              </article>) : <p className="pipeline-stage-empty">Nothing here yet</p>}</div>
+            </section>;
+          })}
+        </div>
+      )}
+      {selected && <ViewportBackdrop className="pipeline-peek-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget) setSelected(null); }}>
+        <section className="pipeline-peek" role="dialog" aria-modal="true" aria-label="Content preview">
+          <header className="pipeline-peek-head"><div><p className="eyebrow">CONTENT PREVIEW</p><div className="pipeline-peek-title-line"><h2>{selectedDetails?.title || selected.title || "Untitled content"}</h2><Link href={`/content/${selected.id}`} aria-label="Open full content page" title="Open full page"><ExternalLink size={16} /></Link></div></div><button className="icon-button" onClick={() => setSelected(null)} aria-label="Close preview"><X size={18} /></button></header>
+          {detailsLoading ? <div className="skeleton-block" /> : <>
+            <div className="pipeline-peek-controls"><MenuSelect value={selectedDetails?.status || selected.status} ariaLabel="Change content status" className="pipeline-status-select" options={allowedStatuses(selectedDetails?.status || selected.status)} onChange={(next) => { void updateStatus(selected.id, next); }} /><PlatformMarks platforms={selectedDetails?.platform || selected.platform || []} /><span>{formatLabels[selectedDetails?.format || selected.format] || selected.format}</span></div>
+            {(selectedDetails?.pillar || selectedDetails?.idea) && <p className="pipeline-peek-pillar">Pillar · <Link href={`/pillars/${(selectedDetails.pillar || selectedDetails.idea).id}`}>{(selectedDetails.pillar || selectedDetails.idea).title}</Link></p>}
+            <div className="pipeline-peek-brief">{[["Angle", selectedDetails?.angle], ["Who", selectedDetails?.who], ["Pain", selectedDetails?.pain], ["Why", selectedDetails?.why]].map(([label, value]) => <div key={String(label)}><span className="eyebrow">{label}</span><p>{value || "Not defined yet"}</p></div>)}</div>
+            <section className="pipeline-peek-script"><div><h3>Latest script</h3>{selectedDetails?.scripts?.[0]?.version && <span>v{selectedDetails.scripts[0].version}</span>}</div><p>{selectedDetails?.scripts?.[0]?.body || "No script saved yet."}</p></section>
+            {needsRework(selectedDetails || selected).length > 0 && (
+              <section className="pipeline-peek-script pipeline-peek-rework">
+                <h3>Failed review</h3>
+                <p className="muted">The reviewer agent rejected this script and the automatic rewrite didn't clear every violation. Read before shooting.</p>
+                <ul>
+                  {((selectedDetails || selected)?.scripts?.[0]?.reviewReport?.violations || [])
+                    .filter((v: any) => v.severity === 'blocking')
+                    .map((v: any, i: number) => (
+                      <li key={i}><strong>{v.rule}</strong>: {v.why}{v.quote ? <> — <em>"{v.quote}"</em></> : null}</li>
+                    ))}
+                </ul>
+              </section>
+            )}
+            {selectedDetails?.notesText && <section className="pipeline-peek-script"><h3>Production notes</h3><p>{selectedDetails.notesText}</p></section>}
+          </>}
+          <footer className="pipeline-peek-footer"><button className="button" onClick={() => setSelected(null)}>Back to board</button><Link className="button primary" href={`/content/${selected.id}`}>Open full page <ArrowUpRight size={15} /></Link></footer>
+        </section>
+      </ViewportBackdrop>}
+      {actionMode && actionPiece && <ViewportBackdrop className="pipeline-action-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !actionBusy) setActionMode(null); }}>
+        <section className="pipeline-action-dialog" role="dialog" aria-modal="true" aria-labelledby="pipeline-action-title">
+          <header><div><p className="eyebrow">{actionMode === "duplicate" ? "MAKE A VARIANT" : "REMOVE FROM PIPELINE"}</p><h2 id="pipeline-action-title">{actionMode === "duplicate" ? "Duplicate this idea" : "Delete this content?"}</h2></div><button className="icon-button" onClick={() => setActionMode(null)} aria-label="Close" disabled={actionBusy}><X size={17} /></button></header>
+          {actionMode === "duplicate" ? <>
+            <p className="muted">The brief and pillar link are copied. This starts as a fresh idea; scripts, tasks, assets, and performance stay with the original. Move each version through the pipeline independently.</p>
+            <label>Title<input value={duplicateTitle} onChange={(event) => setDuplicateTitle(event.target.value)} autoFocus /></label>
+            <div className="pipeline-duplicate-fields">
+              <label>Platform<MenuSelect value={duplicatePlatform} ariaLabel="Platform for duplicate" className="pipeline-action-select" options={platforms.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1) }))} onChange={(value) => { setDuplicatePlatform(value); setDuplicateFormat((formatsByPlatform[value] || ["short"])[0]); }} /></label>
+              <label>Content type<MenuSelect value={duplicateFormat} ariaLabel="Content type for duplicate" className="pipeline-action-select" options={(formatsByPlatform[duplicatePlatform] || []).map((value) => ({ value, label: formatLabels[value] || value }))} onChange={setDuplicateFormat} /></label>
+            </div>
+          </> : <p className="muted">“{actionPiece.title || "Untitled content"}” will disappear from the active pipeline. Its linked records are kept in the database.</p>}
+          <footer><button className="button" onClick={() => setActionMode(null)} disabled={actionBusy}>Cancel</button><button className={`button ${actionMode === "delete" ? "danger" : "primary"}`} onClick={() => void submitPieceAction()} disabled={actionBusy || (actionMode === "duplicate" && !duplicateTitle.trim())}>{actionBusy ? "Working…" : actionMode === "duplicate" ? <><Copy size={15} /> Create duplicate</> : <><Trash2 size={15} /> Delete content</>}</button></footer>
+        </section>
+      </ViewportBackdrop>}
+      {createOpen && <ViewportBackdrop className="pipeline-action-backdrop" onMouseDown={(event) => { if (event.target === event.currentTarget && !createBusy) setCreateOpen(false); }}>
+        <form className="pipeline-action-dialog pipeline-create-dialog" role="dialog" aria-modal="true" aria-labelledby="pipeline-create-title" onSubmit={(event) => { event.preventDefault(); void createPiece(); }}>
+          <header><div><p className="eyebrow">PRODUCTION PIPELINE</p><h2 id="pipeline-create-title">New content</h2></div><button type="button" className="icon-button" onClick={() => setCreateOpen(false)} aria-label="Close" disabled={createBusy}><X size={17} /></button></header>
+          <p className="muted">Capture the idea now. You can build the script and production details later.</p>
+          <label>Working title<input value={newTitle} onChange={(event) => setNewTitle(event.target.value)} placeholder="What is this piece about?" autoFocus required /></label>
+          <label className="pipeline-create-idea-label">Idea / rough notes<textarea value={newIdea} onChange={(event) => setNewIdea(event.target.value)} placeholder="The point you want to make, an observation, or a raw take…" rows={4} /></label>
+          <div className="pipeline-create-fields">
+            <label>Platform<MenuSelect value={newPlatform} ariaLabel="New content platform" className="pipeline-action-select" options={platforms.map((value) => ({ value, label: value[0].toUpperCase() + value.slice(1), color: platformColors[value] }))} onChange={(value) => { setNewPlatform(value); setNewFormat((formatsByPlatform[value] || ["short"])[0]); }} /></label>
+            <label>Content type<MenuSelect value={newFormat} ariaLabel="New content type" className="pipeline-action-select" options={(formatsByPlatform[newPlatform] || ["short"]).map((value) => ({ value, label: formatLabels[value] || value }))} onChange={setNewFormat} /></label>
+            <label>Starting status<MenuSelect value={newStatus} ariaLabel="New content starting status" className="pipeline-action-select" options={quickCreateStatuses.map((value) => ({ value, label: labels[value], color: statusColors[value] }))} onChange={setNewStatus} /></label>
+            <label>Pillar (optional)<MenuSelect value={newPillarId || "__none__"} ariaLabel="Link new content to a pillar" className="pipeline-action-select" options={[{ value: "__none__", label: "Standalone draft" }, ...pillarOptions.map((item) => ({ value: item.id, label: item.title }))]} onChange={(value) => setNewPillarId(value === "__none__" ? "" : value)} /></label>
+          </div>
+          <footer><button type="button" className="button" onClick={() => setCreateOpen(false)} disabled={createBusy}>Cancel</button><button type="submit" className="button primary" disabled={createBusy || !newTitle.trim()}>{createBusy ? "Creating…" : <><Plus size={15} />Create content</>}</button></footer>
+        </form>
+      </ViewportBackdrop>}
+    </div>
+  );
+}
+
+function PieceActions({ piece, onDuplicate, onDelete }: { piece: any; onDuplicate: () => void; onDelete: () => void }) {
+  return <DropdownMenu.Root>
+    <DropdownMenu.Trigger asChild><button type="button" className="pipeline-piece-actions-trigger" aria-label={`Actions for ${piece.title || "untitled content"}`} onClick={(event) => event.stopPropagation()}><MoreHorizontal size={17} /></button></DropdownMenu.Trigger>
+    <DropdownMenu.Portal><DropdownMenu.Content className="saas-menu-content pipeline-piece-actions-menu" align="end" sideOffset={5} collisionPadding={10} onClick={(event) => event.stopPropagation()}>
+      <DropdownMenu.Item className="saas-menu-item" onSelect={onDuplicate}><Copy size={14} /><span>Duplicate idea</span></DropdownMenu.Item>
+      <DropdownMenu.Separator className="pipeline-actions-separator" />
+      <DropdownMenu.Item className="saas-menu-item pipeline-delete-item" onSelect={onDelete}><Trash2 size={14} /><span>Delete content…</span></DropdownMenu.Item>
+    </DropdownMenu.Content></DropdownMenu.Portal>
+  </DropdownMenu.Root>;
+}
+
+function PlatformMarks({ platforms: values }: { platforms: string[] }) {
+  return <span className="pipeline-platform-marks">{values.map((name) => <span key={name} data-platform={name} style={{ "--platform-color": platformColors[name] || "#888" } as React.CSSProperties}>{name}</span>)}</span>;
 }

@@ -3,6 +3,7 @@ import { PieceStatus } from '@prisma/client';
 import { getPrisma } from '../../../../lib/prisma';
 import { assertCompatibleFormat, parseFormat, parsePlatforms } from '../../../../lib/validation';
 import { transitionPiece, workflowErrorResponse } from '../../../../lib/piece-workflow';
+import { getOrCreateWeek } from '../../../../lib/production-weeks';
 
 export async function GET(_: NextRequest, { params }: { params: { id: string } }) {
   const item = await getPrisma().piece.findUnique({ where: { id: params.id }, include: { scripts: { orderBy: { version: 'desc' } }, notes: true, links: true, pillar: true, idea: true, hook: true, cta: { include: { resource: true } }, structure: true } });
@@ -22,6 +23,12 @@ export async function PATCH(request: NextRequest, { params }: { params: { id: st
     if ('ctaId' in body) { data.ctaId = body.ctaId || null; if (body.ctaId) { const cta = await db.cta.findUnique({ where: { id: body.ctaId } }); if (!cta) return NextResponse.json({ error: 'CTA not found' }, { status: 404 }); data.ctaText = cta.text || cta.name; } else data.ctaText = null; }
     if ('structureId' in body) data.structureId = body.structureId || null; if ('ideaId' in body) data.ideaId = body.ideaId || null; if ('pillarId' in body) data.pillarId = body.pillarId || null;
     if ('plannedPublishAt' in body) data.plannedPublishAt = body.plannedPublishAt ? new Date(body.plannedPublishAt) : null; if ('publishedAt' in body) data.publishedAt = body.publishedAt ? new Date(body.publishedAt) : null;
+    if ('productionDate' in body) {
+      data.productionDate = body.productionDate ? new Date(body.productionDate) : null;
+      // Setting a production date assigns the piece to the week that owns it (get-or-create), so
+      // the KPI buckets and goal tracking pick it up without a separate manual week-picker.
+      data.productionWeekId = data.productionDate ? (await getOrCreateWeek(db, data.productionDate as Date)).id : null;
+    }
     return NextResponse.json(await db.piece.update({ where: { id: params.id }, data }));
   } catch (error) { const result = workflowErrorResponse(error); return NextResponse.json({ error: result.error }, { status: result.status }); }
 }

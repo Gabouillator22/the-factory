@@ -4,6 +4,7 @@ import "./mobile-menu.css";
 import "./production.css";
 import "./ux.css";
 import "./studio-theme.css";
+import "./automation/automation.css";
 import { DM_Mono, Manrope } from 'next/font/google';
 import AppChrome from '../components/app-chrome';
 import { Toaster } from 'sonner';

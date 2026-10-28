@@ -33,6 +33,36 @@ function originText(pillar: any, scraped: any, piece: any) {
   return `MANUAL PILLAR\nNotes: ${pillar.notes || '(none)'}`;
 }
 
+function mergeTextEdits(existing: any, incoming: any): any {
+  if (typeof existing === 'string') return typeof incoming === 'string' ? incoming.slice(0, 12000) : existing;
+  if (Array.isArray(existing)) {
+    if (existing.every((item) => typeof item === 'string')) return Array.isArray(incoming) ? incoming.filter((item) => typeof item === 'string').slice(0, 100).map((item: string) => item.slice(0, 2000)) : existing;
+    if (!Array.isArray(incoming)) return existing;
+    return existing.map((item, index) => mergeTextEdits(item, incoming[index]));
+  }
+  if (existing && typeof existing === 'object') {
+    if (!incoming || typeof incoming !== 'object' || Array.isArray(incoming)) return existing;
+    return Object.fromEntries(Object.entries(existing).map(([key, value]) => [key, mergeTextEdits(value, incoming[key])]));
+  }
+  return existing;
+}
+
+export async function PATCH(request: NextRequest, { params }: { params: { id: string } }) {
+  try {
+    const db: any = getPrisma();
+    const pillar = await db.pillar.findFirst({ where: { id: params.id, deletedAt: null }, select: { id: true, enrichment: true } });
+    if (!pillar) return NextResponse.json({ error: 'Pillar not found' }, { status: 404 });
+    if (!pillar.enrichment || typeof pillar.enrichment !== 'object') return NextResponse.json({ error: 'Enrich this pillar before editing its analysis' }, { status: 422 });
+    const body = await request.json();
+    if (!body.enrichment || typeof body.enrichment !== 'object' || Array.isArray(body.enrichment)) return NextResponse.json({ error: 'Pillar analysis edits are required' }, { status: 400 });
+    const enrichment = mergeTextEdits(pillar.enrichment, body.enrichment);
+    const updated = await db.pillar.update({ where: { id: pillar.id }, data: { enrichment } });
+    return NextResponse.json({ enrichment: updated.enrichment, enrichedAt: updated.enrichedAt });
+  } catch (error) {
+    return NextResponse.json({ error: String(error) }, { status: 400 });
+  }
+}
+
 export async function POST(request: NextRequest, { params }: { params: { id: string } }) {
   try {
     const body = await request.json().catch(() => ({})); const steer = String(body.steer || '').slice(0, 1000); const db: any = getPrisma();

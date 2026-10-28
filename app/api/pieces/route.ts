@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from 'next/server';
+import { PieceStatus } from '@prisma/client';
 import { getPrisma } from '../../../lib/prisma';
 import { assertCompatibleFormat, parseFormat, parsePlatforms } from '../../../lib/validation';
+import { transitionPiece } from '../../../lib/piece-transitions';
 export async function GET(request: NextRequest){
   const q = request.nextUrl.searchParams;
   const platform = q.get('platform');
@@ -10,5 +12,22 @@ export async function GET(request: NextRequest){
 }
 export async function POST(request: NextRequest){
   const body=await request.json();
-  try { const hasPillar=Boolean(body.ideaId||body.pillarId); const draftWithoutPillar=body.draftWithoutPillar===true; if(!hasPillar&&!draftWithoutPillar)return NextResponse.json({error:'Choose a pillar or explicitly mark this as a draft without a pillar.'},{status:400}); const platform=parsePlatforms(body.platform||['instagram']); const format=parseFormat(body.format||'short'); assertCompatibleFormat(platform[0],format); const pillar=body.ideaId?await getPrisma().idea.findUnique({where:{id:String(body.ideaId)},select:{title:true}}):null; const item=await getPrisma().piece.create({data:{title:body.title||pillar?.title||null,format,platform,status:'idea',ideaId:body.ideaId||undefined,pillarId:body.pillarId||undefined,funnel:body.funnel||undefined,tags:draftWithoutPillar?['draft-without-pillar']:[],createdBy:'human'}}); return NextResponse.json(item,{status:201}); } catch(error) { return NextResponse.json({error:String(error)},{status:400}); }
+  let createdId: string | null = null;
+  try {
+    const hasPillar=Boolean(body.ideaId||body.pillarId); const draftWithoutPillar=body.draftWithoutPillar===true;
+    if(!hasPillar&&!draftWithoutPillar)return NextResponse.json({error:'Choose a pillar or explicitly mark this as a draft without a pillar.'},{status:400});
+    const title=String(body.title||'').trim(); if(!title)return NextResponse.json({error:'Give this content a working title.'},{status:400});
+    const platform=parsePlatforms(body.platform||['instagram']); const format=parseFormat(body.format||'short'); assertCompatibleFormat(platform[0],format);
+    const requestedStatus=String(body.status||'idea') as PieceStatus;
+    const creatableStatuses: PieceStatus[]=['idea','writing','scripted','ready_to_shoot','shot','ready_to_edit','editing'];
+    if(!creatableStatuses.includes(requestedStatus))return NextResponse.json({error:'Choose a valid starting status. Approval and publishing stages require their production checks first.'},{status:400});
+    const idea=String(body.idea||'').trim();
+    const piece=await getPrisma().piece.create({data:{title,angle:idea||null,notesText:idea||null,format,platform,status:'idea',ideaId:body.ideaId||undefined,pillarId:body.pillarId||undefined,funnel:body.funnel||undefined,tags:draftWithoutPillar?['draft-without-pillar']:[],createdBy:'human',...(idea?{notes:{create:{body:idea,type:'idea'}}}:{})}});
+    createdId=piece.id;
+    const item=requestedStatus==='idea'?piece:await transitionPiece(piece.id,requestedStatus,'human','Starting status selected during quick creation');
+    return NextResponse.json(item,{status:201});
+  } catch(error) {
+    if(createdId) await getPrisma().piece.updateMany({where:{id:createdId,deletedAt:null},data:{deletedAt:new Date()}}).catch(()=>undefined);
+    return NextResponse.json({error:error instanceof Error?error.message:String(error)},{status:400});
+  }
 }

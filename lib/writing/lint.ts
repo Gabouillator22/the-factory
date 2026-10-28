@@ -14,7 +14,7 @@ const voiceBlacklist = loadVoiceBlacklist();
 const externalWords = (voiceBlacklist.words || []).map((item) => item.term).filter((term): term is string => Boolean(term));
 const externalPhrases = (voiceBlacklist.phrases || []).map((item) => item.text).filter((text): text is string => Boolean(text));
 const BANNED_WORDS = [...new Set(['unlock','unleash','elevate','supercharge','leverage','harness','seamless','robust','cutting-edge','revolutionary','game-changer','game-changing','game changer','transformative','delve','dive in','dive deep','realm','landscape','tapestry','empower','foster','streamline','next level','insane','incredible','must-have','vibrant','pivotal','testament','underscore','arguably','groundbreaking','paradigm','effortless','effortlessly','seamlessly','ensuring that','maximizing','optimizing', ...externalWords])];
-const BANNED_PHRASES = [...new Set(["in today's fast-paced world",'imagine a world where','the truth is',"let's face it",'at the end of the day','needless to say',"it's worth noting","here's the thing","here's the kicker",'where it gets interesting','more than ever','in many ways','may potentially','essentially limitless','experts say','studies show','research shows',"let's dive","let's fix that",'buckle up','in this video','hey guys','what if i told you', ...externalPhrases])];
+const BANNED_PHRASES = [...new Set(["in today's fast-paced world",'imagine a world where','the truth is',"let's face it",'at the end of the day','needless to say',"it's worth noting","here's the thing","here's the kicker",'where it gets interesting','more than ever','in many ways','may potentially','essentially limitless','experts say','studies show','research shows',"let's dive","let's fix that",'buckle up','in this video','hey guys','what if i told you', "from what i've seen", 'from what i can tell', 'in my experience', ...externalPhrases])];
 const NUM_WORDS = 'one|two|three|four|five|six|seven|eight|nine|ten|twelve|fifteen|twenty|thirty|fifty|hundred|thousand';
 // "tends to" deliberately excluded: it appears in Gabriel's own real reel ("AI tends to give you
 // way more time than a task actually needs") as a confident behavioral claim, not a hedge.
@@ -23,6 +23,10 @@ const HEDGES = ['might', 'could potentially', 'in many cases', 'can help', 'may 
 // (the exact pattern behind Gabriel's rejected examples: "onboarding chaos", "consistency machine"). Does not ban
 // the real-world word before it (onboarding, process, workflow stay fine on their own).
 const ABSTRACT_METAPHOR_NOUNS = ['chaos', 'machine', 'engine', 'friction', 'flow', 'clarity', 'alignment', 'momentum', 'ecosystem', 'noise', 'signal', 'bandwidth', 'headspace', 'synergy', 'magic'];
+// Vague time idioms used as a fake payoff in a hook ("useful before lunch", "by the end of the day")
+// — sound concrete (a time reference) but name no real task, document or number. Caught live: a hook
+// self-scored 9/10 by the hook-filler agent despite failing its own specificity rule this exact way.
+const VAGUE_TIME_PAYOFFS = ['before lunch', 'by lunchtime', 'before your coffee', 'by the end of the day', 'in an afternoon', 'before you finish your coffee'];
 const FIRST_PERSON_CLAIM = /\b(i built|i ran|i used|i tested|i built|i caught|i saved|i set up|i automated|i launched|my client|one of my clients|for a client|a client of mine|my team)\b/i;
 const norm = (s: string) => s.toLowerCase().replace(/[’‘]/g, "'").replace(/[“”]/g, '"').replace(/\s+/g, ' ').trim();
 const words = (s: string) => (s.trim().match(/\S+/g) || []).length;
@@ -71,6 +75,9 @@ export function lintScript({ script, hook = '', hooks = [], ctaKeyword = '', pro
     if (median < 9) W('rhythm_staccato', `Median sentence is ${median} words (Gabriel's is about 15). Too choppy.`);
     if (median > 22) W('rhythm_long', `Median sentence is ${median} words. Too long for speech.`);
     let run = 0, maxRun = 0; for (const l of lens) { run = l <= 6 ? run + 1 : 0; maxRun = Math.max(maxRun, run); } if (maxRun >= 3) W('fragment_chain', `${maxRun} short fragments in a row.`); if (!lens.some((l) => l >= 22)) W('rhythm_flat', 'No long explanatory sentence (22+ words).');
+    // Not a length penalty (long chained sentences are the goal here) — a template tell: three
+    // sentences in a row at the exact same word count reads mechanical regardless of how long they are.
+    let sameRun = 1, maxSameRun = 1; for (let i = 1; i < lens.length; i++) { sameRun = lens[i] === lens[i - 1] && lens[i] > 0 ? sameRun + 1 : 1; maxSameRun = Math.max(maxSameRun, sameRun); } if (maxSameRun >= 3) W('uniform_sentence_length', `${maxSameRun} sentences in a row are the exact same length (${lens[0] ? 'around ' + sorted[Math.floor(sorted.length / 2)] : ''} words). Reads templated, vary the rhythm.`);
   }
   const ingTails = (text.match(/,\s+(ensuring|maximizing|optimizing|enabling|allowing|helping|making sure)\b[^.?!]*/gi) || []);
   if (ingTails.length) W('ing_tail', `Filler "-ing" tail: "${(ingTails[0] || '').trim()}". State the consequence as its own plain sentence or cut it.`);
@@ -82,6 +89,14 @@ export function lintScript({ script, hook = '', hooks = [], ctaKeyword = '', pro
   if (/\b(honestly|genuinely)\b.*\b(honestly|genuinely)\b/i.test(text)) W('filler_adverbs', 'honestly/genuinely repeated.');
   const antithesis = (text.match(/\b(it['’]?s|that['’]?s|this is) not\b[^.?!]*[.?!]\s*(it['’]?s|that['’]?s|this is)\b/gi) || []).length; if (antithesis > 2) W('antithesis', `"It's not X. It's Y." used ${antithesis} times.`);
   const beforeCta = paras.length > 1 ? paras[paras.length - 2] : '', slogan = sentences(beforeCta).pop() || ''; if (slogan && words(slogan) <= 5 && !/,/.test(slogan) && format === 'reel') W('slogan_close', `Closing line before the CTA looks like a slogan: "${slogan}".`);
+  // Recap-list closer: a sentence made of 3+ short comma-separated imperative fragments right before the
+  // CTA ("Start with X, map it, assign ownership, then automate Y.") reads as a bullet list restating the
+  // body, not something a person says. Scoped to the closing paragraph only: the same fragment shape is
+  // normal mid-script speech (a quick noun list, a 3-step aside) and false-flags there.
+  for (const candidate of sentences(beforeCta)) {
+    const parts = candidate.split(',').map((p) => p.trim()).filter(Boolean);
+    if (parts.length >= 3 && parts.every((p) => words(p) <= 5)) { W('recap_list', `Closing line reads like a bullet-point recap of the steps: "${candidate}".`); break; }
+  }
   if (/\bhe\b/i.test(text) && /\bClaude\b/.test(text)) W('claude_he', 'Claude referred to as "he".');
   for (const h of HEDGES) if (bodyNorm.includes(norm(h))) E('hedge', `Hedge word: "${h}". State it, don't soften it.`);
   const metaphorRe = new RegExp(`\\b([a-z]+)\\s+(${ABSTRACT_METAPHOR_NOUNS.join('|')})\\b`, 'gi');
@@ -99,6 +114,7 @@ export function lintScript({ script, hook = '', hooks = [], ctaKeyword = '', pro
   const numFlag = format === 'hook' ? E : W;
   for (const u of new Set([...unsourced, ...small])) numFlag('unsourced_number', `Number "${u}" is not in the inputs or PROOF. Possible fabrication.`);
   for (const m of text.matchAll(/\b(at least|about|around|over|for)?\s*(a|one|two|three|several|few|\d+)\s+(days?|weeks?|months?|years?)\b/gi)) if (!allowed.includes(norm(m[0].trim()))) numFlag('unsourced_duration', `Duration "${m[0].trim()}" is not in the inputs or PROOF. Possible fabrication.`);
+  for (const phrase of VAGUE_TIME_PAYOFFS) if (bodyNorm.includes(norm(phrase))) numFlag('vague_time_payoff', `"${phrase}" is a vague time idiom standing in for a real payoff. Name the actual task, document or number instead.`);
   const toks = (t: string) => norm(t).replace(/[^a-z0-9' ]/g, ' ').split(/\s+/).filter(Boolean), mine = toks(text); for (const sm of samples) { const grams = new Set<string>(), st = toks(sm); for (let i = 0; i + 8 <= st.length; i++) grams.add(st.slice(i, i + 8).join(' ')); for (let i = 0; i + 8 <= mine.length; i++) if (grams.has(mine.slice(i, i + 8).join(' '))) { W('copied_from_sample', `8+ word run copied from a voice sample: "${mine.slice(i, i + 8).join(' ')}...".`); break; } }
   if (/\[PROOF NEEDED/.test(text)) W('proof_needed', 'Script contains a [PROOF NEEDED] marker. Resolve before production.');
   return { errors, warnings, stats: { words: wc, sentences: lens.length, avg_sentence: +avg.toFixed(1), median_sentence: median, max_sentence: Math.max(0, ...lens) } };
