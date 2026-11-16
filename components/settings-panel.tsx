@@ -9,6 +9,11 @@ const blankPlace: Location = { lat: "", lng: "", label: "" };
 export default function SettingsPanel() {
   const [name, setName] = useState("THE FACTORY");
   const [calendarConnected, setCalendarConnected] = useState(false);
+  const [calendarOAuthConfigured, setCalendarOAuthConfigured] = useState(false);
+  const [calendarIcsAvailable, setCalendarIcsAvailable] = useState(false);
+  const [calendars, setCalendars] = useState<{ id: string; summary: string; primary: boolean }[]>([]);
+  const [selectedCalendar, setSelectedCalendar] = useState("primary");
+  const [calendarMessage, setCalendarMessage] = useState("");
   const [mapsConnected, setMapsConnected] = useState(false);
   const [saved, setSaved] = useState(false);
   const [home, setHome] = useState<Location>({ lat: "7.8804", lng: "98.3923", label: "Phuket" });
@@ -21,10 +26,13 @@ export default function SettingsPanel() {
     fetch("/api/settings").then((response) => response.json()).then((data) => {
       setName(data.productName || "THE FACTORY");
       setCalendarConnected(Boolean(data.googleCalendarConnected));
+      setCalendarOAuthConfigured(Boolean(data.googleCalendarOAuthConfigured));
+      setCalendarIcsAvailable(Boolean(data.googleCalendarIcsAvailable));
       setMapsConnected(Boolean(data.googleMapsConnected));
       setXHandles(Array.isArray(data.xAccounts) ? data.xAccounts.join(", ") : "");
       if (data.homeLocation) setHome({ lat: String(data.homeLocation.lat), lng: String(data.homeLocation.lng), label: data.homeLocation.label || "Home" });
     }).catch(() => {});
+    fetch("/api/integrations/google-calendar").then((response) => response.json()).then((data) => { if (data.connected) { setCalendarConnected(true); setCalendars(data.calendars || []); setSelectedCalendar(data.selectedCalendarId || "primary"); } }).catch(() => {});
   }, []);
 
   async function saveLocation(kind: "homeLocation" | "savedPlace") {
@@ -45,11 +53,22 @@ export default function SettingsPanel() {
     if (response.ok) { const data = await response.json(); setXHandles(data.value.join(", ")); setXSaved(true); window.setTimeout(() => setXSaved(false), 1800); }
   }
 
+  async function chooseCalendar(calendarId: string) {
+    const response = await fetch("/api/integrations/google-calendar", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ calendarId }) });
+    const result = await response.json();
+    setCalendarMessage(response.ok ? "Calendar selected." : result.error || "Could not select calendar.");
+    if (response.ok) setSelectedCalendar(calendarId);
+  }
+  async function disconnectCalendar() {
+    const response = await fetch("/api/integrations/google-calendar", { method: "DELETE" });
+    if (response.ok) { setCalendarConnected(false); setCalendars([]); setCalendarMessage("Google Calendar disconnected."); }
+  }
+
   return <>
     <div className="page-head"><div><p className="eyebrow">System</p><h1>Settings</h1></div></div>
     <div className="cards-grid">
       <GlassCard><p className="eyebrow">Brand</p><h2>Personalization</h2><label>Product name<input value={name} onChange={(event) => setName(event.target.value)} /></label><p className="muted">Black and white foundations, with purple data and Vice City accents.</p><button className="button primary" onClick={save}>{saved ? "Saved" : "Save changes"}</button></GlassCard>
-      <GlassCard><p className="eyebrow">Calendar</p><h2>Google Calendar</h2><p className="muted">{calendarConnected ? "Read-only calendar feed connected." : "Google Calendar not connected. Add a private ICS feed in your server environment to sync events."}</p><Link className="text-link" href="/agenda">Open calendar →</Link></GlassCard>
+      <GlassCard><p className="eyebrow">Calendar</p><h2>Google Calendar</h2><p className="muted">{calendarConnected ? "Connected with permission to read and edit events." : calendarIcsAvailable ? "A read-only ICS feed is configured. Connect Google below to create and edit events." : "Connect your Google account to see the calendar and manage events from Lifesium."}</p>{calendarConnected ? <><label className="label">Writable calendar<select className="field" value={selectedCalendar} onChange={(event) => void chooseCalendar(event.target.value)}>{calendars.map((calendar) => <option key={calendar.id} value={calendar.id}>{calendar.summary}{calendar.primary ? " · Primary" : ""}</option>)}</select></label><button className="button" type="button" onClick={() => void disconnectCalendar()}>Disconnect Google Calendar</button></> : <><Link className="button primary" href="/api/integrations/google-calendar/connect">Connect Google Calendar</Link>{!calendarOAuthConfigured && <p className="muted">One-time setup: add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_CALENDAR_REDIRECT_URI to the app environment. Redirect URI: <code>/api/integrations/google-calendar/callback</code>.</p>}</>}{calendarMessage && <p className="muted" role="status">{calendarMessage}</p>}<Link className="text-link" href="/agenda">Open calendar →</Link></GlassCard>
     </div>
     <GlassCard><p className="eyebrow">Cast</p><h2>Your portrait</h2><p className="muted">Add your photo for a personalized character portrait.</p><Link className="text-link" href="/settings/cast">Open portrait settings →</Link></GlassCard>
     <GlassCard>

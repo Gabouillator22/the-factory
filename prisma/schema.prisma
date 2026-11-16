@@ -1788,6 +1788,7 @@ model LifeMission {
   acceptedAt          DateTime? @map("accepted_at")
   completedAt         DateTime? @map("completed_at")
   location            Json?
+  imageUrl            String?  @map("image_url")
   @@index([status, expiresAt])
   @@map("life_missions")
 }

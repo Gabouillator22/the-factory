@@ -105,6 +105,14 @@
     { "key": "discomfort_5", "name": "Uncomfortable", "description": "First discomfort-5 challenge completed.", "icon": "flame" },
     { "key": "ten_captures", "name": "Evidence", "description": "Ten captures applied.", "icon": "camera" },
     { "key": "affinity_15", "name": "Inner Circle", "description": "Affinity 15 with a companion.", "icon": "users" },
-    { "key": "heat_zero_7", "name": "Clean Week", "description": "Heat at zero for seven days.", "icon": "shield" }
+    { "key": "heat_zero_7", "name": "Clean Week", "description": "Heat at zero for seven days.", "icon": "shield" },
+    { "key": "iron_discipline", "name": "Iron Discipline", "description": "Log 30 completed strength training sessions.", "icon": "dumbbell" },
+    { "key": "island_explorer", "name": "Island Explorer", "description": "Visit and check in at 15 distinct Phuket locations.", "icon": "compass" },
+    { "key": "the_operator", "name": "The Operator", "description": "Complete 100 focused deep-work sessions.", "icon": "briefcase" },
+    { "key": "pool_shark", "name": "Pool Shark", "description": "Win 25 recorded billiards games.", "icon": "target" },
+    { "key": "first_1k", "name": "First €1K", "description": "Collect the first €1,000 in recorded business revenue.", "icon": "wallet" },
+    { "key": "cold_blooded", "name": "Cold Blooded", "description": "Complete 20 safely logged cold-plunge sessions.", "icon": "snowflake" },
+    { "key": "road_warrior", "name": "Road Warrior", "description": "Complete 25 recorded bike trips.", "icon": "bike" },
+    { "key": "clean_month", "name": "Clean Month", "description": "Meet your chosen daily standards for 30 days. Recovery days count when planned.", "icon": "flame" }
   ]
 }

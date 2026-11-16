@@ -390,6 +390,32 @@ body { background-image: radial-gradient(ellipse 55% 30% at 20% -10%, rgba(255,1
 .map-detail { position: absolute; z-index: 5; top: 18px; right: 18px; width: min(290px, calc(100% - 36px)); padding: 18px; background: #0b0d11; border-radius: 14px; }
 .map-detail h2 { margin: 12px 0 22px; font-size: 19px; }
 .map-close { position: absolute; right: 14px; top: 12px; font-size: 20px; }
+.life-mission-art { width: 100%; max-height: 260px; margin: -10px 0 18px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; object-fit: cover; }
+.map-mission-art { width: 100%; height: 130px; margin-bottom: 14px; border-radius: 9px; object-fit: cover; }
+.alfred-page { max-width: 1240px; margin: 0 auto; }
+.alfred-hero { display: flex; align-items: center; gap: 20px; padding: 24px; margin-bottom: 18px; }
+.alfred-hero h1 { margin: 2px 0 4px; font-size: clamp(30px,4vw,44px); }
+.alfred-live { margin-left: auto; padding: 7px 11px; border: 1px solid rgba(171,237,171,.3); border-radius: 999px; color: #abedab; font: 12px ui-monospace,monospace; letter-spacing: .12em; }
+.alfred-layout { display: grid; grid-template-columns: minmax(0,1.5fr) minmax(300px,.8fr); gap: 16px; align-items: start; }
+.alfred-chat,.alfred-actions { min-width: 0; padding: 20px; }
+.alfred-conversation { display: grid; align-content: start; gap: 18px; min-height: 390px; max-height: 58vh; overflow-y: auto; padding: 6px 2px 18px; }
+.alfred-message { display: flex; align-items: start; gap: 12px; }
+.alfred-message p { max-width: 82%; margin: 0; padding: 13px 15px; border: 1px solid rgba(255,255,255,.1); border-radius: 4px 14px 14px; background: rgba(255,255,255,.045); line-height: 1.55; }
+.alfred-message.user { justify-content: end; }
+.alfred-message.user p { border-color: rgba(171,237,171,.2); border-radius: 14px 4px 14px 14px; background: rgba(171,237,171,.07); }
+.alfred-composer { display: flex; align-items: end; gap: 10px; padding-top: 14px; border-top: 1px solid rgba(255,255,255,.09); }
+.alfred-composer textarea { flex: 1; resize: vertical; min-height: 50px; padding: 13px; border: 1px solid rgba(255,255,255,.13); border-radius: 10px; background: #101114; color: white; font: inherit; }
+.alfred-working { display: flex; align-items: center; gap: 9px; color: var(--text-muted); }
+.alfred-spinner { animation: alfred-spin 1s linear infinite; }
+@keyframes alfred-spin { to { transform: rotate(360deg); } }
+.alfred-actions h2 { margin: 5px 0; }
+.alfred-empty { display: grid; justify-items: center; gap: 12px; padding: 40px 16px; text-align: center; color: var(--text-muted); }
+.alfred-action-list { display: grid; gap: 12px; margin-top: 16px; }
+.alfred-action-card { padding: 15px; border: 1px solid rgba(255,255,255,.12); border-left: 3px solid #abedab; border-radius: 10px; background: rgba(255,255,255,.025); }
+.alfred-action-card p { margin: 7px 0; line-height: 1.45; }
+.alfred-action-card .eyebrow { color: #abedab; }
+.alfred-notice { margin-top: 14px; color: #abedab; }
+@media (max-width: 800px) { .alfred-layout { grid-template-columns: 1fr; } .alfred-conversation { min-height: 300px; max-height: 48vh; } }
 .weekly-edition { margin-top: 24px; padding: clamp(18px, 4vw, 40px); }
 .weekly-edition h2 { max-width: 760px; margin: 12px 0 22px; font-size: clamp(32px, 5vw, 60px); }
 .weekly-columns { columns: 2; column-gap: 32px; line-height: 1.65; }

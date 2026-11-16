@@ -23,7 +23,7 @@ const lifeGroups = [
   { name: "Live", icon: LayoutDashboard, links: [{ label: "Live board", href: "/today" }], section: "LIFE" },
   { name: "Map", icon: Map, links: [{ label: "Phuket map", href: "/map" }], section: "LIFE" },
   { name: "Missions", icon: Swords, links: [{ label: "Missions & habits", href: "/missions" }, { label: "Habits", href: "/habits" }, { label: "Captures", href: "/captures" }], section: "LIFE" },
-  { name: "Cast", icon: Users, links: [{ label: "Cast & messages", href: "/cast" }, { label: "Weekly brief", href: "/news" }, { label: "Newsroom", href: "/newsroom" }], section: "LIFE" },
+  { name: "Cast", icon: Users, links: [{ label: "Cast & messages", href: "/cast" }, { label: "Alfred · Personal agent", href: "/alfred" }, { label: "Weekly brief", href: "/news" }, { label: "Newsroom", href: "/newsroom" }], section: "LIFE" },
   { name: "Character", icon: UserRound, links: [{ label: "Character", href: "/character" }, { label: "Body", href: "/body" }, { label: "Finance", href: "/finance" }, { label: "Properties", href: "/properties" }], section: "LIFE" },
 ];
 const businessGroups = [

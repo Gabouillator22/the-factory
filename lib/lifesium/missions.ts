@@ -2,7 +2,7 @@ import { getPrisma } from "../prisma";
 import { awardXp } from "./xp-engine";
 import { startOfDay } from "./clock";
 
-export async function proposeMission(input: { giverKey: string; type: string; domain: string; entityLink?: string; challengeTemplateId?: string; proof: string; xp: number; points: number; expiresAt?: Date; title?: string; brief?: string; location?: { lat: number; lng: number; label?: string } }) {
+export async function proposeMission(input: { giverKey: string; type: string; domain: string; entityLink?: string; challengeTemplateId?: string; proof: string; xp: number; points: number; expiresAt?: Date; title?: string; brief?: string; imageUrl?: string; location?: { lat: number; lng: number; label?: string } }) {
   const prisma = getPrisma();
   const cast = await prisma.lifeCast.findUnique({ where: { key: input.giverKey } });
   if (!cast) throw new Error("Unknown cast member");
@@ -13,23 +13,25 @@ export async function proposeMission(input: { giverKey: string; type: string; do
     const match = places.find((p) => p && typeof p === "object" && "lat" in p && "lng" in p) as { lat?: number; lng?: number; label?: string } | undefined;
     if (match && Number.isFinite(Number(match.lat)) && Number.isFinite(Number(match.lng))) location = { lat: Number(match.lat), lng: Number(match.lng), label: String(match.label || "Saved place") };
   }
-  const mission = await prisma.lifeMission.create({ data: { id: crypto.randomUUID(), title: input.title || "The Next Move", brief: input.brief || `${cast.name} has a clear assignment. Complete the action and keep the proof.`, giverKey: input.giverKey, type: input.type, domain: input.domain, source: "manual", challengeTemplateId: input.challengeTemplateId, entityLink: input.entityLink, proof: input.proof, xpReward: input.xp, pointsReward: input.points, expiresAt: input.expiresAt, location } });
+  const mission = await prisma.lifeMission.create({ data: { id: crypto.randomUUID(), title: input.title || "The Next Move", brief: input.brief || `${cast.name} has a clear assignment. Complete the action and keep the proof.`, giverKey: input.giverKey, type: input.type, domain: input.domain, source: "manual", challengeTemplateId: input.challengeTemplateId, entityLink: input.entityLink, proof: input.proof, xpReward: input.xp, pointsReward: input.points, expiresAt: input.expiresAt, location, imageUrl: input.imageUrl } });
   await prisma.notification.createMany({ data: [{ id: crypto.randomUUID(), kind: "mission_proposed", payload: { missionId: mission.id, giverKey: input.giverKey } }, { id: crypto.randomUUID(), kind: "cast_call", payload: { missionId: mission.id, giverKey: input.giverKey } }] });
   return mission;
 }
 
 export async function ensureDailyMissions() {
   const prisma = getPrisma();
-  const existing = await prisma.lifeMission.count({ where: { source: "director", createdAt: { gte: startOfDay() } } });
-  if (existing) return;
+  const dayStart = startOfDay();
+  const dayKey = new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok", year: "numeric", month: "2-digit", day: "2-digit" }).format(new Date());
   const calls = [
-    { giverKey: "operator", domain: "business", title: "Cold Call", brief: "Open the acquisition board. Complete one concrete outreach block and keep the proof.", proof: "photo_and_data", xp: 50, points: 25 },
-    { giverKey: "goggins", domain: "discipline", title: "No Excuses", brief: "Choose the hard thing you have been avoiding. Finish it today and show the evidence.", proof: "photo", xp: 30, points: 15 },
-    { giverKey: "healer", domain: "health", title: "Clean Slate", brief: "Protect one recovery action before the day closes. A clear note or capture is the proof.", proof: "photo_and_note", xp: 25, points: 12 },
+    { key: "morning", giverKey: "jocko", domain: "discipline", title: "Day One · Morning Protocol", brief: "Make the bed, log your morning check-in, get outside before 10:00, and open the first task for the day. Log the matching habits as you go.", proof: "habit_logs", xp: 45, points: 22, imageUrl: "/lifesium/missions/phuket-day-night.jpg" },
+    { key: "deep-work", giverKey: "operator", domain: "business", title: "The Operator · Focus Block", brief: "Choose one high-value Factory task and give it a protected 60-minute block. Finish with a saved deliverable or a concrete next step.", proof: "linked_task_and_note", xp: 50, points: 25, imageUrl: "/lifesium/missions/focused-work.jpg" },
+    { key: "movement", giverKey: "trainer", domain: "gym", title: "Move the Needle · Training", brief: "Complete a strength session or 25 minutes of easy cardio. Scale the effort to recovery; log the session as proof.", proof: "workout_log", xp: 35, points: 18, imageUrl: "/lifesium/missions/gym-curl.jpg" },
+    { key: "fuel", giverKey: "lav", domain: "health", title: "Fuel the Build · Real Meal", brief: "Eat one proper meal with a clear protein source and capture it. Keep the choice practical for today's schedule.", proof: "meal_capture", xp: 15, points: 8, imageUrl: "/lifesium/missions/meal-prep.jpg" },
   ];
   for (const call of calls) {
-    const mission = await prisma.lifeMission.create({ data: { id: crypto.randomUUID(), title: call.title, brief: call.brief, giverKey: call.giverKey, type: "daily", domain: call.domain, source: "director", proof: call.proof, xpReward: call.xp, pointsReward: call.points, expiresAt: new Date(Date.now() + 24 * 60 * 60 * 1000) } });
-    await prisma.notification.create({ data: { id: crypto.randomUUID(), kind: "mission_proposed", payload: { missionId: mission.id, giverKey: call.giverKey } } });
+    const id = `daily-${dayKey}-${call.key}`;
+    const mission = await prisma.lifeMission.upsert({ where: { id }, create: { id, title: call.title, brief: call.brief, giverKey: call.giverKey, type: "daily", domain: call.domain, source: "director", proof: call.proof, xpReward: call.xp, pointsReward: call.points, imageUrl: call.imageUrl, expiresAt: new Date(dayStart.getTime() + 24 * 60 * 60 * 1000) }, update: {} });
+    await prisma.notification.createMany({ data: [{ id: `notify-${id}`, kind: "mission_proposed", payload: { missionId: mission.id, giverKey: call.giverKey } }], skipDuplicates: true });
   }
 }
 

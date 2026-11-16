@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "../../../lib/prisma";
+import { googleCalendarConnected, googleCalendarFetch } from "../../../lib/google-calendar";
 
 const prisma = () => getPrisma() as any;
 
@@ -51,7 +52,16 @@ export async function POST(request: Request) {
     if (body.entity === "client") return NextResponse.json(await p.bizClient.create({ data: { name: body.name, status: body.status || "prospect", mrrCents: Number(body.mrrCents || 0), startDate: body.startDate ? new Date(body.startDate) : new Date(), notes: body.notes || null } }));
     if (body.entity === "project") return NextResponse.json(await p.bizProject.create({ data: { name: body.name, clientId: body.clientId || null, status: body.status || "idee", startDate: body.startDate ? new Date(body.startDate) : new Date(), dueDate: body.dueDate ? new Date(body.dueDate) : null } }));
     if (body.entity === "task") return NextResponse.json(await p.bizTask.create({ data: { title: body.title, description: body.description || null, clientId: body.clientId || null, projectId: body.projectId || null, status: body.status || "a_faire", priority: body.priority || "normale", source: body.source || "manuel", dueDate: body.dueDate ? new Date(body.dueDate) : null, completedAt: body.status === "fait" ? new Date() : null } }));
-    if (body.entity === "event") return NextResponse.json(await p.bizCalendarEvent.create({ data: { title: body.title, start: new Date(body.start), end: body.end ? new Date(body.end) : null, source: "manuel", clientId: body.clientId || null, taskId: body.taskId || null } }));
+    if (body.entity === "event") {
+      const title = String(body.title || "").trim().slice(0, 200); const start = new Date(body.start); const end = body.end ? new Date(body.end) : null;
+      if (!title || !Number.isFinite(+start) || (end && (!Number.isFinite(+end) || end <= start || +end - +start > 24 * 3600000))) return NextResponse.json({ error: "Enter a title and valid event time." }, { status: 400 });
+      if (await googleCalendarConnected()) {
+        const selection = await p.setting.findUnique({ where: { key: "google_calendar_selection" } }); const calendar = typeof selection?.value === "string" ? selection.value : "primary";
+        const event = await googleCalendarFetch(`calendars/${encodeURIComponent(calendar)}/events?sendUpdates=none`, { method: "POST", body: JSON.stringify({ summary: title, start: { dateTime: start.toISOString(), timeZone: "Asia/Bangkok" }, end: { dateTime: (end || new Date(+start + 3600000)).toISOString(), timeZone: "Asia/Bangkok" }, extendedProperties: { private: { factoryTaskId: body.taskId || "", factoryClientId: body.clientId || "" } } }) });
+        return NextResponse.json(await p.bizCalendarEvent.create({ data: { title, start, end: end || new Date(+start + 3600000), source: "google", externalId: event.id, clientId: body.clientId || null, taskId: body.taskId || null } }), { status: 201 });
+      }
+      return NextResponse.json(await p.bizCalendarEvent.create({ data: { title, start, end, source: "manuel", clientId: body.clientId || null, taskId: body.taskId || null } }), { status: 201 });
+    }
     return NextResponse.json({ error: "Unknown entity" }, { status: 400 });
   } catch (error) {
     console.error("[business] create failed", error);

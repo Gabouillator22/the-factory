@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "../../../../lib/prisma";
+import { googleCalendarFetch, googleCalendarConnected } from "../../../../lib/google-calendar";
 
 export const dynamic = "force-dynamic";
 export async function GET(request: Request) {
@@ -18,8 +19,20 @@ export async function GET(request: Request) {
     prisma.lifeCapture.findMany({ where: { takenAt: { gte: from, lt: to } }, select: { id: true, takenAt: true, kind: true } }),
   ]);
   const names = new Map(habits.map((habit) => [habit.id, habit.name]));
+  let googleEvents: any[] = [];
+  if (await googleCalendarConnected()) {
+    try {
+      const selection = await prisma.setting.findUnique({ where: { key: "google_calendar_selection" } });
+      const calendar = typeof selection?.value === "string" ? selection.value : "primary";
+      const query = new URLSearchParams({ timeMin: from.toISOString(), timeMax: to.toISOString(), singleEvents: "true", orderBy: "startTime", maxResults: "2500" });
+      const remote = await googleCalendarFetch(`calendars/${encodeURIComponent(calendar)}/events?${query}`);
+      googleEvents = (remote.items || []).filter((item: any) => item.status !== "cancelled").map((item: any) => ({ id: `google:${item.id}`, googleEventId: item.id, kind: "google", title: item.summary || "Untitled event", start: item.start?.dateTime || item.start?.date, end: item.end?.dateTime || item.end?.date, source: "google", editable: true }));
+    } catch (error) { console.error("[calendar-google-read] Calendar API unavailable", error instanceof Error ? error.message : "unknown error"); }
+  }
+  const oauthConnected = await googleCalendarConnected();
   return NextResponse.json([
-    ...events.map((event) => ({ id: `event:${event.id}`, kind: "business", title: event.title, start: event.start, end: event.end, source: event.source, clientName: event.client?.name || null, editable: event.source === "manuel" })),
+    ...googleEvents,
+    ...events.filter((event) => !oauthConnected || event.source !== "google").map((event) => ({ id: `event:${event.id}`, kind: "business", title: event.title, start: event.start, end: event.end, source: event.source, clientName: event.client?.name || null, editable: event.source === "manuel" })),
     ...tasks.map((task) => ({ id: `task:${task.id}`, kind: task.dueDate && task.dueDate < now ? "overdue" : "task", title: task.title, start: task.dueDate, editable: false })),
     ...missions.map((mission) => ({ id: `mission:${mission.id}`, kind: "mission", title: mission.title, start: mission.expiresAt, editable: false })),
     ...logs.map((log) => ({ id: `habit:${log.id}`, kind: "habit", title: names.get(log.habitId) || "Habit completed", start: log.day, editable: false })),
