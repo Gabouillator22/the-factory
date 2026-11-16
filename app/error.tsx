@@ -14,7 +14,7 @@ export default function ErrorPage({
   }, [error]);
   return (
     <main className="route-error">
-      <div className="glass-card">
+      <div className="glass">
         <AlertTriangle size={28} />
         <p className="eyebrow">SOMETHING WENT WRONG</p>
         <h1>This page could not be loaded</h1>
@@ -38,3 +38,4 @@ export default function ErrorPage({
     </main>
   );
 }
+

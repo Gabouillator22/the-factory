@@ -44,7 +44,8 @@ function hookSystemPrompt() {
   return layers.join('\n\n=====\n\n');
 }
 
-export type FilledHook = { hookId: string; text: string; isTemplate: boolean; pattern?: string; score?: number; note?: string };
+export type HookOptionDraft = { text: string; pattern?: string; score?: number };
+export type FilledHook = { hookId: string; text: string; isTemplate: boolean; pattern?: string; score?: number; note?: string; options?: HookOptionDraft[] };
 
 // Shared by lib/writing/pipeline.ts (generate-script) and app/api/pieces/[id]/hooks/fill.
 // Generates 3 scored draft variants of a template hook, self-critiqued by the model
@@ -74,12 +75,12 @@ export async function fillHookTemplate(hook: { id: string; text: string; isTempl
     pool.sort((a, b) => b.score - a.score);
     return pool[0] || { hook: filled.hook, pattern: filled.pattern, score: 0 };
   };
-  let filled = await fill(); let best = pickBest(filled); let check = lintScript({ script: best.hook || '', wordRange: [1, 99], format: 'hook', inputText: JSON.stringify(context) });
+  let filled = await fill(); let best = pickBest(filled); let check = lintScript({ script: best.hook || '', wordRange: [1, 99], format: 'hook', inputText: JSON.stringify(context) + ' ' + hook.text });
   let negativeMatch = best.hook ? matchesNegativeExample(best.hook) : undefined;
   if (check.errors.length || !best.hook || negativeMatch) {
     const reason = negativeMatch ? `\nPREVIOUS ATTEMPT REJECTED: too close to a known-bad example ("${negativeMatch}"). That exact shape is banned — use a different one of the 7 types, or inject a sharp specific from PIECE.` : `\nPREVIOUS ATTEMPT REJECTED: ${check.errors.map((e) => e.message).join(' ')}`;
     filled = await fill(reason);
-    best = pickBest(filled); check = lintScript({ script: best.hook || '', wordRange: [1, 99], format: 'hook', inputText: JSON.stringify(context) });
+    best = pickBest(filled); check = lintScript({ script: best.hook || '', wordRange: [1, 99], format: 'hook', inputText: JSON.stringify(context) + ' ' + hook.text });
     negativeMatch = best.hook ? matchesNegativeExample(best.hook) : undefined;
   }
   // A correct refusal (the model found a blank it can't fill from PIECE without inventing, per
@@ -91,5 +92,11 @@ export async function fillHookTemplate(hook: { id: string; text: string; isTempl
   }
   const text = cleanDashes(String(best.hook || hook.text).trim());
   if (check.errors.length) throw new Error(`Hook filler returned an invalid hook for "${hook.text.slice(0, 40)}...": ${check.errors.map((e) => e.message).join(' ')}`);
-  return { hookId: hook.id, text, isTemplate: true, pattern: best.pattern, score: best.score, note: filled.note, calls };
+  // Gabriel's call: AI alone isn't reliably good at picking the single best hook, so every slot
+  // surfaces its 3 drafts (the kept pool, lint-clean, negative-example-clean when possible) and he
+  // picks by hand instead of trusting the auto-selected "best" one. `text` stays the default pick.
+  const allDrafts = [{ hook: filled.hook, pattern: filled.pattern, score: Number(filled.score) || 0 }, ...(filled.alternatives || []).map((a: any) => ({ hook: a.hook, pattern: a.pattern, score: Number(a.score) || 0 }))].filter((c) => c.hook);
+  const optionPool = allDrafts.filter((candidate) => !matchesNegativeExample(candidate.hook) && !lintScript({ script: candidate.hook, wordRange: [1, 99], format: 'hook', inputText: JSON.stringify(context) + ' ' + hook.text }).errors.length);
+  const options: HookOptionDraft[] = (optionPool.length ? optionPool : [best]).map((candidate) => ({ text: cleanDashes(candidate.hook.trim()), pattern: candidate.pattern, score: candidate.score }));
+  return { hookId: hook.id, text, isTemplate: true, pattern: best.pattern, score: best.score, note: filled.note, options, calls };
 }

@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { Check, Pencil, Sparkles, X } from 'lucide-react';
 import { toast } from 'sonner';
 import JsonTextEditor from './json-text-editor';
+import AiCharging from './ui/ai-charging';
 
 type Analysis = {
   title?: string;
@@ -73,7 +74,7 @@ export default function ScrapedAnalysisPanel({
   }
 
   return (
-    <section className="glass-card scraped-analysis-card">
+    <section className="glass scraped-analysis-card">
         <div className="section-head">
         <div>
           <p className="eyebrow">AI RESEARCH GATE</p>
@@ -89,9 +90,10 @@ export default function ScrapedAnalysisPanel({
             <Sparkles size={15} /> {busy ? 'Analyzing…' : 'Analyze with AI'}
           </button>
           {!hasTranscript && <small className="muted">A transcript is required for analysis.</small>}
+          {busy && <AiCharging active label="Reading and analyzing source" className="analysis-pending-charge"><div /></AiCharging>}
         </div>
       ) : (
-        <div className="scraped-analysis-fields">
+        <AiCharging active={busy && !editing} label="Updating analysis" className="ai-charge-block"><div className="scraped-analysis-fields">
           {editing && draft ? <>
             <p className="analysis-edit-note">Adjust anything the AI misunderstood. These corrections are saved with the source and used when you create its pillar.</p>
             <JsonTextEditor value={draft as Record<string, any>} onChange={(next) => setDraft(next as Analysis)} />
@@ -113,8 +115,9 @@ export default function ScrapedAnalysisPanel({
           <div className="analysis-field"><span>AI recommendation</span><p>{analysis.recommendation || 'Not provided'}{typeof analysis.confidence === 'number' ? ` · ${Math.round(analysis.confidence * 100)}% confidence` : ''}</p></div>
           <div className="analysis-edit-actions"><button className="button" onClick={runAnalysis} disabled={busy || !hasTranscript}><Sparkles size={15} /> {busy ? 'Re-analyzing…' : 'Re-analyze'}</button></div>
           </>}
-        </div>
+        </div></AiCharging>
       )}
     </section>
   );
 }
+

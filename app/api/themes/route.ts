@@ -1,1 +1,1 @@
-import {NextResponse} from 'next/server'; import {getPrisma} from '../../../lib/prisma'; export async function GET(){return NextResponse.json(await getPrisma().pillar.findMany({orderBy:{title:'asc'},include:{_count:{select:{ideas:true,pieces:true}}}}));}
+import {NextResponse} from 'next/server'; import {getPrisma} from '../../../lib/prisma'; export const dynamic = 'force-dynamic'; export async function GET(){return NextResponse.json(await getPrisma().pillar.findMany({orderBy:{title:'asc'},include:{_count:{select:{ideas:true,pieces:true}}}}));}

@@ -2,7 +2,6 @@
 import ViewportBackdrop from "./viewport-backdrop";
 import useSWR from "swr";
 import { useState } from "react";
-import { Card, Metric, Text } from "@tremor/react";
 import { GlassCard, Skeleton } from "./ui";
 import CockpitVisuals from "./cockpit-visuals";
 import Link from "next/link";
@@ -18,11 +17,11 @@ function MetricCard({
   index: number;
 }) {
   return (
-    <Card className={`tremor-metric metric-${index}`}>
-      <Text>{label}</Text>
-      <Metric>{value}</Metric>
+    <article className={`glass tremor-metric metric-${index}`}>
+      <span className="label">{label}</span>
+      <strong className="mt-2 block text-2xl">{value}</strong>
       <small className="muted">Supabase DB · live</small>
-    </Card>
+    </article>
   );
 }
 export default function Dashboard() {
@@ -144,7 +143,7 @@ export default function Dashboard() {
       </div>
       {open && (
         <ViewportBackdrop className="modal-backdrop">
-          <div className="glass-card modal">
+          <div className="glass modal">
             <div className="section-head">
               <h2>Quick capture</h2>
               <button className="icon-button" onClick={() => setOpen(false)}>
@@ -188,3 +187,4 @@ export default function Dashboard() {
     </>
   );
 }
+

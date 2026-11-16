@@ -6,7 +6,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        accent: "var(--accent)",
+        accent: "rgb(var(--accent-rgb) / <alpha-value>)",
         surface: "var(--bg-surface)",
         border: "var(--border-glass)",
         platform: {
@@ -16,6 +16,10 @@ const config: Config = {
           linkedin: "var(--platform-linkedin)",
           x: "var(--platform-x)",
         },
+      },
+      fontFamily: {
+        sans: ["var(--font-geist-sans)", "Arial", "sans-serif"],
+        mono: ["var(--font-geist-mono)", "ui-monospace", "monospace"],
       },
     },
   },

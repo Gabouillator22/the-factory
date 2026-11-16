@@ -35,7 +35,7 @@ export default function WorkflowProgress({
   label?: string;
 }) {
   return (
-    <section className="workflow-progress" aria-label={label}>
+    <section className="workflow-progress workflow-progress-compact" aria-label={label}>
       <div className="workflow-progress-head">
         <span className="eyebrow">WORKFLOW</span>
         <span>{steps[Math.min(current, steps.length - 1)]}</span>

@@ -1,9 +1,10 @@
-import Link from "next/link";
 import { FactoryShell } from "../../../components/factory-shell";
 import { getPrisma } from "../../../lib/prisma";
-import { HookEngine, Waterfall } from "../../../components/agent-dialogs";
 import { Breadcrumbs } from "../../../components/breadcrumbs";
-import StagedContentStudio from "../../../components/staged-content-studio";
+import HooksPanel from "../../../components/hooks-panel";
+import FramePanel from "../../../components/frame-panel";
+import CtaPanel from "../../../components/cta-panel";
+import ScriptStudio from "../../../components/script-studio";
 import { RelatedPanel } from "../../../components/related-panel";
 import { displayTitle } from "../../../lib/display";
 import PieceControls from "../../../components/piece-controls";
@@ -14,12 +15,12 @@ import WorkflowProgress, {
   contentStatusLabel,
   contentWorkflowIndex,
 } from "../../../components/workflow-progress";
-import NextActionCard from "../../../components/next-action-card";
 import MoreActionsMenu from "../../../components/more-actions-menu";
 import ProductionChecklist from "../../../components/production-checklist";
 import ProductionSchedule from "../../../components/production-schedule";
 import OpenCarouselStudio from "../../../components/open-carousel-studio";
 import ValidateIdeaButton from "../../../components/validate-idea-button";
+import InfoHint from "../../../components/ui/info-hint";
 
 export default async function Page({ params }: { params: { id: string } }) {
   const db = getPrisma();
@@ -93,55 +94,15 @@ export default async function Page({ params }: { params: { id: string } }) {
   ];
   const latestScript = p.scripts.find((script: any) => script.body);
   const pillarId = p.pillar?.id || null;
-  const hasBrief = Boolean(
-    p.angle || p.who || p.pain || p.why || p.idea?.angle || p.idea?.rawText,
-  );
   const workflowIndex = contentWorkflowIndex(p.status);
-  const nextAction = p.status === "idea"
-    ? {
-        title: "Validate this idea",
-        description: "Shape the angle, then validate it when you want it in production. Validated ideas can be filtered in the pipeline.",
-        href: "#content-details",
-        label: "Validate idea",
-      }
-    : !hasBrief
-    ? {
-        title: "Define the content angle",
-        description:
-          "Clarify the angle, audience, pain and reason before asking AI to write.",
-        href: "#content-brief",
-        label: "Complete brief",
-      }
-    : !latestScript?.body
-      ? {
-          title: "Build the first script",
-          description:
-            "Choose a hook and generate a draft you can review and edit.",
-          href: "#script-workspace",
-          label: "Open script workspace",
-        }
-      : ["writing", "scripted"].includes(p.status)
-        ? {
-            title: "Review and validate the script",
-            description:
-              "Edit the draft, then move its status forward when it is ready to shoot.",
-            href: "#content-details",
-            label: "Review status",
-          }
-        : ["script_approved", "ready_to_shoot"].includes(p.status)
-          ? {
-              title: "Prepare the shoot",
-              description:
-                "Open shoot mode for the teleprompter and production checklist.",
-              href: "/production/shoot",
-              label: "Open shoot mode",
-            }
-          : {
-              title: "Continue production",
-              description: "Track this content in the production pipeline.",
-              href: `/production/pipeline?platform=${p.platform[0] || ""}`,
-              label: "Open pipeline",
-            };
+  const showProductionChecklist = [
+    "ready_to_shoot",
+    "shot",
+    "ready_to_edit",
+    "editing",
+    "ready_to_post",
+    "posted",
+  ].includes(p.status);
   return (
     <FactoryShell>
       <Breadcrumbs
@@ -167,15 +128,12 @@ export default async function Page({ params }: { params: { id: string } }) {
         </div>
         <div className="top-actions">
           <MoreActionsMenu entity="piece" id={p.id} returnHref="/content" label="Content" />
-          <HookEngine pieceId={p.id} />
-          <Waterfall sourceType="piece" sourceId={p.id} />
         </div>
       </div>
       <WorkflowProgress current={workflowIndex} />
-      <NextActionCard {...nextAction} />
-      <div className="detail-grid">
+      <div className="detail-grid content-detail-grid">
         <div>
-          <section className="glass-card" id="content-details">
+          <section className="glass" id="content-details">
             <p className="eyebrow">CONTENT DETAILS</p>
             <PieceControls
               pieceId={p.id}
@@ -189,18 +147,8 @@ export default async function Page({ params }: { params: { id: string } }) {
                 <strong>{p.durationSec ? `${p.durationSec}s` : "—"}</strong>
               </div>
               <div>
-                <small>Theme</small>
-                <strong>{p.pillar?.title || "Not linked"}</strong>
-              </div>
-              <div>
                 <small>Pillar</small>
-                <strong>
-                  {p.pillar ? (
-                    <Link href={`/pillars/${p.pillar.id}`}>Open pillar</Link>
-                  ) : (
-                    "Not linked"
-                  )}
-                </strong>
+                <strong>{p.pillar?.title || "Not linked"}</strong>
               </div>
             </div>
             <div style={{ marginTop: 14 }}><ValidateIdeaButton pieceId={p.id} status={p.status} /></div>
@@ -215,7 +163,7 @@ export default async function Page({ params }: { params: { id: string } }) {
               plannedPublishAt={p.plannedPublishAt}
             />
           </section>
-          <ProductionChecklist pieceId={p.id} />
+          {showProductionChecklist && <ProductionChecklist pieceId={p.id} />}
           <ContentBriefEditor
             id={p.id}
             values={{
@@ -238,30 +186,25 @@ export default async function Page({ params }: { params: { id: string } }) {
             pillarId={p.pillar?.id || null}
             hasPillarEnrichment={Boolean(p.pillar?.enrichedAt)}
           />
-          <StagedContentStudio
+          <HooksPanel pieceId={p.id} initialHookId={p.hookId} initialHookCandidates={(p as any).hookCandidatesJson || []} />
+          <FramePanel pieceId={p.id} initialIdea={(p as any).coreIdea} initialStructureId={p.structureId || ""} />
+          <CtaPanel pieceId={p.id} initialCta={p.cta as any} initialCtaText={p.ctaText || ""} />
+          <ScriptStudio
             pieceId={p.id}
             platform={p.platform[0] || "instagram"}
             format={p.format}
-            initialCoreIdea={(p as any).coreIdea}
-            initialCoreIdeaVersion={(p as any).coreIdeaVersion || 0}
-            initialHooksIdeaVersion={(p as any).hooksIdeaVersion}
-            initialScript={latestScript?.body || undefined}
-            initialCtaText={p.ctaText || undefined}
-            initialResolution={p.resolution || undefined}
-            initialStructureId={p.structureId || undefined}
+            initialScript={latestScript?.body || null}
+            initialCtaId={p.ctaId}
+            initialStructureId={p.structureId}
             initialScriptId={latestScript?.id}
-            initialScriptIdeaVersion={latestScript?.basedOnIdeaVersion}
             initialFlags={latestScript?.flags || []}
-            initialHookCandidates={(p as any).hookCandidatesJson || []}
           />
         </div>
         <div>
           <RelatedPanel items={related} />
-          <section className="glass-card">
+          <section className="glass">
             <p className="eyebrow">MORE ACTIONS</p>
-            <p className="muted">
-              Secondary actions for recycling and published content.
-            </p>
+            <div className="more-actions-hint"><InfoHint>Secondary actions for recycling and published content.</InfoHint></div>
             <div className="action-stack">
               <PromotePillarButton pieceId={p.id} />
               {p.postUrl && (
@@ -281,3 +224,4 @@ export default async function Page({ params }: { params: { id: string } }) {
     </FactoryShell>
   );
 }
+

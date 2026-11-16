@@ -50,7 +50,7 @@ export default function CompetitorsList() {
           {data.map((c: any) => (
             <Link
               href={`/veille/competitors/${c.id}`}
-              className="glass-card creator-card"
+              className="glass creator-card"
               key={c.id}
             >
               <div className="section-head">
@@ -88,3 +88,4 @@ export default function CompetitorsList() {
     </>
   );
 }
+

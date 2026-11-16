@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "../../../lib/prisma";
+export const dynamic = "force-dynamic";
 export async function GET() {
   const prisma = getPrisma();
   const today = new Date().toISOString().slice(0, 10);

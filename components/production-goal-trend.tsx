@@ -46,7 +46,7 @@ export default function ProductionGoalTrend() {
   const missing = current ? Math.max(0, current.target - current.assigned) : 0;
 
   return (
-    <section className="glass-card production-goal-trend">
+    <section className="glass production-goal-trend">
       <div className="section-head">
         <div>
           <p className="eyebrow">GOAL VS ACTUAL</p>
@@ -92,3 +92,4 @@ export default function ProductionGoalTrend() {
     </section>
   );
 }
+

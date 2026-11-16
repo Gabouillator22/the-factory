@@ -56,7 +56,7 @@ export default async function Page({ params }: { params: { id: string } }) {
       />
       <div className="detail-grid">
         <div>
-          <section className="glass-card">
+          <section className="glass">
             <p className="eyebrow">SOURCE</p>
             <h2>Origin</h2>
             <p className="detail-copy">
@@ -77,7 +77,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           </section>
           <AiFieldsPanel entity="idea" entityId={pillar.id} />
         </div>
-        <aside className="glass-card pillar-linked-records">
+        <aside className="glass pillar-linked-records">
           <p className="eyebrow">LINKED CONTENT</p>
           <h2>{pillar.pieces.length} pieces</h2>
           {pillar.pieces.map((piece) => (
@@ -123,3 +123,4 @@ export default async function Page({ params }: { params: { id: string } }) {
     </FactoryShell>
   );
 }
+

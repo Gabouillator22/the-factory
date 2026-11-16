@@ -3,6 +3,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { useRouter } from "next/navigation";
 import { Sparkles } from "lucide-react";
+import InfoHint from "./ui/info-hint";
 
 const fields = [
   { key: "angle", label: "Angle" },
@@ -80,15 +81,11 @@ export default function ContentBriefEditor({
     }
   }
   return (
-    <section className="glass-card" id="content-brief">
+    <section className="glass content-brief-editor" id="content-brief">
       <div className="section-head">
         <div>
           <p className="eyebrow">CONTENT BRIEF</p>
-          <h2>Shape the idea before generating</h2>
-          <p className="muted">
-            Review the angle and audience, then add your own context for the script
-            writer.
-          </p>
+          <h2>Brief</h2>
         </div>
         {pillarId && (
           <button className="button" disabled={filling} onClick={fillFromPillar}>
@@ -97,20 +94,16 @@ export default function ContentBriefEditor({
         )}
       </div>
       {pillarId && !hasPillarEnrichment && (
-        <p className="muted" style={{ color: "#f3b23e" }}>
-          This pillar is not enriched yet. Filling will still work from its basic fields, but
-          enrich the pillar first for sharper, more varied angles.
-        </p>
+        <div className="brief-enrichment-note"><InfoHint>This pillar is not enriched yet. Filling still works from its basic fields; enrichment can provide sharper, more varied angles.</InfoHint><span>Pillar enrichment</span></div>
       )}
-      <div className="core-idea-grid">
+      <div className="core-idea-grid content-brief-grid">
         {fields.map((field) => (
           <div className="core-idea-field" key={field.key}>
-            <span className="eyebrow">{field.label}</span>
+            <span className="eyebrow brief-field-label">{field.label}
             {"hint" in field && field.hint && (
-              <small className="muted" style={{ display: "block", marginBottom: 4 }}>
-                {field.hint}
-              </small>
+              <InfoHint>{field.hint}</InfoHint>
             )}
+            </span>
             {editing === field.key ? (
               <textarea
                 autoFocus
@@ -142,11 +135,12 @@ export default function ContentBriefEditor({
         ))}
       </div>
       {idea && (
-        <div className="content-brief">
-          <p className="eyebrow">PILLAR IDEA / CONTEXT</p>
+        <details className="brief-source">
+          <summary>Source idea</summary>
           <p className="detail-copy">{idea}</p>
-        </div>
+        </details>
       )}
     </section>
   );
 }
+

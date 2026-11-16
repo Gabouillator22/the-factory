@@ -64,7 +64,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           </div>
         ))}
       </div>
-      <section className="glass-card creator-content-section">
+      <section className="glass creator-content-section">
         <div className="section-head">
           <div>
             <p className="eyebrow">CONTENT PRODUCED</p>
@@ -75,7 +75,7 @@ export default async function Page({ params }: { params: { id: string } }) {
         <CreatorContentList competitorId={c.id} />
       </section>
       <div className="dashboard-grid">
-        <section className="glass-card">
+        <section className="glass">
           <p className="eyebrow">SIGNAL</p>
           <h2>Views per post</h2>
           <div className="volume-chart">
@@ -95,7 +95,7 @@ export default async function Page({ params }: { params: { id: string } }) {
               ))}
           </div>
         </section>
-        <section className="glass-card">
+        <section className="glass">
           <p className="eyebrow">BREAKDOWN</p>
           <h2>Posts by platform</h2>
           {Object.entries(
@@ -112,7 +112,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           ))}
         </section>
       </div>
-      <section className="glass-card">
+      <section className="glass">
         <div className="section-head">
           <div>
             <p className="eyebrow">ALL POSTS</p>
@@ -166,3 +166,4 @@ export default async function Page({ params }: { params: { id: string } }) {
     </FactoryShell>
   );
 }
+

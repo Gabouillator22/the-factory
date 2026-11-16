@@ -1,3 +1,5 @@
+// Local credentials must win over the checked-in/default .env when running migrations.
+require('dotenv').config({ path: '.env.local' });
 require('dotenv').config();
 const { Client } = require('pg');
 

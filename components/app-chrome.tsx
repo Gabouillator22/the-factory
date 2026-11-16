@@ -66,12 +66,15 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
     if (pathname === "/login") return;
     fetch("/api/settings")
       .then((r) => r.json())
-      .then((s) =>
-        document.documentElement.style.setProperty(
-          "--accent",
-          s.theme?.accent || "#3b82f6",
-        ),
-      )
+      .then((s) => {
+        const value = s.theme?.accent || "#cfe6ff";
+        document.documentElement.style.setProperty("--accent", value);
+        const hex = value.replace("#", "");
+        if (hex.length === 6) {
+          const rgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ");
+          document.documentElement.style.setProperty("--accent-rgb", rgb);
+        }
+      })
       .catch(() => {});
   }, [pathname]);
   async function send() {

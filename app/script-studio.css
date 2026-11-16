@@ -10,7 +10,7 @@
 .script-frame-empty{min-height:260px;display:grid;align-content:center;justify-items:start;gap:6px;color:var(--text-secondary)}
 .script-frame-empty p{margin:0;color:var(--text-primary);font-size:16px}
 .script-frame-empty span{max-width:44ch;font-size:13px;line-height:1.6}
-.script-frame-actions button:focus-visible,.script-mobile-tabs button:focus-visible{outline:2px solid var(--focus,#8AB6A3);outline-offset:2px}
+.script-frame-actions button:focus-visible,.script-mobile-tabs button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .teleprompter-mode{display:flex;gap:6px;width:max-content;margin:14px 0;padding:4px;border:1px solid var(--border-glass);border-radius:9px;background:rgba(0,0,0,.25)}
 .teleprompter-mode button{padding:8px 12px;border:0;border-radius:6px;background:transparent;color:var(--text-secondary);font:inherit}
 .teleprompter-mode button.active{background:var(--bg-surface-hover);color:var(--text-primary)}

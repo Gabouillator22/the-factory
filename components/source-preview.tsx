@@ -26,9 +26,10 @@ function sourceUrls(raw: string | null) {
 
 export default function SourcePreview({ url, title, postId, pillars = [] }: {url:string|null; title?:string|null; postId?:string; pillars?:{id:string;title:string}[]}) {
   const {original, embed}=sourceUrls(url);
-  return <section className="glass-card source-preview"><p className="eyebrow">ORIGINAL CONTENT</p>
+  return <section className="glass source-preview"><p className="eyebrow">ORIGINAL CONTENT</p>
     {embed ? <EmbeddedSourcePlayer key={embed} src={embed} title={`Preview: ${title || 'source post'}`} instagram={embed.startsWith('https://www.instagram.com/')} reel={embed.includes('/reel/') || embed.includes('/tv/')}/> : <p className="muted">{original ? 'An embedded preview is not available for this link.' : 'No valid original link was imported for this post.'}</p>}
     <div className="action-stack">{original && <a className="button" href={original} target="_blank" rel="noopener noreferrer">Open original ↗</a>}{postId && <Link className="button" href={`/research/posts/${postId}`}>Open source details →</Link>}</div>
     <section className="linked-pillars"><div className="section-head"><div><p className="eyebrow">LINKED PILLARS</p><h2>{pillars.length ? `${pillars.length} pillar${pillars.length === 1 ? '' : 's'}` : 'No pillar yet'}</h2></div></div>{pillars.length ? pillars.map((pillar) => <Link className="related-card" href={`/pillars/${pillar.id}`} key={pillar.id}><span><strong>{pillar.title}</strong><small>Open pillar and create content</small></span><span>↗</span></Link>) : <p className="muted">Create a rewritten pillar from this post to make it available here.</p>}</section>
   </section>;
 }
+

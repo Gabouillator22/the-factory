@@ -47,6 +47,7 @@ export function lintScript({ script, hook = '', hooks = [], ctaKeyword = '', pro
   for (const w of BANNED_WORDS) if (new RegExp(`\\b${w.replace(/[-]/g, '[- ]')}(s|ed|ing)?\\b`, 'i').test(text)) E('banned_word', `Banned word: "${w}".`);
   for (const p of BANNED_PHRASES) if (bodyNorm.includes(norm(p))) E('banned_phrase', `Banned phrase: "${p}".`);
   if (/\[[^\]]*\]|\(insert[^)]*\)/i.test(text.replace(/\[PROOF NEEDED:[^\]]*\]/g, ''))) E('placeholder', 'Unfilled placeholder in brackets.');
+  if (/_{3,}/.test(text)) E('placeholder', 'Unfilled blank (a run of underscores) still in the text.');
   if (/#\w+|^\s*[-*•]\s|^\s*\d+[.)]\s|^#+\s|\*\*/m.test(text)) E('markup', 'Hashtag, bullet, numbered-list syntax, header or bold found.');
   if (/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}]/u.test(text)) E('emoji', 'Emoji found.');
   if (/!/.test(text)) W('exclamation', 'Exclamation mark found.');

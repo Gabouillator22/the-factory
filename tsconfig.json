@@ -46,6 +46,7 @@
     ".next-v22/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "design-reference"
   ]
 }

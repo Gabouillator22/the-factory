@@ -34,8 +34,9 @@ export default function ProductionChecklist({ pieceId }: { pieceId: string }) {
   }
 
   const done = tasks.filter((task: any) => task.status === 'done').length;
-  return <section className="glass-card production-checklist" id="production-checklist">
+  return <section className="glass production-checklist" id="production-checklist">
     <div className="section-head"><div><p className="eyebrow">MAKE IT</p><h2>Production checklist</h2><p className="muted">A private, per-piece checklist. Nothing here publishes automatically.</p></div>{tasks.length > 0 && <span className="checklist-count">{done}/{tasks.length} complete</span>}</div>
     {isLoading ? <p className="muted">Loading production tasks…</p> : !tasks.length ? <div className="checklist-empty"><p>Keep the handoff clear: footage, edit, review, finish, captions, export, publish-ready.</p><button className="button" onClick={seed} disabled={busy}><ClipboardCheck size={15}/>{busy ? 'Preparing…' : 'Prepare editing checklist'}</button></div> : <div className="checklist-items">{tasks.map((task: any) => <button key={task.id} className={`checklist-item ${task.status === 'done' ? 'is-done' : ''}`} onClick={() => toggle(task)} aria-label={`${task.status === 'done' ? 'Reopen' : 'Complete'} ${task.title}`}><span className="checklist-check">{task.status === 'done' ? <Check size={14}/> : <Circle size={14}/>}</span><span className="checklist-task-title">{task.title}</span><small>{labels[task.status] || task.status}</small></button>)}</div>}
   </section>;
 }
+

@@ -11,7 +11,7 @@ import { reviewScript, ReviewResult } from './review';
 const writerSchema = { type: 'object', additionalProperties: false, properties: { body: { type: 'string' }, cta_keyword: { type: 'string' }, cta_promise: { type: 'string' }, beats: { type: 'array', items: { type: 'object', additionalProperties: false, properties: { name: { type: 'string' }, text: { type: 'string' } }, required: ['name', 'text'] } }, flags: { type: 'array', items: { type: 'string' } } }, required: ['body', 'cta_keyword', 'cta_promise', 'beats', 'flags'] };
 const editorSchema = { type: 'object', additionalProperties: false, properties: { body: { type: 'string' }, changes: { type: 'string' } }, required: ['body', 'changes'] };
 const parse = (text: string): any => { const clean = text.replace(/```json|```/g, '').trim(); try { return JSON.parse(clean); } catch { const match = clean.match(/\{[\s\S]*\}/); return match ? JSON.parse(match[0]) : {}; } };
-const isTemplate = (text: string, flag?: boolean) => Boolean(flag || /(…|\.\.\.)\s*$|\bbut\s*$/i.test(text.trim()) || /\[[^\]]*\]|\(insert|\([^)]{1,40}\)|\bX\b|#/.test(text));
+const isTemplate = (text: string, flag?: boolean) => Boolean(flag || /(…|\.\.\.)\s*$|\bbut\s*$/i.test(text.trim()) || /\[[^\]]*\]|\(insert|\([^)]{1,40}\)|\bX\b|#|_{3,}/.test(text));
 const json = (value: unknown) => JSON.stringify(value ?? null);
 const GENERIC_KEYWORDS = new Set(['COMMENT', 'DM', 'FOLLOW', 'LINK', 'INFO', 'SAVE', 'REPLY']);
 function sourceMaterial(piece: any) {

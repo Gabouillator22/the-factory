@@ -51,7 +51,7 @@ export function CarouselList() {
           {data.map((c: any) => (
             <Link
               href={`/carrousels/${c.id}/studio`}
-              className="glass-card"
+              className="glass"
               key={c.id}
             >
               <div className="carousel-thumb">
@@ -73,7 +73,7 @@ export function CarouselList() {
           onClick={() => setOpen(false)}
         >
           <div
-            className="modal glass-card"
+            className="modal glass"
             onClick={(e) => e.stopPropagation()}
           >
             <div className="section-head">
@@ -156,7 +156,7 @@ function SortableSlide({
     <div
       ref={setNodeRef}
       style={{ transform: CSS.Transform.toString(transform), transition }}
-      className="glass-card slide-editor"
+      className="glass slide-editor"
     >
       <button className="drag-handle" {...attributes} {...listeners}>
         ⠿
@@ -299,3 +299,4 @@ export function CarouselBuilder({ id }: { id: string }) {
     </>
   );
 }
+

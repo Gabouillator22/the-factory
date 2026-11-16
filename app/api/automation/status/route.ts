@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "../../../../lib/prisma";
+export const dynamic = "force-dynamic";
 export async function GET() {
   const prisma = getPrisma(); const setting = await prisma.setting.findUnique({ where: { key: "instagram_token" } }); const token = setting?.value as any;
   const [receivedEvents, pending, connected] = await Promise.all([

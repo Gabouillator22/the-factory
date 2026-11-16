@@ -65,9 +65,10 @@ export default function ContentIdeasList() {
       <span className="filter-count">{rows.length} pieces</span>
     </div>
     {selected.length > 0 && <div className="pipeline-bulk-bar"><strong>{selected.length} selected</strong><button className="button primary" disabled={busy} onClick={() => void bulkValidate('idea_validated')}><CheckCircle2 size={14} /> Validate selected</button><button className="button" disabled={busy} onClick={() => void bulkValidate('idea')}>Un-validate</button><button className="button" onClick={() => setSelected([])}>Clear</button></div>}
-    {!rows.length ? <EmptyState title="No content ideas for this filter" /> : <div className="idea-list">{rows.map((piece: any) => <div className="glass-card idea-list-row" key={piece.id}>
+    {!rows.length ? <EmptyState title="No content ideas for this filter" /> : <div className="idea-list">{rows.map((piece: any) => <div className="glass idea-list-row" key={piece.id}>
       <label className="idea-row-select"><input type="checkbox" checked={selected.includes(piece.id)} onChange={(e) => setChecked(piece.id, e.target.checked)} aria-label={`Select ${piece.title || 'content'}`} /></label>
       <Link href={`/content/${piece.id}`} className="idea-main"><div className="idea-title-line"><h3>{piece.title || piece.idea?.title || 'Untitled content'}</h3><ChevronRight size={16} /></div><p>{piece.hookText || 'No hook yet.'}</p><div className="idea-meta"><span className="status">{labels[piece.status] || piece.status}</span>{piece.status === 'idea_validated' && <span className="validated-badge">Validated</span>}<span>{(piece.platform || []).join(' · ')}</span><span>{piece.format}</span><span>{piece.pillar?.title || piece.idea?.title || 'No linked pillar'}</span></div></Link>
     </div>)}</div>}
   </>;
 }
+

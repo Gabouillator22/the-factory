@@ -1,2 +1,2 @@
-import { FactoryShell } from '../components/factory-shell'; import Dashboard from '../components/dashboard';
-export default function Page(){return <FactoryShell><Dashboard/></FactoryShell>}
+import { redirect } from "next/navigation";
+export default function Page(){ redirect("/today"); }

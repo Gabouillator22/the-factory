@@ -4,6 +4,7 @@ import { useRouter } from "next/navigation";
 import { toast } from "sonner";
 import MenuSelect, { type MenuOption } from "./menu-select";
 import { useFormats } from "../lib/use-formats";
+import InfoHint from "./ui/info-hint";
 const platforms = ["instagram", "youtube", "x", "linkedin", "tiktok"];
 const statuses = [
   "idea",
@@ -76,9 +77,8 @@ export default function PieceControls({
   return (
     <div className="piece-controls">
       <label>
-        Status
+        <span className="piece-control-label">Status <InfoHint>Changes are recorded in the content history.</InfoHint></span>
         <MenuSelect disabled={busy} value={state.status} ariaLabel="Content status" className="piece-control-menu" options={statusOptions} onChange={(value) => save({ status: value })} />
-        <small>Choose the current stage. Changes are recorded in the content history.</small>
       </label>
       <label>
         Platform

@@ -1,18 +1,55 @@
 'use client';
-import Link from 'next/link';
+
 import useSWR from 'swr';
-import { useState } from 'react';
-import { Camera, ChevronLeft, ChevronRight, Play, Sparkles } from 'lucide-react';
-import { toast } from 'sonner';
+import Link from 'next/link';
+import { ChevronRight, FileText } from 'lucide-react';
 import { Breadcrumbs } from './breadcrumbs';
 import { EmptyState, Skeleton } from './ui';
-const fetcher = (url: string) => fetch(url).then((r) => r.json());
-export default function ProductionShoot() {
-  const { data, mutate } = useSWR('/api/production?status=to_shoot', fetcher);
-  const [index, setIndex] = useState(0); const [session, setSession] = useState(false); const [auto, setAuto] = useState(false);
-  const [teleprompterMode, setTeleprompterMode] = useState<'script' | 'core'>('script');
-  if (!data) return <Skeleton />; const pieces = data.pieces || []; const piece = pieces[index];
-  async function markShot() { if (!piece) return; const r = await fetch(`/api/pieces/${piece.id}`, { method: 'PATCH', headers: {'content-type':'application/json'}, body: JSON.stringify({ status: 'shot' }) }); if (!r.ok) { toast.error('Could not mark as shot'); return; } toast.success('Marked as shot'); if (index + 1 < pieces.length) setIndex(index + 1); else { setSession(false); mutate(); } }
-  if (!pieces.length) return <><Breadcrumbs items={[{label:'Production',href:'/production'},{label:'Shoot'}]}/><EmptyState title="Nothing is ready to shoot"/></>;
-  return <div><Breadcrumbs items={[{label:'Production',href:'/production'},{label:'Shoot'}]}/><div className="page-head"><div><p className="eyebrow">SHOOT MODE</p><h1>Today's shoot</h1><p className="muted">{pieces.length} pieces ready to record.</p></div><button className="button primary" onClick={() => setSession(true)}><Play size={15}/>Start shoot session</button></div>{session ? <div className="shoot-session"><aside className="shoot-queue"><p className="eyebrow">QUEUE</p>{pieces.map((p:any,i:number)=><button className={i===index?'active':''} key={p.id} onClick={()=>setIndex(i)}>{i+1}. {p.title||'Untitled'}</button>)}</aside><section className="teleprompter"><p className="eyebrow">{(piece.platform||[]).join(' · ')} · {piece.format}</p><h2>{piece.title || 'Untitled content'}</h2><div className="teleprompter-mode" role="group" aria-label="Teleprompter view"><button className={teleprompterMode==='script'?'active':''} onClick={()=>setTeleprompterMode('script')}>Script</button><button className={teleprompterMode==='core'?'active':''} onClick={()=>setTeleprompterMode('core')}>Core idea</button></div><div className="teleprompter-copy">{teleprompterMode==='core' ? piece.coreIdea?.beats?.map((beat:any)=><p key={beat.name}><strong>{beat.name}</strong><br/>{beat.cues?.join(' · ')}</p>) || 'No core idea saved yet.' : piece.scripts?.[0]?.body || piece.hookText || 'No script yet. Open the content page to generate one.'}</div><div className="shoot-controls"><button className="button" onClick={()=>setIndex(Math.max(0,index-1))}><ChevronLeft size={15}/>Previous</button><button className="button" onClick={()=>setAuto(!auto)}>{auto?'Pause scroll':'Auto scroll'}</button><button className="button primary" onClick={markShot}><Camera size={15}/>Shot ✓</button><button className="button" onClick={()=>setIndex(Math.min(pieces.length-1,index+1))}>Next<ChevronRight size={15}/></button></div></section><aside className="shoot-pack"><p className="eyebrow">SHOOT PACK</p><h3>Production notes</h3><p>{piece.notesText || 'No shoot pack yet.'}</p><Link className="button" href={`/contenu/${piece.id}`}><Sparkles size={15}/>Open content</Link></aside></div> : <div className="shoot-grid">{pieces.map((p:any)=><Link href={`/contenu/${p.id}`} className="glass-card" key={p.id}><p className="eyebrow">{(p.platform||[]).join(' · ')}</p><h3>{p.title || 'Untitled content'}</h3><p className="muted">{p.coreIdea?.beats?.map((b:any)=>b.cues?.join(' ')).join(' · ') || p.scripts?.[0]?.body?.slice(0,140) || 'No script yet.'}</p></Link>)}</div>}</div>;
+
+type Beat = { name?: string; point?: string; cues?: string[] };
+type ShootPiece = {
+  id: string; title: string | null; status: string; platform: string[]; format: string;
+  hookText?: string | null; hookCandidatesJson?: unknown;
+  coreIdea?: { angle?: string; resolution?: string; beats?: Beat[] } | null;
+  ctaText?: string | null; cta?: { text?: string | null; keyword?: string | null; promise?: string | null } | null;
+  scripts?: { body?: string | null }[];
+};
+const queueUrl = '/api/production?status=ready_to_shoot&status=to_shoot';
+const fetcher = async (url: string) => {
+  const response = await fetch(url);
+  const body = await response.json().catch(() => ({}));
+  if (!response.ok) throw new Error(body.error || 'Could not load the shoot queue');
+  return body;
+};
+
+function hooksFor(piece: ShootPiece): string[] {
+  const candidates = Array.isArray(piece.hookCandidatesJson) ? piece.hookCandidatesJson : [];
+  const hooks = candidates.map((candidate: any) => typeof candidate?.text === 'string' ? candidate.text.trim() : '').filter(Boolean);
+  if (hooks.length) return [...new Set(hooks)];
+  return piece.hookText?.trim() ? [piece.hookText.trim()] : [];
 }
+
+export default function ProductionShoot() {
+  const { data, error, isLoading, mutate } = useSWR(queueUrl, fetcher);
+  const pieces: ShootPiece[] = data?.pieces || [];
+
+  return <div className="production-shoot-page">
+    <Breadcrumbs items={[{ label: 'Production', href: '/production' }, { label: 'Shoot' }]} />
+    <div className="page-head"><div><h1>Shoot mode</h1><p className="muted">Ready-to-shoot content.</p></div>{!isLoading && !error && <span className="filter-count">{pieces.length} pieces</span>}</div>
+    {isLoading ? <div className="shoot-loading"><Skeleton /><Skeleton /><Skeleton /></div>
+      : error ? <div className="shoot-error" role="alert"><p>{error.message || 'Could not load the shoot queue.'}</p><button className="button" onClick={() => void mutate()}>Try again</button></div>
+      : !pieces.length ? <EmptyState title="No content is ready to shoot" message="Move a piece to “Ready to shoot” in the pipeline and it will appear here." />
+      : <div className="idea-list">{pieces.map((piece) => {
+        const rowHooks = hooksFor(piece);
+        const hasPieceScript = Boolean(piece.scripts?.some((script) => script.body?.trim()));
+        return <article className="glass idea-list-row shoot-idea-row" key={piece.id}>
+          <Link className="idea-main" href={`/content/${piece.id}`}>
+            <div className="idea-title-line"><h3>{piece.title || 'Untitled content'}</h3><ChevronRight size={16} /></div>
+            <p>{piece.hookText || rowHooks[0] || 'Open to review this shoot brief.'}</p>
+            <div className="idea-meta"><span className="status">Ready to shoot</span><span>{piece.platform.join(' · ')}</span><span>{piece.format.replaceAll('_', ' ')}</span>{hasPieceScript && <span className="shoot-row-script"><FileText size={12} /> Script</span>}</div>
+          </Link>
+        </article>;
+      })}</div>}
+  </div>;
+}
+

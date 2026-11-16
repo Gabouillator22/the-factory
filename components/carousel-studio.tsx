@@ -45,7 +45,7 @@ export function CarouselStudio({ id }: { id: string }) {
 
   return <>
     <div className="studio-shell">
-      <section className="studio-chat glass-card">
+      <section className="studio-chat glass">
         <div className="section-head"><div><p className="eyebrow">CAROUSEL DIRECTOR</p><h2>Co-create live</h2></div><span className="studio-live"><i /> LIVE</span></div>
         <div className="studio-messages">{messages.length === 0 && <p className="muted">Ask for a sharper hook, a different reference direction, or a change to slide 3 while the run is moving.</p>}{messages.map((message, index) => <div key={index} className={`studio-message ${message.role}`}><small>{message.role === 'user' ? 'YOU' : 'DIRECTOR'}</small><p>{message.content}</p></div>)}</div>
         <div className="studio-composer"><textarea value={chat} onChange={(event) => setChat(event.target.value)} onKeyDown={(event) => { if (event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); void sendChat(); } }} placeholder="Tell the director what to change…" /><button className="button primary" onClick={() => void sendChat()}>Send</button></div>
@@ -55,7 +55,7 @@ export function CarouselStudio({ id }: { id: string }) {
         <div className="studio-progress">{stages.map((stage, index) => <div key={stage} className={index < stageIndex ? 'done' : index === stageIndex ? 'current' : ''}><b>{index + 1}</b><span>{stage}</span></div>)}</div>
         <div className="studio-hero"><div className="studio-preview"><div className="studio-preview-top"><span>SLIDE {(selected + 1).toString().padStart(2, '0')}</span><span>{data.aspect || '4:5'} · {slide?.mode || 'model-rendered'}</span></div><div className="studio-poster"><small>{slide?.beat || 'hook'}</small><h2>{slide?.headline || 'Your next idea starts here.'}</h2><p>{slide?.body || 'Generate a strategy to see the approved copy and visual system.'}</p><span className="studio-poster-mark">{slide?.status || 'DRAFT'}</span></div></div></div>
         <div className="studio-filmstrip">{data.slides.map((item: any, index: number) => <button key={item.id} className={index === selected ? 'active' : ''} onClick={() => setSelected(index)}><b>{String(index + 1).padStart(2, '0')}</b><span>{item.headline || 'Untitled slide'}</span><small>{item.status || 'draft'}</small></button>)}</div>
-        {run?.status === 'waiting_approval' && <div className="studio-gate glass-card"><div><p className="eyebrow">GATE · {currentStage.toUpperCase()}</p><strong>The run is waiting for your approval.</strong><p className="muted">Review the current artifact, then approve or request changes. No image generation happens before copy and visual approval.</p></div><div className="top-actions"><button className="button" onClick={() => void runAction('request_changes')}>Request changes</button><button className="button primary" onClick={() => void runAction('approve')}>Approve stage</button></div></div>}
+        {run?.status === 'waiting_approval' && <div className="studio-gate glass"><div><p className="eyebrow">GATE · {currentStage.toUpperCase()}</p><strong>The run is waiting for your approval.</strong><p className="muted">Review the current artifact, then approve or request changes. No image generation happens before copy and visual approval.</p></div><div className="top-actions"><button className="button" onClick={() => void runAction('request_changes')}>Request changes</button><button className="button primary" onClick={() => void runAction('approve')}>Approve stage</button></div></div>}
       </section>
       <aside className="studio-inspector">
         <div className="section-head"><div><p className="eyebrow">INSPECTOR</p><h2>Slide {selected + 1}</h2></div><span className="studio-lock">{slide?.locked ? 'LOCKED' : 'EDITABLE'}</span></div>
@@ -67,3 +67,4 @@ export function CarouselStudio({ id }: { id: string }) {
     </div>
   </>;
 }
+

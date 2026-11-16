@@ -1,4 +1,5 @@
 import "./globals.css";
+import "./black-theme.css";
 import "./fixes.css";
 import "./mobile-menu.css";
 import "./production.css";
@@ -6,13 +7,13 @@ import "./script-studio.css";
 import "./ux.css";
 import "./studio-theme.css";
 import "./automation/automation.css";
-import { DM_Mono, Manrope } from 'next/font/google';
+import { GeistSans } from "geist/font/sans";
+import { GeistMono } from "geist/font/mono";
 import AppChrome from '../components/app-chrome';
 import { Toaster } from 'sonner';
-const sans=Manrope({subsets:['latin'],variable:'--font-sans',display:'swap'}); const mono=DM_Mono({subsets:['latin'],weight:['400','500'],variable:'--font-mono'});
 
-export const metadata = { title: "The Factory", description: "Content operating system" };
+export const metadata = { title: "Lifesium · The Factory", description: "A proof-based life operating system" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${sans.variable} ${mono.variable}`}><AppChrome>{children}</AppChrome><Toaster theme="dark" position="bottom-right" /></body></html>;
+  return <html lang="en"><body className={`${GeistSans.variable} ${GeistMono.variable}`}><AppChrome>{children}</AppChrome><Toaster theme="dark" position="bottom-right" /></body></html>;
 }

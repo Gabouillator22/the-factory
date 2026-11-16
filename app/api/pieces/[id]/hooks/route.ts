@@ -39,10 +39,17 @@ export async function POST(req:NextRequest,{params}:{params:{id:string}}){
    if(piece.hookId)await db.$executeRaw`INSERT INTO piece_hooks(piece_id,hook_id,position) VALUES(${params.id},${piece.hookId},0) ON CONFLICT DO NOTHING`;
    const rows=await db.$queryRaw<Array<{hook_id:string}>>`SELECT hook_id FROM piece_hooks WHERE piece_id=${params.id} ORDER BY position`;
    if(rows.some(x=>x.hook_id===hookId))return hook;
-   if(rows.length>=3)throw new Error('Maximum three hooks per piece');
-   await db.$executeRaw`INSERT INTO piece_hooks(piece_id,hook_id,position) VALUES(${params.id},${hookId},${rows.length})`;
+   // The three generated options are delivery choices, not linked inspiration assets.
+   // Exclude those IDs from the separate three-item library/inspiration limit.
    const candidates: any[] = Array.isArray(piece.hookCandidatesJson) ? piece.hookCandidatesJson as any[] : [];
-   if(!candidates.some((candidate) => candidate.hookId === hookId)) candidates.push({ hookId, template: hook.text, text: hook.text, isTemplate: hook.isTemplate, pattern: hook.type || '' });
+   const generatedIds = new Set(candidates.filter((candidate) => !candidate.isTemplate).map((candidate) => candidate.hookId));
+   const inspirationCount = rows.filter((row) => !generatedIds.has(row.hook_id)).length;
+   if(inspirationCount>=3)throw new Error('Maximum three linked hook inspirations per piece');
+   await db.$executeRaw`INSERT INTO piece_hooks(piece_id,hook_id,position) VALUES(${params.id},${hookId},${rows.length})`;
+   // Only seed a delivery slot while fewer than three generated options exist.
+   // Once those slots are full, linked assets remain inspiration and do not become a hidden fourth option.
+   const generatedCount = candidates.filter((candidate) => !candidate.isTemplate).length;
+   if(generatedCount < 3 && !candidates.some((candidate) => candidate.hookId === hookId)) candidates.push({ hookId, template: hook.text, text: hook.text, isTemplate: hook.isTemplate, pattern: hook.type || '' });
    if(!piece.hookId)await db.piece.update({where:{id:params.id},data:{hookId,hookText:hook.text,hookCandidatesJson:candidates}});
    else await db.piece.update({where:{id:params.id},data:{hookCandidatesJson:candidates}});
    return hook;

@@ -1,5 +1,6 @@
 import { PieceStatus } from '@prisma/client';
 import { getPrisma } from './prisma';
+import { hasUsableTalkingPoints } from './talking-points';
 
 export const statusOrder: PieceStatus[] = ['idea', 'idea_validated', 'writing', 'scripted', 'script_approved', 'ready_to_shoot', 'shot', 'ready_to_edit', 'editing', 'ready_to_post', 'posted'];
 const legacyStatusPosition: Record<string, number> = { backlog: 0, script_validated: 4, to_shoot: 5, in_edit: 8, edited: 9, in_review: 9, approved: 9, scheduled: 9, analyzed: 0, recycled: 0 };
@@ -12,7 +13,9 @@ export async function transitionPiece(id: string, nextStatus: PieceStatus, actor
   if (!statusOrder.includes(nextStatus)) throw new WorkflowError('Invalid status');
   // Validating an idea is a human decision, like approving a script or marking content posted.
   if (actor !== 'human' && ['idea_validated', 'script_approved', 'posted'].includes(nextStatus)) throw new WorkflowError('This transition requires human approval', 403);
-  if (nextStatus === 'script_approved' && !piece.scripts[0]?.body?.trim()) throw new WorkflowError('A script is required before approval');
+  if (nextStatus === 'script_approved' && !piece.scripts[0]?.body?.trim() && !hasUsableTalkingPoints(piece.coreIdea, piece.scripts[0]?.frameText)) {
+    throw new WorkflowError('Add at least one talking point to the frame, or write a full script, before approval');
+  }
   if (nextStatus === 'ready_to_post') {
     if (!piece.scripts[0]?.body?.trim()) throw new WorkflowError('A script is required before scheduling');
     if (!piece.ctaId) throw new WorkflowError('A CTA is required before scheduling');

@@ -1546,3 +1546,320 @@ model ContentFormat {
   @@unique([platform, slug])
   @@map("content_formats")
 }
+
+enum BizClientStatus {
+  prospect
+  actif
+  pause
+  churn
+}
+enum BizProjectStatus {
+  idee
+  en_cours
+  bloque
+  termine
+  annule
+}
+enum BizTaskStatus {
+  a_faire
+  en_cours
+  bloque
+  fait
+  annule
+}
+enum BizTaskPriority {
+  basse
+  normale
+  haute
+  urgente
+}
+enum BizTaskSource {
+  manuel
+  agent
+  calendrier
+}
+enum BizPaymentStatus {
+  attendu
+  paye
+  en_retard
+  annule
+}
+enum BizAlertType {
+  paiement_retard
+  tache_bloquee
+  echeance_proche
+  anomalie
+}
+enum BizAlertSeverity {
+  info
+  attention
+  critique
+}
+enum BizCalendarSource {
+  google
+  manuel
+}
+
+model BizClient {
+  id         String          @id @default(cuid())
+  name       String          @map("nom")
+  status     BizClientStatus @default(prospect) @map("statut")
+  mrrCents   Int             @default(0) @map("mrr_cents")
+  startDate  DateTime        @map("date_debut")
+  endDate    DateTime?       @map("date_fin")
+  notes      String?
+  createdAt  DateTime        @default(now()) @map("created_at")
+  updatedAt  DateTime        @updatedAt @map("updated_at")
+  projects   BizProject[]
+  tasks      BizTask[]
+  payments   BizPayment[]
+  events     BizCalendarEvent[]
+  @@map("biz_clients")
+}
+
+model BizProject {
+  id         String           @id @default(cuid())
+  clientId   String?          @map("client_id")
+  name       String           @map("nom")
+  status     BizProjectStatus @default(idee) @map("statut")
+  startDate  DateTime         @map("date_debut")
+  dueDate    DateTime?        @map("date_echeance")
+  owner      String           @default("Gabriel")
+  createdAt  DateTime         @default(now()) @map("created_at")
+  updatedAt  DateTime         @updatedAt @map("updated_at")
+  client     BizClient?       @relation(fields: [clientId], references: [id])
+  tasks      BizTask[]
+  @@index([clientId])
+  @@map("biz_projects")
+}
+
+model BizTask {
+  id          String          @id @default(cuid())
+  projectId   String?         @map("project_id")
+  clientId    String?         @map("client_id")
+  title       String          @map("titre")
+  description String?
+  status      BizTaskStatus   @default(a_faire) @map("statut")
+  priority    BizTaskPriority @default(normale) @map("priorite")
+  dueDate     DateTime?       @map("echeance")
+  source      BizTaskSource   @default(manuel)
+  createdAt   DateTime        @default(now()) @map("created_at")
+  updatedAt   DateTime        @updatedAt @map("updated_at")
+  completedAt DateTime?       @map("completed_at")
+  project     BizProject?     @relation(fields: [projectId], references: [id])
+  client      BizClient?      @relation(fields: [clientId], references: [id])
+  @@index([status, dueDate])
+  @@index([projectId])
+  @@index([clientId])
+  @@map("biz_tasks")
+}
+
+model BizPayment {
+  id          String           @id @default(cuid())
+  clientId    String           @map("client_id")
+  amountCents Int              @map("montant_cents")
+  currency    String           @default("EUR") @map("devise")
+  status      BizPaymentStatus @default(attendu) @map("statut")
+  dueDate     DateTime         @map("date_echeance")
+  paidDate    DateTime?        @map("date_paiement")
+  description String
+  createdAt   DateTime         @default(now()) @map("created_at")
+  client      BizClient        @relation(fields: [clientId], references: [id])
+  @@index([clientId, status])
+  @@map("biz_payments")
+}
+
+model BizAlert {
+  id          String           @id @default(cuid())
+  type        BizAlertType
+  severity    BizAlertSeverity @map("gravite")
+  title       String           @map("titre")
+  description String
+  entityLink  String?          @map("lien_entite")
+  resolved    Boolean          @default(false) @map("resolu")
+  createdAt   DateTime         @default(now()) @map("created_at")
+  resolvedAt  DateTime?        @map("resolved_at")
+  @@index([resolved, createdAt])
+  @@map("biz_alerts")
+}
+
+model BizCalendarEvent {
+  id         String            @id @default(cuid())
+  title      String            @map("titre")
+  start      DateTime          @map("debut")
+  end        DateTime?         @map("fin")
+  source     BizCalendarSource
+  externalId String?           @map("external_id")
+  clientId   String?           @map("client_id")
+  createdAt  DateTime          @default(now()) @map("created_at")
+  client     BizClient?        @relation(fields: [clientId], references: [id])
+  @@index([start])
+  @@map("biz_calendar_events")
+}
+
+model LifeCharacter {
+  id          String   @id
+  codename    String
+  level       Int      @default(1)
+  xp          Int      @default(0)
+  totalPoints Int      @default(0) @map("total_points")
+  rankTitle   String   @default("Rookie") @map("rank_title")
+  portraitUrl String?  @map("portrait_url")
+  propertyId  String?  @map("property_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+  @@map("life_character")
+}
+
+model LifeXpEvent {
+  id          String   @id
+  sourceType  String   @map("source_type")
+  sourceId    String   @map("source_id")
+  xpDelta    Int      @map("xp_delta")
+  pointsDelta Int      @map("points_delta")
+  domain      String
+  verified    Boolean  @default(false)
+  reason      String
+  createdAt   DateTime @default(now()) @map("created_at")
+  @@unique([sourceType, sourceId])
+  @@map("life_xp_events")
+}
+
+model LifeCast {
+  id           String   @id
+  key          String   @unique
+  name         String
+  title        String
+  circle       String
+  domain       String
+  inspiration  String?
+  voice        String
+  frameworks   Json     @default("{}")
+  triggers     Json     @default("[]")
+  affinity     Int      @default(0)
+  unlockLevel  Int      @default(1) @map("unlock_level")
+  portraitUrl  String?  @map("portrait_url")
+  playlistUrl  String?  @map("playlist_url")
+  active       Boolean  @default(true)
+  createdAt    DateTime @default(now()) @map("created_at")
+  @@map("life_cast")
+}
+
+model LifeChallengeTemplate {
+  id          String  @id
+  key         String  @unique
+  titleSeed   String  @map("title_seed")
+  description String
+  castKey     String  @map("cast_key")
+  domain      String
+  discomfort  Int
+  proof       String
+  verification String
+  xp          Int
+  points      Int
+  windowHours Int     @map("window_hours")
+  conditions  Json    @default("{}")
+  active      Boolean @default(true)
+  @@map("life_challenge_templates")
+}
+
+model LifeMission {
+  id                  String   @id
+  title               String
+  brief               String
+  giverKey            String   @map("giver_key")
+  type                String
+  domain              String
+  source              String
+  challengeTemplateId String?  @map("challenge_template_id")
+  entityLink          String?  @map("entity_link")
+  proof               String
+  xpReward            Int      @map("xp_reward")
+  pointsReward        Int      @map("points_reward")
+  status              String   @default("proposed")
+  expiresAt           DateTime? @map("expires_at")
+  verified            Boolean  @default(false)
+  createdAt           DateTime @default(now()) @map("created_at")
+  acceptedAt          DateTime? @map("accepted_at")
+  completedAt         DateTime? @map("completed_at")
+  @@index([status, expiresAt])
+  @@map("life_missions")
+}
+
+model LifeHabit {
+  id                    String   @id
+  name                  String
+  category              String
+  cadence               String
+  pointsPerCompletion   Int      @map("points_per_completion")
+  xpPerCompletion       Int      @map("xp_per_completion")
+  proof                 String
+  castKey               String?  @map("cast_key")
+  active                Boolean  @default(true)
+  createdAt             DateTime @default(now()) @map("created_at")
+  @@map("life_habits")
+}
+
+model LifeHabitLog {
+  id         String   @id
+  habitId    String   @map("habit_id")
+  day        DateTime @db.Date
+  captureId  String?  @map("capture_id")
+  note       String?
+  verified   Boolean  @default(false)
+  createdAt  DateTime @default(now()) @map("created_at")
+  @@unique([habitId, day])
+  @@map("life_habit_logs")
+}
+
+model LifeCapture {
+  id         String   @id
+  imageUrl   String   @map("image_url")
+  takenAt    DateTime @map("taken_at")
+  kind       String
+  analysis   Json     @default("{}")
+  confidence Float    @default(0)
+  usedFor    Json     @default("[]") @map("used_for")
+  createdAt  DateTime @default(now()) @map("created_at")
+  @@map("life_captures")
+}
+
+model LifeRivalScore {
+  rivalKey   String   @id @map("rival_key")
+  points     Int      @default(0)
+  updatedAt  DateTime @updatedAt @map("updated_at")
+  @@map("life_rival_scores")
+}
+
+model LifeRivalEvent {
+  id         String   @id
+  rivalKey   String   @map("rival_key")
+  reasonKey  String   @unique @map("reason_key")
+  points     Int
+  createdAt  DateTime @default(now()) @map("created_at")
+  @@map("life_rival_events")
+}
+
+model LifeBadge {
+  id          String   @id
+  key         String   @unique
+  name        String
+  description String
+  icon        String
+  @@map("life_badges")
+}
+
+model LifeBadgeAward {
+  badgeId   String   @id @map("badge_id")
+  awardedAt DateTime @default(now()) @map("awarded_at")
+  @@map("life_badge_awards")
+}
+
+model LifePushSubscription {
+  id          String   @id
+  endpoint    String   @unique
+  keys        Json
+  deviceLabel String?  @map("device_label")
+  createdAt   DateTime @default(now()) @map("created_at")
+  @@map("life_push_subscriptions")
+}
