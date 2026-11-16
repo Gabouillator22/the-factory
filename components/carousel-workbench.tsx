@@ -1,5 +1,5 @@
 "use client";
-import { Select } from './ui/select'; import "../app/carousel-workbench.css";
+import { Select } from './ui/select';
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import useSWR from "swr";
 import Link from "next/link";

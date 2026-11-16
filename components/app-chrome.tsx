@@ -62,22 +62,6 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
     window.addEventListener("factory:open-search", open);
     return () => window.removeEventListener("factory:open-search", open);
   }, []);
-  useEffect(() => {
-    if (pathname === "/login") return;
-    fetch("/api/settings")
-      .then((r) => r.json())
-      .then((s) => {
-        const saved = s.theme?.accent;
-        const value = typeof saved === "string" && /^#[0-9a-f]{6}$/i.test(saved) && !["#3b82f6", "#8ab6a3", "#cfe6ff"].includes(saved.toLowerCase()) ? saved : "#7143b6";
-        document.documentElement.style.setProperty("--accent", value);
-        const hex = value.replace("#", "");
-        if (hex.length === 6) {
-          const rgb = [0, 2, 4].map((i) => parseInt(hex.slice(i, i + 2), 16)).join(", ");
-          document.documentElement.style.setProperty("--accent-rgb", rgb);
-        }
-      })
-      .catch(() => {});
-  }, [pathname]);
   async function send() {
     if (!chat.trim()) return;
     const text = chat;
