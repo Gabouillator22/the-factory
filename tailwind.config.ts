@@ -6,6 +6,7 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
+        g: { cash: "var(--g-cash)", mission: "var(--g-mission)", side: "var(--g-side)", challenge: "var(--g-challenge)", vicePink: "var(--g-vice-pink)", viceCyan: "var(--g-vice-cyan)", viceOrange: "var(--g-vice-orange)", heat: "var(--g-heat)", policeBlue: "var(--g-police-blue)", paper: "var(--g-paper)", water: "var(--g-water)", road: "var(--g-road)" },
         accent: "rgb(var(--accent-rgb) / <alpha-value>)",
         surface: "var(--bg-surface)",
         border: "var(--border-glass)",

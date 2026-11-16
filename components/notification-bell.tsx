@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import useSWR from "swr";
 import { Bell, X } from "lucide-react";
 import { useGtaOverlayStore } from "../lib/gta/overlay-store";
+import { usePathname } from "next/navigation";
 
 type Item = { id: string; kind: string; payload: Record<string, unknown>; readAt: string | null; createdAt: string };
 const fetcher = (url: string) => fetch(url).then((response) => response.json());
@@ -12,7 +13,13 @@ export function NotificationBell() {
   const { data, mutate } = useSWR<{ items: Item[]; unread: number }>("/api/notifications", fetcher, { refreshInterval: 30000 });
   const [open, setOpen] = useState(false);
   const [tab, setTab] = useState<"All" | "Cast" | "Business">("All");
+  const pathname = usePathname();
   const enqueue = useGtaOverlayStore((state) => state.enqueue);
+  useEffect(() => {
+    const openFromMenu = () => setOpen(true);
+    window.addEventListener("factory:open-notifications", openFromMenu);
+    return () => window.removeEventListener("factory:open-notifications", openFromMenu);
+  }, []);
   useEffect(() => {
     if (!data?.items?.length) return;
     let played = false;
@@ -21,12 +28,12 @@ export function NotificationBell() {
       const key = `lifesium-overlay:${item.id}`;
       if (localStorage.getItem(key)) continue;
       localStorage.setItem(key, "1");
-      if (played) continue;
+      if (played || pathname === "/today") continue;
       played = true;
       const payload = item.payload || {};
       enqueue({ scene: item.kind === "level_up" ? "level_up" : "mission_start", title: String(payload.title || (item.kind === "level_up" ? "LEVEL UP" : "THE CALL")), subtitle: String(payload.message || payload.brief || ""), portraitUrl: typeof payload.portrait_url === "string" ? payload.portrait_url : undefined });
     }
-  }, [data?.items, enqueue]);
+  }, [data?.items, enqueue, pathname]);
   async function mark(id?: string) {
     await fetch("/api/notifications", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify(id ? { id } : { all: true }) });
     await mutate();

@@ -9,13 +9,14 @@ export async function GET() {
   const [home, saved, missions, captures] = await Promise.all([
     prisma.setting.findUnique({ where: { key: "home_location" } }),
     prisma.setting.findUnique({ where: { key: "saved_places" } }),
-    prisma.lifeMission.findMany({ where: { status: "active" }, select: { id: true, title: true, expiresAt: true, location: true } }),
+    prisma.lifeMission.findMany({ where: { status: { in: ["proposed", "active"] } }, select: { id: true, title: true, brief: true, giverKey: true, type: true, xpReward: true, status: true, expiresAt: true, location: true } }),
     prisma.lifeCapture.findMany({ where: { takenAt: { gte: since }, lat: { not: null }, lng: { not: null } }, select: { id: true, kind: true, lat: true, lng: true, takenAt: true } }),
   ]);
-  const center = place(home?.value) || { lat: 13.7563, lng: 100.5018, label: "Bangkok" };
+  const center = place(home?.value) || { lat: 7.8804, lng: 98.3923, label: "Phuket" };
   const places = Array.isArray(saved?.value) ? saved.value.map(place).filter(Boolean) : [];
   return NextResponse.json({ center, blips: [
-    ...missions.flatMap((m) => { const location = place(m.location); return location ? [{ id: m.id, kind: m.expiresAt && +m.expiresAt - Date.now() < 10800000 ? "urgent" : "mission", title: m.title, ...location, href: "/missions" }] : []; }),
+    { id: "player-home", kind: "home", title: "Home", lat: center.lat, lng: center.lng, href: null },
+    ...missions.flatMap((m) => { const location = place(m.location); return location ? [{ id: m.id, kind: m.expiresAt && +m.expiresAt - Date.now() < 10800000 ? "urgent" : m.type || "mission", title: m.title, brief: m.brief, giverKey: m.giverKey, xpReward: m.xpReward, status: m.status, ...location, href: "/missions" }] : []; }),
     ...captures.map((c) => ({ id: c.id, kind: "capture", title: `${c.kind} capture`, lat: c.lat, lng: c.lng, href: "/captures" })),
     ...places.map((p, index) => ({ id: `place:${index}`, kind: "place", title: p!.label || "Saved place", lat: p!.lat, lng: p!.lng, href: null })),
   ] });

@@ -1,7 +1,7 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   distDir: process.env.NEXT_DIST_DIR || '.next',
-  experimental: { typedRoutes: false },
+  experimental: { typedRoutes: false, cpus: 2 },
   async redirects() {
     return [
       { source: '/contenu/:id', destination: '/content/:id', permanent: true },
