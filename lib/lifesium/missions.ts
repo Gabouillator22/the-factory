@@ -2,11 +2,18 @@ import { getPrisma } from "../prisma";
 import { awardXp } from "./xp-engine";
 import { startOfDay } from "./clock";
 
-export async function proposeMission(input: { giverKey: string; type: string; domain: string; entityLink?: string; challengeTemplateId?: string; proof: string; xp: number; points: number; expiresAt?: Date; title?: string; brief?: string }) {
+export async function proposeMission(input: { giverKey: string; type: string; domain: string; entityLink?: string; challengeTemplateId?: string; proof: string; xp: number; points: number; expiresAt?: Date; title?: string; brief?: string; location?: { lat: number; lng: number; label?: string } }) {
   const prisma = getPrisma();
   const cast = await prisma.lifeCast.findUnique({ where: { key: input.giverKey } });
   if (!cast) throw new Error("Unknown cast member");
-  const mission = await prisma.lifeMission.create({ data: { id: crypto.randomUUID(), title: input.title || "The Next Move", brief: input.brief || `${cast.name} has a clear assignment. Complete the action and keep the proof.`, giverKey: input.giverKey, type: input.type, domain: input.domain, source: "manual", challengeTemplateId: input.challengeTemplateId, entityLink: input.entityLink, proof: input.proof, xpReward: input.xp, pointsReward: input.points, expiresAt: input.expiresAt } });
+  let location = input.location;
+  if (!location && ["talk_stranger", "approach", "sun_20", "no_phone_walk", "run_5k"].includes(input.type)) {
+    const setting = await prisma.setting.findUnique({ where: { key: "saved_places" } });
+    const places = Array.isArray(setting?.value) ? setting.value : [];
+    const match = places.find((p) => p && typeof p === "object" && "lat" in p && "lng" in p) as { lat?: number; lng?: number; label?: string } | undefined;
+    if (match && Number.isFinite(Number(match.lat)) && Number.isFinite(Number(match.lng))) location = { lat: Number(match.lat), lng: Number(match.lng), label: String(match.label || "Saved place") };
+  }
+  const mission = await prisma.lifeMission.create({ data: { id: crypto.randomUUID(), title: input.title || "The Next Move", brief: input.brief || `${cast.name} has a clear assignment. Complete the action and keep the proof.`, giverKey: input.giverKey, type: input.type, domain: input.domain, source: "manual", challengeTemplateId: input.challengeTemplateId, entityLink: input.entityLink, proof: input.proof, xpReward: input.xp, pointsReward: input.points, expiresAt: input.expiresAt, location } });
   await prisma.notification.createMany({ data: [{ id: crypto.randomUUID(), kind: "mission_proposed", payload: { missionId: mission.id, giverKey: input.giverKey } }, { id: crypto.randomUUID(), kind: "cast_call", payload: { missionId: mission.id, giverKey: input.giverKey } }] });
   return mission;
 }

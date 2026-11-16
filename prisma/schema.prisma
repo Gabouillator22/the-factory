@@ -1648,6 +1648,7 @@ model BizTask {
   completedAt DateTime?       @map("completed_at")
   project     BizProject?     @relation(fields: [projectId], references: [id])
   client      BizClient?      @relation(fields: [clientId], references: [id])
+  events      BizCalendarEvent[]
   @@index([status, dueDate])
   @@index([projectId])
   @@index([clientId])
@@ -1691,9 +1692,12 @@ model BizCalendarEvent {
   source     BizCalendarSource
   externalId String?           @map("external_id")
   clientId   String?           @map("client_id")
+  taskId     String?           @map("task_id")
   createdAt  DateTime          @default(now()) @map("created_at")
   client     BizClient?        @relation(fields: [clientId], references: [id])
+  task       BizTask?          @relation(fields: [taskId], references: [id])
   @@index([start])
+  @@index([taskId])
   @@map("biz_calendar_events")
 }
 
@@ -1706,6 +1710,7 @@ model LifeCharacter {
   rankTitle   String   @default("Rookie") @map("rank_title")
   portraitUrl String?  @map("portrait_url")
   propertyId  String?  @map("property_id")
+  meta        Json     @default("{}")
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
   @@map("life_character")
@@ -1782,6 +1787,7 @@ model LifeMission {
   createdAt           DateTime @default(now()) @map("created_at")
   acceptedAt          DateTime? @map("accepted_at")
   completedAt         DateTime? @map("completed_at")
+  location            Json?
   @@index([status, expiresAt])
   @@map("life_missions")
 }
@@ -1819,6 +1825,8 @@ model LifeCapture {
   kind       String
   analysis   Json     @default("{}")
   confidence Float    @default(0)
+  lat        Float?
+  lng        Float?
   usedFor    Json     @default("[]") @map("used_for")
   createdAt  DateTime @default(now()) @map("created_at")
   @@map("life_captures")

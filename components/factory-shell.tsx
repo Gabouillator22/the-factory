@@ -13,6 +13,7 @@ import { useEffect, useMemo, useState } from "react";
 import AutonomyToggle from "./autonomy-toggle";
 import { OverlayStage } from "./gta/overlay-stage";
 import { GtaHud } from "./gta/hud";
+import { NotificationBell } from "./notification-bell";
 
 const fetcher = (url: string) => fetch(url).then((response) => response.json());
 const businessGroups = [
@@ -22,6 +23,7 @@ const businessGroups = [
   { name: "Projects", icon: FolderKanban, links: [{ label: "Projects", href: "/projects" }], section: "BUSINESS OS" },
   { name: "Pilotage", icon: BarChart3, links: [{ label: "Business", href: "/pilotage" }], section: "BUSINESS OS" },
   { name: "Calendar", icon: CalendarDays, links: [{ label: "Calendar", href: "/agenda" }], section: "BUSINESS OS" },
+  { name: "Revenue", icon: BarChart3, links: [{ label: "Revenue", href: "/revenue" }], section: "BUSINESS OS" },
   { name: "Alerts", icon: Bell, links: [{ label: "Alerts", href: "/alerts" }], section: "BUSINESS OS" },
 ];
 const lifeGroups = [
@@ -33,6 +35,8 @@ const lifeGroups = [
   { name: "Body", icon: Dumbbell, links: [{ label: "Body", href: "/body" }], section: "LIFE" },
   { name: "Finance", icon: WalletCards, links: [{ label: "Finance", href: "/finance" }], section: "LIFE" },
   { name: "Properties", icon: Home, links: [{ label: "Properties", href: "/properties" }], section: "LIFE" },
+  { name: "Map", icon: Radar, links: [{ label: "Map", href: "/map" }], section: "LIFE" },
+  { name: "News", icon: MessageSquareText, links: [{ label: "News", href: "/news" }], section: "LIFE" },
 ];
 const contentGroups = [
   { name: "Studio", icon: LayoutDashboard, links: [{ label: "Studio", href: "/studio" }, { label: "Metrics", href: "/analytics" }], section: "CONTENT FACTORY" },
@@ -104,6 +108,7 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
             <span className="hidden text-sm font-medium capitalize text-white/75 sm:block">{path === "/" ? "Overview" : path.split("/")[1]?.replace(/-/g, " ")}</span>
           </div>
           <div className="flex items-center gap-2">
+            <NotificationBell />
             <span className="hidden items-center gap-2 text-xs text-white/45 lg:flex"><span className="live-indicator-dot" />System live</span>
             <button className="glass-control hidden items-center gap-2 rounded-xl px-3 py-2 text-xs text-accent sm:flex" type="button" onClick={() => window.dispatchEvent(new Event("factory:open-capture"))}><Plus size={15} />Capture</button>
             <button className="glass-control grid h-10 w-10 place-items-center rounded-xl md:hidden" type="button" aria-label="Search" onClick={() => window.dispatchEvent(new Event("factory:open-search"))}><Search size={16} /></button>

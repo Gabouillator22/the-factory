@@ -29,12 +29,12 @@ const labels: Record<string, string> = {
   editing: "Editing", ready_to_post: "Ready to post", posted: "Posted",
 };
 const statusColors: Record<string, string> = {
-  idea: "#D9B33C", idea_validated: "#B7C23C", writing: "#D9A23C", scripted: "#D9A23C", script_approved: "#D9A23C",
-  ready_to_shoot: "#55A980", shot: "#3F9E9A", ready_to_edit: "#A77AC4",
-  editing: "#D2769D", ready_to_post: "#8CA74C", posted: "#55A36B",
+  idea: "var(--ui-color-d9b33c)", idea_validated: "var(--ui-color-b7c23c)", writing: "var(--ui-color-d9a23c)", scripted: "var(--ui-color-d9a23c)", script_approved: "var(--ui-color-d9a23c)",
+  ready_to_shoot: "var(--ui-color-55a980)", shot: "var(--ui-color-3f9e9a)", ready_to_edit: "var(--ui-color-a77ac4)",
+  editing: "var(--ui-color-d2769d)", ready_to_post: "var(--ui-color-8ca74c)", posted: "var(--ui-color-55a36b)",
 };
 const platformColors: Record<string, string> = {
-  instagram: "#D6487A", youtube: "#E5484D", x: "#A7AAA7", linkedin: "#3B82C4", tiktok: "#2DD9CC", email: "#8CA78E",
+  instagram: "var(--ui-color-d6487a)", youtube: "var(--ui-color-e5484d)", x: "var(--ui-color-a7aaa7)", linkedin: "var(--ui-color-3b82c4)", tiktok: "var(--ui-color-2dd9cc)", email: "var(--ui-color-8ca78e)",
 };
 
 // A script can fail the reviewer agent's checks (resolution not delivered, AI-tell phrasing, framework

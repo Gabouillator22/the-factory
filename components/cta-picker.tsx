@@ -50,7 +50,7 @@ export default function CtaPicker({ open, onClose, ctas, selectedId, onPick }: {
                   {focus.promise && <p><strong>Promise:</strong> {focus.promise}</p>}
                   {focus.text && <><h4>Wording</h4><p>{focus.text}</p></>}
                   {focus.resource && <p className="muted">Resource: {focus.resource.name}</p>}
-                  {info.needsResource && !focus.resource && <p className="muted" style={{ color: "var(--warn, #D9A23C)" }}>This type needs a resource to deliver. Add one after picking it.</p>}
+                  {info.needsResource && !focus.resource && <p className="muted" style={{ color: "var(--warn, var(--ui-color-d9a23c))" }}>This type needs a resource to deliver. Add one after picking it.</p>}
                 </div>
               )}
               <div className="fw-picker-actions"><button className="button primary" type="button" disabled={!focus} onClick={() => { if (focus) { onPick(focus); onClose(); } }}>Use this CTA</button></div>

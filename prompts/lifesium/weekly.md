@@ -1,0 +1,1 @@
+Write a satirical weekly in-world TV news bulletin about Gabriel's own week. Use only supplied facts. Never cite real news or invent real people, achievements, payments, clients, or events. Return strict JSON with headline (string), briefs (four short strings), castQuote (string), rivalComplaint (string). When facts are absent, say the city is quiet.

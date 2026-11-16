@@ -106,7 +106,7 @@ export default function FramePanel({ pieceId, initialIdea, initialStructureId = 
         <button className="picker-trigger" type="button" onClick={() => setPickerOpen(true)}>{structures.find((item) => item.id === structureId)?.name || "Auto · click to choose and compare frameworks"}</button>
       </div>
       <FrameworkPicker open={pickerOpen} onClose={() => setPickerOpen(false)} structures={structures as any} selectedId={structureId} onPick={(id) => void chooseFramework(id)} />
-      {stale && <p className="muted" style={{ color: "var(--warn, #D9A23C)" }}>These bullets were built for another framework. Use Regenerate to rebuild them; nothing changes until you click.</p>}
+      {stale && <p className="muted" style={{ color: "var(--warn, var(--ui-color-d9a23c))" }}>These bullets were built for another framework. Use Regenerate to rebuild them; nothing changes until you click.</p>}
       <AiCharging active={busy} label="Generating bullet points" className="ai-charge-textarea">
         <textarea id="piece-talking-points" className={`script-editor frame-panel-editor${expanded ? " is-expanded" : ""}`} rows={expanded ? expandedRows : 7} value={text} onChange={(event) => edit(event.target.value)} placeholder={"No frame yet. Generate it, or write your own:\n1. Section header\n→ the point, one sentence\n    · a note to talk around"} />
       </AiCharging>

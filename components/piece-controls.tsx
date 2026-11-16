@@ -21,8 +21,8 @@ const statuses = [
 ];
 const labels: Record<string, string> = { idea: "Idea", idea_validated: "Idea validated", writing: "Writing", scripted: "Scripted", script_approved: "Script approved", ready_to_shoot: "Ready to shoot", shot: "Shot", ready_to_edit: "Ready to edit", editing: "Editing", ready_to_post: "Ready to post", posted: "Posted" };
 const legacyLabels: Record<string, string> = { backlog: "Backlog (legacy)", script_validated: "Script validated (legacy)", to_shoot: "To shoot (legacy)", in_edit: "In edit (legacy)", edited: "Edited (legacy)", in_review: "In review (legacy)", approved: "Approved (legacy)", scheduled: "Scheduled (legacy)", analyzed: "Analyzed (legacy)", recycled: "Recycled (legacy)" };
-const statusColors: Record<string, string> = { idea: "#D9B33C", idea_validated: "#B7C23C", writing: "#D9A23C", scripted: "#D9A23C", script_approved: "#D9A23C", ready_to_shoot: "#D97A3C", shot: "#5B9BD5", ready_to_edit: "#5B9BD5", editing: "#5B9BD5", ready_to_post: "#55A36B", posted: "#55A36B" };
-const platformColors: Record<string, string> = { instagram: "#D6487A", youtube: "#E5484D", x: "#A7AAA7", linkedin: "#3B82C4", tiktok: "#2DD9CC" };
+const statusColors: Record<string, string> = { idea: "var(--ui-color-d9b33c)", idea_validated: "var(--ui-color-b7c23c)", writing: "var(--ui-color-d9a23c)", scripted: "var(--ui-color-d9a23c)", script_approved: "var(--ui-color-d9a23c)", ready_to_shoot: "var(--ui-color-d97a3c)", shot: "var(--ui-color-5b9bd5)", ready_to_edit: "var(--ui-color-5b9bd5)", editing: "var(--ui-color-5b9bd5)", ready_to_post: "var(--ui-color-55a36b)", posted: "var(--ui-color-55a36b)" };
+const platformColors: Record<string, string> = { instagram: "var(--ui-color-d6487a)", youtube: "var(--ui-color-e5484d)", x: "var(--ui-color-a7aaa7)", linkedin: "var(--ui-color-3b82c4)", tiktok: "var(--ui-color-2dd9cc)" };
 export default function PieceControls({
   pieceId,
   platform,
@@ -44,7 +44,7 @@ export default function PieceControls({
   const availableStatuses = state.status in legacyLabels
     ? [...statuses, state.status]
     : statuses;
-  const statusOptions: MenuOption[] = availableStatuses.map((value) => ({ value, label: labels[value] || legacyLabels[value] || value.replaceAll("_", " "), color: statusColors[value] || "#8b9690" }));
+  const statusOptions: MenuOption[] = availableStatuses.map((value) => ({ value, label: labels[value] || legacyLabels[value] || value.replaceAll("_", " "), color: statusColors[value] || "var(--ui-color-8b9690)" }));
   const platformOptions: MenuOption[] = platforms.map((value) => ({ value, label: value, color: platformColors[value] }));
   const fm = useFormats();
   const platformFormats = fm.options(state.platform);

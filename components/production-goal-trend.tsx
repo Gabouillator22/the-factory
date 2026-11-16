@@ -6,7 +6,7 @@ import { Select } from "./ui/select";
 import { Bar, BarChart, CartesianGrid, Legend, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 
 const fetcher = (url: string) => fetch(url).then((r) => r.json());
-const tooltipStyle = { background: "#10141c", border: "1px solid #313744", borderRadius: 10 };
+const tooltipStyle = { background: "var(--ui-color-10141c)", border: "1px solid var(--ui-color-313744)", borderRadius: 10 };
 
 
 function monthKey(date: string) {
@@ -76,13 +76,13 @@ export default function ProductionGoalTrend() {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={rows} margin={{ top: 8, right: 10, left: -18, bottom: 0 }}>
               <CartesianGrid stroke="rgba(255,255,255,.06)" vertical={false} />
-              <XAxis dataKey="name" tick={{ fill: "#a1a8b6", fontSize: 11 }} axisLine={false} tickLine={false} />
-              <YAxis allowDecimals={false} tick={{ fill: "#777f90", fontSize: 10 }} axisLine={false} tickLine={false} />
+              <XAxis dataKey="name" tick={{ fill: "var(--ui-color-a1a8b6)", fontSize: 11 }} axisLine={false} tickLine={false} />
+              <YAxis allowDecimals={false} tick={{ fill: "var(--ui-color-777f90)", fontSize: 10 }} axisLine={false} tickLine={false} />
               <Tooltip cursor={{ fill: "rgba(255,255,255,.04)" }} contentStyle={tooltipStyle} />
-              <Legend wrapperStyle={{ fontSize: 11, color: "#a1a8b6" }} />
-              <Bar dataKey="target" name="Goal" fill="#5B5F6B" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="assigned" name="In pipeline" fill="#D97A3C" radius={[4, 4, 0, 0]} />
-              <Bar dataKey="posted" name="Posted" fill="#55A36B" radius={[4, 4, 0, 0]} />
+              <Legend wrapperStyle={{ fontSize: 11, color: "var(--ui-color-a1a8b6)" }} />
+              <Bar dataKey="target" name="Goal" fill="var(--ui-color-5b5f6b)" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="assigned" name="In pipeline" fill="var(--ui-color-d97a3c)" radius={[4, 4, 0, 0]} />
+              <Bar dataKey="posted" name="Posted" fill="var(--ui-color-55a36b)" radius={[4, 4, 0, 0]} />
             </BarChart>
           </ResponsiveContainer>
         </div>

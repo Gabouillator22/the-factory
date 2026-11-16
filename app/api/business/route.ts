@@ -51,7 +51,7 @@ export async function POST(request: Request) {
     if (body.entity === "client") return NextResponse.json(await p.bizClient.create({ data: { name: body.name, status: body.status || "prospect", mrrCents: Number(body.mrrCents || 0), startDate: body.startDate ? new Date(body.startDate) : new Date(), notes: body.notes || null } }));
     if (body.entity === "project") return NextResponse.json(await p.bizProject.create({ data: { name: body.name, clientId: body.clientId || null, status: body.status || "idee", startDate: body.startDate ? new Date(body.startDate) : new Date(), dueDate: body.dueDate ? new Date(body.dueDate) : null } }));
     if (body.entity === "task") return NextResponse.json(await p.bizTask.create({ data: { title: body.title, description: body.description || null, clientId: body.clientId || null, projectId: body.projectId || null, status: body.status || "a_faire", priority: body.priority || "normale", source: body.source || "manuel", dueDate: body.dueDate ? new Date(body.dueDate) : null, completedAt: body.status === "fait" ? new Date() : null } }));
-    if (body.entity === "event") return NextResponse.json(await p.bizCalendarEvent.create({ data: { title: body.title, start: new Date(body.start), end: body.end ? new Date(body.end) : null, source: "manuel", clientId: body.clientId || null } }));
+    if (body.entity === "event") return NextResponse.json(await p.bizCalendarEvent.create({ data: { title: body.title, start: new Date(body.start), end: body.end ? new Date(body.end) : null, source: "manuel", clientId: body.clientId || null, taskId: body.taskId || null } }));
     return NextResponse.json({ error: "Unknown entity" }, { status: 400 });
   } catch (error) {
     console.error("[business] create failed", error);

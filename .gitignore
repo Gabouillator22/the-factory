@@ -8,3 +8,5 @@ node_modules
 
 .next*/
 storage/
+public/cast/player.jpg
+public/cast/player-face.jpg
