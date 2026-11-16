@@ -9,6 +9,7 @@
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "db:check-boundary": "node scripts/check-boundary.js",
+    "lifesium:selftest": "tsx scripts/lifesium-selftest.ts",
     "test:writing": "tsx tests/writing-lint.test.ts",
     "test:carousel": "tsx tests/carousel-studio.test.ts",
     "test:dm": "tsx tests/dm-core.test.ts && tsx tests/webhook-signature.test.ts && tsx tests/flow-schema.test.ts",
@@ -54,10 +55,12 @@
     "swr": "^2.3.6",
     "tailwind-merge": "^3.7.0",
     "tailwindcss": "^3.4.17",
+    "web-push": "^4.0.0",
     "zustand": "^5.0.15"
   },
   "devDependencies": {
     "@types/react-dom": "^18.3.7",
+    "@types/web-push": "^3.6.4",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3"
   }

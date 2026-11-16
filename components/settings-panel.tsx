@@ -1,4 +1,5 @@
 "use client";
+import { PushToggle } from "./push-toggle";
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { GlassCard } from "./ui";
@@ -66,6 +67,7 @@ export default function SettingsPanel() {
 
   return <>
     <div className="page-head"><div><p className="eyebrow">System</p><h1>Settings</h1></div></div>
+    <PushToggle />
     <div className="cards-grid">
       <GlassCard><p className="eyebrow">Brand</p><h2>Personalization</h2><label>Product name<input value={name} onChange={(event) => setName(event.target.value)} /></label><p className="muted">Black and white foundations, with purple data and Vice City accents.</p><button className="button primary" onClick={save}>{saved ? "Saved" : "Save changes"}</button></GlassCard>
       <GlassCard><p className="eyebrow">Calendar</p><h2>Google Calendar</h2><p className="muted">{calendarConnected ? "Connected with permission to read and edit events." : calendarIcsAvailable ? "A read-only ICS feed is configured. Connect Google below to create and edit events." : "Connect your Google account to see the calendar and manage events from Lifesium."}</p>{calendarConnected ? <><label className="label">Writable calendar<select className="field" value={selectedCalendar} onChange={(event) => void chooseCalendar(event.target.value)}>{calendars.map((calendar) => <option key={calendar.id} value={calendar.id}>{calendar.summary}{calendar.primary ? " · Primary" : ""}</option>)}</select></label><button className="button" type="button" onClick={() => void disconnectCalendar()}>Disconnect Google Calendar</button></> : <><Link className="button primary" href="/api/integrations/google-calendar/connect">Connect Google Calendar</Link>{!calendarOAuthConfigured && <p className="muted">One-time setup: add GOOGLE_CLIENT_ID, GOOGLE_CLIENT_SECRET and GOOGLE_CALENDAR_REDIRECT_URI to the app environment. Redirect URI: <code>/api/integrations/google-calendar/callback</code>.</p>}</>}{calendarMessage && <p className="muted" role="status">{calendarMessage}</p>}<Link className="text-link" href="/agenda">Open calendar →</Link></GlassCard>
@@ -73,7 +75,7 @@ export default function SettingsPanel() {
     <GlassCard><p className="eyebrow">Cast</p><h2>Your portrait</h2><p className="muted">Add your photo for a personalized character portrait.</p><Link className="text-link" href="/settings/cast">Open portrait settings →</Link></GlassCard>
     <GlassCard>
       <p className="eyebrow">City · Game</p><h2>Phuket map &amp; radio</h2>
-      <p className="muted">{mapsConnected ? "Google Maps is connected." : "Google Maps key missing — the map uses OpenFreeMap instead."} Set your home point, save places and add Spotify playlists to your Lifesium radio.</p>
+      <p className="muted">{mapsConnected ? "Google Maps is connected. The map offers a mission view and a Google Maps view with L.Y.F.E mission overlays." : "Google Maps is not connected. Add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to .env.local and your deployment environment, enable Maps JavaScript API, then restart or redeploy. Until then the mission map uses OpenFreeMap."} Set your home point, save places and add Spotify playlists to your Lifesium radio.</p>
       <div className="settings-location-fields">
         <label>Home label<input value={home.label} onChange={(event) => setHome({ ...home, label: event.target.value })} /></label>
         <label>Latitude<input type="number" step="any" value={home.lat} onChange={(event) => setHome({ ...home, lat: event.target.value })} /></label>

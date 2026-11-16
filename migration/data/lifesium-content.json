@@ -1,118 +1,2150 @@
 {
-  "version": "2026-11-17",
+ "version": 11,
+ "habits": [
+  {
+   "key": "weigh_in",
+   "name": "Wake 06:00 + weigh-in",
+   "category": "gym",
+   "cadence": "daily",
+   "proof": "photo",
+   "cast_key": "lav",
+   "xp": 15,
+   "points": 8,
+   "description": "Photo of the scale before 06:30. The server timestamp is also the wake-up proof.",
+   "rules": {
+    "before_local": "06:30",
+    "mode": "athlete"
+   }
+  },
+  {
+   "key": "belief_matrix",
+   "name": "Belief Matrix",
+   "category": "discipline",
+   "cadence": "daily",
+   "proof": "note",
+   "cast_key": "jocko",
+   "xp": 10,
+   "points": 5,
+   "description": "Fill the Belief Matrix. One line in the note.",
+   "rules": {
+    "mode": "architect",
+    "before_local": "08:00"
+   }
+  },
+  {
+   "key": "hypnosis_am",
+   "name": "Hypnosis, morning",
+   "category": "stress",
+   "cadence": "daily",
+   "proof": "note",
+   "cast_key": "healer",
+   "xp": 8,
+   "points": 4,
+   "description": "Session done. Self-reported, small XP.",
+   "rules": {
+    "mode": "athlete",
+    "before_local": "08:00"
+   }
+  },
+  {
+   "key": "pullups_50",
+   "name": "Pull-ups, 50 a day",
+   "category": "gym",
+   "cadence": "daily",
+   "proof": "photo",
+   "cast_key": "goggins",
+   "xp": 25,
+   "points": 12,
+   "description": "Photo at the bar plus the total in the note. Medals: 30 bronze, 40 silver, 50 gold.",
+   "rules": {
+    "mode": "athlete",
+    "metric": "pullups",
+    "medals": [
+     30,
+     40,
+     50
+    ]
+   }
+  },
+  {
+   "key": "swim",
+   "name": "Morning swim",
+   "category": "cardio",
+   "cadence": "daily",
+   "proof": "photo",
+   "cast_key": "goggins",
+   "xp": 25,
+   "points": 12,
+   "description": "Pool photo or watch screen. Medals by minutes: 10, 20, 30.",
+   "rules": {
+    "mode": "athlete",
+    "metric": "swim_minutes",
+    "medals": [
+     10,
+     20,
+     30
+    ]
+   }
+  },
+  {
+   "key": "deep_work_4h",
+   "name": "Deep work, 4 hours",
+   "category": "business",
+   "cadence": "daily",
+   "proof": "linked_task",
+   "cast_key": "operator",
+   "xp": 50,
+   "points": 25,
+   "description": "Verified by Work Mode focus sessions. Medals: 2h, 3h, 4h.",
+   "rules": {
+    "mode": "architect",
+    "metric": "focus_minutes",
+    "medals": [
+     120,
+     180,
+     240
+    ]
+   }
+  },
+  {
+   "key": "dm_block",
+   "name": "Outbound DMs",
+   "category": "business",
+   "cadence": "daily",
+   "proof": "linked_task",
+   "cast_key": "operator",
+   "xp": 40,
+   "points": 20,
+   "description": "Verified by the Factory DM counter or a screenshot. Medals at 40, 70, 100 messages.",
+   "rules": {
+    "mode": "vanguard",
+    "metric": "dms_sent",
+    "medals": [
+     40,
+     70,
+     100
+    ]
+   }
+  },
+  {
+   "key": "reels_5",
+   "name": "Reels, 5 a day",
+   "category": "business",
+   "cadence": "daily",
+   "proof": "linked_task",
+   "cast_key": "creator",
+   "xp": 30,
+   "points": 15,
+   "description": "Pieces moved to posted in the Content Factory. Medals: 2, 4, 5.",
+   "rules": {
+    "mode": "vanguard",
+    "metric": "reels_posted",
+    "medals": [
+     2,
+     4,
+     5
+    ]
+   }
+  },
+  {
+   "key": "carousels_2",
+   "name": "Carousels, 2 a day",
+   "category": "business",
+   "cadence": "daily",
+   "proof": "linked_task",
+   "cast_key": "creator",
+   "xp": 20,
+   "points": 10,
+   "description": "Pieces moved to posted. Medals: 1, 2.",
+   "rules": {
+    "mode": "vanguard",
+    "metric": "carousels_posted",
+    "medals": [
+     1,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "key": "tweets_10",
+   "name": "Tweets, 10 a day",
+   "category": "business",
+   "cadence": "daily",
+   "proof": "note",
+   "cast_key": "creator",
+   "xp": 10,
+   "points": 5,
+   "description": "Self-reported count in the note. Small XP, unverified. Medals: 4, 7, 10.",
+   "rules": {
+    "mode": "vanguard",
+    "metric": "tweets_posted",
+    "medals": [
+     4,
+     7,
+     10
+    ]
+   }
+  },
+  {
+   "key": "workout_2",
+   "name": "Heavy session",
+   "category": "gym",
+   "cadence": "daily",
+   "proof": "photo",
+   "cast_key": "trainer",
+   "xp": 30,
+   "points": 15,
+   "description": "Photo during the afternoon lifting session.",
+   "rules": {
+    "mode": "athlete"
+   }
+  },
+  {
+   "key": "muay_thai",
+   "name": "Muay Thai",
+   "category": "gym",
+   "cadence": "daily",
+   "proof": "photo",
+   "cast_key": "trainer",
+   "xp": 30,
+   "points": 15,
+   "description": "Photo at the gym or the session on the calendar.",
+   "rules": {
+    "mode": "athlete",
+    "map_type": "muay_thai"
+   }
+  },
+  {
+   "key": "water_3l",
+   "name": "Water, 3 L+",
+   "category": "nutrition",
+   "cadence": "daily",
+   "proof": "note",
+   "cast_key": "lav",
+   "xp": 5,
+   "points": 3,
+   "description": "Done. Self-reported.",
+   "rules": {
+    "mode": "athlete"
+   }
+  },
+  {
+   "key": "diet_100",
+   "name": "Diet 100%",
+   "category": "nutrition",
+   "cadence": "daily",
+   "proof": "photo",
+   "cast_key": "lav",
+   "xp": 25,
+   "points": 12,
+   "description": "At least two meal photos and the day confirmed at night. No sugar, no deviation.",
+   "rules": {
+    "mode": "athlete"
+   }
+  },
+  {
+   "key": "plan_tomorrow",
+   "name": "Plan tomorrow",
+   "category": "discipline",
+   "cadence": "daily",
+   "proof": "linked_task",
+   "cast_key": "jocko",
+   "xp": 15,
+   "points": 8,
+   "description": "Tomorrow's Top 3 set in Tasks before 20:30. Verified by data.",
+   "rules": {
+    "mode": "architect",
+    "before_local": "20:30"
+   }
+  },
+  {
+   "key": "day_review",
+   "name": "Written day review",
+   "category": "discipline",
+   "cadence": "daily",
+   "proof": "note",
+   "cast_key": "jocko",
+   "xp": 10,
+   "points": 5,
+   "description": "Three lines: what shipped, what slipped, what is next.",
+   "rules": {
+    "mode": "architect"
+   }
+  },
+  {
+   "key": "prep_tomorrow",
+   "name": "Clothes and bag ready",
+   "category": "discipline",
+   "cadence": "daily",
+   "proof": "photo",
+   "cast_key": "officer",
+   "xp": 5,
+   "points": 3,
+   "description": "Photo of tomorrow's clothes and bag.",
+   "rules": {
+    "mode": "athlete",
+    "before_local": "20:45"
+   }
+  },
+  {
+   "key": "hypnosis_pm",
+   "name": "Hypnosis, evening",
+   "category": "stress",
+   "cadence": "daily",
+   "proof": "note",
+   "cast_key": "healer",
+   "xp": 8,
+   "points": 4,
+   "description": "Session done. Self-reported.",
+   "rules": {
+    "mode": "athlete",
+    "before_local": "20:45"
+   }
+  },
+  {
+   "key": "lights_out_2100",
+   "name": "Lights out by 21:00",
+   "category": "sleep",
+   "cadence": "daily",
+   "proof": "photo",
+   "cast_key": "healer",
+   "xp": 25,
+   "points": 12,
+   "description": "Sleep app screen the next morning shows bedtime 21:00 or earlier.",
+   "rules": {
+    "mode": "athlete"
+   }
+  },
+  {
+   "key": "no_go_clean",
+   "name": "No-Go list clean",
+   "category": "discipline",
+   "cadence": "daily",
+   "proof": "note",
+   "cast_key": "officer",
+   "xp": 15,
+   "points": 8,
+   "description": "Alcohol, smoking and your own third item. Self-reported, never penalised in the ledger; a slip only resets this streak.",
+   "rules": {
+    "mode": "athlete"
+   }
+  }
+ ],
+ "protocols": [
+  {
+   "key": "morning_protocol",
+   "name": "Morning protocol",
+   "deadline_local": "08:00",
+   "habits": [
+    "weigh_in",
+    "belief_matrix",
+    "hypnosis_am",
+    "pullups_50",
+    "swim"
+   ],
+   "bonus_xp": 30,
+   "bonus_points": 15,
+   "cast_key": "jocko",
+   "description": "Five items before 08:00. Own streak, own badge ladder (7/30/90)."
+  },
+  {
+   "key": "night_protocol",
+   "name": "Night protocol",
+   "deadline_local": "20:45",
+   "habits": [
+    "plan_tomorrow",
+    "day_review",
+    "prep_tomorrow",
+    "hypnosis_pm",
+    "no_go_clean"
+   ],
+   "bonus_xp": 20,
+   "bonus_points": 10,
+   "cast_key": "officer",
+   "description": "Five items before 20:45, lights out at 21:00."
+  },
+  {
+   "key": "perfect_day",
+   "name": "Perfect day",
+   "deadline_local": "21:00",
+   "habits": [
+    "weigh_in",
+    "belief_matrix",
+    "pullups_50",
+    "swim",
+    "deep_work_4h",
+    "workout_2",
+    "water_3l",
+    "diet_100",
+    "lights_out_2100",
+    "no_go_clean"
+   ],
+   "bonus_xp": 60,
+   "bonus_points": 30,
+   "cast_key": "jocko",
+   "description": "The Winter Arc list in one day: wake, weigh-in, Belief Matrix, pull-ups, swim, 4h deep work, second workout, 3 L water, diet 100%, lights out 21:00, and the No-Go list clean."
+  }
+ ],
+ "challenge_templates": [
+  {
+   "key": "dm_blitz_100",
+   "title_seed": "100 outbound DMs",
+   "cast_key": "operator",
+   "domain": "business",
+   "discomfort": 4,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 120,
+   "points": 60,
+   "window_hours": 24,
+   "description": "One hundred personalized DMs to English-speaking founders at 20 to 50k a month. Proof: Factory DM counter or a screenshot of the sent list. Medals at 40, 70, 100.",
+   "conditions": {
+    "min_level": 1,
+    "medals": [
+     40,
+     70,
+     100
+    ],
+    "mode": "vanguard",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "dm_blitz_50",
+   "title_seed": "50 outbound DMs from a café",
+   "cast_key": "operator",
+   "domain": "business",
+   "discomfort": 3,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 70,
+   "points": 35,
+   "window_hours": 24,
+   "description": "Fifty DMs from a new corner of the island. Proof: DM counter or screenshot.",
+   "conditions": {
+    "min_level": 1,
+    "medals": [
+     20,
+     35,
+     50
+    ],
+    "mode": "vanguard",
+    "map_type": "coffee"
+   }
+  },
+  {
+   "key": "cold_drop_10",
+   "title_seed": "Drop everything: 10 DMs in 15 minutes",
+   "cast_key": "wildcard",
+   "domain": "business",
+   "discomfort": 3,
+   "proof": "data",
+   "verification": "partial",
+   "xp": 30,
+   "points": 15,
+   "window_hours": 1,
+   "description": "Fifteen-minute countdown. Ten messages out, screenshot after.",
+   "conditions": {
+    "min_level": 1,
+    "timed_minutes": 15,
+    "random_drop": true,
+    "desk_ok": true,
+    "mode": "vanguard",
+    "map_type": "random"
+   }
+  },
+  {
+   "key": "sales_calls_3",
+   "title_seed": "Run 3 sales calls",
+   "cast_key": "operator",
+   "domain": "business",
+   "discomfort": 4,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 150,
+   "points": 75,
+   "window_hours": 24,
+   "description": "Three calls held today. Proof: calendar events marked done and linked to prospects.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "vanguard",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "book_call",
+   "title_seed": "Book a discovery call",
+   "cast_key": "operator",
+   "domain": "business",
+   "discomfort": 4,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 120,
+   "points": 60,
+   "window_hours": 48,
+   "description": "A call on the calendar with a real prospect. Proof: calendar event linked to a client.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "vanguard",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "send_proposal",
+   "title_seed": "Send a proposal",
+   "cast_key": "operator",
+   "domain": "business",
+   "discomfort": 3,
+   "proof": "photo_and_data",
+   "verification": "verifiable",
+   "xp": 100,
+   "points": 50,
+   "window_hours": 48,
+   "description": "Proposal sent. Proof: task done plus a screenshot of the sent document.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "vanguard",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "follow_up_chain",
+   "title_seed": "Follow up every open lead",
+   "cast_key": "operator",
+   "domain": "business",
+   "discomfort": 2,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 24,
+   "description": "Every lead silent for three days gets a follow-up today. Proof: tasks done.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "vanguard",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "icp_list_50",
+   "title_seed": "List 50 qualified US founders",
+   "cast_key": "strategist",
+   "domain": "business",
+   "discomfort": 2,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 80,
+   "points": 40,
+   "window_hours": 48,
+   "description": "Fifty prospects at 20 to 50k a month in Business OS with status prospect and a note on fit.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "architect",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "pipeline_30",
+   "title_seed": "30 prospects with a next action",
+   "cast_key": "strategist",
+   "domain": "business",
+   "discomfort": 3,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 150,
+   "points": 75,
+   "window_hours": 120,
+   "description": "Thirty qualified prospects, each with a dated next action.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "architect",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "handle_objection",
+   "title_seed": "Answer the hardest objection in writing",
+   "cast_key": "strategist",
+   "domain": "business",
+   "discomfort": 2,
+   "proof": "note",
+   "verification": "partial",
+   "xp": 30,
+   "points": 15,
+   "window_hours": 24,
+   "description": "Write the reply you wish you had on the last call. 150 words.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "architect",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "mentor_report",
+   "title_seed": "Weekly report to Mathieu",
+   "cast_key": "mentor",
+   "domain": "business",
+   "discomfort": 2,
+   "proof": "photo",
+   "verification": "verifiable",
+   "xp": 60,
+   "points": 30,
+   "window_hours": 24,
+   "description": "Business report and KPIs sent to your mentor. Proof: screenshot of the sent message.",
+   "conditions": {
+    "min_level": 1,
+    "days_of_week": [
+     0
+    ],
+    "mode": "architect",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "weekly_plan",
+   "title_seed": "Plan next week's named missions",
+   "cast_key": "strategist",
+   "domain": "business",
+   "discomfort": 2,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 24,
+   "description": "Two or three named missions for the week, set in Tasks.",
+   "conditions": {
+    "min_level": 1,
+    "days_of_week": [
+     0
+    ],
+    "mode": "architect",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "cover_job_day",
+   "title_seed": "Cover job: finish the Brightspeed day",
+   "cast_key": "officer",
+   "domain": "business",
+   "discomfort": 1,
+   "proof": "note",
+   "verification": "partial",
+   "xp": 20,
+   "points": 10,
+   "window_hours": 24,
+   "description": "Office or desk day done. One line on what shipped.",
+   "conditions": {
+    "min_level": 1,
+    "day_type": "office",
+    "mode": "architect",
+    "map_type": "office"
+   }
+  },
+  {
+   "key": "ship_automation",
+   "title_seed": "Ship one automation",
+   "cast_key": "builder",
+   "domain": "systems",
+   "discomfort": 3,
+   "proof": "photo_and_note",
+   "verification": "partial",
+   "xp": 60,
+   "points": 30,
+   "window_hours": 48,
+   "description": "One automation live. Proof: screenshot of the run plus the hour a week it saves. Systems XP is subject to the Build Tax.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "architect",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "ship_code",
+   "title_seed": "Ship something today",
+   "cast_key": "builder",
+   "domain": "systems",
+   "discomfort": 3,
+   "proof": "photo_and_note",
+   "verification": "partial",
+   "xp": 50,
+   "points": 25,
+   "window_hours": 24,
+   "description": "A commit and a screenshot of the result. Subject to the Build Tax.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "architect",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "invoice_sent",
+   "title_seed": "Issue an invoice",
+   "cast_key": "investor",
+   "domain": "money",
+   "discomfort": 2,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 60,
+   "points": 30,
+   "window_hours": 48,
+   "description": "An invoice created in Business OS with status attendu.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "architect",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "post_today",
+   "title_seed": "Publish a piece today",
+   "cast_key": "creator",
+   "domain": "content",
+   "discomfort": 2,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 24,
+   "description": "A piece reaches posted.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "vanguard",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "carousel_day",
+   "title_seed": "Idea to posted in one day",
+   "cast_key": "creator",
+   "domain": "content",
+   "discomfort": 3,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 70,
+   "points": 35,
+   "window_hours": 24,
+   "description": "Pillar, piece, posted: same day.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "vanguard",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "reels_batch_10",
+   "title_seed": "Batch 10 reels",
+   "cast_key": "creator",
+   "domain": "content",
+   "discomfort": 3,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 100,
+   "points": 50,
+   "window_hours": 24,
+   "description": "Ten reels cut and queued in the Content Factory.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "vanguard",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "youtube_video",
+   "title_seed": "Publish a YouTube video",
+   "cast_key": "creator",
+   "domain": "content",
+   "discomfort": 4,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 120,
+   "points": 60,
+   "window_hours": 72,
+   "description": "One video posted.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "vanguard",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "office_content_day",
+   "title_seed": "Shoot a content day at the Leverage office",
+   "cast_key": "creator",
+   "domain": "content",
+   "discomfort": 3,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 90,
+   "points": 45,
+   "window_hours": 24,
+   "description": "Osmo shoot at the office, raw clips imported to the Factory.",
+   "conditions": {
+    "min_level": 1,
+    "day_type": "office",
+    "mode": "vanguard",
+    "map_type": "office"
+   }
+  },
+  {
+   "key": "english_audience",
+   "title_seed": "Speak English to an audience",
+   "cast_key": "wildcard",
+   "domain": "social",
+   "discomfort": 4,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 90,
+   "points": 45,
+   "window_hours": 72,
+   "description": "Live, on camera or in a room. Proof: a posted piece or a photo of the room.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "vanguard",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "hot_take",
+   "title_seed": "Hot take on today's AI news",
+   "cast_key": "creator",
+   "domain": "content",
+   "discomfort": 3,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 70,
+   "points": 35,
+   "window_hours": 24,
+   "description": "Publish a take on the news item that triggered this mission. The human gate on posting stays.",
+   "conditions": {
+    "min_level": 1,
+    "trigger": "news_breaking",
+    "mode": "vanguard",
+    "map_type": "random"
+   }
+  },
+  {
+   "key": "pullup_record",
+   "title_seed": "Beat your pull-up record",
+   "cast_key": "goggins",
+   "domain": "gym",
+   "discomfort": 3,
+   "proof": "photo_and_note",
+   "verification": "partial",
+   "xp": 50,
+   "points": 25,
+   "window_hours": 48,
+   "description": "Photo of the bar plus the number. Record to beat is shown in the brief.",
+   "conditions": {
+    "min_level": 1,
+    "record": "pullups_unbroken",
+    "mode": "athlete",
+    "map_type": "gym"
+   }
+  },
+  {
+   "key": "swim_30",
+   "title_seed": "30 minutes of continuous swimming",
+   "cast_key": "goggins",
+   "domain": "gym",
+   "discomfort": 3,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 60,
+   "points": 30,
+   "window_hours": 24,
+   "description": "Pool. Watch screen or pool photo.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "pool"
+   }
+  },
+  {
+   "key": "swim_sea",
+   "title_seed": "Sea swim, conditions permitting",
+   "cast_key": "goggins",
+   "domain": "gym",
+   "discomfort": 4,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 80,
+   "points": 40,
+   "window_hours": 24,
+   "description": "Only when the sea verdict is OK, in daylight, on a beach with people around. Never alone in open water.",
+   "conditions": {
+    "min_level": 2,
+    "requires_sea_ok": true,
+    "daylight_only": true,
+    "mode": "athlete",
+    "map_type": "beach"
+   }
+  },
+  {
+   "key": "muay_thai_rounds",
+   "title_seed": "Muay Thai: five rounds",
+   "cast_key": "trainer",
+   "domain": "gym",
+   "discomfort": 3,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 50,
+   "points": 25,
+   "window_hours": 24,
+   "description": "Photo at the gym.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "muay_thai"
+   }
+  },
+  {
+   "key": "lift_heavy",
+   "title_seed": "Heavy session",
+   "cast_key": "trainer",
+   "domain": "gym",
+   "discomfort": 3,
+   "proof": "photo_and_note",
+   "verification": "verifiable",
+   "xp": 60,
+   "points": 30,
+   "window_hours": 24,
+   "description": "Photo during the session plus the top set in the note.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "gym"
+   }
+  },
+  {
+   "key": "gym_pr",
+   "title_seed": "Beat a lift",
+   "cast_key": "trainer",
+   "domain": "gym",
+   "discomfort": 3,
+   "proof": "photo_and_note",
+   "verification": "partial",
+   "xp": 50,
+   "points": 25,
+   "window_hours": 48,
+   "description": "One lift above your logged best. Photo of the bar plus the numbers.",
+   "conditions": {
+    "min_level": 1,
+    "record": "lift_best",
+    "mode": "athlete",
+    "map_type": "gym"
+   }
+  },
+  {
+   "key": "cardio_200",
+   "title_seed": "Morning cardio, 200 to 300 kcal",
+   "cast_key": "goggins",
+   "domain": "gym",
+   "discomfort": 2,
+   "proof": "photo",
+   "verification": "verifiable",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 24,
+   "description": "Watch or app screen with energy and date.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "pool"
+   }
+  },
+  {
+   "key": "ride_20k",
+   "title_seed": "Ride 20 km",
+   "cast_key": "goggins",
+   "domain": "gym",
+   "discomfort": 3,
+   "proof": "photo",
+   "verification": "verifiable",
+   "xp": 70,
+   "points": 35,
+   "window_hours": 24,
+   "description": "Watch or app screen: 20 km, today's date. Helmet on, phone away while moving.",
+   "conditions": {
+    "min_level": 2,
+    "requires_ride_ok": true,
+    "mode": "athlete",
+    "map_type": "viewpoint"
+   }
+  },
+  {
+   "key": "run_5k",
+   "title_seed": "Run 5 km",
+   "cast_key": "goggins",
+   "domain": "gym",
+   "discomfort": 3,
+   "proof": "photo",
+   "verification": "verifiable",
+   "xp": 60,
+   "points": 30,
+   "window_hours": 24,
+   "description": "Watch or app screen: 5.00 km, today's date.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "beach"
+   }
+  },
+  {
+   "key": "sunset_run",
+   "title_seed": "Run before sunset at the beach",
+   "cast_key": "goggins",
+   "domain": "gym",
+   "discomfort": 3,
+   "proof": "two_photos",
+   "verification": "verifiable",
+   "xp": 80,
+   "points": 40,
+   "window_hours": 24,
+   "description": "Watch screen plus beach photo, both before sunset.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "athlete",
+    "map_type": "beach"
+   }
+  },
+  {
+   "key": "physique_check",
+   "title_seed": "Physique check-in",
+   "cast_key": "lav",
+   "domain": "gym",
+   "discomfort": 2,
+   "proof": "photo",
+   "verification": "verifiable",
+   "xp": 30,
+   "points": 15,
+   "window_hours": 24,
+   "description": "Front and side, same light as day one. Weekly.",
+   "conditions": {
+    "min_level": 1,
+    "days_of_week": [
+     0
+    ],
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "diet_perfect_week",
+   "title_seed": "Seven perfect diet days",
+   "cast_key": "lav",
+   "domain": "gym",
+   "discomfort": 3,
+   "proof": "data",
+   "verification": "partial",
+   "xp": 100,
+   "points": 50,
+   "window_hours": 168,
+   "description": "Seven days of Diet 100% logged. Self-reported with meal photos.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "mobility_15",
+   "title_seed": "15 minutes of mobility",
+   "cast_key": "trainer",
+   "domain": "gym",
+   "discomfort": 1,
+   "proof": "note",
+   "verification": "partial",
+   "xp": 20,
+   "points": 10,
+   "window_hours": 24,
+   "description": "Done. One line on what felt tight.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "no_music_workout",
+   "title_seed": "Train without music",
+   "cast_key": "goggins",
+   "domain": "discipline",
+   "discomfort": 2,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 25,
+   "points": 12,
+   "window_hours": 24,
+   "description": "One full session, no headphones.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "gym"
+   }
+  },
+  {
+   "key": "paper_hour",
+   "title_seed": "One hour on paper, no screen",
+   "cast_key": "officer",
+   "domain": "discipline",
+   "discomfort": 2,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 25,
+   "points": 12,
+   "window_hours": 24,
+   "description": "Planning, writing or reading on paper. Photo of the page.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "architect",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "no_tv_day",
+   "title_seed": "No TV day",
+   "cast_key": "officer",
+   "domain": "discipline",
+   "discomfort": 1,
+   "proof": "note",
+   "verification": "partial",
+   "xp": 15,
+   "points": 8,
+   "window_hours": 24,
+   "description": "Done.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "cold_shower",
+   "title_seed": "3-minute cold shower",
+   "cast_key": "goggins",
+   "domain": "discipline",
+   "discomfort": 2,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 20,
+   "points": 10,
+   "window_hours": 24,
+   "description": "Timer at 3:00 in the photo.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "sauna_session",
+   "title_seed": "Sauna session",
+   "cast_key": "healer",
+   "domain": "health",
+   "discomfort": 2,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 30,
+   "points": 15,
+   "window_hours": 24,
+   "description": "Unlocked once the home sauna exists.",
+   "conditions": {
+    "min_level": 1,
+    "requires_feature": "sauna",
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "cold_plunge",
+   "title_seed": "Cold plunge",
+   "cast_key": "goggins",
+   "domain": "discipline",
+   "discomfort": 3,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 24,
+   "description": "Unlocked once the chiller exists.",
+   "conditions": {
+    "min_level": 1,
+    "requires_feature": "cold_plunge",
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "first_light",
+   "title_seed": "First light",
+   "cast_key": "healer",
+   "domain": "health",
+   "discomfort": 1,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 15,
+   "points": 8,
+   "window_hours": 24,
+   "description": "Outside before 09:00, sky in the photo. Low UV window only.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "beach"
+   }
+  },
+  {
+   "key": "lights_out_x3",
+   "title_seed": "Three nights, lights out by 21:00",
+   "cast_key": "healer",
+   "domain": "health",
+   "discomfort": 3,
+   "proof": "photo",
+   "verification": "verifiable",
+   "xp": 80,
+   "points": 40,
+   "window_hours": 96,
+   "description": "Three sleep screens in a row with bedtime 21:00 or earlier.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "breath_10",
+   "title_seed": "10 minutes of breathwork",
+   "cast_key": "healer",
+   "domain": "health",
+   "discomfort": 1,
+   "proof": "note",
+   "verification": "partial",
+   "xp": 15,
+   "points": 8,
+   "window_hours": 24,
+   "description": "Ten minutes, then one line on stress 1 to 10 before and after.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "lay_low",
+   "title_seed": "Lay low",
+   "cast_key": "healer",
+   "domain": "health",
+   "discomfort": 2,
+   "proof": "photo_and_note",
+   "verification": "partial",
+   "xp": 30,
+   "points": 15,
+   "window_hours": 24,
+   "description": "Heat is high. Lights out at 21:00, no spend, one walk. Cools heat by 3.",
+   "conditions": {
+    "min_level": 1,
+    "requires_heat_min": 3,
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "no_phone_walk",
+   "title_seed": "30-minute walk, no phone",
+   "cast_key": "healer",
+   "domain": "health",
+   "discomfort": 2,
+   "proof": "two_photos",
+   "verification": "verifiable",
+   "xp": 30,
+   "points": 15,
+   "window_hours": 24,
+   "description": "Start and end photos 30 minutes apart.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "athlete",
+    "map_type": "beach"
+   }
+  },
+  {
+   "key": "talk_stranger",
+   "title_seed": "Start a real conversation with a stranger",
+   "cast_key": "networker",
+   "domain": "social",
+   "discomfort": 3,
+   "proof": "photo_and_note",
+   "verification": "partial",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 24,
+   "description": "A café or the beach. Photo of the place plus three lines on what you learned.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "vanguard",
+    "map_type": "coffee"
+   }
+  },
+  {
+   "key": "approach",
+   "title_seed": "Say hello to someone you find interesting and suggest a coffee",
+   "cast_key": "wildcard",
+   "domain": "social",
+   "discomfort": 5,
+   "proof": "photo_and_note",
+   "verification": "partial",
+   "xp": 80,
+   "points": 40,
+   "window_hours": 24,
+   "description": "Honest, respectful, no lines. A no is a complete mission. Photo of the place plus a debrief.",
+   "conditions": {
+    "min_level": 2,
+    "requires_completed_key_within_days": [
+     "talk_stranger",
+     14
+    ],
+    "mode": "vanguard",
+    "map_type": "coffee"
+   }
+  },
+  {
+   "key": "network_event",
+   "title_seed": "Show up to a founder or networking event",
+   "cast_key": "networker",
+   "domain": "social",
+   "discomfort": 3,
+   "proof": "photo_and_note",
+   "verification": "partial",
+   "xp": 60,
+   "points": 30,
+   "window_hours": 72,
+   "description": "A founder meetup, a coworking event or a dinner with operators.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "vanguard",
+    "map_type": "restaurant"
+   }
+  },
+  {
+   "key": "intro_request",
+   "title_seed": "Ask one person for an introduction",
+   "cast_key": "networker",
+   "domain": "social",
+   "discomfort": 3,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 48,
+   "description": "One message asking for a warm intro to a founder. Screenshot.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "vanguard",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "call_family",
+   "title_seed": "15-minute call with someone close",
+   "cast_key": "muse",
+   "domain": "social",
+   "discomfort": 1,
+   "proof": "photo",
+   "verification": "verifiable",
+   "xp": 20,
+   "points": 10,
+   "window_hours": 24,
+   "description": "Call log screenshot.",
+   "conditions": {
+    "min_level": 1,
+    "max_per_week": 3,
+    "mode": "athlete",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "say_no",
+   "title_seed": "Say no to something that does not serve the goal",
+   "cast_key": "muse",
+   "domain": "discipline",
+   "discomfort": 2,
+   "proof": "note",
+   "verification": "partial",
+   "xp": 20,
+   "points": 10,
+   "window_hours": 24,
+   "description": "What you declined and why, two lines.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "architect",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "walk_new_spot",
+   "title_seed": "Work two hours from a new café",
+   "cast_key": "questgiver",
+   "domain": "business",
+   "discomfort": 2,
+   "proof": "photo_and_data",
+   "verification": "partial",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 24,
+   "description": "A place you have never worked from. Photo plus an acquisition task done there.",
+   "conditions": {
+    "min_level": 1,
+    "requires_new_place": true,
+    "mode": "vanguard",
+    "map_type": "coffee"
+   }
+  },
+  {
+   "key": "cowork_session",
+   "title_seed": "Two hours of outbound from a coworking",
+   "cast_key": "questgiver",
+   "domain": "business",
+   "discomfort": 2,
+   "proof": "photo_and_data",
+   "verification": "verifiable",
+   "xp": 50,
+   "points": 25,
+   "window_hours": 24,
+   "description": "Photo of the place plus an acquisition task done there.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "vanguard",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "beach_hour",
+   "title_seed": "One hour at the beach, no phone",
+   "cast_key": "healer",
+   "domain": "health",
+   "discomfort": 2,
+   "proof": "two_photos",
+   "verification": "verifiable",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 24,
+   "description": "Arrival and departure photos 60 minutes apart.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "athlete",
+    "map_type": "beach"
+   }
+  },
+  {
+   "key": "push_up_drop",
+   "title_seed": "Drop everything: 30 push-ups",
+   "cast_key": "wildcard",
+   "domain": "discipline",
+   "discomfort": 2,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 25,
+   "points": 12,
+   "window_hours": 1,
+   "description": "Fifteen-minute countdown. Photo on the floor after.",
+   "conditions": {
+    "min_level": 1,
+    "timed_minutes": 15,
+    "random_drop": true,
+    "desk_ok": true,
+    "mode": "athlete",
+    "map_type": "random"
+   }
+  },
+  {
+   "key": "read_30",
+   "title_seed": "Read 30 minutes",
+   "cast_key": "librarian",
+   "domain": "learning",
+   "discomfort": 1,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 15,
+   "points": 8,
+   "window_hours": 24,
+   "description": "Book and page.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "architect",
+    "map_type": "coffee"
+   }
+  },
+  {
+   "key": "skill_block",
+   "title_seed": "90 minutes of deliberate skill work",
+   "cast_key": "librarian",
+   "domain": "learning",
+   "discomfort": 2,
+   "proof": "photo_and_note",
+   "verification": "partial",
+   "xp": 35,
+   "points": 18,
+   "window_hours": 24,
+   "description": "Performance psychology, neuroscience or skill acquisition. Photo of the notes.",
+   "conditions": {
+    "min_level": 1,
+    "mode": "architect",
+    "map_type": "coworking"
+   }
+  },
+  {
+   "key": "teach_one",
+   "title_seed": "Teach one thing you learned this week",
+   "cast_key": "librarian",
+   "domain": "learning",
+   "discomfort": 2,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 72,
+   "description": "A posted piece that explains it.",
+   "conditions": {
+    "min_level": 2,
+    "mode": "vanguard",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "bank_snapshot",
+   "title_seed": "Log the balance",
+   "cast_key": "naval",
+   "domain": "money",
+   "discomfort": 1,
+   "proof": "photo",
+   "verification": "verifiable",
+   "xp": 15,
+   "points": 8,
+   "window_hours": 24,
+   "description": "Bank app screen with the balance visible. Weekly.",
+   "conditions": {
+    "min_level": 1,
+    "days_of_week": [
+     1
+    ],
+    "mode": "architect",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "no_spend_day",
+   "title_seed": "Zero-spend day",
+   "cast_key": "investor",
+   "domain": "money",
+   "discomfort": 2,
+   "proof": "data",
+   "verification": "verifiable",
+   "xp": 25,
+   "points": 12,
+   "window_hours": 24,
+   "description": "No expense logged today. Needs finance tracking.",
+   "conditions": {
+    "min_level": 1,
+    "requires_feature": "finance",
+    "mode": "architect",
+    "map_type": "home"
+   }
+  },
+  {
+   "key": "savings_transfer",
+   "title_seed": "Move money to savings",
+   "cast_key": "investor",
+   "domain": "money",
+   "discomfort": 2,
+   "proof": "photo",
+   "verification": "partial",
+   "xp": 40,
+   "points": 20,
+   "window_hours": 48,
+   "description": "Transfer confirmation screen, amount hidden if you want.",
+   "conditions": {
+    "min_level": 5,
+    "mode": "architect",
+    "map_type": "home"
+   }
+  }
+ ],
+ "story_missions": [
+  {
+   "key": "bw4_first_blood",
+   "chapter": 4,
+   "title_seed": "First Blood",
+   "giver_key": "operator",
+   "domain": "money",
+   "proof": "data",
+   "xp": 3000,
+   "points": 1500,
+   "description": "The first client who came from an outbound message, with a payment marked paid in Business OS.",
+   "completes_when": {
+    "biz_payment_status": "paye",
+    "biz_client_source": "outbound",
+    "count": 1
+   }
+  },
+  {
+   "key": "bw4_the_company",
+   "chapter": 4,
+   "title_seed": "The Company",
+   "giver_key": "naval",
+   "domain": "money",
+   "proof": "data",
+   "xp": 800,
+   "points": 400,
+   "description": "The entity exists and the first invoice has been issued from it. Heist finale.",
+   "completes_when": {
+    "heist": "the_company",
+    "stage": "finale"
+   }
+  },
+  {
+   "key": "bw4_leverage_one",
+   "chapter": 4,
+   "title_seed": "Leverage One",
+   "giver_key": "operator",
+   "domain": "business",
+   "proof": "data",
+   "xp": 500,
+   "points": 250,
+   "description": "Three discovery calls booked for Leverage AI builds in the chapter.",
+   "completes_when": {
+    "template": "book_call",
+    "count": 3
+   }
+  },
+  {
+   "key": "bw4_hold_the_line",
+   "chapter": 4,
+   "title_seed": "Hold the Line",
+   "giver_key": "jocko",
+   "domain": "discipline",
+   "proof": "data",
+   "xp": 400,
+   "points": 200,
+   "description": "Seven perfect days inside the last fourteen.",
+   "completes_when": {
+    "protocol": "perfect_day",
+    "count": 7,
+    "window_days": 14
+   }
+  },
+  {
+   "key": "bw4_fifty",
+   "chapter": 4,
+   "title_seed": "Fifty",
+   "giver_key": "goggins",
+   "domain": "gym",
+   "proof": "data",
+   "xp": 250,
+   "points": 125,
+   "description": "Fifty pull-ups in a day, on five days of the chapter.",
+   "completes_when": {
+    "habit": "pullups_50",
+    "min_value": 50,
+    "count": 5
+   }
+  },
+  {
+   "key": "bw4_scale_line",
+   "chapter": 4,
+   "title_seed": "Scale Line",
+   "giver_key": "lav",
+   "domain": "gym",
+   "proof": "data",
+   "xp": 300,
+   "points": 150,
+   "description": "Weight on or under the target line at three weekly checkpoints in a row.",
+   "completes_when": {
+    "goal_metric": "weight_kg",
+    "checkpoints_in_row": 3
+   }
+  },
+  {
+   "key": "bw4_debrief",
+   "chapter": 4,
+   "title_seed": "Debrief",
+   "giver_key": "mentor",
+   "domain": "business",
+   "proof": "data",
+   "xp": 150,
+   "points": 75,
+   "description": "Two weekly reports sent to Mathieu in the chapter.",
+   "completes_when": {
+    "template": "mentor_report",
+    "count": 2
+   }
+  },
+  {
+   "key": "bw4_silver_output",
+   "chapter": 4,
+   "title_seed": "Silver Output",
+   "giver_key": "creator",
+   "domain": "content",
+   "proof": "data",
+   "xp": 250,
+   "points": 125,
+   "description": "Three days at silver or better on the content quotas.",
+   "completes_when": {
+    "quota_medal": "silver",
+    "count": 3
+   }
+  },
+  {
+   "key": "bw5_the_close",
+   "chapter": 5,
+   "title_seed": "The Close",
+   "giver_key": "operator",
+   "domain": "money",
+   "proof": "data",
+   "xp": 2000,
+   "points": 1000,
+   "description": "Two clients signed in December, at least one from outbound.",
+   "completes_when": {
+    "biz_payment_status": "paye",
+    "count": 2,
+    "window": "chapter"
+   }
+  },
+  {
+   "key": "bw5_january_pipeline",
+   "chapter": 5,
+   "title_seed": "January Pipeline",
+   "giver_key": "strategist",
+   "domain": "business",
+   "proof": "data",
+   "xp": 300,
+   "points": 150,
+   "description": "Thirty qualified prospects with a next action before 31 December.",
+   "completes_when": {
+    "template": "pipeline_30",
+    "count": 1
+   }
+  },
+  {
+   "key": "bw5_fourteen",
+   "chapter": 5,
+   "title_seed": "Fourteen",
+   "giver_key": "jocko",
+   "domain": "discipline",
+   "proof": "data",
+   "xp": 600,
+   "points": 300,
+   "description": "Fourteen perfect days in December.",
+   "completes_when": {
+    "protocol": "perfect_day",
+    "count": 14,
+    "window": "chapter"
+   }
+  },
+  {
+   "key": "bw5_clean_slate",
+   "chapter": 5,
+   "title_seed": "Clean Slate",
+   "giver_key": "jocko",
+   "domain": "discipline",
+   "proof": "note",
+   "xp": 100,
+   "points": 50,
+   "description": "Archive one project or habit that does not serve 2027, with one line why.",
+   "completes_when": {
+    "manual_note": true
+   }
+  },
+  {
+   "key": "bw5_final_debrief",
+   "chapter": 5,
+   "title_seed": "Final Debrief",
+   "giver_key": "mentor",
+   "domain": "business",
+   "proof": "data",
+   "xp": 300,
+   "points": 150,
+   "description": "Year debrief with Mathieu and the 2027 plan on paper.",
+   "completes_when": {
+    "template": "mentor_report",
+    "count": 1,
+    "after": "2026-12-26"
+   }
+  },
+  {
+   "key": "bw5_zero_hour",
+   "chapter": 5,
+   "title_seed": "Zero Hour",
+   "giver_key": "lav",
+   "domain": "gym",
+   "proof": "data",
+   "xp": 1500,
+   "points": 750,
+   "description": "On 31 December: 90 kg at 10% body fat. The scale decides.",
+   "completes_when": {
+    "goal_metric": "body_fat_pct",
+    "target_date": "2026-12-31"
+   }
+  },
+  {
+   "key": "lv1_ignition",
+   "chapter": 6,
+   "title_seed": "Ignition",
+   "giver_key": "operator",
+   "domain": "money",
+   "proof": "data",
+   "xp": 3000,
+   "points": 1500,
+   "description": "First retainer signed under the entity. Revenue target is a placeholder to edit in Goals.",
+   "completes_when": {
+    "biz_payment_status": "paye",
+    "count": 1,
+    "window": "chapter"
+   }
+  },
+  {
+   "key": "lv2_momentum",
+   "chapter": 7,
+   "title_seed": "Momentum",
+   "giver_key": "strategist",
+   "domain": "business",
+   "proof": "data",
+   "xp": 3000,
+   "points": 1500,
+   "description": "Twelve weeks of 100 qualified conversations a week. Placeholder, edit in Goals.",
+   "completes_when": {
+    "weekly_conversations": 100,
+    "weeks": 12
+   }
+  },
+  {
+   "key": "lv3_critical_mass",
+   "chapter": 8,
+   "title_seed": "Critical Mass",
+   "giver_key": "naval",
+   "domain": "money",
+   "proof": "data",
+   "xp": 4000,
+   "points": 2000,
+   "description": "A delivery team doing the work while Gabriel sells and publishes. Placeholder, edit in Goals.",
+   "completes_when": {
+    "manual_note": true
+   }
+  },
+  {
+   "key": "lv4_million",
+   "chapter": 9,
+   "title_seed": "Million",
+   "giver_key": "naval",
+   "domain": "money",
+   "proof": "data",
+   "xp": 10000,
+   "points": 5000,
+   "description": "The year closes at the revenue target set in Goals.",
+   "completes_when": {
+    "goal_metric": "mrr_cents"
+   }
+  }
+ ],
+ "goals_defaults": [
+  {
+   "metric": "weight_kg",
+   "target": 90,
+   "direction": "below",
+   "months": 2,
+   "cast_key": "lav",
+   "note": "Target set in Aug 2026: 90 kg lean by 31 Dec 2026.",
+   "confirm": false
+  },
+  {
+   "metric": "body_fat_pct",
+   "target": 10,
+   "direction": "below",
+   "months": 2,
+   "cast_key": "lav",
+   "note": "Target set in Aug 2026: 10% body fat by 31 Dec 2026.",
+   "confirm": false
+  },
+  {
+   "metric": "active_clients",
+   "target": 10,
+   "direction": "above",
+   "months": 2,
+   "cast_key": "operator",
+   "note": "From the September plan: 10 clients by 1 Jan. Confirm the number.",
+   "confirm": true
+  },
+  {
+   "metric": "mrr_cents",
+   "target": 2000000,
+   "direction": "above",
+   "months": 2,
+   "cast_key": "naval",
+   "note": "From the September plan: 20k a month by 1 Jan. Confirm the amount and the currency.",
+   "confirm": true
+  },
+  {
+   "metric": "outbound_closes",
+   "target": 1,
+   "direction": "above",
+   "months": 2,
+   "cast_key": "operator",
+   "note": "First client closed through outbound. Needs metric support (LOT23).",
+   "confirm": false
+  },
+  {
+   "metric": "perfect_days_streak",
+   "target": 30,
+   "direction": "above",
+   "months": 2,
+   "cast_key": "jocko",
+   "note": "Winter Arc: thirty perfect days in a row. Needs metric support (LOT23).",
+   "confirm": false
+  },
+  {
+   "metric": "total_balance_cents",
+   "target": 1000000,
+   "direction": "above",
+   "months": 6,
+   "cast_key": "investor",
+   "note": "Savings placeholder. Set the real number.",
+   "confirm": true
+  }
+ ],
+ "badges": [
+  {
+   "key": "protocol_7",
+   "name": "Seven Mornings",
+   "description": "Morning protocol 7 days in a row.",
+   "icon": "sunrise"
+  },
+  {
+   "key": "protocol_30",
+   "name": "Thirty Mornings",
+   "description": "Morning protocol 30 days in a row.",
+   "icon": "sunrise"
+  },
+  {
+   "key": "protocol_90",
+   "name": "Ninety Mornings",
+   "description": "Morning protocol 90 days in a row.",
+   "icon": "sunrise"
+  },
+  {
+   "key": "first_client",
+   "name": "First Blood",
+   "description": "First client with status active.",
+   "icon": "briefcase"
+  },
+  {
+   "key": "first_payment",
+   "name": "Paper Trail",
+   "description": "First payment marked paid.",
+   "icon": "banknote"
+  },
+  {
+   "key": "five_operator",
+   "name": "Volume",
+   "description": "Five verified Operator missions.",
+   "icon": "phone"
+  },
+  {
+   "key": "tan_14",
+   "name": "Golden",
+   "description": "Fourteen days of first light.",
+   "icon": "sun"
+  },
+  {
+   "key": "run_club",
+   "name": "Sunset Club",
+   "description": "Five beach runs before sunset.",
+   "icon": "footprints"
+  },
+  {
+   "key": "discomfort_5",
+   "name": "Uncomfortable",
+   "description": "First discomfort-5 challenge completed.",
+   "icon": "flame"
+  },
+  {
+   "key": "ten_captures",
+   "name": "Evidence",
+   "description": "Ten captures applied.",
+   "icon": "camera"
+  },
+  {
+   "key": "affinity_15",
+   "name": "Inner Circle",
+   "description": "Affinity 15 with a companion.",
+   "icon": "users"
+  },
+  {
+   "key": "heat_zero_7",
+   "name": "Clean Week",
+   "description": "Heat at zero for seven days.",
+   "icon": "shield"
+  },
+  {
+   "key": "iron_discipline",
+   "name": "Iron Discipline",
+   "description": "Log 30 completed strength training sessions.",
+   "icon": "dumbbell"
+  },
+  {
+   "key": "island_explorer",
+   "name": "Island Explorer",
+   "description": "Visit and check in at 15 distinct Phuket locations.",
+   "icon": "compass"
+  },
+  {
+   "key": "the_operator",
+   "name": "The Operator",
+   "description": "Complete 100 focused deep-work sessions.",
+   "icon": "briefcase"
+  },
+  {
+   "key": "pool_shark",
+   "name": "Pool Shark",
+   "description": "Win 25 recorded billiards games.",
+   "icon": "target"
+  },
+  {
+   "key": "first_1k",
+   "name": "First €1K",
+   "description": "Collect the first €1,000 in recorded business revenue.",
+   "icon": "wallet"
+  },
+  {
+   "key": "cold_blooded",
+   "name": "Cold Blooded",
+   "description": "Complete 20 safely logged cold-plunge sessions.",
+   "icon": "snowflake"
+  },
+  {
+   "key": "road_warrior",
+   "name": "Road Warrior",
+   "description": "Complete 25 recorded bike trips.",
+   "icon": "bike"
+  },
+  {
+   "key": "clean_month",
+   "name": "Clean Month",
+   "description": "Meet your chosen daily standards for 30 days. Recovery days count when planned.",
+   "icon": "flame"
+  },
+  {
+   "key": "first_outbound",
+   "name": "First Blood",
+   "description": "First client closed through outbound.",
+   "icon": "crosshair"
+  },
+  {
+   "key": "perfect_7",
+   "name": "Seven Perfect",
+   "description": "Seven perfect days in a row.",
+   "icon": "shield-check"
+  },
+  {
+   "key": "perfect_30",
+   "name": "Thirty Perfect",
+   "description": "Thirty perfect days in a row.",
+   "icon": "shield-check"
+  },
+  {
+   "key": "fifty_club",
+   "name": "Fifty Club",
+   "description": "Fifty pull-ups in a day.",
+   "icon": "dumbbell"
+  },
+  {
+   "key": "the_company",
+   "name": "Incorporated",
+   "description": "The entity exists and has issued its first invoice.",
+   "icon": "building-2"
+  },
+  {
+   "key": "gold_output",
+   "name": "Gold Output",
+   "description": "Gold on all three content quotas in one day.",
+   "icon": "medal"
+  },
+  {
+   "key": "hardpoint_held",
+   "name": "Hardpoint Held",
+   "description": "Chapter Hardpoint completed above 70%.",
+   "icon": "flag"
+  },
+  {
+   "key": "zero_hour",
+   "name": "Zero Hour",
+   "description": "Reached 31 December with the plan proven.",
+   "icon": "hourglass"
+  }
+ ],
+ "retired": {
   "habits": [
-    { "key": "morning_mirror", "name": "Morning mirror photo", "category": "gym", "cadence": "daily", "proof": "photo", "cast_key": "lav", "xp": 10, "points": 5, "description": "Same spot, same light, half or full body. Proof of the physique, every morning." },
-    { "key": "bed_made", "name": "Bed made", "category": "discipline", "cadence": "daily", "proof": "photo", "cast_key": "jocko", "xp": 5, "points": 5, "description": "The first task of the day, done." },
-    { "key": "scale", "name": "Scale", "category": "gym", "cadence": "daily", "proof": "photo", "cast_key": "lav", "xp": 10, "points": 5, "description": "Photo of the scale screen. Weight, body fat if shown." },
-    { "key": "first_light", "name": "First light", "category": "sun", "cadence": "daily", "proof": "photo", "cast_key": "healer", "xp": 10, "points": 5, "description": "Outside before 10:00, sky in the photo. Tan, mood, clock." },
-    { "key": "workspace", "name": "Workspace ready", "category": "business", "cadence": "daily", "proof": "photo", "cast_key": "operator", "xp": 5, "points": 5, "description": "Desk photo with the day's first task open." },
-    { "key": "acquisition_block", "name": "Acquisition block 60 min", "category": "business", "cadence": "daily", "proof": "linked_task", "cast_key": "operator", "xp": 40, "points": 20, "description": "One hour of outbound, proof = an acquisition task done in Business OS." },
-    { "key": "gym_session", "name": "Gym session", "category": "gym", "cadence": "daily", "proof": "photo", "cast_key": "trainer", "xp": 30, "points": 15, "description": "Photo in the gym during the session." },
-    { "key": "cardio", "name": "Cardio", "category": "cardio", "cadence": "daily", "proof": "photo", "cast_key": "goggins", "xp": 25, "points": 15, "description": "Watch or app screen with distance and date." },
-    { "key": "clean_meal", "name": "Clean meal", "category": "nutrition", "cadence": "daily", "proof": "photo", "cast_key": "lav", "xp": 10, "points": 5, "description": "Photo of a real meal. Vision estimates protein." },
-    { "key": "tan_20", "name": "Sun 20 min", "category": "sun", "cadence": "daily", "proof": "photo", "cast_key": "healer", "xp": 10, "points": 5, "description": "Twenty minutes of daylight outside the first-light window." },
-    { "key": "breathwork", "name": "Breathwork", "category": "stress", "cadence": "daily", "proof": "note", "cast_key": "healer", "xp": 10, "points": 5, "description": "Ten minutes. A note with how you feel after." },
-    { "key": "read_30", "name": "Read 30 min", "category": "learning", "cadence": "daily", "proof": "photo", "cast_key": "librarian", "xp": 10, "points": 5, "description": "Book and page in the photo." },
-    { "key": "publish", "name": "Publish a piece", "category": "business", "cadence": "daily", "proof": "linked_task", "cast_key": "creator", "xp": 40, "points": 20, "description": "A piece moved to posted in the Content Factory." },
-    { "key": "sleep_before_23", "name": "Sleep before 23:00", "category": "sleep", "cadence": "daily", "proof": "photo", "cast_key": "healer", "xp": 20, "points": 10, "description": "Sleep app screen the next morning." },
-    { "key": "no_spend", "name": "No impulsive spend", "category": "other", "cadence": "daily", "proof": "none", "cast_key": "investor", "xp": 5, "points": 5, "description": "Checked automatically against expenses when finance is tracked." }
+   "Morning mirror photo",
+   "Bed made",
+   "Scale",
+   "First light",
+   "Workspace ready",
+   "Acquisition block 60 min",
+   "Gym session",
+   "Cardio",
+   "Clean meal",
+   "Sun 20 min",
+   "Daylight 20 min",
+   "Breathwork",
+   "Read 30 min",
+   "Publish a piece",
+   "Sleep before 23:00",
+   "No impulsive spend"
   ],
-  "protocols": [
-    { "key": "morning_protocol", "name": "Morning protocol", "deadline_local": "10:00", "habits": ["morning_mirror", "bed_made", "scale", "first_light", "workspace"], "bonus_xp": 25, "bonus_points": 10, "cast_key": "goggins", "description": "All five before 10:00 = protocol complete. Protocol streak is its own streak and its own badge ladder (7/30/90)." }
+  "templates": [
+   "fast_16",
+   "sleep_before_23",
+   "sleep_7h_streak",
+   "public_speak",
+   "cold_outreach_20",
+   "approach_old"
   ],
-  "challenge_templates": [
-    { "key": "cold_outreach_20", "title_seed": "20 outreach messages", "cast_key": "operator", "domain": "business", "discomfort": 3, "proof": "data", "verification": "verifiable", "xp": 60, "points": 30, "window_hours": 24, "description": "Twenty personalized messages to French agencies. Proof: acquisition task done + screenshot of the sent list.", "conditions": { "min_level": 1, "max_per_week": 7 } },
-    { "key": "follow_up_chain", "title_seed": "follow up every open lead", "cast_key": "operator", "domain": "business", "discomfort": 2, "proof": "data", "verification": "verifiable", "xp": 40, "points": 20, "window_hours": 24, "description": "Every lead without an answer in 3+ days gets a follow-up today. Proof: tasks done.", "conditions": { "min_level": 1, "max_per_week": 3 } },
-    { "key": "book_call", "title_seed": "book a discovery call", "cast_key": "operator", "domain": "business", "discomfort": 4, "proof": "data", "verification": "verifiable", "xp": 120, "points": 60, "window_hours": 48, "description": "A call on the calendar with a real prospect. Proof: calendar event linked to a client.", "conditions": { "min_level": 1 } },
-    { "key": "send_proposal", "title_seed": "send a proposal", "cast_key": "operator", "domain": "business", "discomfort": 3, "proof": "photo_and_data", "verification": "verifiable", "xp": 100, "points": 50, "window_hours": 48, "description": "Proposal sent to a prospect. Proof: task done + document screenshot.", "conditions": { "min_level": 3 } },
-    { "key": "handle_objection", "title_seed": "answer the hardest objection in writing", "cast_key": "strategist", "domain": "business", "discomfort": 2, "proof": "note", "verification": "partial", "xp": 30, "points": 15, "window_hours": 24, "description": "Write the answer you wish you had on the last call. 150 words.", "conditions": { "min_level": 2 } },
-    { "key": "pipeline_10", "title_seed": "ten qualified prospects", "cast_key": "strategist", "domain": "business", "discomfort": 3, "proof": "data", "verification": "verifiable", "xp": 80, "points": 40, "window_hours": 72, "description": "Ten new prospects in Business OS with status prospect and a note on fit.", "conditions": { "min_level": 2 } },
-    { "key": "ship_automation", "title_seed": "ship one automation", "cast_key": "builder", "domain": "systems", "discomfort": 3, "proof": "photo_and_note", "verification": "partial", "xp": 60, "points": 30, "window_hours": 48, "description": "One Make, n8n or Factory automation live. Proof: screenshot of the run + what it saves.", "conditions": { "min_level": 2 } },
-    { "key": "ship_code", "title_seed": "ship something today", "cast_key": "builder", "domain": "systems", "discomfort": 3, "proof": "photo_and_note", "verification": "partial", "xp": 50, "points": 25, "window_hours": 24, "description": "A commit and a screenshot of the result.", "conditions": { "min_level": 2 } },
-    { "key": "post_today", "title_seed": "publish a piece today", "cast_key": "creator", "domain": "content", "discomfort": 2, "proof": "data", "verification": "verifiable", "xp": 40, "points": 20, "window_hours": 24, "description": "A piece reaches posted.", "conditions": { "min_level": 1 } },
-    { "key": "face_cam", "title_seed": "publish a face-cam piece", "cast_key": "creator", "domain": "content", "discomfort": 4, "proof": "data", "verification": "verifiable", "xp": 90, "points": 45, "window_hours": 72, "description": "A video piece with your face, posted.", "conditions": { "min_level": 5, "requires_completed_key_within_days": ["post_today", 14] } },
-    { "key": "carousel_day", "title_seed": "a carousel from idea to posted in one day", "cast_key": "creator", "domain": "content", "discomfort": 3, "proof": "data", "verification": "verifiable", "xp": 70, "points": 35, "window_hours": 24, "description": "Pillar → piece → posted, same day.", "conditions": { "min_level": 3 } },
-    { "key": "gym_pr", "title_seed": "beat a lift", "cast_key": "trainer", "domain": "gym", "discomfort": 3, "proof": "photo_and_note", "verification": "partial", "xp": 50, "points": 25, "window_hours": 48, "description": "One lift above your logged best. Photo of the bar + the numbers.", "conditions": { "min_level": 1 } },
-    { "key": "run_5k", "title_seed": "run 5 km", "cast_key": "goggins", "domain": "gym", "discomfort": 3, "proof": "photo", "verification": "verifiable", "xp": 60, "points": 30, "window_hours": 24, "description": "Watch or app screen: 5.00 km, today's date.", "conditions": { "min_level": 1 } },
-    { "key": "sunset_run", "title_seed": "run before sunset at the beach", "cast_key": "goggins", "domain": "gym", "discomfort": 3, "proof": "two_photos", "verification": "verifiable", "xp": 80, "points": 40, "window_hours": 24, "description": "Watch screen + beach photo, both before 18:45.", "conditions": { "min_level": 2, "location_category": "beach" } },
-    { "key": "run_10k", "title_seed": "run 10 km", "cast_key": "goggins", "domain": "gym", "discomfort": 4, "proof": "photo", "verification": "verifiable", "xp": 120, "points": 60, "window_hours": 48, "description": "Ten kilometres, one session.", "conditions": { "min_level": 4, "requires_completed_key_within_days": ["run_5k", 14] } },
-    { "key": "cold_shower", "title_seed": "3-minute cold shower", "cast_key": "goggins", "domain": "discipline", "discomfort": 2, "proof": "photo", "verification": "partial", "xp": 20, "points": 10, "window_hours": 24, "description": "Timer at 3:00 in the photo.", "conditions": { "min_level": 1 } },
-    { "key": "fast_16", "title_seed": "16-hour fast", "cast_key": "lav", "domain": "gym", "discomfort": 2, "proof": "two_photos", "verification": "verifiable", "xp": 30, "points": 15, "window_hours": 24, "description": "Two meal captures 16h apart. Never longer.", "conditions": { "min_level": 2 } },
-    { "key": "physique_check", "title_seed": "physique check-in", "cast_key": "lav", "domain": "gym", "discomfort": 2, "proof": "photo", "verification": "verifiable", "xp": 30, "points": 15, "window_hours": 24, "description": "Front, side, same light as day one. Weekly.", "conditions": { "min_level": 1, "days_of_week": [0] } },
-    { "key": "sun_20", "title_seed": "20 minutes of daylight", "cast_key": "healer", "domain": "health", "discomfort": 1, "proof": "photo", "verification": "partial", "xp": 15, "points": 8, "window_hours": 24, "description": "Outside, sky visible.", "conditions": { "min_level": 1, "location_category": "beach" } },
-    { "key": "beach_hour", "title_seed": "one hour at the beach, no phone", "cast_key": "healer", "domain": "health", "discomfort": 2, "proof": "two_photos", "verification": "verifiable", "xp": 40, "points": 20, "window_hours": 24, "description": "Arrival and departure photos, 60 minutes apart.", "conditions": { "min_level": 2, "location_category": "beach" } },
-    { "key": "sleep_before_23", "title_seed": "in bed before 23:00", "cast_key": "healer", "domain": "health", "discomfort": 2, "proof": "photo", "verification": "verifiable", "xp": 25, "points": 12, "window_hours": 36, "description": "Sleep app screen the next morning.", "conditions": { "min_level": 1 } },
-    { "key": "sleep_7h_streak", "title_seed": "seven hours, three nights", "cast_key": "healer", "domain": "health", "discomfort": 3, "proof": "photo", "verification": "verifiable", "xp": 80, "points": 40, "window_hours": 96, "description": "Three sleep screens in a row ≥ 7h.", "conditions": { "min_level": 3 } },
-    { "key": "breath_10", "title_seed": "10 minutes of breathwork", "cast_key": "healer", "domain": "health", "discomfort": 1, "proof": "note", "verification": "partial", "xp": 15, "points": 8, "window_hours": 24, "description": "Ten minutes, then one line on stress 1–10 before and after.", "conditions": { "min_level": 1 } },
-    { "key": "lay_low", "title_seed": "lay low", "cast_key": "healer", "domain": "health", "discomfort": 2, "proof": "photo_and_note", "verification": "partial", "xp": 30, "points": 15, "window_hours": 24, "description": "Heat is high. Sleep before 23:00, no spend, one walk. Cools heat by 3.", "conditions": { "min_level": 1, "requires_heat_min": 3 } },
-    { "key": "no_phone_walk", "title_seed": "30-minute walk, no phone", "cast_key": "healer", "domain": "health", "discomfort": 2, "proof": "two_photos", "verification": "verifiable", "xp": 30, "points": 15, "window_hours": 24, "description": "Start and end photos 30 minutes apart.", "conditions": { "min_level": 1 } },
-    { "key": "talk_stranger", "title_seed": "start a real conversation with a stranger", "cast_key": "networker", "domain": "social", "discomfort": 3, "proof": "photo_and_note", "verification": "partial", "xp": 40, "points": 20, "window_hours": 24, "description": "A coffee shop or the beach. Photo of the place + three lines on what you learned about them.", "conditions": { "min_level": 1, "location_category": "coffee" } },
-    { "key": "approach", "title_seed": "say hello to someone you find interesting and suggest a coffee", "cast_key": "wildcard", "domain": "social", "discomfort": 5, "proof": "photo_and_note", "verification": "partial", "xp": 80, "points": 40, "window_hours": 24, "description": "Honest, respectful, no lines. A no is a complete mission. Photo of the place + debrief.", "conditions": { "min_level": 2, "requires_completed_key_within_days": ["talk_stranger", 14] } },
-    { "key": "intro_request", "title_seed": "ask one person for an introduction", "cast_key": "networker", "domain": "social", "discomfort": 3, "proof": "photo", "verification": "partial", "xp": 40, "points": 20, "window_hours": 48, "description": "One message asking for a warm intro to an agency. Screenshot.", "conditions": { "min_level": 2 } },
-    { "key": "call_family", "title_seed": "15-minute call with someone close", "cast_key": "muse", "domain": "social", "discomfort": 1, "proof": "photo", "verification": "verifiable", "xp": 20, "points": 10, "window_hours": 24, "description": "Call log screenshot.", "conditions": { "min_level": 1, "max_per_week": 3 } },
-    { "key": "say_no", "title_seed": "say no to something that doesn't serve the goal", "cast_key": "muse", "domain": "discipline", "discomfort": 2, "proof": "note", "verification": "partial", "xp": 20, "points": 10, "window_hours": 24, "description": "What you declined and why, two lines.", "conditions": { "min_level": 1 } },
-    { "key": "public_speak", "title_seed": "speak to a group or publish a face-cam video", "cast_key": "wildcard", "domain": "social", "discomfort": 4, "proof": "data", "verification": "verifiable", "xp": 90, "points": 45, "window_hours": 72, "description": "A posted video piece or a photo of the room.", "conditions": { "min_level": 4 } },
-    { "key": "read_30", "title_seed": "read 30 minutes", "cast_key": "librarian", "domain": "learning", "discomfort": 1, "proof": "photo", "verification": "partial", "xp": 15, "points": 8, "window_hours": 24, "description": "Book and page.", "conditions": { "min_level": 1 } },
-    { "key": "teach_one", "title_seed": "teach one thing you learned this week", "cast_key": "librarian", "domain": "learning", "discomfort": 2, "proof": "data", "verification": "verifiable", "xp": 40, "points": 20, "window_hours": 72, "description": "A posted piece that explains it.", "conditions": { "min_level": 3 } },
-    { "key": "no_spend_day", "title_seed": "zero-spend day", "cast_key": "investor", "domain": "money", "discomfort": 2, "proof": "data", "verification": "verifiable", "xp": 25, "points": 12, "window_hours": 24, "description": "No expense logged today. Needs finance tracking.", "conditions": { "min_level": 1, "requires_feature": "finance" } },
-    { "key": "bank_snapshot", "title_seed": "log the balance", "cast_key": "naval", "domain": "money", "discomfort": 1, "proof": "photo", "verification": "verifiable", "xp": 15, "points": 8, "window_hours": 24, "description": "Bank app screen, balance visible. Weekly.", "conditions": { "min_level": 1, "days_of_week": [1] } },
-    { "key": "savings_transfer", "title_seed": "move money to savings", "cast_key": "investor", "domain": "money", "discomfort": 2, "proof": "photo", "verification": "partial", "xp": 40, "points": 20, "window_hours": 48, "description": "Transfer confirmation screen, amount hidden if you want.", "conditions": { "min_level": 5 } },
-    { "key": "push_up_drop", "title_seed": "drop everything: 30 push-ups", "cast_key": "wildcard", "domain": "discipline", "discomfort": 2, "proof": "photo", "verification": "partial", "xp": 25, "points": 12, "window_hours": 1, "description": "Fifteen-minute countdown. Photo on the floor after.", "conditions": { "min_level": 1, "timed_minutes": 15 } },
-    { "key": "cold_plunge_sea", "title_seed": "swim in the sea before 08:00", "cast_key": "wildcard", "domain": "discipline", "discomfort": 3, "proof": "photo", "verification": "partial", "xp": 50, "points": 25, "window_hours": 24, "description": "Wet hair, sea, early light.", "conditions": { "min_level": 2, "location_category": "beach" } },
-    { "key": "cowork_session", "title_seed": "two hours of outbound from a coworking", "cast_key": "questgiver", "domain": "business", "discomfort": 2, "proof": "photo_and_data", "verification": "verifiable", "xp": 50, "points": 25, "window_hours": 24, "description": "Photo of the place + an acquisition task done there.", "conditions": { "min_level": 1, "location_category": "coworking" } }
+  "story": [
+   "story_day_one",
+   "story_cold_call",
+   "story_clean_slate",
+   "story_first_light",
+   "story_pipeline",
+   "story_booked",
+   "story_standard",
+   "story_night_shift",
+   "story_paper",
+   "story_dead_weight",
+   "story_signed",
+   "story_sunset_run",
+   "story_three_in_a_row",
+   "story_autopilot",
+   "story_cut",
+   "story_no_phone",
+   "story_compound",
+   "story_inbound",
+   "story_maintenance",
+   "story_ten",
+   "story_quiet",
+   "story_iron_discipline",
+   "story_island_explorer",
+   "story_operator_100",
+   "story_pool_shark",
+   "story_first_1k",
+   "story_cold_blooded",
+   "story_road_warrior",
+   "story_clean_month"
   ],
-  "story_missions": [
-    { "key": "story_day_one", "chapter": 1, "title_seed": "Day One", "giver_key": "goggins", "domain": "discipline", "proof": "data", "xp": 100, "points": 50, "description": "Complete the full morning protocol once.", "completes_when": { "protocol": "morning_protocol", "count": 1 } },
-    { "key": "story_cold_call", "chapter": 1, "title_seed": "Cold Call", "giver_key": "operator", "domain": "business", "proof": "data", "xp": 150, "points": 75, "description": "First 20 outreach messages with proof.", "completes_when": { "template": "cold_outreach_20", "count": 1 } },
-    { "key": "story_clean_slate", "chapter": 1, "title_seed": "Clean Slate", "giver_key": "jocko", "domain": "discipline", "proof": "data", "xp": 120, "points": 60, "description": "One day with every active habit logged.", "completes_when": { "all_habits_day": true } },
-    { "key": "story_first_light", "chapter": 1, "title_seed": "First Light", "giver_key": "healer", "domain": "health", "proof": "data", "xp": 60, "points": 30, "description": "Twenty minutes of sun before 10:00, three days in a row.", "completes_when": { "habit": "first_light", "streak": 3 } },
-    { "key": "story_pipeline", "chapter": 2, "title_seed": "Pipeline", "giver_key": "strategist", "domain": "business", "proof": "data", "xp": 200, "points": 100, "description": "Ten qualified prospects in Business OS.", "completes_when": { "biz_clients_status": "prospect", "count": 10 } },
-    { "key": "story_booked", "chapter": 2, "title_seed": "Booked", "giver_key": "operator", "domain": "business", "proof": "data", "xp": 250, "points": 120, "description": "First discovery call on the calendar.", "completes_when": { "template": "book_call", "count": 1 } },
-    { "key": "story_standard", "chapter": 2, "title_seed": "Standard", "giver_key": "lav", "domain": "gym", "proof": "data", "xp": 100, "points": 50, "description": "First body metrics with scale photo and physique check-in.", "completes_when": { "body_metric": true, "template": "physique_check", "count": 1 } },
-    { "key": "story_night_shift", "chapter": 2, "title_seed": "Night Shift", "giver_key": "creator", "domain": "content", "proof": "data", "xp": 120, "points": 60, "description": "Publish a piece on a day with a gym session logged.", "completes_when": { "habit_same_day": ["gym_session", "publish"] } },
-    { "key": "story_paper", "chapter": 3, "title_seed": "Paper", "giver_key": "operator", "domain": "business", "proof": "data", "xp": 300, "points": 150, "description": "Proposal sent.", "completes_when": { "template": "send_proposal", "count": 1 } },
-    { "key": "story_dead_weight", "chapter": 3, "title_seed": "Dead Weight", "giver_key": "jocko", "domain": "discipline", "proof": "note", "xp": 80, "points": 40, "description": "Archive one project or habit that is not serving the goal, with one line why.", "completes_when": { "manual_note": true } },
-    { "key": "story_signed", "chapter": 3, "title_seed": "Signed", "giver_key": "operator", "domain": "money", "proof": "data", "xp": 1000, "points": 500, "description": "First paid invoice in Business OS.", "completes_when": { "biz_payment_status": "paye", "count": 1 } },
-    { "key": "story_sunset_run", "chapter": 3, "title_seed": "Sunset Run", "giver_key": "goggins", "domain": "gym", "proof": "data", "xp": 150, "points": 75, "description": "The beach run, before sunset.", "completes_when": { "template": "sunset_run", "count": 1 } },
-    { "key": "story_three_in_a_row", "chapter": 4, "title_seed": "Three in a Row", "giver_key": "operator", "domain": "money", "proof": "data", "xp": 1500, "points": 750, "description": "Three paid invoices.", "completes_when": { "biz_payment_status": "paye", "count": 3 } },
-    { "key": "story_autopilot", "chapter": 4, "title_seed": "Autopilot", "giver_key": "builder", "domain": "systems", "proof": "data", "xp": 200, "points": 100, "description": "One automation shipped that saves an hour a week.", "completes_when": { "template": "ship_automation", "count": 1 } },
-    { "key": "story_cut", "chapter": 4, "title_seed": "Cut", "giver_key": "lav", "domain": "gym", "proof": "data", "xp": 500, "points": 250, "description": "First body fat target reached.", "completes_when": { "goal_metric": "body_fat_pct" } },
-    { "key": "story_no_phone", "chapter": 4, "title_seed": "No Phone", "giver_key": "healer", "domain": "health", "proof": "data", "xp": 150, "points": 75, "description": "A full day walking without the phone, two photos six hours apart.", "completes_when": { "two_photos_gap_hours": 6 } },
-    { "key": "story_compound", "chapter": 5, "title_seed": "Compound", "giver_key": "naval", "domain": "money", "proof": "data", "xp": 800, "points": 400, "description": "Savings target reached with bank snapshot proof.", "completes_when": { "goal_metric": "total_balance_cents" } },
-    { "key": "story_inbound", "chapter": 5, "title_seed": "Inbound", "giver_key": "creator", "domain": "business", "proof": "data", "xp": 600, "points": 300, "description": "A client whose source is content.", "completes_when": { "biz_client_source": "content", "count": 1 } },
-    { "key": "story_maintenance", "chapter": 5, "title_seed": "Maintenance", "giver_key": "lav", "domain": "gym", "proof": "data", "xp": 400, "points": 200, "description": "Thirty days inside the body target window.", "completes_when": { "goal_metric_days_in_range": ["body_fat_pct", 30] } },
-    { "key": "story_ten", "chapter": 6, "title_seed": "Ten", "giver_key": "strategist", "domain": "business", "proof": "data", "xp": 3000, "points": 1500, "description": "Ten active clients.", "completes_when": { "biz_clients_status": "actif", "count": 10 } },
-    { "key": "story_quiet", "chapter": 6, "title_seed": "Quiet", "giver_key": "jocko", "domain": "discipline", "proof": "data", "xp": 800, "points": 400, "description": "Heat at zero for thirty days.", "completes_when": { "heat_zero_days": 30 } }
-  ],
-  "goals_defaults": [
-    { "metric": "active_clients", "target": 1, "direction": "above", "months": 2, "cast_key": "operator", "note": "First client closed through outbound. Edit the target in Settings › Goals." },
-    { "metric": "active_clients", "target": 5, "direction": "above", "months": 6, "cast_key": "strategist" },
-    { "metric": "mrr_cents", "target": 1000000, "direction": "above", "months": 6, "cast_key": "naval", "note": "10 000 EUR MRR placeholder — set the real number." },
-    { "metric": "body_fat_pct", "target": 12, "direction": "below", "months": 4, "cast_key": "lav", "note": "Placeholder — set after the first scale photo." },
-    { "metric": "weight_kg", "target": 0, "direction": "below", "months": 4, "cast_key": "lav", "note": "Set after the first scale photo; 0 = not set." },
-    { "metric": "total_balance_cents", "target": 1000000, "direction": "above", "months": 6, "cast_key": "investor", "note": "10 000 EUR savings placeholder." },
-    { "metric": "streak_days", "target": 30, "direction": "above", "months": 1, "cast_key": "goggins", "note": "Morning protocol streak." }
-  ],
-  "badges": [
-    { "key": "protocol_7", "name": "Seven Mornings", "description": "Morning protocol 7 days in a row.", "icon": "sunrise" },
-    { "key": "protocol_30", "name": "Thirty Mornings", "description": "Morning protocol 30 days in a row.", "icon": "sunrise" },
-    { "key": "protocol_90", "name": "Ninety Mornings", "description": "Morning protocol 90 days in a row.", "icon": "sunrise" },
-    { "key": "first_client", "name": "First Blood", "description": "First client with status active.", "icon": "briefcase" },
-    { "key": "first_payment", "name": "Paper Trail", "description": "First payment marked paid.", "icon": "banknote" },
-    { "key": "five_operator", "name": "Volume", "description": "Five verified Operator missions.", "icon": "phone" },
-    { "key": "tan_14", "name": "Golden", "description": "Fourteen days of first light.", "icon": "sun" },
-    { "key": "run_club", "name": "Sunset Club", "description": "Five beach runs before sunset.", "icon": "footprints" },
-    { "key": "discomfort_5", "name": "Uncomfortable", "description": "First discomfort-5 challenge completed.", "icon": "flame" },
-    { "key": "ten_captures", "name": "Evidence", "description": "Ten captures applied.", "icon": "camera" },
-    { "key": "affinity_15", "name": "Inner Circle", "description": "Affinity 15 with a companion.", "icon": "users" },
-    { "key": "heat_zero_7", "name": "Clean Week", "description": "Heat at zero for seven days.", "icon": "shield" },
-    { "key": "iron_discipline", "name": "Iron Discipline", "description": "Log 30 completed strength training sessions.", "icon": "dumbbell" },
-    { "key": "island_explorer", "name": "Island Explorer", "description": "Visit and check in at 15 distinct Phuket locations.", "icon": "compass" },
-    { "key": "the_operator", "name": "The Operator", "description": "Complete 100 focused deep-work sessions.", "icon": "briefcase" },
-    { "key": "pool_shark", "name": "Pool Shark", "description": "Win 25 recorded billiards games.", "icon": "target" },
-    { "key": "first_1k", "name": "First €1K", "description": "Collect the first €1,000 in recorded business revenue.", "icon": "wallet" },
-    { "key": "cold_blooded", "name": "Cold Blooded", "description": "Complete 20 safely logged cold-plunge sessions.", "icon": "snowflake" },
-    { "key": "road_warrior", "name": "Road Warrior", "description": "Complete 25 recorded bike trips.", "icon": "bike" },
-    { "key": "clean_month", "name": "Clean Month", "description": "Meet your chosen daily standards for 30 days. Recovery days count when planned.", "icon": "flame" }
+  "goals": [
+   "active_clients_1",
+   "active_clients_2",
+   "mrr_cents_3",
+   "body_fat_pct_4",
+   "weight_kg_5",
+   "total_balance_cents_6",
+   "streak_days_7"
   ]
+ }
 }

@@ -35,7 +35,7 @@ export async function POST(request: Request) {
       const giverKey = typeof action.giverKey === "string" ? action.giverKey : "";
       const domain = typeof action.domain === "string" ? action.domain : "";
       if (!title || !brief || !/^[a-z0-9_-]{2,40}$/i.test(domain)) return NextResponse.json({ error: "Mission needs a title, brief and valid domain." }, { status: 400 });
-      const mission = await proposeMission({ title, brief, giverKey, domain, type: "personal", proof: typeof action.proof === "string" ? action.proof.slice(0, 80) : "note", xp: Math.max(10, Math.min(150, Math.round(Number(action.xp) || 40))), points: Math.max(0, Math.min(75, Math.round(Number(action.points) || 20))) });
+      const mission = await proposeMission({ title, brief, giverKey, domain, type: "side", proof: typeof action.proof === "string" ? action.proof.slice(0, 80) : "note", xp: Math.max(10, Math.min(150, Math.round(Number(action.xp) || 40))), points: Math.max(0, Math.min(75, Math.round(Number(action.points) || 20))) });
       return NextResponse.json({ applied: true, mission });
     }
     if (action.type === "update_goal") {

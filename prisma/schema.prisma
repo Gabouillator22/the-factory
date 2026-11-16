@@ -1789,12 +1789,20 @@ model LifeMission {
   completedAt         DateTime? @map("completed_at")
   location            Json?
   imageUrl            String?  @map("image_url")
+  placeId             String?  @map("place_id")
+  mapType             String?  @map("map_type")
+  regionKey           String?  @map("region_key")
+  bounty              Boolean  @default(false)
+  place               LifePlace? @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  region              LifeRegion? @relation(fields: [regionKey], references: [key], onDelete: SetNull)
+  spawnSlots          LifeSpawnSlot[]
   @@index([status, expiresAt])
   @@map("life_missions")
 }
 
 model LifeHabit {
   id                    String   @id
+  key                   String?  @unique
   name                  String
   category              String
   cadence               String
@@ -1803,6 +1811,7 @@ model LifeHabit {
   proof                 String
   castKey               String?  @map("cast_key")
   active                Boolean  @default(true)
+  rules                 Json     @default("{}")
   createdAt             DateTime @default(now()) @map("created_at")
   @@map("life_habits")
 }
@@ -1870,6 +1879,67 @@ model LifePulseRun {
   slot      String   @id
   createdAt DateTime @default(now()) @map("created_at")
   @@map("life_pulse_runs")
+}
+
+model LifeRegion {
+  key       String @id
+  name      String
+  tagline   String @default("")
+  lat       Float
+  lng       Float
+  approx    Boolean @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  places    LifePlace[]
+  missions  LifeMission[]
+  @@map("life_regions")
+}
+
+model LifePlace {
+  id             String @id
+  name           String
+  mapType        String @map("map_type")
+  lat            Float
+  lng            Float
+  regionKey      String? @map("region_key")
+  source         String @default("manual")
+  googlePlaceId  String? @unique @map("google_place_id")
+  rating         Float?
+  favorite       Boolean @default(false)
+  visitedCount   Int @default(0) @map("visited_count")
+  lastVisitedAt  DateTime? @map("last_visited_at")
+  createdAt      DateTime @default(now()) @map("created_at")
+  region         LifeRegion? @relation(fields: [regionKey], references: [key], onDelete: SetNull)
+  missions       LifeMission[]
+  visits         LifePlaceVisit[]
+  @@map("life_places")
+}
+
+model LifePlaceVisit {
+  id        String   @id
+  placeId   String   @map("place_id")
+  day       DateTime @db.Date
+  lat       Float
+  lng       Float
+  verified  Boolean  @default(false)
+  captureId String?  @map("capture_id")
+  createdAt DateTime @default(now()) @map("created_at")
+  place     LifePlace @relation(fields: [placeId], references: [id], onDelete: Cascade)
+  @@unique([placeId, day])
+  @@map("life_place_visits")
+}
+
+model LifeSpawnSlot {
+  id         String @id
+  day        DateTime @db.Date
+  plannedAt  DateTime @map("planned_at")
+  kind       String
+  consumedAt DateTime? @map("consumed_at")
+  missionId  String? @map("mission_id")
+  source     String @default("director")
+  mission    LifeMission? @relation(fields: [missionId], references: [id], onDelete: SetNull)
+  @@unique([day, plannedAt, kind])
+  @@index([plannedAt, consumedAt])
+  @@map("life_spawn_slots")
 }
 
 model LifeStoryMission {

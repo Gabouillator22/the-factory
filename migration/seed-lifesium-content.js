@@ -55,9 +55,11 @@ async function tableExists(db, name) {
 
     if (await tableExists(db, 'life_story_missions')) {
       n = 0;
-      const character = await db.query('SELECT level FROM life_character WHERE id = $1', ['main']);
-      const level = Number(character.rows[0]?.level || 1);
-      const chapter = level >= 75 ? 7 : level >= 50 ? 6 : level >= 35 ? 5 : level >= 20 ? 4 : level >= 10 ? 3 : level >= 5 ? 2 : 1;
+      const campaign = require('./data/lifesium-campaign.json');
+      const todayLocal = new Intl.DateTimeFormat('en-CA', { timeZone: process.env.LIFESIUM_TZ || 'Asia/Bangkok' }).format(new Date());
+      const current = campaign.chapters.find((c) => c.start <= todayLocal && todayLocal <= c.end);
+      const chapter = current ? current.index : 1;
+      report.current_chapter = current ? `${current.index} ${current.name}` : 'none';
       for (const story of content.story_missions) {
         const r = await db.query(
           `INSERT INTO life_story_missions (id, key, chapter, title_seed, giver_key, domain, proof, xp, points, description, completes_when, status)
@@ -84,9 +86,15 @@ async function tableExists(db, name) {
       }
       report.goals_seeded = n;
     } else report.goals = 'table missing — run migration/add-lifesium-story-goals.js';
+
+    // Retire the previous generic pack. Only unmodified seed rows: habits are deactivated, story/goal seeds removed if not completed.
+    const ret = content.retired || {};
+    if (ret.habits?.length) { const r = await db.query('UPDATE life_habits SET active = false WHERE name = ANY($1) AND active = true', [ret.habits]); report.habits_retired = r.rowCount; }
+    if (ret.templates?.length) { const r = await db.query('UPDATE life_challenge_templates SET active = false WHERE key = ANY($1) AND active = true', [ret.templates]); report.templates_retired = r.rowCount; }
+    if (ret.story?.length && await tableExists(db, 'life_story_missions')) { const keep = content.story_missions.map((x) => x.key); const r = await db.query("DELETE FROM life_story_missions WHERE key = ANY($1) AND NOT (key = ANY($2)) AND status <> 'completed'", [ret.story, keep]); report.story_retired = r.rowCount; }
+    if (ret.goals?.length && await tableExists(db, 'life_goals')) { const r = await db.query("DELETE FROM life_goals WHERE key = ANY($1) AND status = 'active'", [ret.goals]); report.goals_retired = r.rowCount; }
     console.log(JSON.stringify(report, null, 2));
   } finally {
     await db.end?.();
-    process.exit(0);
   }
-})().catch((e) => { console.error(e); process.exit(1); });
+})().then(() => process.exit(0)).catch((e) => { console.error(e); process.exit(1); });

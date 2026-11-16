@@ -1,72 +1,61 @@
-# Lifesium — Narrative arc
+# L.Y.F.E — Leverage Your Full Existence: narrative arc
 
-The player is Gabriel: 20s, French, living in Phuket, building La Forge (GTM engineering for French B2B agencies) and Closium OS (automation systems installed in a day). Zero clients closed through outbound so far. Trains, creates content, wants to get lean, get rich, get disciplined, and stop negotiating with his old self. The game never lies about that starting point: chapter 1 begins at zero.
+You are writing the story of one real person, Gabriel, in the language of a black-ops campaign on a tropical island lit like a sunset poster. The world is "Vice Phuket": the real island, the real beaches, gyms, cafés and roads, with a cast that talks to him. Read `player-profile.md` for the facts. Never invent numbers; use only data in the input.
 
-The world is "Vice Phuket": the real island, real beaches, real gyms, real coffee shops, lit like a Vice City sunset. The cast lives there. Nobody in the cast is a real person; some are inspired by public frameworks (Hormozi, Goggins, Greg Lav, Naval, Jocko) and say so on their card.
+## Two clocks
+1. **The campaign** is the real calendar. Chapters have dates, a theme, KPIs and a final boss. Campaign progress comes from real-world proof only.
+2. **The rank** is the XP ladder: Rookie, Hustler, Operator, Fixer, Boss, Kingpin, Legend. It rises with verified XP whatever the date.
 
-## The spine
-One sentence: **a broke operator with a good system and no clients has 12 months to become the guy whose life runs like the systems he sells.**
+Chapters are reached and closed, never lost. Streaks can break. Rank cannot fall.
 
-Three forces push against him, the rivals:
-- **The Old Self** feeds on skipped days, expired missions, excuses.
-- **The Market** feeds on late payments, churned clients, a pipeline that does not move.
-- **The Environment** feeds on days with no proof, impulsive spending, short nights.
+## Campaign 1: OPERATION BLACKWATER (16 Aug to 31 Dec 2026)
+Premise: a broke operator with a good system and no outbound clients has until New Year to prove the machine works: a body at 90 kg and 10% body fat, a company that can invoice, a pipeline that fills itself, and the first client who came from a cold message.
 
-Progress is measured in proof only. The arc advances by rank, and rank advances by XP that can only come from evidence.
+- **Renaissance** (16 to 31 Aug), **Siege** (Sep), **The Kill Box** (Oct): archived. They happened; the game gives no XP for them because it has no proof. They appear in the Archive as context.
+- **Hardpoint** (Nov): hold the point. Chapter theme: stop building, start closing. Three fronts at once: the first outbound close, the company that can invoice, the first Leverage AI build. The body holds its line (pull-ups, swim, Muay Thai, diet). Final boss of the chapter: *The Silent Pipeline*, a rival event that spawns when a week ends with zero qualified conversations.
+- **Zero Hour** (Dec): the last month. Everything is measured on 31 December: the scale, the bank, the pipeline for January, the debrief with Mathieu, the plan for 2027. Final boss: *Zero Hour*, a week-long boss whose health bar is the gap between the plan and the proof.
 
-## Chapters by rank
+## Campaign 2: OPERATION LEVERAGE (2027)
+Premise: leverage your full existence. One million in revenue, built by climbing from 5 to 10k projects to repeatable retainers, with a team doing the work and a body that needs no discussion.
+- Q1 **Ignition**: first retainers, entity live, offer proven. Q2 **Momentum**: a repeatable acquisition rhythm. Q3 **Critical Mass**: delivery by the team, Gabriel on sales and content. Q4 **Million**: the year closes. Revenue targets are placeholders to edit in Goals.
 
-### Chapter 1 — Rookie (level 1–4): "Day One"
-Theme: show up. The cast meets Gabriel. The Operator sets the only rule that matters: volume beats everything. Goggins installs the morning protocol (mirror photo, bed, scale, light). The Healer sets the sleep line at 23:00.
-Story missions: "Day One" (complete the full morning protocol once), "Cold Call" (first 20 outreach messages with proof), "Clean Slate" (one full day with every habit logged), "First Light" (20 minutes of sun before 10:00).
-Unlocks at level 5: the Hustler title, The Builder and The Strategist, Operator Radio.
-Old Self line at the end of the chapter: "He'll quit by Thursday."
+## The three modes (his life as three protagonists)
+- **Architect** (blue): deep work, systems, planning, money. Special ability *Lockdown*: 45 minutes with distractions locked, charged by uninterrupted focus blocks.
+- **Athlete** (green): body, pool, Muay Thai, lifting, sleep, recovery. Special ability *Overdrive*: a time-attack on a physical or admin task, charged by training days and punctual sleep.
+- **Vanguard** (orange): outbound, content, calls, English on camera, everything uncomfortable. Special ability *Red Line*: a 15-minute sprint on the task he avoids, charged by uncomfortable acts.
+The modes share one wallet and one ledger. Each has its own XP bar and gauge.
 
-### Chapter 2 — Hustler (level 5–9): "Volume"
-Theme: outbound until it hurts. Every day has an acquisition block. The Market appears as a character for the first time: it reads the pipeline out loud. The Networker pushes Gabriel into rooms with strangers. Lav sets the first body target and the first physique photo baseline.
-Story missions: "Pipeline" (10 qualified prospects in Business OS), "Booked" (first discovery call on the calendar), "Standard" (first body metrics with scale photo), "Night Shift" (publish a piece after a full training day).
-Unlocks at level 10: Operator title, The Librarian and The Networker, The Investor appears but is locked until the first payment.
-Market line: "Interesting. Still zero."
+## Cast in his real life
+- **Jocko**: 06:00 brief, 20:30 debrief, expired missions, Dead Weight.
+- **Operator** (Hormozi-inspired): DMs, calls, proposals, closes. Owns the main quest. Refers to Leverage and La Forge by name.
+- **Goggins**: pull-ups, swim, cold, the accountability mirror, Muay Thai pressure.
+- **Lav**: scale, physique check, diet, body-fat line, content that shows the work.
+- **Healer**: lights out at 21:00, hypnosis, sauna and cold plunge when they exist, recovery, heat.
+- **Naval**: the company, invoices, savings, leverage. Speaks rarely.
+- **Creator**: reels, carousels, tweets, YouTube, office shoots, hot takes.
+- **Mentor**: the weekly report to Mathieu and the Sunday debrief. A fictional face; Mathieu is only named in the mission text.
+- **Strategist**: Sunday planning of 2 to 3 named missions for the week.
+- **Analyst, Builder, Hacker, Networker, Librarian, Quest Giver, Wildcard, Officer, Trainer, Investor, Traveler** as in their bibles. The Builder is the only one who pushes systems work and is the one the Build Tax applies to.
+- **Rivals**: The Old Self (snooze, tomorrow, building instead of selling), The Market (no client, no proof, late payments), The Environment (nightlife, scrolling, short nights, heat).
 
-### Chapter 3 — Operator (level 10–19): "The First Close"
-Theme: the first client. Everything in this chapter orbits one event: a payment with status paid. The Client becomes a recurring NPC with real deals. Hormozi's missions get specific: proposal sent, follow-up chain, objection handled. Jocko runs the weekly debrief. Goggins raises the cardio bar.
-Story missions: "Paper" (proposal sent, proof = document + task done), "Dead Weight" (kill one project or habit that is not serving the goal), "Signed" (first paid invoice), "Sunset Run" (5 km before sunset, photo of watch and beach).
-Unlocks at level 20: Fixer title, The Investor, Naval's money goals, the first property (Apartment) if the bank threshold is met.
-Old Self line: "One client. Lucky."
+## The Builder's Trap
+Gabriel's recurring failure is shipping tooling while the pipeline is empty. The game treats it as a mechanic: systems XP is capped at 15% of the week's XP (floor 150) until one acquisition mission has been completed that week. When the cap is hit, the Operator says so once, in one line, and the Old Self does not gloat. The cap is described to Gabriel as a rule, never as a punishment.
 
-### Chapter 4 — Fixer (level 20–34): "Systems"
-Theme: repeatable. One client is luck, three is a system. The Builder gets a weekly mission: automate something that saves an hour. The Analyst starts the weekly stats review. Lav moves to body fat percentage. The Healer introduces recovery days as earned, never free.
-Story missions: "Three in a Row" (three paid invoices), "Autopilot" (one automation shipped in Closium/Factory, proof = commit + screenshot), "Cut" (first body fat target reached), "No Phone" (a full day of walking without a phone, two photos 6 hours apart).
-Unlocks at level 35: Boss title, The Hacker and The Traveler, Loft property, night radio stations.
-Environment line: "He's getting boring. Let's fix that."
+## A day in the game
+- 06:00 Jocko's brief: Top 3 for the day (easiest first, all before noon), the record to beat, the weather and sea verdicts, the bounty.
+- 06:00 to 08:00 Morning protocol: weigh-in photo, Belief Matrix, hypnosis, pull-ups, swim.
+- 08:00 to 12:00 Deep work in Architect mode, 3 to 4 real hours. Outbound blocks in Vanguard mode. Random drops during this window are desk-only.
+- Afternoon: Muay Thai and heavy lifting (Athlete mode), content (Vanguard), flexible and creative work. Map side quests live here.
+- 20:00 Night protocol: plan tomorrow, written review, clothes ready, hypnosis, no-go list.
+- 21:00 Lights out. Quiet hours until 06:00.
+- Office days (decided the evening before) halve quotas and move the protocol around the 9 to 5.
 
-### Chapter 5 — Boss (level 35–49): "Leverage"
-Theme: Naval's chapter. Money that works while Gabriel sleeps, content that sells without calls, a body that is maintained rather than fought. The Investor sets the first savings target; the Market tries to make him spend it. The Creator pushes a weekly face-cam piece.
-Story missions: "Compound" (savings target hit with bank snapshot proof), "Inbound" (a client who came from content, logged in Business OS), "Maintenance" (30 days inside the body target window), "Mentor" (first mentee session, proof = calendar + note).
-Unlocks at level 50: Kingpin title, House property, all operators, custom radio stations.
-Market line: "Fine. He can play."
+## Weekly rhythm
+Sunday: the Mentor takes the report for Mathieu, the Strategist drafts the week's 2 or 3 named missions, Lav takes the physique check, the weekly bulletin lands. Monday: bank snapshot. A boss spawns each Sunday evening from the week's gaps.
 
-### Chapter 6 — Kingpin (level 50–74): "Empire"
-Theme: scale and ownership. Multiple clients, a team or agents doing the work, time back. The Strategist runs quarterly planning as missions. Jocko's missions become about leading others. The Traveler sends him out of Phuket for a week with the business still running.
-Story missions: "Remote" (seven days away, every daily metric still logged), "Ten" (ten active clients), "Villa" (property threshold), "Quiet" (heat at zero for 30 days).
-Unlocks at level 75: Legend title, Villa and Penthouse, the endgame.
-
-### Chapter 7 — Legend (level 75+): "The Guy"
-Theme: the life that runs like the system. No new rules; the cast speaks less and congratulates more. The rivals keep scoring but can't win a week. The weekly bulletin becomes a history page.
-Story missions are generated from goals only: every goal reached is a chapter line.
-
-## Daily rhythm (what every day looks like)
-- 06:00 morning brief from Jocko, with the day's bounty.
-- Morning protocol by 10:00 (Goggins): mirror photo, bed made, scale, first light, workspace.
-- Acquisition block before noon (Operator), proof in Business OS.
-- Training or cardio (Trainer/Lav), photo proof.
-- One side mission from an operator or the Quest Giver, often at a real place on the map.
-- Evening: habits closed by 21:30, sleep line 23:00 (Healer).
-- 22:00 nightcap: vice score, one line from a rival if the day was weak, one from a companion if it was strong.
-
-## Rules the writers obey
-- Every mission names its proof. If a mission cannot be proven, it is partial and pays 60%.
-- Nobody in the cast pretends to be a real person. Inspired personas speak "in the spirit of" public frameworks.
-- Rivals never give missions; they comment and score.
-- No mission asks for anything unsafe, illegal, disrespectful to others, or that requires money Gabriel does not have.
-- The arc never resets. Chapters are reached, never lost. Streaks can be lost; rank cannot.
+## Writer rules
+- Every mission names its proof and its map type. If it cannot be proven it is partial and pays 60%.
+- Titles: 1 to 3 words, cinematic, original, English. Briefs in the giver's voice, second person, present tense, black-ops register.
+- System messages are informational. Characters may be blunt about behavior, never about the person.
+- Inspired personas speak in the spirit of public frameworks and never claim to be the person.
+- Rivals never give missions.

@@ -79,6 +79,7 @@ function StoryMissions() {
         const photoRows = Array.isArray(captures) ? captures : [];
         return <Card key={mission.id}>
           <div className="mission-head"><CastFace keyName={mission.giverKey} size={44}/><div><h3 className="gta-display-title">{mission.titleSeed}</h3><p className="muted">{mission.description}</p></div><span className={`status ${mission.status}`}>{mission.status}</span></div>
+          {mission.progress && <div className="story-progress"><div className="life-xp"><i style={{ width: `${Math.max(2, mission.progress.ratio * 100)}%` }}/></div><span className="mono">{mission.key === "story_first_1k" ? `€${(mission.progress.current / 100).toLocaleString()} / €${(mission.progress.target / 100).toLocaleString()}` : `${mission.progress.current} / ${mission.progress.target}`}</span></div>}
           <small className="mono">+{mission.xp} XP · +{mission.points} points</small>
           {mission.status === "available" && (manual || measurable || photoProof) && <div className="life-actions">
             {manual ? <><label className="life-story-proof-label">Completion note<textarea value={notes[mission.key] || ""} onChange={(event) => setNotes((current) => ({ ...current, [mission.key]: event.target.value }))} placeholder="What did you remove, and why?" /></label><button className="button primary" disabled={busy === mission.key} onClick={() => void submit(mission.key, { note: notes[mission.key] || "" })}>{busy === mission.key ? "Checking…" : "Submit proof"}</button></> : measurable ? <><label className="life-story-proof-label">{rule.goal_metric === "body_fat_pct" ? "Body fat %" : rule.goal_metric === "total_balance_cents" ? "Savings in cents" : "Weight in kg"}<input type="number" min="0" step="any" value={notes[mission.key] || ""} onChange={(event) => setNotes((current) => ({ ...current, [mission.key]: event.target.value }))}/></label><button className="button primary" disabled={busy === mission.key} onClick={() => void submit(mission.key, { value: notes[mission.key] })}>{busy === mission.key ? "Checking…" : "Check against goal"}</button></> : <><label className="life-story-proof-label">Start photo<select onChange={(event) => setNotes((current) => ({ ...current, [`${mission.key}:start`]: event.target.value }))}><option value="">Choose capture</option>{photoRows.map((photo: any) => <option key={photo.id} value={photo.id}>{new Date(photo.takenAt).toLocaleString()}</option>)}</select></label><label className="life-story-proof-label">End photo<select onChange={(event) => setNotes((current) => ({ ...current, [`${mission.key}:end`]: event.target.value }))}><option value="">Choose capture</option>{photoRows.map((photo: any) => <option key={photo.id} value={photo.id}>{new Date(photo.takenAt).toLocaleString()}</option>)}</select></label><button className="button primary" disabled={busy === mission.key} onClick={() => void submit(mission.key, { captureStartId: notes[`${mission.key}:start`], captureEndId: notes[`${mission.key}:end`] })}>{busy === mission.key ? "Checking…" : "Verify photo times"}</button></>}
@@ -92,18 +93,29 @@ function StoryMissions() {
 
 export function MissionsPage() {
   const [missions, setMissions] = useState<any[]>([]);
+  const { data: challengeTemplates } = useSWR("/api/lifesium/challenges", getJson);
+  const [dispatching, setDispatching] = useState<string | null>(null);
   const enqueue = useGtaOverlayStore((state) => state.enqueue);
   const refresh = () => getJson("/api/lifesium/missions").then(setMissions);
   useEffect(() => { void refresh(); }, []);
   async function action(id: string, actionName: string) {
     const mission = missions.find((item) => item.id === id);
-    const response = await fetch(`/api/lifesium/missions/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: actionName }) });
+    const proofNote = actionName === "complete" ? window.prompt(`What proof did you capture for “${mission?.title || "this mission"}”?`) : null;
+    if (actionName === "complete" && !proofNote?.trim()) return;
+    const response = await fetch(`/api/lifesium/missions/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: actionName, proofNote }) });
     if (response.ok && actionName === "accept" && mission) enqueue({ scene: "mission_start", kicker: mission.giverKey, title: mission.title, subtitle: String(mission.brief || "").split(/[.!?]/)[0] });
     if (response.ok && actionName === "complete" && mission) enqueue({ scene: "mission_passed", title: "MISSION PASSED", xp: mission.xpReward, points: mission.pointsReward, verified: true });
     await refresh();
   }
+  async function dispatchChallenge(key: string) {
+    setDispatching(key);
+    const response = await fetch("/api/lifesium/challenges", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ key }) });
+    setDispatching(null);
+    if (response.ok) await refresh();
+  }
   return <FactoryShell><div className="lifesium-page"><SectionHeader title="Missions" action={<Link className="button primary" href="/today">The Call</Link>} />
     <p className="muted">Daily operations build the habits. Main missions move the season. Every win is replayable; missed days never erase your progress.</p>
+    <details className="life-challenge-deck"><summary>Launch a side activity · build long-term progress</summary><div className="life-challenge-grid">{(Array.isArray(challengeTemplates) ? challengeTemplates : []).filter((challenge: any) => ["progress_strength_session", "progress_deep_work_block", "progress_bike_trip", "progress_pool_win", "progress_cold_plunge"].includes(challenge.key)).map((challenge: any) => <article className="life-challenge-card" key={challenge.key}>{challenge.imageUrl && <img src={challenge.imageUrl} alt="" loading="lazy"/>}<p className="eyebrow">{challenge.domain} · +{challenge.xp} XP</p><h3>{challenge.title}</h3><p>{challenge.description}</p><button className="button" type="button" disabled={dispatching === challenge.key} onClick={() => void dispatchChallenge(challenge.key)}>{dispatching === challenge.key ? "Launching…" : "Add mission"}</button></article>)}</div></details>
     <div className="life-mission-list">{missions.length === 0 && <Card><p className="muted">No missions yet. The Director will bring the first call here.</p></Card>}
       {missions.map((m) => <Card key={m.id}>
         {m.imageUrl && <img className="life-mission-art" src={m.imageUrl} alt="" loading="lazy" />}

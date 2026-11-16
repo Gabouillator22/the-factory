@@ -415,6 +415,16 @@ body { background-image: radial-gradient(ellipse 55% 30% at 20% -10%, rgba(255,1
 .alfred-action-card p { margin: 7px 0; line-height: 1.45; }
 .alfred-action-card .eyebrow { color: #abedab; }
 .alfred-notice { margin-top: 14px; color: #abedab; }
+.life-challenge-deck { margin: 18px 0 22px; border: 1px solid rgba(255,255,255,.1); border-radius: 12px; background: rgba(255,255,255,.018); }
+.life-challenge-deck summary { padding: 14px 17px; color: var(--text-primary); cursor: pointer; font-weight: 600; }
+.life-challenge-grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(190px,1fr)); gap: 10px; padding: 0 12px 12px; }
+.life-challenge-card { min-width: 0; padding: 12px; border: 1px solid rgba(255,255,255,.1); border-radius: 10px; background: #101114; }
+.life-challenge-card img { width: 100%; height: 110px; border-radius: 7px; object-fit: cover; }
+.life-challenge-card h3 { margin: 6px 0; font-size: 16px; }
+.life-challenge-card p:not(.eyebrow) { min-height: 60px; color: var(--text-muted); line-height: 1.4; }
+.story-progress { display: grid; grid-template-columns: minmax(80px,1fr) auto; align-items: center; gap: 12px; margin: 12px 0 8px; }
+.story-progress .life-xp { height: 7px; }
+.story-progress .mono { color: var(--text-muted); font-size: 12px; }
 @media (max-width: 800px) { .alfred-layout { grid-template-columns: 1fr; } .alfred-conversation { min-height: 300px; max-height: 48vh; } }
 .weekly-edition { margin-top: 24px; padding: clamp(18px, 4vw, 40px); }
 .weekly-edition h2 { max-width: 760px; margin: 12px 0 22px; font-size: clamp(32px, 5vw, 60px); }

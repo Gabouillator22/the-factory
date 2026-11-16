@@ -1,0 +1,1329 @@
+{
+ "version": 1,
+ "brand": {
+  "name": "L.Y.F.E",
+  "tagline": "Leverage Your Full Existence",
+  "internal_prefix": "life_ (unchanged)"
+ },
+ "campaigns": [
+  {
+   "key": "blackwater",
+   "name": "Operation Blackwater",
+   "start": "2026-08-16",
+   "end": "2026-12-31",
+   "premise": "A broke operator with a good system and no outbound clients has until New Year to prove the machine works."
+  },
+  {
+   "key": "leverage",
+   "name": "Operation Leverage",
+   "start": "2027-01-01",
+   "end": "2027-12-31",
+   "premise": "Leverage your full existence: one million in revenue, a team doing the work, a body that needs no discussion."
+  }
+ ],
+ "chapters": [
+  {
+   "index": 1,
+   "campaign": "blackwater",
+   "key": "renaissance",
+   "name": "Renaissance",
+   "start": "2026-08-16",
+   "end": "2026-08-31",
+   "status": "archived",
+   "theme": "Rebuild the base."
+  },
+  {
+   "index": 2,
+   "campaign": "blackwater",
+   "key": "siege",
+   "name": "Siege",
+   "start": "2026-09-01",
+   "end": "2026-09-30",
+   "status": "archived",
+   "theme": "Volume until something breaks."
+  },
+  {
+   "index": 3,
+   "campaign": "blackwater",
+   "key": "kill_box",
+   "name": "The Kill Box",
+   "start": "2026-10-01",
+   "end": "2026-10-31",
+   "status": "archived",
+   "theme": "Narrow the target, raise the offer."
+  },
+  {
+   "index": 4,
+   "campaign": "blackwater",
+   "key": "hardpoint",
+   "name": "Hardpoint",
+   "start": "2026-11-01",
+   "end": "2026-11-30",
+   "status": "active",
+   "theme": "Hold the point: stop building, start closing.",
+   "boss": "The Silent Pipeline",
+   "kpis": [
+    "first outbound close",
+    "the entity can invoice",
+    "first Leverage AI build in motion",
+    "body holds the line"
+   ]
+  },
+  {
+   "index": 5,
+   "campaign": "blackwater",
+   "key": "zero_hour",
+   "name": "Zero Hour",
+   "start": "2026-12-01",
+   "end": "2026-12-31",
+   "status": "locked",
+   "theme": "Everything is measured on 31 December.",
+   "boss": "Zero Hour",
+   "kpis": [
+    "two clients signed",
+    "90 kg at 10% body fat",
+    "January pipeline of 30",
+    "debrief with Mathieu"
+   ]
+  },
+  {
+   "index": 6,
+   "campaign": "leverage",
+   "key": "ignition",
+   "name": "Ignition",
+   "start": "2027-01-01",
+   "end": "2027-03-31",
+   "status": "locked",
+   "theme": "First retainers, entity live, offer proven."
+  },
+  {
+   "index": 7,
+   "campaign": "leverage",
+   "key": "momentum",
+   "name": "Momentum",
+   "start": "2027-04-01",
+   "end": "2027-06-30",
+   "status": "locked",
+   "theme": "A repeatable acquisition rhythm."
+  },
+  {
+   "index": 8,
+   "campaign": "leverage",
+   "key": "critical_mass",
+   "name": "Critical Mass",
+   "start": "2027-07-01",
+   "end": "2027-09-30",
+   "status": "locked",
+   "theme": "Delivery by the team, Gabriel on sales and content."
+  },
+  {
+   "index": 9,
+   "campaign": "leverage",
+   "key": "million",
+   "name": "Million",
+   "start": "2027-10-01",
+   "end": "2027-12-31",
+   "status": "locked",
+   "theme": "The year closes."
+  }
+ ],
+ "weekly_ops": [
+  {
+   "week_start": "2026-11-16",
+   "title_seed": "Open Line",
+   "giver_key": "operator",
+   "domain": "business",
+   "description": "Three discovery calls booked this week.",
+   "completes_when": {
+    "template": "book_call",
+    "count": 3
+   },
+   "xp": 200,
+   "points": 100,
+   "mode": "vanguard"
+  },
+  {
+   "week_start": "2026-11-16",
+   "title_seed": "Lockdown",
+   "giver_key": "jocko",
+   "domain": "discipline",
+   "description": "Three deep work days of four hours, verified by Work Mode.",
+   "completes_when": {
+    "habit": "deep_work_4h",
+    "medal": "gold",
+    "count": 3
+   },
+   "xp": 200,
+   "points": 100,
+   "mode": "architect"
+  },
+  {
+   "week_start": "2026-11-16",
+   "title_seed": "Iron Week",
+   "giver_key": "goggins",
+   "domain": "gym",
+   "description": "Pull-ups at 50 on five days, a swim on five days, a weigh-in every morning.",
+   "completes_when": {
+    "habit": "pullups_50",
+    "min_value": 50,
+    "count": 5
+   },
+   "xp": 200,
+   "points": 100,
+   "mode": "athlete"
+  },
+  {
+   "week_start": "2026-11-23",
+   "title_seed": "The Paper Trail",
+   "giver_key": "naval",
+   "domain": "money",
+   "description": "Jurisdiction chosen and an accountant call booked.",
+   "completes_when": {
+    "heist": "the_company",
+    "stage": "setups",
+    "count": 2
+   },
+   "xp": 250,
+   "points": 125,
+   "mode": "architect"
+  },
+  {
+   "week_start": "2026-11-23",
+   "title_seed": "Proof of Offer",
+   "giver_key": "strategist",
+   "domain": "business",
+   "description": "The Leverage AI builds offer page is live with one case study from a current client.",
+   "completes_when": {
+    "manual_note": true
+   },
+   "xp": 250,
+   "points": 125,
+   "mode": "architect"
+  },
+  {
+   "week_start": "2026-11-23",
+   "title_seed": "Cut Line",
+   "giver_key": "lav",
+   "domain": "gym",
+   "description": "Weight on or under the target line at Sunday's check-in.",
+   "completes_when": {
+    "goal_metric": "weight_kg"
+   },
+   "xp": 200,
+   "points": 100,
+   "mode": "athlete"
+  },
+  {
+   "week_start": "2026-11-30",
+   "title_seed": "Zero Hour Brief",
+   "giver_key": "strategist",
+   "domain": "business",
+   "description": "The December plan written on paper and set in Tasks: Top 3 per week through 31 December.",
+   "completes_when": {
+    "template": "weekly_plan",
+    "count": 1
+   },
+   "xp": 150,
+   "points": 75,
+   "mode": "architect"
+  },
+  {
+   "week_start": "2026-11-30",
+   "title_seed": "Silver Output",
+   "giver_key": "creator",
+   "domain": "content",
+   "description": "Silver on the content quotas on three days.",
+   "completes_when": {
+    "quota_medal": "silver",
+    "count": 3
+   },
+   "xp": 200,
+   "points": 100,
+   "mode": "vanguard"
+  },
+  {
+   "week_start": "2026-11-30",
+   "title_seed": "Pipeline 30",
+   "giver_key": "operator",
+   "domain": "business",
+   "description": "Thirty qualified prospects with a next action.",
+   "completes_when": {
+    "template": "pipeline_30",
+    "count": 1
+   },
+   "xp": 250,
+   "points": 125,
+   "mode": "architect"
+  },
+  {
+   "week_start": "2026-12-07",
+   "title_seed": "The Close I",
+   "giver_key": "operator",
+   "domain": "money",
+   "description": "Two proposals sent.",
+   "completes_when": {
+    "template": "send_proposal",
+    "count": 2
+   },
+   "xp": 250,
+   "points": 125,
+   "mode": "vanguard"
+  },
+  {
+   "week_start": "2026-12-07",
+   "title_seed": "Perfect Five",
+   "giver_key": "jocko",
+   "domain": "discipline",
+   "description": "Five perfect days out of seven.",
+   "completes_when": {
+    "protocol": "perfect_day",
+    "count": 5,
+    "window_days": 7
+   },
+   "xp": 250,
+   "points": 125,
+   "mode": "athlete"
+  },
+  {
+   "week_start": "2026-12-14",
+   "title_seed": "Closing Argument",
+   "giver_key": "operator",
+   "domain": "money",
+   "description": "Every open proposal followed up in writing.",
+   "completes_when": {
+    "template": "follow_up_chain",
+    "count": 3
+   },
+   "xp": 250,
+   "points": 125,
+   "mode": "vanguard"
+  },
+  {
+   "week_start": "2026-12-14",
+   "title_seed": "Seven Clean",
+   "giver_key": "lav",
+   "domain": "gym",
+   "description": "Seven days of Diet 100%.",
+   "completes_when": {
+    "template": "diet_perfect_week",
+    "count": 1
+   },
+   "xp": 250,
+   "points": 125,
+   "mode": "athlete"
+  },
+  {
+   "week_start": "2026-12-21",
+   "title_seed": "Last Mile",
+   "giver_key": "jocko",
+   "domain": "discipline",
+   "description": "Protocol streak unbroken through the holiday week.",
+   "completes_when": {
+    "protocol": "morning_protocol",
+    "count": 7,
+    "window_days": 7
+   },
+   "xp": 300,
+   "points": 150,
+   "mode": "athlete"
+  },
+  {
+   "week_start": "2026-12-21",
+   "title_seed": "Archive",
+   "giver_key": "jocko",
+   "domain": "discipline",
+   "description": "Clean Slate: archive what does not serve 2027.",
+   "completes_when": {
+    "manual_note": true
+   },
+   "xp": 100,
+   "points": 50,
+   "mode": "architect"
+  },
+  {
+   "week_start": "2026-12-28",
+   "title_seed": "Zero Hour",
+   "giver_key": "mentor",
+   "domain": "business",
+   "description": "31 December: scale check, bank snapshot, report and 2027 plan with Mathieu.",
+   "completes_when": {
+    "template": "mentor_report",
+    "count": 1
+   },
+   "xp": 400,
+   "points": 200,
+   "mode": "architect"
+  }
+ ],
+ "heists": [
+  {
+   "key": "the_company",
+   "name": "The Company",
+   "giver_key": "naval",
+   "domain": "money",
+   "mode": "architect",
+   "summary": "Create the legal entity that can invoice other companies. Heist, four stages.",
+   "stages": [
+    {
+     "stage": "scouting",
+     "title": "Scouting",
+     "tasks": [
+      "Compare the jurisdictions on the table (US, London, Dubai) on tax, banking, time cost",
+      "Write the three constraints that decide it (residence, clients, payment rails)"
+     ]
+    },
+    {
+     "stage": "approach",
+     "title": "Approach",
+     "choice": {
+      "smart": "Accountant-led, slower, compliant, a few more setups",
+      "loud": "Fastest online route, fewer setups, more risk of redo"
+     },
+     "note": "The app never gives legal or tax advice. The Authority NPC only schedules and checks proof."
+    },
+    {
+     "stage": "setups",
+     "title": "Setups",
+     "tasks": [
+      "Book the accountant or advisor call",
+      "Collect KYC documents",
+      "Open the business bank and payment accounts",
+      "Build the invoice template and numbering"
+     ]
+    },
+    {
+     "stage": "finale",
+     "title": "Finale",
+     "tasks": [
+      "Issue the first invoice from the entity",
+      "Debrief: what it cost, what it unlocked"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "leverage_first_build",
+   "name": "Leverage One",
+   "giver_key": "operator",
+   "domain": "business",
+   "mode": "vanguard",
+   "summary": "First Leverage AI build: custom system at 5k plus a retainer.",
+   "stages": [
+    {
+     "stage": "scouting",
+     "title": "Scouting",
+     "tasks": [
+      "List 50 English-speaking founders at 20 to 50k a month",
+      "Pick the one pain the offer fixes in 14 days"
+     ]
+    },
+    {
+     "stage": "approach",
+     "title": "Approach",
+     "choice": {
+      "smart": "Content-led authority: office shoots plus rebranded Instagram, fewer DMs",
+      "loud": "Volume: 100 DMs a day for ten days, no waiting for content"
+     }
+    },
+    {
+     "stage": "setups",
+     "title": "Setups",
+     "tasks": [
+      "Rebrand the 13.5k account for Leverage AI builds",
+      "Offer page live with one case study",
+      "Booking link and call script",
+      "DM sequence of three messages"
+     ]
+    },
+    {
+     "stage": "finale",
+     "title": "Finale",
+     "tasks": [
+      "Discovery call held",
+      "Proposal sent",
+      "Payment marked paid in Business OS"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "client_14_days",
+   "name": "14 Days",
+   "giver_key": "operator",
+   "domain": "business",
+   "mode": "architect",
+   "template": true,
+   "summary": "The La Forge delivery process as a heist template, instantiated per client (Jumlé, MGR26, every new one). Delivered in 14 days or refunded.",
+   "stages": [
+    {
+     "stage": "scouting",
+     "title": "Audit",
+     "day": 0,
+     "tasks": [
+      "Audit call held",
+      "Current process mapped"
+     ]
+    },
+    {
+     "stage": "approach",
+     "title": "Scope",
+     "day": 3,
+     "tasks": [
+      "Scope signed off in writing"
+     ]
+    },
+    {
+     "stage": "setups",
+     "title": "Build",
+     "day": 4,
+     "tasks": [
+      "Core build done",
+      "Client review checkpoint at day 9"
+     ]
+    },
+    {
+     "stage": "finale",
+     "title": "Ship",
+     "day": 14,
+     "tasks": [
+      "Live in production",
+      "Handover and debrief"
+     ]
+    }
+   ]
+  },
+  {
+   "key": "nvy_engine",
+   "name": "NVY Engine",
+   "giver_key": "strategist",
+   "domain": "business",
+   "mode": "architect",
+   "summary": "Operations for NVY Models: the part Gabriel owns. Strategy, analytics, funnel, chatter training.",
+   "stages": [
+    {
+     "stage": "scouting",
+     "title": "Scouting",
+     "tasks": [
+      "Audit the four packages, pick the one to ship first"
+     ]
+    },
+    {
+     "stage": "setups",
+     "title": "Setups",
+     "tasks": [
+      "Analytics dashboard",
+      "Funnel map",
+      "Chatter training SOP"
+     ]
+    },
+    {
+     "stage": "finale",
+     "title": "Finale",
+     "tasks": [
+      "First weekly performance report to Mike"
+     ]
+    }
+   ]
+  }
+ ],
+ "modes": [
+  {
+   "key": "architect",
+   "name": "Architect",
+   "color": "#65B4D4",
+   "dark": "#486774",
+   "domains": [
+    "business",
+    "systems",
+    "learning",
+    "money"
+   ],
+   "ability": {
+    "name": "Lockdown",
+    "effect": "45 minutes with distractions locked and a 25% XP bonus on that block",
+    "charge": "uninterrupted focus blocks of 45+ minutes",
+    "cooldown_hours": 24
+   }
+  },
+  {
+   "key": "athlete",
+   "name": "Athlete",
+   "color": "#ABEDAB",
+   "dark": "#557655",
+   "domains": [
+    "gym",
+    "health"
+   ],
+   "ability": {
+    "name": "Overdrive",
+    "effect": "time-attack on one physical or admin task, 25% XP bonus if inside the limit",
+    "charge": "training days and bedtime by 21:00",
+    "cooldown_hours": 24
+   }
+  },
+  {
+   "key": "vanguard",
+   "name": "Vanguard",
+   "color": "#FFA357",
+   "dark": "#7F512B",
+   "domains": [
+    "social",
+    "content",
+    "discipline"
+   ],
+   "ability": {
+    "name": "Red Line",
+    "effect": "15-minute sprint on the task being avoided, 25% XP bonus",
+    "charge": "uncomfortable acts and outbound volume",
+    "cooldown_hours": 24
+   }
+  }
+ ],
+ "stats": [
+  {
+   "key": "endurance",
+   "name": "Endurance",
+   "from": [
+    "swim",
+    "muay_thai",
+    "cardio",
+    "run",
+    "ride"
+   ],
+   "titles": [
+    "Winded",
+    "Conditioned",
+    "Hardened",
+    "Relentless",
+    "Iron Lungs"
+   ]
+  },
+  {
+   "key": "strength",
+   "name": "Strength",
+   "from": [
+    "pullups",
+    "lift_heavy",
+    "gym_pr"
+   ],
+   "titles": [
+    "Fragile",
+    "Capable",
+    "Strong",
+    "Heavy",
+    "Iron"
+   ]
+  },
+  {
+   "key": "precision",
+   "name": "Precision",
+   "from": [
+    "focus_minutes",
+    "ship_code"
+   ],
+   "titles": [
+    "Scattered",
+    "Focused",
+    "Sharp",
+    "Locked",
+    "Dead-Eye"
+   ]
+  },
+  {
+   "key": "discipline",
+   "name": "Discipline",
+   "from": [
+    "wake_0600",
+    "lights_out_2100",
+    "no_go_clean",
+    "diet_100"
+   ],
+   "titles": [
+    "Drifting",
+    "Steady",
+    "Disciplined",
+    "Unshakeable",
+    "Hardwired"
+   ]
+  },
+  {
+   "key": "vision",
+   "name": "Vision",
+   "from": [
+    "plan_tomorrow",
+    "weekly_plan",
+    "mentor_report",
+    "day_review"
+   ],
+   "titles": [
+    "Reactive",
+    "Planning",
+    "Strategic",
+    "Far-sighted",
+    "Architect"
+   ]
+  },
+  {
+   "key": "volume",
+   "name": "Volume",
+   "from": [
+    "dms_sent",
+    "posts",
+    "sales_calls"
+   ],
+   "titles": [
+    "Quiet",
+    "Warming",
+    "Loud",
+    "Relentless",
+    "Machine"
+   ]
+  },
+  {
+   "key": "calm",
+   "name": "Calm",
+   "from": [
+    "hypnosis",
+    "breathwork",
+    "cold_shower",
+    "sauna",
+    "cold_plunge"
+   ],
+   "titles": [
+    "Wired",
+    "Steady",
+    "Composed",
+    "Still",
+    "Unmoved"
+   ]
+  },
+  {
+   "key": "flow",
+   "name": "Flow",
+   "from": [
+    "perfect_days",
+    "ability_uses"
+   ],
+   "titles": [
+    "Unstable",
+    "Finding it",
+    "In rhythm",
+    "In the zone",
+    "Total control"
+   ]
+  }
+ ],
+ "records": [
+  {
+   "key": "pullups_day",
+   "label": "Pull-ups in a day",
+   "unit": "reps",
+   "direction": "max"
+  },
+  {
+   "key": "pullups_unbroken",
+   "label": "Pull-ups unbroken",
+   "unit": "reps",
+   "direction": "max"
+  },
+  {
+   "key": "swim_minutes",
+   "label": "Continuous swim",
+   "unit": "min",
+   "direction": "max"
+  },
+  {
+   "key": "weight_lowest",
+   "label": "Lowest weight",
+   "unit": "kg",
+   "direction": "min"
+  },
+  {
+   "key": "dms_day",
+   "label": "DMs in a day",
+   "unit": "count",
+   "direction": "max"
+  },
+  {
+   "key": "reels_day",
+   "label": "Reels in a day",
+   "unit": "count",
+   "direction": "max"
+  },
+  {
+   "key": "calls_day",
+   "label": "Sales calls in a day",
+   "unit": "count",
+   "direction": "max"
+  },
+  {
+   "key": "focus_day",
+   "label": "Deep work in a day",
+   "unit": "min",
+   "direction": "max"
+  },
+  {
+   "key": "perfect_streak",
+   "label": "Perfect days in a row",
+   "unit": "days",
+   "direction": "max"
+  },
+  {
+   "key": "protocol_streak",
+   "label": "Morning protocol streak",
+   "unit": "days",
+   "direction": "max"
+  },
+  {
+   "key": "xp_day",
+   "label": "XP in a day",
+   "unit": "xp",
+   "direction": "max"
+  }
+ ],
+ "rewards": [
+  {
+   "name": "Dinner out",
+   "cost_points": 300,
+   "real_world": true,
+   "cooldown_days": 7,
+   "cost_cents": null
+  },
+  {
+   "name": "Half day off",
+   "cost_points": 800,
+   "real_world": true,
+   "cooldown_days": 14,
+   "cost_cents": null
+  },
+  {
+   "name": "New training gear",
+   "cost_points": 600,
+   "real_world": true,
+   "cooldown_days": 30,
+   "cost_cents": null
+  },
+  {
+   "name": "Island weekend",
+   "cost_points": 2500,
+   "real_world": true,
+   "cooldown_days": 60,
+   "cost_cents": null
+  },
+  {
+   "name": "Home sauna, 2-seat wood",
+   "cost_points": 0,
+   "real_world": true,
+   "unlock": "first outbound close AND 30 perfect days",
+   "note": "You decide the purchase. The game only unlocks the right to buy it and unlocks Sauna session.",
+   "cost_cents": null
+  },
+  {
+   "name": "Cold plunge chiller",
+   "cost_points": 0,
+   "real_world": true,
+   "unlock": "first outbound close AND the sauna unlocked",
+   "note": "Unlocks Cold plunge.",
+   "cost_cents": null
+  }
+ ],
+ "rules": {
+  "build_tax": {
+   "domain": "systems",
+   "weekly_share_cap": 0.15,
+   "weekly_floor_xp": 150,
+   "lifted_by": "one acquisition mission completed in the same week",
+   "message": "Systems XP is capped until one acquisition mission is done this week."
+  },
+  "top3": {
+   "max_major_before_noon": 3,
+   "easiest_first": true,
+   "real_production_hours": [
+    3,
+    4
+   ]
+  },
+  "day_types": {
+   "free": {
+    "quota_scale": 1.0
+   },
+   "office": {
+    "quota_scale": 0.5,
+    "set_the_evening_before": true
+   },
+   "travel": {
+    "quota_scale": 0.4
+   }
+  },
+  "quiet_hours": {
+   "start": "21:00",
+   "end": "06:00"
+  },
+  "protected_blocks": [
+   {
+    "name": "Deep work",
+    "start": "08:00",
+    "end": "12:00",
+    "drops": "desk_only"
+   }
+  ],
+  "spawn": {
+   "random_drops_per_day": [
+    2,
+    4
+   ],
+   "window": [
+    "06:30",
+    "20:00"
+   ],
+   "min_gap_minutes": 90,
+   "max_pulse_missions_per_day": 6,
+   "max_event_missions_per_day": 3
+  },
+  "medals": {
+   "bronze": 0.4,
+   "silver": 0.7,
+   "gold": 1.0,
+   "keep_best_across_attempts": true
+  },
+  "completion_weights": {
+   "main": 55,
+   "side": 10,
+   "mastery": 10,
+   "random": 5,
+   "maintenance": 20
+  },
+  "checkpoints": {
+   "min_mission_days": 2,
+   "skip": {
+    "allowed": true,
+    "gold": false,
+    "replayable": true
+   }
+  },
+  "copy": {
+   "system_voice": "informational",
+   "banned": [
+    "you will lose",
+    "last chance",
+    "don't break your streak"
+   ]
+  },
+  "free_roam": {
+   "after_stable_days": 90,
+   "effect": "fewer micro-reward pings, keep weekly bulletin and big heists"
+  },
+  "stand_down": {
+   "label": "STAND DOWN",
+   "trigger": "manual button or overload score",
+   "effect": "desaturate, pause quotas for the day, recovery protocol, no ledger penalty"
+  },
+  "mode_switch_transition_ms": 600
+ },
+ "map_types": [
+  {
+   "key": "main",
+   "kind": "mission",
+   "label": "Main mission",
+   "color": "#f5c242",
+   "glyph": "giver"
+  },
+  {
+   "key": "side",
+   "kind": "mission",
+   "label": "Side mission",
+   "color": "#4fa3ff",
+   "glyph": "?"
+  },
+  {
+   "key": "challenge",
+   "kind": "mission",
+   "label": "Challenge",
+   "color": "#b36bff",
+   "glyph": "!"
+  },
+  {
+   "key": "random",
+   "kind": "mission",
+   "label": "Random drop",
+   "color": "#ff4fa3",
+   "glyph": "?",
+   "pulse": true
+  },
+  {
+   "key": "bounty",
+   "kind": "mission",
+   "label": "Bounty",
+   "color": "#8fd14f",
+   "glyph": "$"
+  },
+  {
+   "key": "urgent",
+   "kind": "mission",
+   "label": "Expiring",
+   "color": "#ff3b3b",
+   "glyph": "!",
+   "pulse": true
+  },
+  {
+   "key": "home",
+   "kind": "place",
+   "label": "Residence",
+   "color": "#ffffff",
+   "glyph": "home",
+   "cluster": [
+    "gym",
+    "pool",
+    "coworking",
+    "home"
+   ]
+  },
+  {
+   "key": "gym",
+   "kind": "place",
+   "label": "Gym",
+   "color": "#35d6e0",
+   "glyph": "dumbbell"
+  },
+  {
+   "key": "muay_thai",
+   "kind": "place",
+   "label": "Muay Thai",
+   "color": "#ff5e57",
+   "glyph": "swords"
+  },
+  {
+   "key": "pool",
+   "kind": "place",
+   "label": "Pool",
+   "color": "#4fa3ff",
+   "glyph": "waves"
+  },
+  {
+   "key": "coworking",
+   "kind": "place",
+   "label": "Coworking",
+   "color": "#2f6bff",
+   "glyph": "laptop"
+  },
+  {
+   "key": "coffee",
+   "kind": "place",
+   "label": "Coffee shop",
+   "color": "#ff8a3d",
+   "glyph": "coffee"
+  },
+  {
+   "key": "beach",
+   "kind": "place",
+   "label": "Beach",
+   "color": "#ff4fa3",
+   "glyph": "umbrella"
+  },
+  {
+   "key": "restaurant",
+   "kind": "place",
+   "label": "Restaurant",
+   "color": "#ff8a3d",
+   "glyph": "utensils"
+  },
+  {
+   "key": "market",
+   "kind": "place",
+   "label": "Market",
+   "color": "#8fd14f",
+   "glyph": "shopping-bag"
+  },
+  {
+   "key": "viewpoint",
+   "kind": "place",
+   "label": "Viewpoint",
+   "color": "#35d6e0",
+   "glyph": "mountain"
+  },
+  {
+   "key": "office",
+   "kind": "place",
+   "label": "Leverage office",
+   "color": "#f5c242",
+   "glyph": "briefcase"
+  },
+  {
+   "key": "client",
+   "kind": "place",
+   "label": "Client",
+   "color": "#f5c242",
+   "glyph": "briefcase"
+  }
+ ],
+ "regions": [
+  {
+   "key": "chalong",
+   "name": "Chalong",
+   "tagline": "Home base",
+   "lat": 7.845,
+   "lng": 98.337,
+   "home": true,
+   "approx": true
+  },
+  {
+   "key": "rawai",
+   "name": "Rawai",
+   "tagline": "Sea and seafood",
+   "lat": 7.7803,
+   "lng": 98.3225,
+   "approx": true
+  },
+  {
+   "key": "nai_harn",
+   "name": "Nai Harn",
+   "tagline": "Beach and sunsets",
+   "lat": 7.7783,
+   "lng": 98.3042,
+   "approx": true
+  },
+  {
+   "key": "kata",
+   "name": "Kata",
+   "tagline": "Surf and cafés",
+   "lat": 7.8213,
+   "lng": 98.2976,
+   "approx": true
+  },
+  {
+   "key": "karon",
+   "name": "Karon",
+   "tagline": "Long beach",
+   "lat": 7.847,
+   "lng": 98.2946,
+   "approx": true
+  },
+  {
+   "key": "patong",
+   "name": "Patong",
+   "tagline": "Nightlife and noise",
+   "lat": 7.8961,
+   "lng": 98.2969,
+   "approx": true
+  },
+  {
+   "key": "phuket_town",
+   "name": "Phuket Town",
+   "tagline": "Old town, coworkings, admin",
+   "lat": 7.8804,
+   "lng": 98.3923,
+   "approx": true
+  },
+  {
+   "key": "cape_panwa",
+   "name": "Cape Panwa",
+   "tagline": "Quiet south-east",
+   "lat": 7.811,
+   "lng": 98.404,
+   "approx": true
+  },
+  {
+   "key": "kamala",
+   "name": "Kamala",
+   "tagline": "Calm west coast",
+   "lat": 7.9506,
+   "lng": 98.2828,
+   "approx": true
+  },
+  {
+   "key": "surin",
+   "name": "Surin",
+   "tagline": "Beach clubs",
+   "lat": 7.9759,
+   "lng": 98.2778,
+   "approx": true
+  },
+  {
+   "key": "bang_tao",
+   "name": "Bang Tao",
+   "tagline": "Long flat beach",
+   "lat": 8.0105,
+   "lng": 98.2937,
+   "approx": true
+  },
+  {
+   "key": "nai_yang",
+   "name": "Nai Yang",
+   "tagline": "North, near the airport",
+   "lat": 8.09,
+   "lng": 98.3,
+   "approx": true
+  },
+  {
+   "key": "mai_khao",
+   "name": "Mai Khao",
+   "tagline": "Far north",
+   "lat": 8.15,
+   "lng": 98.303,
+   "approx": true
+  }
+ ],
+ "finance": {
+  "base_currency": "EUR",
+  "currencies": [
+   "EUR",
+   "USD",
+   "THB"
+  ],
+  "fx": {
+   "source": "free ECB-based daily rates, verify the endpoint at build",
+   "cache_hours": 24
+  },
+  "categories": [
+   {
+    "key": "housing",
+    "name": "Housing",
+    "essential": true
+   },
+   {
+    "key": "food",
+    "name": "Food",
+    "essential": true
+   },
+   {
+    "key": "training",
+    "name": "Training (Muay Thai, gym, coach)",
+    "essential": true
+   },
+   {
+    "key": "tools",
+    "name": "Tools and subscriptions",
+    "essential": true
+   },
+   {
+    "key": "transport",
+    "name": "Transport",
+    "essential": true
+   },
+   {
+    "key": "admin",
+    "name": "Visa, legal, company, accountant",
+    "essential": true
+   },
+   {
+    "key": "taxes",
+    "name": "Tax reserve",
+    "essential": true
+   },
+   {
+    "key": "savings",
+    "name": "Savings",
+    "essential": false
+   },
+   {
+    "key": "fun",
+    "name": "Fun and rewards",
+    "essential": false
+   },
+   {
+    "key": "gear",
+    "name": "Gear and equipment",
+    "essential": false
+   }
+  ],
+  "recurring_prompts": [
+   "Rent",
+   "Muay Thai",
+   "Gym coaching",
+   "Hostinger VPS",
+   "Claude",
+   "OpenAI or Codex",
+   "Higgsfield",
+   "Airtable",
+   "n8n or Make",
+   "Phone and data",
+   "Health and insurance",
+   "French account fees",
+   "Accountant"
+  ],
+  "recurring_note": "Names only. Amounts are never guessed: the app asks Gabriel for each one and marks the forecast incomplete until they are filled.",
+  "safe_to_spend": {
+   "formula": "balance (base currency) minus planned and recurring outflows until the horizon minus the tax reserve minus the buffer",
+   "horizon_days": 30,
+   "buffer_months": 1,
+   "tax_reserve_pct": null,
+   "tax_reserve_note": "Set by Gabriel with his accountant. Empty means the app shows a warning and assumes 0."
+  },
+  "spend_gate": {
+   "cooling_off_hours": 24,
+   "cooling_off_threshold_cents": null,
+   "requires": [
+    "points >= cost_points",
+    "safe_to_spend >= cost_cents",
+    "cooldown elapsed",
+    "not in stand down"
+   ]
+  },
+  "income_rules": {
+   "payment_paid_xp": "min(500, amount_cents / 1000)",
+   "payment_paid_points": "xp / 2",
+   "cash": "Only a real payment (Business OS or Stripe) credits cash. A mission never invents money.",
+   "evidence": "A payment gives full XP only with an invoice number and either a bank snapshot increase or a Stripe event. Otherwise verified=false and XP is halved."
+  }
+ },
+ "capture_prompts": {
+  "max_per_day": 8,
+  "skip_penalty": "none, logged as informational",
+  "downscale_px": 1024,
+  "schedule": [
+   {
+    "key": "scale",
+    "local": "06:15",
+    "kind": "scale",
+    "note": "Weigh-in before 06:30 doubles as wake proof"
+   },
+   {
+    "key": "mirror",
+    "local": "06:20",
+    "kind": "mirror",
+    "days_of_week": [
+     0
+    ]
+   },
+   {
+    "key": "breakfast",
+    "local": "07:45",
+    "kind": "meal"
+   },
+   {
+    "key": "workspace",
+    "local": "08:15",
+    "kind": "desk"
+   },
+   {
+    "key": "lunch",
+    "local": "12:45",
+    "kind": "meal"
+   },
+   {
+    "key": "gym_start",
+    "local": "16:00",
+    "kind": "gym",
+    "note": "Only if a session is planned"
+   },
+   {
+    "key": "dinner",
+    "local": "18:45",
+    "kind": "meal"
+   },
+   {
+    "key": "sleep_screen",
+    "local": "06:10",
+    "kind": "sleep"
+   }
+  ],
+  "event_prompts": [
+   "every expense: receipt or screen before it can be saved",
+   "every payment: invoice or bank screen",
+   "every finished mission: proof photo",
+   "weekly bank balance (Monday)",
+   "every place check-in on the map"
+  ],
+  "privacy": "Photos go to private (authenticated) Cloudinary assets, never public. Strip EXIF except location when the mission needs it. No photos of other people are analysed or stored beyond the file itself."
+ }
+}

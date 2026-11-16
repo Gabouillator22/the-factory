@@ -66,3 +66,85 @@
 
 /* Living world newsroom */
 .newsroom-grid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(280px,.7fr);gap:18px;align-items:start}.newsroom-feed,.newsroom-x{display:grid;gap:12px;min-width:0}.newsroom-tabs{display:flex;gap:8px}.newsroom-tabs button{min-height:40px;padding:8px 14px;border:1px solid rgba(255,255,255,.16);border-radius:999px;background:#0b0b10;color:#fff;font-size:15px}.newsroom-tabs button.selected{border-color:var(--g-vice-pink);color:#fff;box-shadow:0 0 18px rgba(255,79,163,.16)}.newsroom-item{display:grid;gap:13px}.newsroom-item-head{display:flex;align-items:center;gap:12px}.newsroom-item-head h2{margin:2px 0;font-size:18px;line-height:1.3}.newsroom-item>p{margin:0;font-size:15px;line-height:1.55;color:#fff}.newsroom-item>small{font-size:12px;color:#c5bdcd}.newsroom-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.newsroom-actions .button,.newsroom-actions .icon-button{min-height:40px}.newsroom-empty{display:grid;justify-items:start;gap:8px;padding:22px}.newsroom-empty h2{margin:0;font-size:18px}.newsroom-empty p{margin:0;font-size:15px;color:#c5bdcd}.newsroom-x-account{padding:12px;border:1px solid rgba(255,255,255,.12);border-radius:14px;background:#08080c}.newsroom-x-account h3{margin:0 0 8px;font-size:16px}.lifesium-x-embed{max-height:640px;overflow:auto}.lifesium-x-embed .twitter-timeline{color:#fff}.lifesium-x-embed>.text-link{display:inline-block;margin-top:8px;font-size:13px}@media(max-width:900px){.newsroom-grid{grid-template-columns:1fr}.newsroom-x{grid-row:1}}@media(max-width:560px){.newsroom-actions{display:grid;grid-template-columns:1fr 1fr}.newsroom-actions>*{justify-content:center}.newsroom-item-head h2{font-size:18px}}
+
+/* ===== L.Y.F.E UI pass: wordmark, fonts, GTA list navigation, charts, motion, PWA ===== */
+:root{--lyfe-grad:linear-gradient(100deg,var(--g-vice-pink),var(--g-vice-orange) 55%,var(--g-challenge))}
+html{-webkit-tap-highlight-color:transparent}
+body{overscroll-behavior-y:none;text-rendering:optimizeLegibility}
+/* wordmark: L.Y.F.E, dots pulse in sequence */
+.lyfe-wordmark{display:inline-flex;align-items:flex-end;font-family:var(--gta-display),sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;text-transform:uppercase;transform:skewX(-8deg);transform-origin:left bottom;filter:drop-shadow(0 0 14px rgba(255,79,163,.35))}
+.lyfe-letters{display:inline-flex;align-items:flex-end;background:var(--lyfe-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lyfe-char{display:inline-flex;align-items:flex-end}
+.lyfe-dot{display:inline-block;width:.16em;height:.16em;margin:0 .09em .02em .07em;border-radius:50%;background:var(--g-vice-cyan);box-shadow:0 0 8px var(--g-vice-cyan);animation:lyfe-dot 2.4s ease-in-out infinite;animation-delay:calc(var(--d,0)*.3s)}
+.lyfe-wordmark.is-compact{font-size:22px}.lyfe-wordmark.is-compact .lyfe-dot{display:none}
+.lyfe-tagline{font:500 11px var(--gta-data);letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary);white-space:nowrap}
+@keyframes lyfe-dot{0%,70%,100%{transform:scale(1);opacity:.55}35%{transform:scale(1.7);opacity:1}}
+/* display type: upright Anton with a controlled slant instead of a faux italic */
+.gta-display-title,.today-mission-copy h3,.life-story-list h3,.gta-cast-tile h3,.lifesium-poster-copy h3,.lifesium-customs-menu h2,.notification-item strong,.gta-stack-card small{font-style:normal;letter-spacing:.03em}
+.today-mission-copy h3,.life-story-list h3,.gta-cast-tile h3,.lifesium-poster-copy h3,.lifesium-customs-menu h2{display:block;transform:skewX(-7deg);transform-origin:left bottom}
+.lyfe-title{margin:6px 0 4px;font-family:var(--gta-display),sans-serif;font-size:clamp(36px,4.2vw,56px);font-weight:400;line-height:1;letter-spacing:.03em;text-transform:uppercase;background:var(--lyfe-grad);-webkit-background-clip:text;background-clip:text;color:transparent;transform:skewX(-7deg);transform-origin:left bottom;display:inline-block}
+.eyebrow{font:600 12px var(--gta-data);letter-spacing:.14em;text-transform:uppercase;color:var(--text-secondary)}
+.lyfe-num{font-variant-numeric:tabular-nums}
+/* GTA list navigation in the sidebar: arrows move, the selected row turns white */
+#primary-navigation .lyfe-nav a,#primary-navigation .lyfe-nav button{transition:transform .16s ease,background-color .16s ease,color .16s ease,border-color .16s ease}
+#primary-navigation .lyfe-nav a:hover,#primary-navigation .lyfe-nav a:focus-visible{transform:translateX(3px)}
+#primary-navigation .lyfe-nav a[aria-current="page"],#primary-navigation .lyfe-nav a:focus-visible{background:#fff!important;color:#0a0a10!important;border-color:#fff!important;outline:0;box-shadow:0 0 0 1px #fff,0 8px 24px rgba(255,79,163,.28)}
+#primary-navigation .lyfe-nav a[aria-current="page"] svg,#primary-navigation .lyfe-nav a:focus-visible svg{color:#0a0a10}
+#primary-navigation .lyfe-nav button:focus-visible{outline:2px solid var(--g-vice-pink);outline-offset:2px}
+#primary-navigation .lyfe-nav a:focus-visible::after{content:"\25B8";margin-left:auto;font-size:14px}
+#primary-navigation .lyfe-nav .label{font:600 11px var(--gta-data);letter-spacing:.16em}
+/* header HUD chip */
+.lyfe-hud-strip{display:flex;justify-content:flex-end;padding:8px 16px 0}
+.sky-layout .gta-hud-header{display:flex;align-items:center;gap:14px;padding:6px 12px;border:1px solid rgba(255,255,255,.12);border-radius:12px;background:rgba(255,255,255,.04)}
+.sky-layout .gta-hud-header .gta-kicker{font-size:10px;letter-spacing:.14em;color:var(--text-secondary)}
+.sky-layout .gta-hud-header .gta-ticker{display:block;font:400 20px var(--gta-display);letter-spacing:.04em;color:var(--g-cash);text-shadow:0 0 12px rgba(143,209,79,.45)}
+.sky-layout .gta-hud-header .gta-heat svg.is-on{color:var(--g-heat);filter:drop-shadow(0 0 5px rgba(255,59,59,.7))}
+.sky-layout .gta-hud-header .gta-hud-xp em{background:var(--lyfe-grad);box-shadow:0 0 10px rgba(255,79,163,.6)}
+.sky-layout .gta-hud-header .gta-hud-xp{min-width:120px}.sky-layout .gta-hud-header .gta-hud-xp small{font-size:11px}
+/* charts, GTA style */
+.gta-live-chart{position:relative;overflow:hidden}
+.gta-live-chart:before{content:"";position:absolute;inset:0 0 auto;height:2px;background:var(--lyfe-grad);opacity:.7}
+.gta-live-chart:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(0deg,rgba(255,255,255,.018) 0 1px,transparent 1px 4px)}
+.gta-chart-value{font:400 28px var(--gta-display);letter-spacing:.04em;background:var(--lyfe-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.gta-live-chart .recharts-area-curve{filter:drop-shadow(0 0 7px rgba(255,79,163,.7))}
+.gta-live-chart .recharts-cartesian-axis-tick-value{font-family:var(--gta-data);font-size:11px}
+.gta-chart-wrap{position:relative}
+.gta-chart-hint{position:absolute;inset:0;z-index:2;display:grid;place-items:center;pointer-events:none;font:400 20px var(--gta-display);letter-spacing:.05em;text-transform:uppercase;color:rgba(255,255,255,.78);text-shadow:0 2px 14px #000}
+.chart-tooltip{border:1px solid rgba(255,79,163,.55)!important;background:rgba(8,6,14,.96)!important;box-shadow:0 0 26px rgba(255,79,163,.28)!important}
+/* main screen motion: one orchestrated rise on load */
+@keyframes lyfe-rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.today-dashboard .page-head,.today-dashboard .gta-live-graphs>*,.today-dashboard .today-grid>*,.today-dashboard .today-conditions{animation:lyfe-rise .6s cubic-bezier(.2,.8,.2,1) both;animation-delay:calc(var(--rise,0)*60ms)}
+.today-dashboard .gta-live-graphs>*:nth-child(1){--rise:0}.today-dashboard .gta-live-graphs>*:nth-child(2){--rise:1}.today-dashboard .gta-live-graphs>*:nth-child(3){--rise:2}.today-dashboard .gta-live-graphs>*:nth-child(4){--rise:3}.today-dashboard .today-grid>*:nth-child(1){--rise:3}.today-dashboard .today-grid>*:nth-child(2){--rise:4}.today-dashboard .today-grid>*:nth-child(3){--rise:5}.today-dashboard .today-grid>*:nth-child(4){--rise:6}.today-dashboard .today-grid>*:nth-child(5){--rise:7}.today-dashboard .today-grid>*:nth-child(6){--rise:8}.today-dashboard .today-grid>*:nth-child(7){--rise:9}.today-dashboard .today-grid>*:nth-child(8){--rise:10}.today-dashboard .today-grid>*:nth-child(9){--rise:11}.today-dashboard .today-grid>*:nth-child(10){--rise:12}.today-dashboard .today-grid>*:nth-child(11){--rise:13}.today-dashboard .today-grid>*:nth-child(12){--rise:14}.today-dashboard .today-grid>*:nth-child(13){--rise:15}.today-dashboard .today-grid>*:nth-child(14){--rise:16}.today-dashboard .today-grid>*:nth-child(15){--rise:17}
+.today-dashboard .gta-live-graphs{--rise:1}.today-dashboard .today-conditions{--rise:5}
+/* scene backdrop: sun glow, drifting clouds, stars, waves */
+.lyfe-scene:before{animation:lyfe-sun 7s ease-in-out infinite}
+.lyfe-scene .sb-cloud{position:absolute;z-index:-1;top:24%;width:150px;height:26px;border-radius:99px;background:rgba(255,255,255,.14);filter:blur(7px);animation:lyfe-cloud 38s linear infinite}
+.lyfe-scene .sb-cloud.c2{top:42%;width:210px;animation-duration:54s;animation-delay:-18s;opacity:.7}
+.lyfe-scene .sb-cloud.c3{top:14%;width:110px;animation-duration:44s;animation-delay:-30s;opacity:.55}
+.lyfe-scene .sb-star{position:absolute;z-index:-1;width:2px;height:2px;border-radius:50%;background:#fff;animation:lyfe-twinkle 3.4s ease-in-out infinite}
+.lyfe-scene .sb-waves{position:absolute;left:0;right:0;bottom:0;height:20px;fill:rgba(53,214,224,.2);animation:lyfe-waves 9s ease-in-out infinite alternate}
+.lyfe-scene>span{font:400 26px var(--gta-display);letter-spacing:.05em;text-transform:uppercase;font-style:normal;transform:skewX(-7deg);transform-origin:left bottom}
+@keyframes lyfe-sun{0%,100%{transform:translateY(0) scale(1);box-shadow:0 0 42px rgba(255,167,99,.7)}50%{transform:translateY(-4px) scale(1.04);box-shadow:0 0 64px rgba(255,167,99,.95)}}
+@keyframes lyfe-cloud{from{transform:translateX(-30vw)}to{transform:translateX(110vw)}}
+@keyframes lyfe-twinkle{0%,100%{opacity:.25}50%{opacity:1}}
+@keyframes lyfe-waves{from{transform:translateX(-2%)}to{transform:translateX(2%)}}
+/* installed app: safe areas, touch targets, no Back button */
+.gta-mobile-dock{padding-bottom:max(env(safe-area-inset-bottom),6px)}
+.sky-layout header.glass-nav{padding-top:env(safe-area-inset-top)}
+@media (max-width:767px){.sky-layout .glass-control,.sky-layout button{min-height:44px}.lyfe-wordmark{font-size:26px}}
+@media (display-mode:standalone){.sky-layout header.glass-nav button[type="button"]:has(svg.lucide-chevron-left){display:none}}
+@media (prefers-reduced-motion:reduce){.lyfe-dot,.lyfe-scene:before,.lyfe-scene .sb-cloud,.lyfe-scene .sb-star,.lyfe-scene .sb-waves,.today-dashboard .page-head,.today-dashboard .gta-live-graphs>*,.today-dashboard .today-grid>*,.today-dashboard .today-conditions{animation:none!important}}
+
+/* layout fixes from the first review */
+.lyfe-hud-header{display:none}
+@media (min-width:1536px){.lyfe-hud-header{display:block}.lyfe-hud-strip{display:none}}
+.lyfe-hud-strip{overflow-x:auto}.lyfe-hud-strip .gta-hud{max-width:100%;flex-wrap:wrap;row-gap:6px}
+.sky-layout header .glass-control,.sky-layout header .glass-control span{white-space:nowrap}
+.lyfe-tagline{font:600 10px var(--gta-ui);letter-spacing:.1em}
+@media (min-width:768px){.sky-layout .gta-notification-stack{left:300px;top:96px;width:min(380px,calc(100vw - 340px))}}
+.sky-layout .lyfe-tagline{font:600 10px var(--gta-ui)!important;letter-spacing:.1em!important;text-transform:uppercase;color:var(--text-secondary);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:190px}
+:root{--g-map-card:#0c1015}.gta-map-place-picker{display:grid;gap:8px;margin:14px 0;font-size:15px;color:#fff}.gta-map-place-picker select{width:100%;min-height:42px;padding:8px 10px;color:#fff;background:#111820;border:1px solid rgba(255,255,255,.22);border-radius:8px;font:inherit}.gta-map-detail-actions{flex-wrap:wrap}
+:root .gta-map-frame .map-blip img{display:block;width:20px;height:20px;object-fit:cover;border-radius:50%}
+:root .gta-map-frame .map-blip.cluster{width:38px;height:38px;background:var(--g-vice-pink);border:2px solid #fff;color:#111;font-size:14px;box-shadow:0 0 0 4px rgba(255,79,163,.2),0 0 18px rgba(255,79,163,.7)}
+.gta-map-mode-switch{display:flex;gap:8px;margin:14px 0 4px}.gta-map-mode-switch button{display:grid;grid-template-columns:20px auto;align-items:center;column-gap:9px;min-width:220px;padding:10px 14px;border:1px solid rgba(255,255,255,.14);border-radius:12px;background:rgba(255,255,255,.035);color:rgba(255,255,255,.72);text-align:left;font-size:14px;cursor:pointer}.gta-map-mode-switch button>span{grid-column:2;color:rgba(255,255,255,.55);font-size:12px}.gta-map-mode-switch button.is-active{border-color:var(--g-vice-pink);background:rgba(255,79,163,.09);color:#fff}.gta-map-mode-switch button:disabled{opacity:.55;cursor:not-allowed}.gta-map-mode-switch button:focus-visible{outline:2px solid var(--g-vice-cyan);outline-offset:2}.gta-map-frame .map-canvas{position:absolute;inset:0}.gta-map-frame .map-canvas.is-hidden{visibility:hidden;pointer-events:none}.gta-map-frame .google-map-canvas{background:#101016}.gta-map-frame .google-map-canvas .map-blip{pointer-events:auto}.gta-mobile-dock{grid-template-columns:repeat(3,1fr)}@media(max-width:767px){.gta-map-heading{align-items:start;flex-direction:column}.gta-map-mode-switch{display:grid;grid-template-columns:1fr 1fr}.gta-map-mode-switch button{min-width:0;padding:9px;font-size:13px}.gta-map-mode-switch button>span{font-size:11px}}
+.lyfe-brand{display:inline-flex;align-items:center;gap:9px;min-width:0}.lyfe-app-mark{flex:none;width:34px;height:34px;filter:drop-shadow(0 0 10px rgba(255,79,163,.2))}.lyfe-brand.is-compact{gap:0}.lyfe-brand.is-compact .lyfe-app-mark{width:32px;height:32px}.lyfe-brand .lyfe-wordmark{font-size:30px}.lyfe-brand.is-compact .lyfe-wordmark{display:none}.today-radio{min-width:0;overflow:hidden}.gta-radio-playlists{display:grid;gap:8px;margin:0 0 12px}.gta-radio-playlists>.eyebrow{color:rgba(255,255,255,.68);font-size:12px}.gta-radio-playlists>div{display:flex;gap:7px;overflow:auto;padding:1px 1px 6px;scrollbar-width:thin}.gta-radio-playlists button{flex:none;min-height:40px;padding:0 12px;border:1px solid rgba(255,255,255,.14);border-radius:999px;background:#101016;color:#fff;font-size:13px;white-space:nowrap}.gta-radio-playlists button.is-active{border-color:var(--g-vice-pink);background:rgba(255,79,163,.12);box-shadow:0 0 16px rgba(255,79,163,.12)}.gta-radio-settings{max-height:min(55dvh,460px);overflow:auto}.gta-radio-settings input{width:100%;min-width:0}.gta-radio-player{display:block;width:100%;max-width:100%;border:0;border-radius:12px}.gta-radio-empty{min-height:104px;display:grid;justify-items:center;align-content:center;gap:7px;border:1px dashed rgba(255,255,255,.17);border-radius:12px;color:#fff;text-align:center}.gta-radio-empty small{max-width:36ch;color:rgba(255,255,255,.7);font-size:13px}.today-dashboard .today-radio{grid-column:span 6}.sky-page-content:has(.gta-map-page){padding-bottom:16px}.gta-map-frame{min-height:480px}.gta-map-frame .google-map-canvas{touch-action:pan-x pan-y}@media(max-width:767px){.lyfe-brand .lyfe-wordmark{font-size:26px}.today-dashboard .today-radio{grid-column:1/-1}.today-dashboard .today-radio>.gta-radio{padding:clamp(14px,4vw,20px)}.gta-radio-head h2{font-size:19px}.gta-radio-playlists{margin-bottom:10px}.gta-radio-player{height:152px}.today-dashboard .today-radio .gta-radio-wheel{min-height:138px}.gta-map-frame{height:calc(100dvh - 255px);min-height:380px;margin-bottom:10px;border-radius:16px;overflow:hidden}.gta-map-legend{top:auto;right:8px;bottom:8px;left:8px;width:auto;max-height:35%;overflow:auto;border-radius:14px}.gta-map-detail{top:8px;right:8px;left:8px;max-width:none;max-height:45%;overflow:auto}.gta-map-compass{top:10px;right:10px}.sky-page-content:has(.gta-map-page){padding-bottom:calc(78px + env(safe-area-inset-bottom))!important}}@media(max-width:380px){.lyfe-brand .lyfe-wordmark{font-size:23px}.lyfe-app-mark{width:30px;height:30px}.gta-map-mode-switch button{grid-template-columns:18px auto;column-gap:6px}.gta-map-mode-switch button>span{font-size:11px}}@media(prefers-reduced-motion:reduce){.lyfe-app-mark,.gta-radio-playlists button{scroll-behavior:auto}}

@@ -16,6 +16,7 @@ const jobs = [
   ['0 8 * * 0', '/api/cron/lifesium-weekly'],
   ['2 6 * * *', '/api/cron/lifesium-director'],
   ['*/30 7-22 * * *', '/api/cron/lifesium-pulse'],
+  ['* * * * *', '/api/cron/lifesium-push'],
   ['*/30 * * * *', '/api/cron/lifesium-newsroom'],
   ['0 6 * * *', '/api/cron/daily-brief'],
   ['*/15 * * * *', '/api/cron/score-pending-ideas'],
