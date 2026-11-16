@@ -1,5 +1,4 @@
 import "./globals.css";
-import "./black-theme.css";
 import "./gta-layer.css";
 import "./fixes.css";
 import "./mobile-menu.css";
@@ -8,6 +7,8 @@ import "./script-studio.css";
 import "./ux.css";
 import "./studio-theme.css";
 import "./automation/automation.css";
+import "./black-theme.css";
+import "./vice-city-theme.css";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Anton } from "next/font/google";

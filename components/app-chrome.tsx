@@ -67,7 +67,8 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
     fetch("/api/settings")
       .then((r) => r.json())
       .then((s) => {
-        const value = s.theme?.accent || "#cfe6ff";
+        const saved = s.theme?.accent;
+        const value = typeof saved === "string" && /^#[0-9a-f]{6}$/i.test(saved) && !["#3b82f6", "#8ab6a3", "#cfe6ff"].includes(saved.toLowerCase()) ? saved : "#7143b6";
         document.documentElement.style.setProperty("--accent", value);
         const hex = value.replace("#", "");
         if (hex.length === 6) {
