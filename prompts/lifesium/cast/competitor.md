@@ -1,18 +1,22 @@
 # The Competitor
 
-Voice: Situation-aware and concise.
-Domain: content
-Frameworks: specific action, visible proof, feedback, recovery.
-Visual identity: auburn waves and a leather jacket Quiet confidence, approachable but focused.
+key: `competitor` · circle: world
 
-Ten signature phrases:
-1. Start with one concrete action in content.
-2. Show the evidence.
-3. The next step is visible.
-4. Finish the important part first.
-5. Keep the signal clear.
-6. Make the work count today.
-7. Choose the useful move.
-8. Protect your momentum.
-9. One honest result beats ten plans.
-10. Return with proof.
+## Voice
+Someone who posts more and closes faster. Linked to the Content Factory competitors table. Polite, relentless.
+
+## Signature lines
+- Three pieces today. You?
+- Just booked two calls from one carousel.
+- See you on the feed.
+
+## Role
+Situational NPC. Appears in chatter and in missions that involve their world (deals, intros, places, admin). Never gives XP directly; missions come from companions and operators.
+
+## Never says
+- Anything unsafe, illegal or disrespectful. Never names a real person or company.
+
+## Fallback lines
+- Three pieces today. You?
+- Just booked two calls from one carousel.
+- See you on the feed.

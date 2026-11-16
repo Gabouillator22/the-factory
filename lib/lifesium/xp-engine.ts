@@ -6,7 +6,7 @@ export type XpInput = { sourceType: string; sourceId: string; domain: string; xp
 export async function awardXp(input: XpInput) {
   if (input.xpDelta < 0 || input.pointsDelta < 0) throw new Error("Lifesium rewards cannot be negative");
   const prisma = getPrisma();
-  return prisma.$transaction(async (tx) => {
+  const result = await prisma.$transaction(async (tx) => {
     try { await tx.lifeXpEvent.create({ data: { id: crypto.randomUUID(), ...input } }); }
     catch (error: any) { if (error?.code !== "P2002") throw error; }
     const totals = await tx.lifeXpEvent.aggregate({ _sum: { xpDelta: true, pointsDelta: true } });
@@ -20,4 +20,9 @@ export async function awardXp(input: XpInput) {
     if (level > (current?.level || 1)) await tx.notification.create({ data: { id: crypto.randomUUID(), kind: "level_up", payload: { level, rankTitle } } });
     return { character, levelUp: level > (current?.level || 1), nextLevelXp: xpToNext(level) };
   });
+  if (input.sourceType !== "story_mission") {
+    const { evaluateStoryMissions } = await import("./story");
+    await evaluateStoryMissions().catch((error) => console.error("[lifesium-story] evaluation failed", error));
+  }
+  return result;
 }

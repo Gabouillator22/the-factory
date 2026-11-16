@@ -1848,6 +1848,100 @@ model LifeRivalEvent {
   @@map("life_rival_events")
 }
 
+model LifeCastChatter {
+  id          String    @id
+  day         DateTime  @db.Date
+  threadKey   String    @map("thread_key")
+  speakerKey  String    @map("speaker_key")
+  toKey       String?   @map("to_key")
+  line        String
+  topic       String
+  trigger     String?
+  scheduledAt DateTime  @map("scheduled_at")
+  seenAt      DateTime? @map("seen_at")
+  createdAt   DateTime  @default(now()) @map("created_at")
+  @@unique([day, threadKey, speakerKey])
+  @@index([scheduledAt, seenAt])
+  @@map("life_cast_chatter")
+}
+
+model LifePulseRun {
+  slot      String   @id
+  createdAt DateTime @default(now()) @map("created_at")
+  @@map("life_pulse_runs")
+}
+
+model LifeStoryMission {
+  id           String    @id
+  key          String    @unique
+  chapter      Int
+  titleSeed    String    @map("title_seed")
+  giverKey     String    @map("giver_key")
+  domain       String
+  proof        String
+  xp           Int
+  points       Int
+  description  String
+  completesWhen Json     @map("completes_when")
+  proofData     Json?    @map("proof_data")
+  status       String    @default("locked")
+  completedAt  DateTime? @map("completed_at")
+  createdAt    DateTime  @default(now()) @map("created_at")
+  @@index([chapter, status])
+  @@map("life_story_missions")
+}
+
+model LifeGoal {
+  id           String   @id
+  key          String   @unique
+  metric       String
+  target       Float
+  direction    String
+  horizonMonths Int     @map("horizon_months")
+  castKey      String   @map("cast_key")
+  note         String?
+  status       String   @default("active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+  @@index([metric, status])
+  @@map("life_goals")
+}
+
+model LifeProtocolRun {
+  day       DateTime @id @db.Date
+  habitKeys Json     @map("habit_keys")
+  createdAt DateTime @default(now()) @map("created_at")
+  @@map("life_protocol_runs")
+}
+
+model LifeNewsSource {
+  id        String   @id
+  key       String   @unique
+  kind      String
+  url       String
+  weight    Int      @default(1)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now()) @map("created_at")
+  @@map("life_news_sources")
+}
+
+model LifeNewsItem {
+  id            String    @id
+  sourceId      String    @map("source_id")
+  url           String    @unique
+  title         String
+  publishedAt   DateTime? @map("published_at")
+  rawSummary    String?   @map("raw_summary")
+  score         Int       @default(0)
+  headline      String?
+  whyItMatters  String?   @map("why_it_matters")
+  tags          Json      @default("[]")
+  state         String    @default("new")
+  createdAt     DateTime  @default(now()) @map("created_at")
+  @@index([state, publishedAt])
+  @@map("life_news_items")
+}
+
 model LifeBadge {
   id          String   @id
   key         String   @unique

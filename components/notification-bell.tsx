@@ -4,6 +4,7 @@ import useSWR from "swr";
 import { Bell, X } from "lucide-react";
 import { useGtaOverlayStore } from "../lib/gta/overlay-store";
 import { usePathname } from "next/navigation";
+import { CastFace } from "./gta/cast-face";
 
 type Item = { id: string; kind: string; payload: Record<string, unknown>; readAt: string | null; createdAt: string };
 const fetcher = (url: string) => fetch(url).then((response) => response.json());
@@ -44,7 +45,7 @@ export function NotificationBell() {
     {open && <div className="glass notification-panel" role="dialog" aria-label="Notifications">
       <div className="notification-heading"><strong>Notifications</strong><button aria-label="Close notifications" onClick={() => setOpen(false)}><X size={16} /></button></div>
       <div className="notification-tabs">{(["All", "Cast", "Business"] as const).map((name) => <button key={name} className={tab === name ? "selected" : ""} onClick={() => setTab(name)}>{name}</button>)}</div>
-      <div className="notification-list">{items.length === 0 && <p className="muted">No notifications yet.</p>}{items.map((item) => { const key = item.payload?.giver_key || item.payload?.giverKey; return <button className={`notification-item ${item.readAt ? "read" : ""}`} key={item.id} onClick={() => mark(item.id)}>{typeof key === "string" && <img src={`/cast/${key}-face.jpg`} alt="" />}<span><strong>{String(item.payload?.title || item.kind.replaceAll("_", " "))}</strong><small>{String(item.payload?.message || item.payload?.brief || new Date(item.createdAt).toLocaleString())}</small></span>{!item.readAt && <i />}</button>; })}</div>
+      <div className="notification-list">{items.length === 0 && <p className="muted">No notifications yet.</p>}{items.map((item) => { const key = item.payload?.speaker_key || item.payload?.giver_key || item.payload?.giverKey || "player"; return <button className={`notification-item ${item.readAt ? "read" : ""}`} key={item.id} onClick={() => mark(item.id)}><CastFace keyName={String(key)} size={44}/><span><strong>{String(item.payload?.title || item.kind.replaceAll("_", " "))}</strong><small>{String(item.payload?.message || item.payload?.brief || new Date(item.createdAt).toLocaleString())}</small></span>{!item.readAt && <i />}</button>; })}</div>
       <button className="notification-mark" onClick={() => mark()}>Mark all read</button>
     </div>}
   </div>;

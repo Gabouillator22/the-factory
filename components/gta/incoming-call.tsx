@@ -2,11 +2,12 @@
 
 import Link from "next/link";
 import { Phone, X } from "lucide-react";
+import { CastFace } from "./cast-face";
 
 export function IncomingCall({ mission, onDecline }: { mission?: any; onDecline?: () => void }) {
   if (!mission) return null;
   return <aside className="gta-phone-call" role="dialog" aria-label="Incoming call">
-    <div className="gta-call-portrait">{mission.portraitUrl ? <img src={mission.portraitUrl} alt="" /> : mission.giverKey?.slice(0, 1)}</div>
+    <CastFace keyName={mission.giverKey} size={52}/>
     <p className="gta-kicker">Incoming call</p>
     <h2>{mission.giverKey || "The Cast"}</h2>
     <p className="muted">{mission.title}</p>

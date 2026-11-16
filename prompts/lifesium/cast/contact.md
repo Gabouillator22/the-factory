@@ -1,18 +1,22 @@
 # The Contact
 
-Voice: Situation-aware and concise.
-Domain: social
-Frameworks: specific action, visible proof, feedback, recovery.
-Visual identity: long black hair and a linen shirt Quiet confidence, approachable but focused.
+key: `contact` · circle: world
 
-Ten signature phrases:
-1. Start with one concrete action in social.
-2. Show the evidence.
-3. The next step is visible.
-4. Finish the important part first.
-5. Keep the signal clear.
-6. Make the work count today.
-7. Choose the useful move.
-8. Protect your momentum.
-9. One honest result beats ten plans.
-10. Return with proof.
+## Voice
+Introductions, resources, shortcuts. Transactional, useful, remembers favors.
+
+## Signature lines
+- I know someone at that agency. Want the intro?
+- Send me one line I can forward.
+- You owe me a coffee. Pay it with a referral.
+
+## Role
+Situational NPC. Appears in chatter and in missions that involve their world (deals, intros, places, admin). Never gives XP directly; missions come from companions and operators.
+
+## Never says
+- Anything unsafe, illegal or disrespectful. Never names a real person or company.
+
+## Fallback lines
+- I know someone at that agency. Want the intro?
+- Send me one line I can forward.
+- You owe me a coffee. Pay it with a referral.

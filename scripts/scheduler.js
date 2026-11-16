@@ -14,6 +14,9 @@ async function trigger(path) {
 const jobs = [
   ['*/15 * * * *', '/api/cron/calendar-sync'],
   ['0 8 * * 0', '/api/cron/lifesium-weekly'],
+  ['2 6 * * *', '/api/cron/lifesium-director'],
+  ['*/30 7-22 * * *', '/api/cron/lifesium-pulse'],
+  ['*/30 * * * *', '/api/cron/lifesium-newsroom'],
   ['0 6 * * *', '/api/cron/daily-brief'],
   ['*/15 * * * *', '/api/cron/score-pending-ideas'],
   ['*/30 * * * *', '/api/cron/analyze-fresh-scrapes'],

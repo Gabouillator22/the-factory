@@ -14,12 +14,15 @@ export default function SettingsPanel() {
   const [home, setHome] = useState<Location>({ lat: "7.8804", lng: "98.3923", label: "Phuket" });
   const [place, setPlace] = useState<Location>(blankPlace);
   const [placeSaved, setPlaceSaved] = useState(false);
+  const [xHandles, setXHandles] = useState("");
+  const [xSaved, setXSaved] = useState(false);
 
   useEffect(() => {
     fetch("/api/settings").then((response) => response.json()).then((data) => {
       setName(data.productName || "THE FACTORY");
       setCalendarConnected(Boolean(data.googleCalendarConnected));
       setMapsConnected(Boolean(data.googleMapsConnected));
+      setXHandles(Array.isArray(data.xAccounts) ? data.xAccounts.join(", ") : "");
       if (data.homeLocation) setHome({ lat: String(data.homeLocation.lat), lng: String(data.homeLocation.lng), label: data.homeLocation.label || "Home" });
     }).catch(() => {});
   }, []);
@@ -35,6 +38,11 @@ export default function SettingsPanel() {
   async function save() {
     const response = await fetch("/api/settings", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ productName: name }) });
     if (response.ok) { setSaved(true); window.setTimeout(() => setSaved(false), 1800); }
+  }
+
+  async function saveXHandles() {
+    const response = await fetch("/api/settings", { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ xAccounts: xHandles.split(/[\s,]+/).map((handle) => handle.replace(/^@/, "")).filter(Boolean).slice(0, 8) }) });
+    if (response.ok) { const data = await response.json(); setXHandles(data.value.join(", ")); setXSaved(true); window.setTimeout(() => setXSaved(false), 1800); }
   }
 
   return <>
@@ -63,6 +71,7 @@ export default function SettingsPanel() {
       <div style={{ marginTop: 16 }}><Link className="text-link" href="/today">Open the live board to tune the radio →</Link></div>
     </GlassCard>
     <GlassCard><p className="eyebrow">Integrations</p><h2>Connected services</h2><Link className="text-link" href="/settings/integrations">Manage Instagram integration →</Link></GlassCard>
+    <GlassCard><p className="eyebrow">Game · Intel</p><h2>X timelines</h2><p className="muted">Add up to eight public usernames. Lifesium embeds their public timelines and never posts for you.</p><label>Handles, separated by commas<input value={xHandles} onChange={(event) => setXHandles(event.target.value)} placeholder="OpenAI, GoogleDeepMind, HuggingFace" /></label><button className="button primary" onClick={() => void saveXHandles()}>{xSaved ? "Saved" : "Save X timelines"}</button></GlassCard>
     <GlassCard><p className="eyebrow">Production</p><h2>Production goals</h2><Link className="text-link" href="/settings/production-goals">Set weekly content targets →</Link></GlassCard>
   </>;
 }
