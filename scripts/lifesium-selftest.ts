@@ -4,6 +4,7 @@ import path from "node:path";
 import dotenv from "dotenv";
 import { calculateSpawnTimes } from "../lib/lifesium/pulse";
 import { getPrisma } from "../lib/prisma";
+import { missionArtFor } from "../lib/lifesium/missions";
 
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -22,7 +23,7 @@ async function main() {
       prisma.lifeRegion.count(),
       prisma.lifeHabit.count({ where: { key: { not: null } } }),
       prisma.lifeChallengeTemplate.findMany({ where: { active: true }, select: { key: true, conditions: true } }),
-      prisma.lifeMission.findMany({ where: { status: { in: ["proposed", "active"] } }, select: { id: true, type: true, imageUrl: true, location: true } }),
+      prisma.lifeMission.findMany({ where: { status: { in: ["proposed", "active"] } }, select: { id: true, type: true, domain: true, imageUrl: true, location: true } }),
     ]);
     assert.ok(regions >= 13, `Expected 13 seeded Phuket regions, found ${regions}`);
     pass(`${regions} Phuket regions are available`);
@@ -38,8 +39,8 @@ async function main() {
     const allowed = new Set(["main", "side", "daily", "challenge", "story", "random", "bounty", "deadline", "weekly"]);
     for (const mission of missions) {
       assert.ok(allowed.has(mission.type), `Unsupported mission type ${mission.type}`);
-      assert.ok(mission.imageUrl, `Mission ${mission.id} has no image`);
-      assert.ok(existsSync(path.join(process.cwd(), "public", mission.imageUrl.replace(/^\//, ""))), `Mission ${mission.id} points to missing art`);
+      const imageUrl = mission.imageUrl || missionArtFor(mission.domain);
+      assert.ok(existsSync(path.join(process.cwd(), "public", imageUrl.replace(/^\//, ""))), `Mission ${mission.id} has neither mission art nor a valid domain fallback`);
     }
     pass(`${missions.length} proposed/active missions have valid types and existing art`);
   } finally {

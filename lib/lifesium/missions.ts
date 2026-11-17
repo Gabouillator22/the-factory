@@ -10,6 +10,15 @@ const ART_BY_PLACE: Record<string, string> = {
   restaurant: "/lifesium/missions/pad-thai.jpg", market: "/lifesium/missions/grocery.jpg", viewpoint: "/lifesium/missions/phuket-bike-route.jpg",
   office: "/lifesium/missions/focused-work.jpg", client: "/lifesium/missions/coffee-conversation.jpg", home: "/lifesium/missions/meal-prep.jpg",
 };
+const ART_BY_DOMAIN: Record<string, string> = {
+  gym: ART_BY_PLACE.gym, fitness: ART_BY_PLACE.gym, cardio: ART_BY_PLACE.viewpoint,
+  business: ART_BY_PLACE.coworking, work: ART_BY_PLACE.coworking, creator: ART_BY_PLACE.coworking,
+  recovery: ART_BY_PLACE.home, food: ART_BY_PLACE.restaurant, nutrition: ART_BY_PLACE.market,
+  social: ART_BY_PLACE.coffee, mastery: ART_BY_PLACE.pool, travel: ART_BY_PLACE.beach,
+};
+export function missionArtFor(domain?: string | null, mapType?: string | null) {
+  return (mapType && ART_BY_PLACE[mapType]) || (domain && ART_BY_DOMAIN[domain.toLowerCase()]) || "/lifesium/missions/phuket-day-night.jpg";
+}
 
 export async function proposeMission(input: { giverKey: string; type: typeof MISSION_TYPES[number]; domain: string; entityLink?: string; challengeTemplateId?: string; proof: string; xp: number; points: number; expiresAt?: Date; title?: string; brief?: string; imageUrl?: string; source?: string; location?: { lat: number; lng: number; label?: string } }) {
   const prisma = getPrisma();
@@ -23,7 +32,7 @@ export async function proposeMission(input: { giverKey: string; type: typeof MIS
   const template = input.challengeTemplateId ? await prisma.lifeChallengeTemplate.findUnique({ where: { id: input.challengeTemplateId }, select: { conditions: true } }) : null;
   const conditions = template?.conditions && typeof template.conditions === "object" ? template.conditions as Record<string, unknown> : {};
   const requestedPlaceType = typeof conditions.map_type === "string" && PLACE_TYPES.has(conditions.map_type) ? conditions.map_type : undefined;
-  const imageUrl = input.imageUrl || (typeof conditions.image_url === "string" ? conditions.image_url : undefined) || (requestedPlaceType ? ART_BY_PLACE[requestedPlaceType] : ART_BY_PLACE[input.domain]);
+  const imageUrl = input.imageUrl || (typeof conditions.image_url === "string" ? conditions.image_url : undefined) || missionArtFor(input.domain, requestedPlaceType);
   mapType = requestedPlaceType;
   if (!location && requestedPlaceType) {
     const homeSetting = await prisma.setting.findUnique({ where: { key: "home_location" }, select: { value: true } });

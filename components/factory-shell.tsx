@@ -7,7 +7,7 @@ import {
   Search, Map, LayoutDashboard, Lightbulb, Command, ChevronDown,
   ChevronLeft, Clapperboard, SlidersHorizontal, MessageSquareText, Menu,
   X, Users, CheckSquare, FolderKanban, BarChart3, CalendarDays, Bell,
-  UserRound, Swords, Plus,
+  UserRound, Swords, Plus, BriefcaseBusiness,
 } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import AutonomyToggle from "./autonomy-toggle";
@@ -19,25 +19,13 @@ import { Wordmark } from "./gta/wordmark";
 
 const fetcher = (url: string) => fetch(url).then((response) => response.json());
 const lifeGroups = [
-  { name: "Live", icon: LayoutDashboard, links: [{ label: "Live board", href: "/today" }], section: "LIFE" },
-  { name: "Map", icon: Map, links: [{ label: "Phuket map", href: "/map" }], section: "LIFE" },
-  { name: "Missions", icon: Swords, links: [{ label: "Missions & habits", href: "/missions" }, { label: "Habits", href: "/habits" }, { label: "Captures", href: "/captures" }], section: "LIFE" },
-  { name: "Cast", icon: Users, links: [{ label: "Cast & messages", href: "/cast" }, { label: "Alfred · Personal agent", href: "/alfred" }, { label: "Weekly brief", href: "/news" }, { label: "Newsroom", href: "/newsroom" }], section: "LIFE" },
-  { name: "Character", icon: UserRound, links: [{ label: "Character", href: "/character" }, { label: "Body", href: "/body" }, { label: "Finance", href: "/finance" }, { label: "Properties", href: "/properties" }], section: "LIFE" },
+  { name: "Life", icon: LayoutDashboard, links: [{ label: "Live board", href: "/today" }, { label: "Map", href: "/map" }, { label: "Missions", href: "/missions" }, { label: "Habits", href: "/habits" }, { label: "Captures", href: "/captures" }, { label: "Cast & messages", href: "/cast" }, { label: "Alfred · Personal agent", href: "/alfred" }, { label: "Weekly brief", href: "/news" }, { label: "Newsroom", href: "/newsroom" }, { label: "Character", href: "/character" }, { label: "Body", href: "/body" }, { label: "Finance", href: "/finance" }, { label: "Properties", href: "/properties" }], section: "PLAY" },
 ];
 const businessGroups = [
-  { name: "Clients", icon: Users, links: [{ label: "Clients", href: "/clients" }], section: "BUSINESS" },
-  { name: "Tasks", icon: CheckSquare, links: [{ label: "Tasks", href: "/tasks" }], section: "BUSINESS" },
-  { name: "Projects", icon: FolderKanban, links: [{ label: "Projects", href: "/projects" }], section: "BUSINESS" },
-  { name: "Revenue", icon: BarChart3, links: [{ label: "Revenue", href: "/revenue" }], section: "BUSINESS" },
-  { name: "Calendar", icon: CalendarDays, links: [{ label: "Calendar", href: "/agenda" }], section: "BUSINESS" },
-  { name: "Alerts", icon: Bell, links: [{ label: "Alerts", href: "/alerts" }], section: "BUSINESS" },
+  { name: "Business", icon: BriefcaseBusiness, links: [{ label: "Tasks", href: "/tasks" }, { label: "Calendar", href: "/agenda" }, { label: "Clients", href: "/clients" }, { label: "Projects", href: "/projects" }, { label: "Revenue", href: "/revenue" }, { label: "Alerts", href: "/alerts" }], section: "BUILD" },
 ];
 const contentGroups = [
-  { name: "Studio", icon: LayoutDashboard, links: [{ label: "Studio", href: "/studio" }, { label: "Metrics", href: "/analytics" }], section: "CONTENT" },
-  { name: "Production", icon: Clapperboard, links: [{ label: "Production", href: "/production" }, { label: "Pipeline", href: "/production/pipeline" }, { label: "Shoot mode", href: "/production/shoot" }], section: "CONTENT" },
-  { name: "Automation", icon: MessageSquareText, links: [{ label: "Automation", href: "/automation" }, { label: "Inbox", href: "/automation/inbox" }, { label: "Contacts", href: "/automation/contacts" }], section: "CONTENT" },
-  { name: "Settings", icon: SlidersHorizontal, links: [{ label: "General", href: "/settings" }, { label: "Life goals", href: "/settings/lifesium-goals" }, { label: "AI providers", href: "/settings/ai" }, { label: "AI agents", href: "/agents" }], section: "CONTENT" },
+  { name: "Studio", icon: Clapperboard, links: [{ label: "Studio", href: "/studio" }, { label: "Metrics", href: "/analytics" }, { label: "Production", href: "/production" }, { label: "Pipeline", href: "/production/pipeline" }, { label: "Shoot mode", href: "/production/shoot" }, { label: "Automation", href: "/automation" }, { label: "Inbox", href: "/automation/inbox" }, { label: "Contacts", href: "/automation/contacts" }, { label: "Settings", href: "/settings" }, { label: "Life goals", href: "/settings/lifesium-goals" }, { label: "AI providers", href: "/settings/ai" }, { label: "AI agents", href: "/agents" }], section: "MAKE" },
 ];
 
 export function FactoryShell({ children }: { children: React.ReactNode }) {
