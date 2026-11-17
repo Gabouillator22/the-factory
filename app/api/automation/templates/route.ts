@@ -1,5 +1,7 @@
 import { NextResponse } from "next/server";
 
+export const dynamic = "force-dynamic";
+
 const templates = [
   { id: "comment-keyword", name: "Comment keyword → private reply", summary: "A comment starts a private resource delivery flow. Review the keyword and post scope before activation.", triggerType: "comment_keyword", triggerConfig: { keywords: ["GUIDE"], match: "contains", mediaIds: [] }, followerGate: true, flow: { nodes: [{ id: "reply", type: "message", position: { x: 320, y: 140 }, data: { label: "Send private reply", text: "Thanks for commenting. Here’s the resource you asked for." } }, { id: "end", type: "end", position: { x: 620, y: 140 }, data: { label: "End" } }], edges: [{ id: "reply-end", source: "reply", target: "end" }] } },
   { id: "keyword-dm", name: "DM keyword → helpful reply", summary: "Start a useful exchange after someone sends a keyword in a DM.", triggerType: "keyword", triggerConfig: { keywords: ["guide"], match: "contains" }, flow: { nodes: [{ id: "reply", type: "message", position: { x: 320, y: 140 }, data: { label: "Reply", text: "Thanks for reaching out. What would be most useful to you?" } }, { id: "end", type: "end", position: { x: 620, y: 140 }, data: { label: "End" } }], edges: [{ id: "reply-end", source: "reply", target: "end" }] } },

@@ -1,0 +1,27 @@
+# Same build as Render, on an empty machine with placeholder variables and no .env files.
+# Render waits for this check to pass before it deploys (autoDeployTrigger: checksPass in render.yaml).
+name: CI
+on:
+  push:
+    branches: [main]
+  pull_request:
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      DATABASE_URL: postgresql://user:pass@127.0.0.1:5432/ci
+      ADMIN_PASSWORD_HASH: placeholder
+      SESSION_SECRET: placeholder-session-secret-000000
+      CRON_SECRET: placeholder
+      OPENAI_API_KEY: placeholder
+      NEXT_TELEMETRY_DISABLED: "1"
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22.14.0
+          cache: npm
+      - run: npm ci
+      - run: npx prisma generate
+      - run: npm run build

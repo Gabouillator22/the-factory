@@ -43,6 +43,14 @@ Colle le résultat dans Render comme `ADMIN_PASSWORD_HASH` (dans le tableau de b
 3. Connecte-toi. Réglages, **Turn on notifications**, accepte. Accepte aussi la caméra et la position quand l'app les demande.
 4. Limites iOS : pas de notifications si l'app n'est pas sur l'écran d'accueil ; pas de géolocalisation en arrière-plan ; l'app doit être ouverte pour suivre une sortie vélo.
 
+
+## Pour que les déploiements n'échouent plus
+1. **Avant chaque push, lance `npm run predeploy`.** Il construit le dernier commit dans un dossier vide, avec seulement les variables de Render et sans ton `.env.local`. S'il affiche "PREDEPLOY OK", le build Render passera. Il ne teste que ce qui est commité.
+2. **Ne mets jamais `NODE_ENV` dans les variables de Render.** Elle s'applique aussi au build et empêche d'installer les dépendances de développement. Render la règle seul au démarrage. C'est ce qui a fait échouer le premier déploiement.
+3. **Contrôle GitHub.** `.github/workflows/ci.yml` refait le même build sur un serveur vierge à chaque push, et `render.yaml` (`autoDeployTrigger: checksPass`) n'envoie en production que les commits qui passent. Un commit cassé ne remplace donc plus la version qui tourne.
+4. **Ne clique pas sur Manual Deploy pendant qu'un déploiement tourne.** Avec la règle par défaut de ton espace de travail, un nouveau déploiement annule celui en cours. Dans Render : Workspace Settings, **Overlapping Deploy Policy**, choisis **Wait** : le déploiement en cours se termine, puis Render passe au dernier commit.
+5. Une URL `/api/health` qui répond veut dire que le site tourne ; un statut "Deploy failed" garde l'ancienne version en ligne si elle existait.
+
 ## 6. Retour arrière et migrations
 - Render, Deploys, **Rollback** sur le déploiement précédent.
 - Les migrations ne s'exécutent **jamais** automatiquement : lance-les à la main depuis ton Mac (`node migration/<script>.js`), puis `npx prisma generate`.

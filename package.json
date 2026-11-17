@@ -19,7 +19,8 @@
     "test:carousel": "tsx tests/carousel-studio.test.ts",
     "test:dm": "tsx tests/dm-core.test.ts && tsx tests/webhook-signature.test.ts && tsx tests/flow-schema.test.ts",
     "writing:check": "tsx scripts/writing-check.ts",
-    "test:capture": "tsx tests/capture-anti-cheat.test.ts"
+    "test:capture": "tsx tests/capture-anti-cheat.test.ts",
+    "predeploy": "bash scripts/predeploy-check.sh"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",
