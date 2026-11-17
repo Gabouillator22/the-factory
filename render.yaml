@@ -1,5 +1,6 @@
 # L.Y.F.E on Render: one web service and one scheduler worker.
 # Secrets use `sync: false` on the service itself (Render ignores it inside environment groups).
+# The build needs the type packages (dev dependencies), hence --include=dev while NODE_ENV=production.
 # Optional keys (Google Maps, VAPID push, Cloudinary, DIRECT_URL) are added later in the dashboard.
 services:
   - type: web
@@ -9,7 +10,7 @@ services:
     plan: starter
     branch: main
     autoDeploy: true
-    buildCommand: npm ci && npx prisma generate && npm run build
+    buildCommand: npm ci --include=dev && npx prisma generate && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
