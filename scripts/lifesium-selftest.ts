@@ -5,6 +5,7 @@ import dotenv from "dotenv";
 import { calculateSpawnTimes } from "../lib/lifesium/pulse";
 import { getPrisma } from "../lib/prisma";
 import { missionArtFor } from "../lib/lifesium/missions";
+import { createSessionToken } from "../lib/auth/session";
 
 dotenv.config({ path: ".env.local" });
 dotenv.config();
@@ -48,7 +49,7 @@ async function main() {
   }
 
   try {
-    const response = await fetch("http://localhost:3001/api/lifesium/map", { cache: "no-store" });
+    const response = await fetch("http://localhost:3001/api/lifesium/map", { cache: "no-store", headers: { cookie: `factory_session=${createSessionToken()}` } });
     if (!response.ok) throw new Error(`Map endpoint returned ${response.status}`);
     const data = await response.json() as { blips: Array<{ status?: string; lat: number; lng: number }> };
     const missionBlips = data.blips.filter((blip) => blip.status);

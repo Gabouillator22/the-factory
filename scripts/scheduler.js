@@ -1,14 +1,14 @@
 require('dotenv').config({ path: '.env.local' });
 const cron = require('node-cron');
 
-const baseUrl = process.env.FACTORY_URL || 'http://localhost:3001';
+const configuredUrl = process.env.FACTORY_URL || 'http://localhost:3001';
+const baseUrl = /^https?:\/\//i.test(configuredUrl) ? configuredUrl : `https://${configuredUrl}`;
 const secret = process.env.CRON_SECRET;
 if (!secret) { console.error('CRON_SECRET is required in .env.local'); process.exit(1); }
 
 async function trigger(path) {
   const response = await fetch(`${baseUrl}${path}`, { headers: { authorization: `Bearer ${secret}` } });
-  const body = await response.text();
-  console.log(new Date().toISOString(), path, response.status, body.slice(0, 300));
+  console.log(new Date().toISOString(), path, response.status);
 }
 
 const jobs = [

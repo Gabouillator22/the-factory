@@ -1,0 +1,71 @@
+envVarGroups:
+  - name: the-factory-private-data
+    envVars:
+      - key: DATABASE_URL
+        sync: false
+      - key: DIRECT_URL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: CLOUDINARY_CLOUD_NAME
+        sync: false
+      - key: CLOUDINARY_API_KEY
+        sync: false
+      - key: CLOUDINARY_API_SECRET
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      - key: CRON_SECRET
+        generateValue: true
+
+services:
+  - type: web
+    name: the-factory-lyfe
+    runtime: node
+    region: singapore
+    plan: starter
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci && npx prisma generate && npm run build
+    startCommand: npm start
+    healthCheckPath: /api/health
+    envVarGroups:
+      - name: the-factory-private-data
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: NEXTAUTH_URL
+        sync: false
+      - key: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
+        sync: false
+      - key: NEXT_PUBLIC_VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PUBLIC_KEY
+        sync: false
+      - key: VAPID_PRIVATE_KEY
+        sync: false
+      - key: VAPID_SUBJECT
+        sync: false
+
+  - type: worker
+    name: the-factory-scheduler
+    runtime: node
+    region: singapore
+    plan: starter
+    branch: main
+    autoDeploy: true
+    buildCommand: npm ci && npx prisma generate
+    startCommand: node scripts/scheduler.js
+    envVarGroups:
+      - name: the-factory-private-data
+    envVars:
+      - key: NODE_VERSION
+        value: 24.22.1
+      # Set to the public https URL of the web service, e.g. https://the-factory-lyfe.onrender.com
+      # (the private-network host has no TLS and a port, which the scheduler does not handle)
+      - key: FACTORY_URL
+        sync: false

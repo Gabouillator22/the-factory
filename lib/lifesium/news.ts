@@ -1,6 +1,7 @@
 import { getPrisma } from "../prisma";
 import { callLlm } from "../llm/call";
 import { loadLifesiumPrompt } from "./prompts";
+import { safeFetch } from "../safe-fetch";
 
 type FeedItem = { sourceId: string; url: string; title: string; publishedAt?: Date; summary?: string };
 const decode = (value: string) => value.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, "$1").replace(/<[^>]*>/g, " ").replace(/&amp;/g, "&").replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/\s+/g, " ").trim();
@@ -16,12 +17,12 @@ function parseFeed(xml: string, sourceId: string): FeedItem[] {
 }
 
 async function pullSource(source: { id: string; kind: string; url: string }): Promise<FeedItem[]> {
-  const response = await fetch(source.url, { headers: { "user-agent": "Lifesium Newsroom/1.0" }, signal: AbortSignal.timeout(8000) });
+  const response = await safeFetch(source.url, { headers: { "user-agent": "Lifesium Newsroom/1.0" }, timeoutMs: 8000, maxBytes: 1_000_000 });
   if (!response.ok) throw new Error(`Source ${source.id}: HTTP ${response.status}`);
   if (source.kind === "hn") {
     const ids: number[] = (await response.json()).slice(0, 14);
     const stories = await Promise.all(ids.slice(0, 10).map(async (id) => {
-      const itemResponse = await fetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, { next: { revalidate: 1800 }, signal: AbortSignal.timeout(5000) });
+      const itemResponse = await safeFetch(`https://hacker-news.firebaseio.com/v0/item/${id}.json`, { timeoutMs: 5000, maxBytes: 100_000 });
       return itemResponse.ok ? itemResponse.json() : null;
     }));
     return stories.filter((item: any) => item && item.type === "story" && item.title && item.url).map((item: any) => ({ sourceId: source.id, url: item.url, title: item.title, publishedAt: new Date(item.time * 1000), summary: `${item.score || 0} points · ${item.descendants || 0} comments on Hacker News.` }));

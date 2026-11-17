@@ -1,9 +1,14 @@
 import { NextResponse } from 'next/server';
+import { timingSafeEqual, createHash } from 'node:crypto';
 import { getPrisma } from './prisma';
 
 export function authorizeCron(request: Request) {
   const expected = process.env.CRON_SECRET;
-  return Boolean(expected && request.headers.get('authorization') === `Bearer ${expected}`);
+  const supplied = request.headers.get('authorization') || '';
+  if (!expected) return false;
+  const left = createHash('sha256').update(supplied).digest();
+  const right = createHash('sha256').update(`Bearer ${expected}`).digest();
+  return timingSafeEqual(left, right);
 }
 
 export async function cronError(request: Request) {

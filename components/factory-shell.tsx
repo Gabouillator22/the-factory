@@ -7,8 +7,7 @@ import {
   Search, Map, LayoutDashboard, Lightbulb, Command, ChevronDown,
   ChevronLeft, Clapperboard, SlidersHorizontal, MessageSquareText, Menu,
   X, Users, CheckSquare, FolderKanban, BarChart3, CalendarDays, Bell,
-  UserRound, Swords, Plus, BriefcaseBusiness,
-} from "lucide-react";
+  UserRound, Swords, Plus, BriefcaseBusiness, Camera } from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import AutonomyToggle from "./autonomy-toggle";
 import { OverlayStage } from "./gta/overlay-stage";
@@ -16,6 +15,7 @@ import { GtaHud } from "./gta/hud";
 import { NotificationBell } from "./notification-bell";
 import { WeatherWidget } from "./gta/weather-widget";
 import { Wordmark } from "./gta/wordmark";
+import { CaptureSheet } from "./capture-sheet";
 
 const fetcher = (url: string) => fetch(url).then((response) => response.json());
 const lifeGroups = [
@@ -61,6 +61,7 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="sky-layout min-h-screen bg-[var(--bg-base)]">
       <OverlayStage />
+      <CaptureSheet />
       {mobileOpen && <button className="sky-mobile-scrim fixed inset-0 z-20 md:hidden" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
       <aside id="primary-navigation" className={`glass-nav fixed inset-y-4 left-4 z-30 flex flex-col rounded-[28px] transition-all duration-300 ${collapsed ? "w-[76px]" : "w-[252px]"} max-md:left-2 max-md:w-[252px] ${mobileOpen ? "max-md:translate-x-0" : "max-md:-translate-x-[110%]"}`}>
         <div className="flex h-[82px] items-center gap-3 px-5">
@@ -107,7 +108,7 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
         </header>
         <div className="lyfe-hud-strip"><GtaHud compact /></div>
         <div className="sky-page-content min-w-0 p-8 max-md:p-4">{children}</div>
-        <nav className="gta-mobile-dock" aria-label="Game navigation"><Link href="/today"><LayoutDashboard/>LIVE</Link><Link href="/map"><Map/>MAP</Link><Link href="/missions"><Swords/>MISSIONS</Link></nav>
+        <nav className="gta-mobile-dock" aria-label="Game navigation"><Link href="/today"><LayoutDashboard/>TODAY</Link><Link href="/map"><Map/>MAP</Link><button type="button" onClick={() => window.dispatchEvent(new CustomEvent("factory:open-capture"))}><Camera/>CAPTURE</button><Link href="/cast"><MessageSquareText/>CHAT</Link><Link href="/character"><UserRound/>ME</Link></nav>
       </main>
     </div>
   );

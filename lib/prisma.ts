@@ -4,7 +4,7 @@ import { PrismaPg } from "@prisma/adapter-pg";
 const globalForPrisma = globalThis as unknown as { prisma?: PrismaClient };
 export function getPrisma() {
   if (!globalForPrisma.prisma) {
-    const connectionString = process.env.DIRECT_URL || process.env.DATABASE_URL;
+    const connectionString = process.env.DATABASE_URL || process.env.DIRECT_URL;
     if (!connectionString) throw new Error('DIRECT_URL or DATABASE_URL is required');
     // Supabase's session pool has a small shared client cap; keep this app's
     // server-side pool bounded so concurrent page/API requests cannot exhaust it.

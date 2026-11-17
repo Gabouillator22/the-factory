@@ -6,6 +6,8 @@ export async function GET(request: Request) { await expireMissions(); await ensu
 export async function POST(request: Request) {
   const body = await request.json();
   if (!body.giverKey || !body.domain || !MISSION_TYPES.includes(body.type)) return NextResponse.json({ error: "giverKey, domain and a supported mission type are required" }, { status: 400 });
-  const mission = await proposeMission({ giverKey: body.giverKey, domain: body.domain, type: body.type, proof: body.proof || "none", xp: 25, points: 10, title: body.title, brief: body.brief });
+  const title = typeof body.title === "string" ? body.title.trim().slice(0, 80) : undefined, brief = typeof body.brief === "string" ? body.brief.trim().slice(0, 400) : undefined;
+  const proof = ["photo", "note", "none", "two_photos"].includes(body.proof) ? body.proof : "photo";
+  const mission = await proposeMission({ giverKey: body.giverKey, domain: body.domain, type: body.type, proof, xp: 25, points: 10, title, brief });
   return NextResponse.json(mission, { status: 201 });
 }

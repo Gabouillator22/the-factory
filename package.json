@@ -5,15 +5,21 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/start-production.js",
     "db:studio": "prisma studio",
     "db:generate": "prisma generate",
     "db:check-boundary": "node scripts/check-boundary.js",
     "lifesium:selftest": "tsx scripts/lifesium-selftest.ts",
+    "lifesium:doctor": "tsx scripts/lifesium-doctor.ts",
+    "smoke": "tsx scripts/smoke.ts",
+    "review": "tsx scripts/review.ts",
+    "test": "npm run test:auth && npm run test:dm && npm run test:writing && npm run test:carousel",
+    "test:auth": "tsx tests/auth.test.ts",
     "test:writing": "tsx tests/writing-lint.test.ts",
     "test:carousel": "tsx tests/carousel-studio.test.ts",
     "test:dm": "tsx tests/dm-core.test.ts && tsx tests/webhook-signature.test.ts && tsx tests/flow-schema.test.ts",
-    "writing:check": "tsx scripts/writing-check.ts"
+    "writing:check": "tsx scripts/writing-check.ts",
+    "test:capture": "tsx tests/capture-anti-cheat.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",
@@ -31,6 +37,7 @@
     "@tremor/react": "^3.18.7",
     "@xyflow/react": "^12.12.0",
     "autoprefixer": "^10.6.1",
+    "bcryptjs": "^3.0.3",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
     "cmdk": "^1.1.1",
@@ -56,11 +63,13 @@
     "tailwind-merge": "^3.7.0",
     "tailwindcss": "^3.4.17",
     "web-push": "^4.0.0",
+    "zod": "^4.6.7",
     "zustand": "^5.0.15"
   },
   "devDependencies": {
     "@types/react-dom": "^18.3.7",
     "@types/web-push": "^3.6.4",
+    "playwright-core": "^1.65.1",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3"
   }

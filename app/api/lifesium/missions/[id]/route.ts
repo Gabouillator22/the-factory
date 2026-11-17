@@ -1,3 +1,4 @@
+import { usableCapture } from "../../../../../lib/lifesium/vision";
 import { NextResponse } from "next/server";
 import { getPrisma } from "../../../../../lib/prisma";
 import { awardXp } from "../../../../../lib/lifesium/xp-engine";
@@ -16,11 +17,18 @@ export async function PATCH(request: Request, { params }: { params: { id: string
   if (body.action === "complete") {
     if (mission.status !== "active") return NextResponse.json({ error: "Accept this mission before completing it." }, { status: 409 });
     const proofNote = typeof body.proofNote === "string" ? body.proofNote.trim().slice(0, 500) : "";
-    const verified = Boolean(body.captureId || mission.entityLink || proofNote);
-    if (!verified) return NextResponse.json({ error: "Add a proof note or attach a capture before completing this mission." }, { status: 400 });
-    const updated = await prisma.lifeMission.update({ where: { id: mission.id }, data: { status: "completed", verified, completedAt: new Date(), entityLink: mission.entityLink || (proofNote ? `proof:${proofNote}` : null) } });
-    await awardXp({ sourceType: "mission", sourceId: mission.id, domain: mission.domain, xpDelta: mission.xpReward, pointsDelta: mission.pointsReward, verified: true, reason: `Mission completed with proof: ${mission.title}` });
-    await prisma.lifeCast.update({ where: { key: mission.giverKey }, data: { affinity: { increment: 1 } } });
+    let verified = false, captureRow: any = null;
+    if (body.captureId) {
+      const usable = await usableCapture(body.captureId, { missionId: mission.id });
+      if (!usable.ok) return NextResponse.json({ error: usable.error }, { status: usable.status });
+      verified = true; captureRow = usable.capture;
+    } else if (!proofNote) return NextResponse.json({ error: "Take a proof photo, or add a note for half XP." }, { status: 400 });
+    const xp = verified ? mission.xpReward : Math.floor(mission.xpReward / 2);
+    const points = verified ? mission.pointsReward : Math.floor(mission.pointsReward / 2);
+    const updated = await prisma.lifeMission.update({ where: { id: mission.id }, data: { status: "completed", verified, completedAt: new Date(), entityLink: mission.entityLink || (!verified && proofNote ? `proof:${proofNote}` : null) } });
+    if (captureRow) await prisma.lifeCapture.update({ where: { id: captureRow.id }, data: { usedFor: [{ type: "mission", id: mission.id }] } });
+    await awardXp({ sourceType: "mission", sourceId: mission.id, domain: mission.domain, xpDelta: xp, pointsDelta: points, verified, reason: `${verified ? "Mission completed with a verified photo" : "Mission completed with a note (half reward)"}: ${mission.title}` });
+    if (verified) await prisma.lifeCast.update({ where: { key: mission.giverKey }, data: { affinity: { increment: 1 } } }).catch(() => null);
     return NextResponse.json(updated);
   }
   return NextResponse.json({ error: "Unknown action" }, { status: 400 });

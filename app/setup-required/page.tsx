@@ -1,0 +1,3 @@
+export default function SetupRequiredPage() {
+  return <main className="grid min-h-screen place-items-center bg-[#07090d] p-6 text-white"><section className="max-w-lg rounded-3xl border border-white/10 bg-white/[.04] p-8"><p className="text-xs tracking-[.2em] text-violet-300">L.Y.F.E · SERVER SETUP</p><h1 className="mt-3 text-3xl font-semibold">Private access is not configured</h1><p className="mt-4 leading-7 text-white/65">Set <code>ADMIN_PASSWORD_HASH</code> and either <code>SESSION_SECRET</code> or <code>NEXTAUTH_SECRET</code> in the server environment, then restart the web service.</p></section></main>;
+}

@@ -2,6 +2,7 @@ import { NextResponse } from "next/server";
 import ical from "node-ical";
 import { cronError } from "../../../../lib/cron";
 import { getPrisma } from "../../../../lib/prisma";
+import { safeFetch } from "../../../../lib/safe-fetch";
 
 export const dynamic = "force-dynamic";
 
@@ -10,12 +11,9 @@ export async function GET(request: Request) {
   const feed = process.env.GOOGLE_CALENDAR_ICS_URL;
   if (!feed) return NextResponse.json({ skipped: true, reason: "Google Calendar not connected" });
   try {
-    const target = new URL(feed);
-    if (target.protocol !== "https:") throw new Error("Calendar feed must use HTTPS");
-    const response = await fetch(target, { cache: "no-store", signal: AbortSignal.timeout(20000) });
+    const response = await safeFetch(feed, { cache: "no-store", timeoutMs: 20000, maxBytes: 5_000_000 });
     if (!response.ok) throw new Error(`Calendar feed returned ${response.status}`);
     const body = await response.text();
-    if (body.length > 5_000_000) throw new Error("Calendar feed too large");
     const parsed = ical.sync.parseICS(body);
     const from = new Date(Date.now() - 7 * 86400000);
     const until = new Date(Date.now() + 90 * 86400000);

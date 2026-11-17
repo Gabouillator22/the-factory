@@ -20,6 +20,7 @@ export function missionArtFor(domain?: string | null, mapType?: string | null) {
   return (mapType && ART_BY_PLACE[mapType]) || (domain && ART_BY_DOMAIN[domain.toLowerCase()]) || "/lifesium/missions/phuket-day-night.jpg";
 }
 
+const firstSentence = (text?: string | null) => String(text || "").split(/(?<=[.!?])\s/)[0].slice(0, 140);
 export async function proposeMission(input: { giverKey: string; type: typeof MISSION_TYPES[number]; domain: string; entityLink?: string; challengeTemplateId?: string; proof: string; xp: number; points: number; expiresAt?: Date; title?: string; brief?: string; imageUrl?: string; source?: string; location?: { lat: number; lng: number; label?: string } }) {
   const prisma = getPrisma();
   if (!MISSION_TYPES.includes(input.type)) throw new Error("Unsupported mission type");
@@ -50,7 +51,7 @@ export async function proposeMission(input: { giverKey: string; type: typeof MIS
     location = { lat: Number.isFinite(lat) ? lat : 7.845, lng: Number.isFinite(lng) ? lng : 98.337, label: requestedPlaceType ? "Choose a place" : String(home.label || "Residence") };
   }
   const mission = await prisma.lifeMission.create({ data: { id: crypto.randomUUID(), title: input.title || "The Next Move", brief: input.brief || `${cast.name} has a clear assignment. Complete the action and keep the proof.`, giverKey: input.giverKey, type: input.type, domain: input.domain, source: input.source || "manual", challengeTemplateId: input.challengeTemplateId, entityLink: input.entityLink, proof: input.proof, xpReward: input.xp, pointsReward: input.points, expiresAt: input.expiresAt, location, imageUrl, placeId, mapType, regionKey } });
-  await prisma.notification.createMany({ data: [{ id: crypto.randomUUID(), kind: "mission_proposed", payload: { missionId: mission.id, giverKey: input.giverKey } }, { id: crypto.randomUUID(), kind: "cast_call", payload: { missionId: mission.id, giverKey: input.giverKey } }] });
+  await prisma.notification.createMany({ data: [{ id: crypto.randomUUID(), kind: "mission_proposed", payload: { missionId: mission.id, giverKey: input.giverKey, title: `${input.giverKey} · ${mission.title}`, message: firstSentence(mission.brief) } }, { id: crypto.randomUUID(), kind: "cast_call", payload: { missionId: mission.id, giverKey: input.giverKey, title: `${input.giverKey} · ${mission.title}`, message: firstSentence(mission.brief) } }] });
   return mission;
 }
 
@@ -68,7 +69,7 @@ export async function ensureDailyMissions() {
     const id = `daily-${dayKey}-${call.key}`;
     const challenge = "challengeKey" in call ? await prisma.lifeChallengeTemplate.findUnique({ where: { key: call.challengeKey }, select: { id: true } }) : null;
     const mission = await prisma.lifeMission.upsert({ where: { id }, create: { id, title: call.title, brief: call.brief, giverKey: call.giverKey, type: "daily", domain: call.domain, source: "director", proof: call.proof, xpReward: call.xp, pointsReward: call.points, imageUrl: call.imageUrl, challengeTemplateId: challenge?.id, expiresAt: new Date(dayStart.getTime() + 24 * 60 * 60 * 1000) }, update: { challengeTemplateId: challenge?.id } });
-    await prisma.notification.createMany({ data: [{ id: `notify-${id}`, kind: "mission_proposed", payload: { missionId: mission.id, giverKey: call.giverKey } }], skipDuplicates: true });
+    await prisma.notification.createMany({ data: [{ id: `notify-${id}`, kind: "mission_proposed", payload: { missionId: mission.id, giverKey: call.giverKey, title: `${call.giverKey} · ${call.title}`, message: firstSentence(call.brief) } }], skipDuplicates: true });
   }
 }
 

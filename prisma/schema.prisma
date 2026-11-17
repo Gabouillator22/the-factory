@@ -1842,6 +1842,14 @@ model LifeCapture {
   @@map("life_captures")
 }
 
+model LifeCaptureImage {
+  captureId String   @id @map("capture_id")
+  mime      String
+  bytes     Bytes
+  createdAt DateTime @default(now()) @map("created_at")
+  @@map("life_capture_images")
+}
+
 model LifeRivalScore {
   rivalKey   String   @id @map("rival_key")
   points     Int      @default(0)
