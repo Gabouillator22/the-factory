@@ -42,7 +42,8 @@ function hasSameOrigin(request: NextRequest) {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  if (process.env.AUTH_ENABLED !== "true" && pathname === "/login") return NextResponse.redirect(new URL("/today", request.url));
+  const authEnabled = process.env.NODE_ENV === "production" || process.env.AUTH_ENABLED === "true";
+  if (!authEnabled && pathname === "/login") return NextResponse.redirect(new URL("/today", request.url));
   const publicPaths = ["/login", "/setup-required", "/manifest.webmanifest", "/sw.js", "/offline.html", "/api/health"];
   if (publicPaths.some((path) => pathname === path || pathname.startsWith(`${path}/`)) || pathname.startsWith("/_next/") || pathname.startsWith("/icons/")) return NextResponse.next();
 
@@ -54,7 +55,7 @@ export async function middleware(request: NextRequest) {
   }
 
   if (pathname.startsWith("/api/webhooks/")) return NextResponse.next();
-  if (process.env.AUTH_ENABLED !== "true") return pathname === "/login" ? NextResponse.redirect(new URL("/today", request.url)) : NextResponse.next();
+  if (!authEnabled) return pathname === "/login" ? NextResponse.redirect(new URL("/today", request.url)) : NextResponse.next();
   if (pathname.startsWith("/api/auth/")) {
     if (["POST", "PUT", "PATCH", "DELETE"].includes(request.method) && !hasSameOrigin(request)) return NextResponse.json({ error: "Invalid request origin" }, { status: 403 });
     return NextResponse.next();

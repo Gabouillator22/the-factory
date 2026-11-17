@@ -1,7 +1,7 @@
 "use client";
 import { Select } from './ui/select'; import { useMemo, useState } from 'react';
 import useSWR from 'swr';
-import { FactoryShell } from './factory-shell';
+
 import { GlassCard, Skeleton } from './ui';
 
 const fetcher = (url: string) => fetch(url).then((response) => response.json());

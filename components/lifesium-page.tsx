@@ -2,8 +2,9 @@
 import { NewHabitForm, NewMissionForm } from "./lifesium-create";
 import { useEffect, useState } from "react";
 import Link from "next/link";
+import Image from "next/image";
 import useSWR from "swr";
-import { FactoryShell } from "./factory-shell";
+
 import { GlassCard } from "./ui";
 import { useGtaOverlayStore } from "../lib/gta/overlay-store";
 import { CastFace, CastTile } from "./gta/cast-face";
@@ -19,7 +20,7 @@ export function CharacterPage() {
   const { data: habits } = useSWR("/api/lifesium/habits", getJson);
   const { data: story } = useSWR("/api/lifesium/story", getJson, { refreshInterval: 30000 });
   const { data: protocol } = useSWR("/api/lifesium/protocol", getJson, { refreshInterval: 30000 });
-  if (!data?.character) return <FactoryShell><div className="lifesium-page"><SectionHeader title="Character" /><Card>Loading character…</Card></div></FactoryShell>;
+  if (!data?.character) return <><div className="lifesium-page"><SectionHeader title="Character" /><Card>Loading character…</Card></div></>;
   const c = data.character;
   const rankKey = String(c.rankTitle || "rookie").toLowerCase();
   const splash = c.meta?.splashUrls?.[rankKey] || c.meta?.splash_urls?.[rankKey];
@@ -28,7 +29,7 @@ export function CharacterPage() {
   const maxPoints = Math.max(1, ...domains.map(([, value]) => Number(value) || 0));
   const rivalRows = (data.rivals || []).map((r: any) => ({ ...r, person: castRows.find((person: any) => person.key === r.rivalKey) }));
   const done = (Array.isArray(habits) ? habits : []).filter((h: any) => h.loggedToday).length;
-  return <FactoryShell><div className="lifesium-page character-page">
+  return <><div className="lifesium-page character-page">
     <SectionHeader title="Character" />
     <section className="glass life-card character-hero" style={splash ? { backgroundImage: `linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.86)),url(${splash})` } : undefined}>
       <div className="character-medallion">{c.portraitUrl ? <img src={c.portraitUrl} alt="Your character portrait" /> : <span className="character-silhouette" aria-label="Portrait not uploaded" />}</div>
@@ -44,19 +45,23 @@ export function CharacterPage() {
       <GlassCard className="life-card"><h2>Rivals</h2>{rivalRows.length ? rivalRows.map((r: any) => <div className="character-rival-row" key={r.rivalKey}><CastFace keyName={r.rivalKey} size={44}/><span>{r.person?.name || r.rivalKey}</span><b>{r.points} pts</b></div>) : <p className="muted">Rivals appear when the world starts moving.</p>}</GlassCard>
       <GlassCard className="life-card"><h2>Safehouse</h2><p>{c.propertyId || "No property tracked yet"}</p><small className="muted">The next safehouse unlocks as your rank grows.</small></GlassCard>
     </div>
-  </div></FactoryShell>;
+  </div></>;
 }
 
 export function CastPage() {
   const { data: cast } = useSWR("/api/lifesium/cast", getJson);
   const { data: profile } = useSWR("/api/lifesium/character", getJson);
+  const { data: messages } = useSWR("/api/lifesium/chatter", getJson, { refreshInterval: 30000, keepPreviousData: true });
   const rows = Array.isArray(cast) ? cast : [];
+  const messageRows = Array.isArray(messages) ? messages : [];
   const level = Number(profile?.character?.level || 1);
-  return <FactoryShell><div className="lifesium-page cast-page"><SectionHeader title="Cast" />
-    <p className="muted">The people and forces shaping your world.</p>
+  return <><div className="lifesium-page cast-page"><SectionHeader title="Cast" />
+    <div className="cast-messages-head"><div><p className="eyebrow">BOARD MESSAGES</p><h2>Messages from your world</h2><p className="muted">Daily check-ins arrive here as the day unfolds.</p></div><Link className="button primary" href="/alfred"><CastFace keyName="alfred" size={30} alt="Alfred"/> Message Alfred</Link></div>
+    <div className="cast-message-list">{messageRows.map((message: any) => <Link className="cast-message-row" href={message.speakerKey === "alfred" ? "/alfred" : `/cast/${message.speakerKey}`} key={message.id}><CastFace keyName={message.speakerKey} size={48} alt={message.speaker?.name || message.speakerKey}/><div><div className="cast-message-meta"><strong>{message.speaker?.name || message.speakerKey}</strong><time>{new Intl.DateTimeFormat("en", { hour: "2-digit", minute: "2-digit", timeZone: "Asia/Bangkok" }).format(new Date(message.scheduledAt))}</time></div><p>{message.line}</p></div><span aria-hidden="true">›</span></Link>)}{!messageRows.length && <GlassCard className="life-card cast-message-empty"><CastFace keyName="alfred" size={48} alt="Alfred"/><p>No messages yet. Alfred will check in during the day.</p></GlassCard>}</div>
+    <p className="muted">Your crew and rivals.</p>
     <div className="life-cast-grid">{rows.map((person: any) => { const locked = person.unlockLevel > level; return <Link className={`cast-tile life-card ${locked ? "is-locked" : ""}`} href={`/cast/${person.key}`} key={person.key} aria-label={`Open ${person.name}`}><CastTile keyName={person.key} name={person.name} subtitle={locked ? `Unlocks at level ${person.unlockLevel}` : person.title} className="life-cast-tile-content"/><small className="life-cast-tile-domain">{person.circle} · {person.domain}</small></Link>; })}</div>
     {!rows.length && <GlassCard className="life-card"><p className="muted">Cast members appear here when they are available.</p></GlassCard>}
-  </div></FactoryShell>;
+  </div></>;
 }
 
 function StoryMissions() {
@@ -115,20 +120,19 @@ export function MissionsPage() {
     setDispatching(null);
     if (response.ok) await refresh();
   }
-  return <FactoryShell><div className="lifesium-page"><SectionHeader title="Missions" action={<Link className="button primary" href="/today">The Call</Link>} />
+  return <><div className="lifesium-page"><SectionHeader title="Missions" action={<Link className="button primary" href="/today">The Call</Link>} />
     <NewMissionForm onCreated={() => void refresh()} /><p className="muted">Daily operations build the habits. Main missions move the season. Every win is replayable; missed days never erase your progress.</p>
-    <details className="life-challenge-deck"><summary>Launch a side activity · build long-term progress</summary><div className="life-challenge-grid">{(Array.isArray(challengeTemplates) ? challengeTemplates : []).filter((challenge: any) => ["progress_strength_session", "progress_deep_work_block", "progress_bike_trip", "progress_pool_win", "progress_cold_plunge"].includes(challenge.key)).map((challenge: any) => <article className="life-challenge-card" key={challenge.key}>{challenge.imageUrl && <img src={challenge.imageUrl} alt="" loading="lazy"/>}<p className="eyebrow">{challenge.domain} · +{challenge.xp} XP</p><h3>{challenge.title}</h3><p>{challenge.description}</p><button className="button" type="button" disabled={dispatching === challenge.key} onClick={() => void dispatchChallenge(challenge.key)}>{dispatching === challenge.key ? "Launching…" : "Add mission"}</button></article>)}</div></details>
+    <details className="life-challenge-deck"><summary>Launch a side activity · build long-term progress</summary><div className="life-challenge-grid">{(Array.isArray(challengeTemplates) ? challengeTemplates : []).filter((challenge: any) => ["progress_strength_session", "progress_deep_work_block", "progress_bike_trip", "progress_pool_win", "progress_cold_plunge"].includes(challenge.key)).map((challenge: any) => <article className="life-challenge-card" key={challenge.key}>{challenge.imageUrl && <Image src={challenge.imageUrl} alt="" width={960} height={640} sizes="(max-width: 640px) calc(100vw - 64px), 320px"/>}<p className="eyebrow">{challenge.domain} · +{challenge.xp} XP</p><h3>{challenge.title}</h3><p>{challenge.description}</p><button className="button" type="button" disabled={dispatching === challenge.key} onClick={() => void dispatchChallenge(challenge.key)}>{dispatching === challenge.key ? "Launching…" : "Add mission"}</button></article>)}</div></details>
     <div className="life-mission-list">{missions.length === 0 && <Card><p className="muted">No missions yet. The Director will bring the first call here.</p></Card>}
       {missions.map((m) => <Card key={m.id}>
-        {m.imageUrl && <img className="life-mission-art" src={m.imageUrl} alt="" loading="lazy" />}
+        {m.imageUrl && <Image className="life-mission-art" src={m.imageUrl} alt="" width={960} height={640} sizes="(max-width: 640px) calc(100vw - 64px), 520px" />}
         <div className="mission-head"><CastFace keyName={m.giverKey} size={52}/><div><p className="eyebrow">{m.source === "campaign" ? "MAIN MISSION" : m.type} · {m.domain}</p><h2>{m.title}</h2></div><span className={`status ${m.status}`}>{m.status}</span></div>
         <p>{m.brief}</p><small className="muted">Proof: {m.proof} · {m.xpReward} XP</small>
         {m.location && <p className="muted">Map location: {m.location.label || "Phuket"}</p>}
         <div className="life-actions">{m.status === "proposed" && <button className="button primary" onClick={() => void action(m.id, "accept")}>Accept</button>}{m.status === "proposed" && <button className="button" onClick={() => void action(m.id, "decline")}>Decline</button>}{m.status === "active" && <button className="button primary" onClick={() => window.dispatchEvent(new CustomEvent("factory:open-capture", { detail: { missionId: m.id, phase: "start", title: `Start: ${m.title}` } }))}>Start photo</button>}{m.status === "active" && <button className="button primary" onClick={() => window.dispatchEvent(new CustomEvent("factory:open-capture", { detail: { missionId: m.id, phase: "proof", title: `Finish: ${m.title}` } }))}>Finish with photo</button>}{m.status === "active" && <button className="button" onClick={() => void action(m.id, "complete")}>Finish with a note (half XP)</button>}{m.location && <Link className="button" href="/map">Open on map</Link>}</div>
       </Card>)}
-    </div><StoryMissions/></div></FactoryShell>;
+    </div><StoryMissions/></div></>;
 }
-export function HabitsPage() { const [habits,setHabits]=useState<any[]>([]); const refresh=()=>getJson('/api/lifesium/habits').then(setHabits); useEffect(()=>{void refresh()},[]); async function log(id:string){await fetch(`/api/lifesium/habits/${id}/log`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({note:'Logged from Habits'})});refresh()} return <FactoryShell><div className="lifesium-page"><SectionHeader title="Habits" /><NewHabitForm onCreated={refresh} /><div className="life-habit-list">{habits.map(h=><Card key={h.id}><div className="mission-head"><div><p className="eyebrow">{h.category} · {h.proof} proof</p><h2>{h.name}</h2></div><span className="status">{h.streak} day streak</span></div><p className="muted">{h.loggedToday?'Logged today':'Ready for today'} · +{h.xpPerCompletion} XP</p><button className="button primary" disabled={h.loggedToday} onClick={()=>h.proof==='photo'?window.dispatchEvent(new CustomEvent('factory:open-capture',{detail:{habitId:h.id,kind:h.category==='nutrition'?'meal':undefined,title:h.name}})):log(h.id)}>{h.loggedToday?'Logged':h.proof==='photo'?'Take photo':'Log today'}</button></Card>)}</div></div></FactoryShell>; }
-export function CapturesPage() { const [captures,setCaptures]=useState<any[]>([]); const [url,setUrl]=useState(''); const refresh=()=>getJson('/api/lifesium/captures').then(setCaptures); useEffect(()=>{void refresh()},[]); async function capture(){if(!url)return;await fetch('/api/lifesium/captures',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({imageUrl:url,kind:'other',confidence:0})});setUrl('');refresh()} return <FactoryShell><div className="lifesium-page"><SectionHeader title="Captures" action={<button className="button primary" type="button" onClick={()=>window.dispatchEvent(new CustomEvent("factory:open-capture"))}>Capture</button>} /><Card><p className="muted">Every proof starts here. Add a Cloudinary URL after upload, then apply only the suggestions returned by verification.</p><div className="life-inline-form"><input value={url} onChange={e=>setUrl(e.target.value)} placeholder="Image URL"/><button className="button primary" onClick={capture}>Save capture</button></div></Card><div className="life-capture-grid">{captures.map(c=><Card key={c.id}><img className="capture-image" src={c.imageUrl} alt="Capture proof"/><p className="eyebrow">{c.kind} · confidence {c.confidence}</p><small>{new Date(c.takenAt).toLocaleString()}</small></Card>)}</div></div></FactoryShell>; }
-
+export function HabitsPage() { const [habits,setHabits]=useState<any[]>([]); const refresh=()=>getJson('/api/lifesium/habits').then(setHabits); useEffect(()=>{void refresh()},[]); async function log(id:string){await fetch(`/api/lifesium/habits/${id}/log`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({note:'Logged from Habits'})});refresh()} return <><div className="lifesium-page"><SectionHeader title="Habits" /><NewHabitForm onCreated={refresh} /><div className="life-habit-list">{habits.map(h=><Card key={h.id}><div className="mission-head"><div><p className="eyebrow">{h.category} · {h.proof} proof</p><h2>{h.name}</h2></div><span className="status">{h.streak} day streak</span></div><p className="muted">{h.loggedToday?'Logged today':'Ready for today'} · +{h.xpPerCompletion} XP</p><button className="button primary" disabled={h.loggedToday} onClick={()=>h.proof==='photo'?window.dispatchEvent(new CustomEvent('factory:open-capture',{detail:{habitId:h.id,kind:h.category==='nutrition'?'meal':undefined,title:h.name}})):log(h.id)}>{h.loggedToday?'Logged':h.proof==='photo'?'Take photo':'Log today'}</button></Card>)}</div></div></>; }
+export function CapturesPage() { const [captures,setCaptures]=useState<any[]>([]); const [url,setUrl]=useState(''); const refresh=()=>getJson('/api/lifesium/captures').then(setCaptures); useEffect(()=>{void refresh()},[]); async function capture(){if(!url)return;await fetch('/api/lifesium/captures',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({imageUrl:url,kind:'other',confidence:0})});setUrl('');refresh()} return <><div className="lifesium-page"><SectionHeader title="Captures" action={<button className="button primary" type="button" onClick={()=>window.dispatchEvent(new CustomEvent("factory:open-capture"))}>Capture</button>} /><Card><p className="muted">Every proof starts here. Add a Cloudinary URL after upload, then apply only the suggestions returned by verification.</p><div className="life-inline-form"><input value={url} onChange={e=>setUrl(e.target.value)} placeholder="Image URL"/><button className="button primary" onClick={capture}>Save capture</button></div></Card><div className="life-capture-grid">{captures.map(c=><Card key={c.id}><img className="capture-image" src={c.imageUrl} alt="Capture proof"/><p className="eyebrow">{c.kind} · confidence {c.confidence}</p><small>{new Date(c.takenAt).toLocaleString()}</small></Card>)}</div></div></>; }
 

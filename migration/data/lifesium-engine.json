@@ -1,0 +1,209 @@
+{
+  "version": 1,
+  "note": "Every number in this file is a starting calibration, tuned by the P0 simulator and by Gabriel in Settings. Nothing here is hardcoded in the app. Values marked confirm:true are asked in-app and never guessed.",
+
+  "vocabulary": {
+    "operation": "Time spine: Blackwater, Leverage, and their chapters (existing campaigns in lifesium-campaign.json). UI label: Operation.",
+    "campaign": "Parallel life track with its own goal, deadline and boss: Icon, Olympian, Empire. UI label: Campaign. Table: life_tracks."
+  },
+
+  "tracks": [
+    {
+      "key": "icon",
+      "name": "Icon",
+      "tagline": "100k followers on Instagram. 100k a month from Instagram alone.",
+      "boss": "The Algorithm",
+      "mode": "vanguard",
+      "color": "#FFA357",
+      "deadline": "2027-12-31",
+      "deadline_confirm": true,
+      "goals": [
+        { "metric": "ig_followers", "target": 100000, "direction": "above", "start": null, "start_confirm": true, "unit": "followers", "reading": "weekly profile screenshot read by vision, or manual entry" },
+        { "metric": "ig_revenue_cents_month", "target": 10000000, "direction": "above", "start": 0, "unit": "EUR cents per month", "reading": "manual entry, proof = payout or invoice capture" }
+      ],
+      "leading_habits": ["reels_5", "carousels_2", "tweets_10"],
+      "note": "Reward the inputs (reels, carousels, posts). Display the outputs (followers, revenue). Followers can never be farmed for points."
+    },
+    {
+      "key": "olympian",
+      "name": "Olympian",
+      "tagline": "82 kg at 8% body fat.",
+      "boss": "The Mirror",
+      "mode": "athlete",
+      "color": "#ABEDAB",
+      "start_day": "2026-11-17",
+      "deadline": "2027-02-28",
+      "deadline_confirm": true,
+      "goals": [
+        { "metric": "weight_kg", "target": 82.0, "direction": "below", "start": 89.5, "unit": "kg", "reading": "morning scale photo (weigh_in habit)" },
+        { "metric": "body_fat_pct", "target": 8.0, "direction": "below", "start": null, "start_confirm": true, "unit": "%", "reading": "measured weekly (method chosen by Gabriel: scale, caliper or scan); the baseline is asked in-app" }
+      ],
+      "trajectory": {
+        "kind": "linear_weight",
+        "checkpoints": [
+          { "day": "2026-12-31", "weight_kg": 86.3 },
+          { "day": "2027-01-31", "weight_kg": 84.0 },
+          { "day": "2027-02-28", "weight_kg": 82.0 }
+        ],
+        "pace_kg_per_week": 0.51,
+        "safety": "If the loss exceeds 1% of body weight per week for two weeks, the analyst proposes moving the date instead of pushing. Never push below the pace line with extra restriction. No medical advice."
+      },
+      "leading_habits": ["weigh_in", "pullups_50", "swim", "workout_2", "muay_thai", "diet_100", "water_3l", "lights_out_2100"],
+      "note": "Body-fat baseline is unknown today, so the 8% figure has no trajectory until the first measurement. At 82 kg and 8%, lean mass is about 75.4 kg: check this against a real measurement before trusting the date."
+    },
+    {
+      "key": "empire",
+      "name": "Empire",
+      "tagline": "One million a year in revenue.",
+      "boss": "The Silent Pipeline",
+      "mode": "architect",
+      "color": "#65B4D4",
+      "deadline": "2027-12-31",
+      "deadline_confirm": true,
+      "goals": [
+        { "metric": "revenue_cents_year", "target": 100000000, "direction": "above", "start": 0, "unit": "EUR cents, calendar 2027", "reading": "Stripe in read-only or manual BizPayment with invoice proof" },
+        { "metric": "outbound_closes", "target": 1, "direction": "above", "start": 0, "unit": "clients", "reading": "BizPayment paid, outbound source" },
+        { "metric": "mrr_cents", "target": 2000000, "direction": "above", "start": 0, "unit": "EUR cents", "confirm": true }
+      ],
+      "leading_habits": ["dm_block", "deep_work_4h"],
+      "leading_templates": ["dm_blitz_100", "dm_blitz_50", "book_call", "sales_calls_3", "send_proposal", "follow_up_chain"],
+      "note": "Leading indicators earn. Revenue is the boss bar. The existing build tax (rules.build_tax) stays and applies here."
+    }
+  ],
+
+  "chapter_patches": [
+    {
+      "chapter_key": "zero_hour",
+      "replace_kpi": "90 kg at 10% body fat",
+      "with_kpi": "86.3 kg or lower on the Olympian line, body fat measured",
+      "reason": "Gabriel is already at 89.5 kg. Olympian (82 kg, 8%, February 2027) replaces the August target."
+    }
+  ],
+
+  "goal_patches": [
+    { "key_metric": "weight_kg", "target": 82.0, "direction": "below", "track_key": "olympian", "note": "Olympian. Replaces the August 90 kg target." },
+    { "key_metric": "body_fat_pct", "target": 8.0, "direction": "below", "track_key": "olympian", "note": "Olympian. Replaces the August 10% target." }
+  ],
+
+  "quests_seed": [
+    { "key": "thai_license", "title_seed": "Thai driving licence", "track_key": null, "domain": "life", "xp": 150, "points": 300, "deadline": null, "deadline_confirm": true, "proof": "photo", "note": "Side mission. Deadline and steps are asked in-app, not invented." },
+    { "key": "job_hunt", "title_seed": "Find the job", "track_key": "empire", "domain": "money", "xp": 400, "points": 600, "deadline": null, "deadline_confirm": true, "proof": "note", "note": "Big quest with a deadline Gabriel sets. Steps as sub-missions, each verifiable (applications sent, interviews booked)." }
+  ],
+
+  "economy": {
+    "reference": "Real data from lifesium-content.json: the 20 daily habits give 401 XP and 201 points on a perfect day. xpToNext stays 100 * level^1.3 (level 10 at about 7,700 XP, level 20 at about 40,000).",
+    "proof_multiplier": { "photo": 1.0, "linked_task": 1.0, "data": 1.0, "note": 0.5 },
+    "self_report_daily_cap_points": 40,
+    "soft_cap": { "points_per_day": 450, "xp_per_day": 900, "overflow_multiplier": 0.25, "message": "Daily cap reached. Rest is part of the plan." },
+    "streak_multiplier": { "applies_to": "habit_points_only", "starts_after_days": 2, "per_day": 0.02, "cap": 1.25 },
+    "comeback": { "applies_after_break_days_gte": 2, "multiplier": 1.5, "applies_to": "first_day_back_all_points" },
+    "level_up": { "points_lump_per_level": 25, "chest": true },
+    "order_of_multipliers": ["base", "lifecycle", "proof", "mode_ability", "build_tax", "streak", "comeback", "crit", "soft_cap", "round"]
+  },
+
+  "day_score": {
+    "good_day_threshold": 0.8,
+    "perfect_day": { "threshold": 1.0, "bonus_points": 60, "bonus_xp": 100 },
+    "morning_chain": { "habit_keys": ["weigh_in", "belief_matrix", "hypnosis_am"], "before_local": "09:00", "bonus_points": 25, "bonus_xp": 30 },
+    "grades": { "S": "perfect AND acquisition target met", "A": ">= 0.9", "B": ">= 0.8", "C": ">= 0.5", "D": "< 0.5" },
+    "acquisition_target": { "any_of": [{ "habit": "dm_block" }, { "template": "book_call" }, { "template": "sales_calls_3" }] },
+    "scope": "daily habits scaled by rules.day_types quota_scale; STAND DOWN days are not graded and freeze every streak."
+  },
+
+  "streaks": {
+    "chain": "day with >= 80% of the day's scoped habits done",
+    "perfect": "day with 100%",
+    "grace": { "count": 1, "rolling_days": 7, "effect": "one missed day does not break the chain; the streak shows as damaged and offers a repair mission worth 20 points" },
+    "shield": { "earn_every_perfect_days": 7, "max_held": 2, "auto_applied_at_day_close": true },
+    "milestones": [
+      { "streak": "perfect", "days": 7, "points": 250, "xp": 150, "label": "Seven perfect days" },
+      { "streak": "perfect", "days": 30, "points": 1000, "xp": 600, "label": "Thirty perfect days", "badge": "streak_days_30" },
+      { "streak": "perfect", "days": 90, "points": 4000, "xp": 2000, "label": "Ninety perfect days" },
+      { "streak": "habit", "habit": "diet_100", "days": 7, "points": 200, "xp": 100, "label": "Clean week, the cheat meal is paid for" },
+      { "streak": "habit", "habit": "diet_100", "days": 30, "points": 800, "xp": 400, "label": "Clean month" },
+      { "streak": "habit", "habit": "weigh_in", "days": 30, "points": 400, "xp": 200, "label": "Thirty mornings on the scale" }
+    ],
+    "copy_rule": "Informational only. Banned phrases stay banned: you will lose, last chance, don't break your streak. Evening reminder example: '2 anchors open. Day closes at 22:00.'"
+  },
+
+  "variable_rewards": {
+    "principles": ["base points are always deterministic", "odds are visible in Settings", "nothing is ever bought with random outcomes", "all rolls are server-side with a stored seed, idempotent per source"],
+    "crit": { "chance": 0.10, "multiplier": 2, "max_bonus_points": 50, "applies_to": ["habit", "mission", "challenge"], "verified_only": true },
+    "daily_chest": {
+      "opens_when": "grade A or better, or perfect day",
+      "table": [
+        { "points": 20, "weight": 35 },
+        { "points": 40, "weight": 30 },
+        { "points": 80, "weight": 20 },
+        { "points": 150, "weight": 10 },
+        { "points": 300, "weight": 5 }
+      ],
+      "expected_points": 65
+    },
+    "drops": {
+      "chance_per_verified_action": 0.05,
+      "table": [
+        { "item": "quest_reroll", "weight": 50 },
+        { "item": "streak_shield", "weight": 30 },
+        { "item": "bonus_card", "weight": 20 }
+      ]
+    }
+  },
+
+  "habit_lifecycle": {
+    "applies_to_keys": ["weigh_in", "belief_matrix", "hypnosis_am", "water_3l", "plan_tomorrow", "day_review", "prep_tomorrow", "hypnosis_pm", "lights_out_2100", "no_go_clean"],
+    "stages": [
+      { "name": "forming", "verified_completions": [1, 21], "points_multiplier": 1.25 },
+      { "name": "building", "verified_completions": [22, 66], "points_multiplier": 1.0 },
+      { "name": "automatic", "verified_completions": [67, null], "points_multiplier": 0.5 }
+    ],
+    "note": "Only points change. XP and the Perfect Day requirement do not. Effort habits (pull-ups, swim, workouts, muay thai, deep work, DMs, reels) never go automatic."
+  },
+
+  "side_quests": {
+    "cards_per_day": 3,
+    "pick": 1,
+    "reroll_cost_points": 10,
+    "first_discovery_multiplier": 2,
+    "weekly_adventure_quota": 1,
+    "points_range": [30, 80],
+    "sources": ["life_places (unvisited first)", "life_challenge_templates typed by place and conditions", "bonus_card drops"]
+  },
+
+  "shop": {
+    "pinned_item": { "key": "cheat_meal", "confirm": true },
+    "daily_purchase_limit": 1,
+    "opening_balance": "lifetime points already earned (no reset). Shown to Gabriel at first launch.",
+    "reflection": { "threshold_points": 500, "hours": 24 },
+    "redeem_window_hours": 72,
+    "expiry": "unused purchases expire and are refunded in full",
+    "price_unit_cost_cents": "null on every item: amounts are never guessed. For real_world items the app asks the amount at purchase and creates a planned expense. The app never pays.",
+    "items": [
+      { "key": "pool_hour", "name": "1 hour of pool or gaming", "tier": "pocket", "cost_points": 50, "weekly_limit": 7 },
+      { "key": "show_2h", "name": "2 hours of a show", "tier": "pocket", "cost_points": 120, "weekly_limit": 4 },
+      { "key": "coffee_treat", "name": "Coffee-shop treat", "tier": "pocket", "cost_points": 60, "weekly_limit": 5, "real_world": true },
+      {
+        "key": "cheat_meal", "name": "Cheat meal", "tier": "pocket", "cost_points": 200, "real_world": true,
+        "escalation": { "window_days": 7, "multipliers": [1.0, 1.5, 2.5] },
+        "weekly_limit": 2,
+        "blocked_when": { "track": "olympian", "days_to_deadline_lte": 10, "message": "Peak week for Olympian. Back after the deadline." }
+      },
+      { "key": "dinner_out", "name": "Dinner out", "tier": "weekly", "cost_points": 300, "cooldown_days": 7, "real_world": true },
+      { "key": "night_out", "name": "Night out", "tier": "weekly", "cost_points": 400, "cooldown_days": 7, "real_world": true },
+      { "key": "spa_day", "name": "Spa day", "tier": "weekly", "cost_points": 500, "cooldown_days": 14, "real_world": true },
+      { "key": "training_gear", "name": "New training gear", "tier": "weekly", "cost_points": 600, "cooldown_days": 30, "real_world": true },
+      { "key": "half_day_off", "name": "Half day off", "tier": "weekly", "cost_points": 800, "cooldown_days": 14, "real_world": true },
+      { "key": "island_weekend", "name": "Island weekend", "tier": "monthly", "cost_points": 2500, "cooldown_days": 60, "real_world": true },
+      { "key": "sauna_right", "name": "Home sauna, 2-seat wood", "tier": "legendary", "cost_points": 0, "real_world": true, "unlock": "first outbound close AND 30 perfect days", "note": "Unlocks the right to buy it and the Sauna session. The game never pays." },
+      { "key": "plunge_right", "name": "Cold plunge chiller", "tier": "legendary", "cost_points": 0, "real_world": true, "unlock": "first outbound close AND sauna_right unlocked", "note": "Unlocks Cold plunge." },
+      { "key": "streak_shield", "name": "Streak shield", "tier": "powerup", "cost_points": 150, "max_held": 2, "weekly_limit": 2, "inventory": true },
+      { "key": "quest_reroll", "name": "Side quest reroll", "tier": "powerup", "cost_points": 10, "daily_limit": 3, "inventory": true }
+    ]
+  },
+
+  "meta_review": {
+    "weekly_metrics": ["points_earned", "points_spent", "hoard_ratio", "good_day_pct", "perfect_day_pct", "shop_purchases", "shield_uses"],
+    "goodhart_check": "Each Sunday the analyst compares points earned with the real leading and lagging indicators per campaign (messages sent, calls booked, reels published, weight trend, followers, revenue). Points up while the real numbers are flat is reported plainly, in one line, with no scolding.",
+    "price_proposals": "The analyst may propose price changes. They arrive as proposals and wait for Gabriel's Accept."
+  }
+}

@@ -8,6 +8,7 @@ import { Anton } from "next/font/google";
 import AppChrome from '../components/app-chrome';
 import { Toaster } from 'sonner';
 import { PwaRegister } from '../components/pwa-register';
+import GameLayout from './(game)/layout';
 import type { Viewport } from 'next';
 const display = Anton({ subsets: ["latin"], weight: "400", variable: "--gta-display", display: "swap" });
 
@@ -22,5 +23,5 @@ export const metadata = {
 export const viewport: Viewport = { themeColor: "#000000", width: "device-width", initialScale: 1, viewportFit: "cover" };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body className={`${GeistSans.variable} ${GeistMono.variable} ${display.variable}`}><PwaRegister /><AppChrome>{children}</AppChrome><Toaster theme="dark" position="bottom-right" /></body></html>;
+  return <html lang="en"><body className={`${GeistSans.variable} ${GeistMono.variable} ${display.variable}`}><PwaRegister /><AppChrome><GameLayout>{children}</GameLayout></AppChrome><Toaster theme="dark" position="bottom-right" /></body></html>;
 }

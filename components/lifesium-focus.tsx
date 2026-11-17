@@ -4,15 +4,15 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import useSWR from "swr";
 import { ArrowLeft, Expand, MapPinned, RadioTower, Target } from "lucide-react";
-import { FactoryShell } from "./factory-shell";
+
 import { Radio } from "./gta/radio";
 
 const scenes = [
-  { image: "/lifesium/focus/golden-hour.jpg", label: "NAI HARN · GOLDEN HOUR", mode: "RESET YOUR PACE" },
-  { image: "/lifesium/focus/neon-phuket.jpg", label: "PHUKET · AFTER DARK", mode: "NIGHT SHIFT" },
-  { image: "/lifesium/focus/focused-work.jpg", label: "THE WORKSPACE", mode: "DEEP WORK" },
-  { image: "/lifesium/focus/gym.jpg", label: "THE GYM", mode: "TRAINING BLOCK" },
-  { image: "/lifesium/focus/night-market.jpg", label: "PHUKET · NIGHT MARKET", mode: "MISSION COMPLETE" },
+  { image: "/lifesium/focus/golden-hour-960.webp", label: "NAI HARN · GOLDEN HOUR", mode: "RESET YOUR PACE" },
+  { image: "/lifesium/focus/neon-phuket-960.webp", label: "PHUKET · AFTER DARK", mode: "NIGHT SHIFT" },
+  { image: "/lifesium/focus/focused-work-960.webp", label: "THE WORKSPACE", mode: "DEEP WORK" },
+  { image: "/lifesium/focus/gym-960.webp", label: "THE GYM", mode: "TRAINING BLOCK" },
+  { image: "/lifesium/focus/night-market-960.webp", label: "PHUKET · NIGHT MARKET", mode: "MISSION COMPLETE" },
 ];
 const fetcher = (url: string) => fetch(url).then((response) => response.json());
 
@@ -46,7 +46,7 @@ export function LifesiumFocus() {
     else await root.current.requestFullscreen?.();
   }
 
-  return <FactoryShell><div ref={root} className="lyfe-focus-screen" style={{ "--focus-image": `url('${scene.image}')` } as React.CSSProperties}>
+  return <><div ref={root} className="lyfe-focus-screen" style={{ "--focus-image": `url('${scene.image}')` } as React.CSSProperties}>
     {scenes.map((item, index) => <div key={item.image} className={`lyfe-focus-backdrop ${index === sceneIndex ? "is-current" : ""}`} style={{ backgroundImage: `url('${item.image}')` }} aria-hidden="true" />)}
     <div className="lyfe-focus-vignette" aria-hidden="true" />
     <header className="lyfe-focus-top"><Link href="/today" aria-label="Back to live board"><ArrowLeft size={18}/><span>L.Y.F.E</span></Link><span className="lyfe-focus-live"><i/> LIVE WORLD · PHUKET</span><button type="button" onClick={() => void toggleFullscreen()} aria-label="Toggle fullscreen"><Expand size={17}/><span>FULL SCREEN</span></button></header>
@@ -57,5 +57,5 @@ export function LifesiumFocus() {
     </main>
     <footer className="lyfe-focus-footer"><span>SECOND SCREEN MODE</span><span>YOUR LIFE. YOUR NEXT MISSION.</span><span>ESC TO EXIT FULL SCREEN</span></footer>
     <div className={`lyfe-focus-transition ${transitioning ? "is-visible" : ""}`} aria-hidden="true"><div><span className="lyfe-focus-transition-title">{scene.label}</span><span className="lyfe-focus-transition-subtitle">{scene.mode}</span><div className="lyfe-focus-progress"><i/></div><small>LOADING WORLD</small></div></div>
-  </div></FactoryShell>;
+  </div></>;
 }

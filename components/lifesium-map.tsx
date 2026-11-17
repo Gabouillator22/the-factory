@@ -3,7 +3,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import * as maplibregl from "maplibre-gl";
 import { Check, Crosshair, LocateFixed, MapPin, Moon, Route, Sun, Target, Map as MapIcon, Gamepad2 } from "lucide-react";
-import { FactoryShell } from "./factory-shell";
+
 import { CastFace } from "./gta/cast-face";
 import { loadGoogleMaps } from "../lib/gta/google-maps";
 
@@ -38,6 +38,7 @@ export function LifesiumMap() {
   const [tracking, setTracking] = useState(false);
   const [followPlayer, setFollowPlayer] = useState(true);
   const [saving, setSaving] = useState(false);
+  const [webglAvailable, setWebglAvailable] = useState<boolean | null>(null);
   dataRef.current = data;
   const kinds = useMemo(() => [...new Set((data?.blips || []).map((blip) => blip.kind))], [data]);
   const visibleBlips = (data?.blips || []).filter((blip) => (enabledKinds === null || enabledKinds.includes(blip.kind)) && (!missionsOnly || missionKinds.has(blip.kind)) && blip.title.toLowerCase().includes(search.toLowerCase()));
@@ -55,6 +56,14 @@ export function LifesiumMap() {
     finally { setSaving(false); }
   }
   useEffect(() => { void reloadMap(); const timer = window.setInterval(() => { if (document.visibilityState === "visible") void reloadMap(); }, 15000); return () => window.clearInterval(timer); }, []);
+  useEffect(() => {
+    try {
+      const canvas = document.createElement("canvas");
+      setWebglAvailable(Boolean(window.WebGLRenderingContext && (canvas.getContext("webgl2") || canvas.getContext("webgl"))));
+    } catch {
+      setWebglAvailable(false);
+    }
+  }, []);
   useEffect(() => () => { if (geolocationWatch.current !== null && navigator.geolocation) navigator.geolocation.clearWatch(geolocationWatch.current); }, []);
   useEffect(() => () => { googlePlayerMarker.current?.setMap(null); googlePlayerMarker.current = null; }, []);
   function toggleLocationTracking() {
@@ -85,10 +94,16 @@ export function LifesiumMap() {
     return () => window.clearInterval(timer);
   }, []);
   useEffect(() => {
-    if (!data || !container.current || map.current) return;
+    if (!data || !container.current || map.current || webglAvailable !== true) return;
     maplibregl.setWorkerUrl("/maplibre-worker.mjs");
     const center = dataRef.current?.center || data.center;
-    const instance = new maplibregl.Map({ container: container.current, style: `https://tiles.openfreemap.org/styles/${night ? "dark" : "positron"}`, center: [center.lng, center.lat], zoom: 12, attributionControl: false });
+    let instance: maplibregl.Map;
+    try {
+      instance = new maplibregl.Map({ container: container.current, style: `https://tiles.openfreemap.org/styles/${night ? "dark" : "positron"}`, center: [center.lng, center.lat], zoom: 12, attributionControl: false });
+    } catch {
+      setWebglAvailable(false);
+      return;
+    }
     map.current = instance;
     instance.on("load", () => {
       instance.resize();
@@ -102,7 +117,7 @@ export function LifesiumMap() {
     const addPlace = (event: maplibregl.MapMouseEvent) => { event.preventDefault(); void createPlace(event.lngLat.lat, event.lngLat.lng); };
     instance.on("contextmenu", addPlace);
     return () => { window.clearTimeout(resize); instance.off("contextmenu", addPlace); markersRef.current.forEach((marker) => marker.remove()); markersRef.current = []; instance.remove(); map.current = null; };
-  }, [Boolean(data)]);
+  }, [Boolean(data), webglAvailable]);
   useEffect(() => { map.current?.setStyle(`https://tiles.openfreemap.org/styles/${night ? "dark" : "positron"}`); }, [night]);
   useEffect(() => {
     const instance = map.current;
@@ -320,7 +335,9 @@ export function LifesiumMap() {
     }, () => { setSaving(false); setMessage("Location access was unavailable. Allow it in your browser settings and try again."); }, { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 });
   }
 
-  return <FactoryShell><div className="lifesium-page gta-map-page">
+  if (webglAvailable === false) return <><div className="lifesium-page gta-map-page"><div className="gta-map-heading"><div><p className="eyebrow">L.Y.F.E / PHUKET</p><h1 className="gta-title">The Map</h1><p className="muted">Static mission list · WebGL unavailable</p></div></div><section className="gta-map-static" aria-label="Nearby missions"><div><h2>Nearby missions</h2><p>Your device cannot render the interactive map. Every located mission remains available below.</p></div><div className="gta-map-static-list">{visibleBlips.map((blip) => <button type="button" key={blip.id} onClick={() => setSelected(blip)}><span className={`gta-map-dot ${blip.kind}`} /><span><strong>{blip.title}</strong><small>{blip.mapType?.replaceAll("_", " ") || blip.kind.replaceAll("_", " ")}</small></span><b>{blip.xpReward == null ? "" : `+${blip.xpReward} XP`}</b></button>)}{!visibleBlips.length && <p>No located missions are active.</p>}</div>{selected && <aside className="life-card gta-map-static-detail"><button className="map-close" onClick={() => setSelected(null)} aria-label="Close">×</button><h2>{selected.title}</h2>{selected.brief && <p>{selected.brief}</p>}<div className="gta-map-detail-actions">{selected.href && <Link className="button" href={selected.href}>Open mission</Link>}<a className="button primary" href={`https://www.google.com/maps/dir/?api=1&destination=${selected.lat},${selected.lng}`} target="_blank" rel="noreferrer"><Route size={15}/>Route</a></div></aside>}</section></div></>;
+
+  return <><div className="lifesium-page gta-map-page">
     <div className="gta-map-heading"><div><p className="eyebrow">L.Y.F.E / PHUKET</p><h1 className="gta-title">The Map</h1><p className="muted">{data?.center.label || "Phuket"} · {visibleBlips.length} active locations</p></div><div className="gta-map-tools"><label className="gta-map-search"><MapPin size={14}/><input aria-label="Search map locations" placeholder="Search locations" value={search} onChange={(event) => setSearch(event.target.value)}/></label><button type="button" className={`glass-control ${missionsOnly ? "is-selected" : ""}`} onClick={() => setMissionsOnly(!missionsOnly)}><Target size={15}/>Missions only</button><button type="button" className="glass-control" onClick={() => setNight(!night)}>{night ? <Sun size={15}/> : <Moon size={15}/>}Night mode</button><button type="button" className="glass-control" onClick={() => { if (!data) return; if (viewMode === "google" && googleMap.current) { googleMap.current.panTo(data.center); googleMap.current.setZoom(13); } else map.current?.flyTo({ center: [data.center.lng, data.center.lat], zoom: 12, essential: true }); }}><Crosshair size={15}/>Home</button></div></div>
     <div className="gta-location-controls"><button type="button" className={`glass-control ${tracking ? "is-selected is-live" : ""}`} onClick={toggleLocationTracking}><LocateFixed size={16}/>{tracking ? "Stop live location" : "Show my location"}</button>{player && <span role="status">PLAYER · ±{Math.max(1, Math.round(player.accuracy))} m</span>}</div>
     <div className="gta-map-mode-switch" role="tablist" aria-label="Map view"><button type="button" role="tab" aria-selected={viewMode === "mission"} className={viewMode === "mission" ? "is-active" : ""} onClick={() => setViewMode("mission")}><Gamepad2 size={16}/>Mission map<span>Skynet locations, missions and routes</span></button><button type="button" role="tab" aria-selected={viewMode === "google"} className={viewMode === "google" ? "is-active" : ""} disabled={!data?.googleMapsConfigured} title={!data?.googleMapsConfigured ? "Add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to enable the Google Maps layer" : undefined} onClick={() => { if (data?.googleMapsConfigured) { setGoogleError(""); setViewMode("google"); } }}><MapIcon size={16}/>Google Maps<span>{data?.googleMapsConfigured ? "Google map with mission overlay" : "API key required"}</span></button></div>
@@ -329,5 +346,5 @@ export function LifesiumMap() {
     {message && <p className="gta-map-message" role="status">{message}</p>}
     <div className={`map-frame gta-map-frame ${viewMode === "google" ? "is-google-view" : "is-mission-view"}`}><aside className="gta-map-legend glass"><p className="eyebrow">{viewMode === "google" ? "GOOGLE MAPS LAYER" : "CITY LEGEND"}</p><h2>{viewMode === "google" ? "Your world" : "Locations"}</h2>{saving && <p className="gta-map-saving">Saving…</p>}{kinds.length === 0 ? <p className="muted">Missions and saved places appear here when they have a location. Right-click the map to add a place.</p> : <><button className={`gta-map-filter ${enabledKinds === null ? "is-on" : ""}`} onClick={() => setEnabledKinds(null)}>All locations <b>{data?.blips.length || 0}</b></button>{kinds.map((kind) => <label className="gta-map-filter" key={kind}><input type="checkbox" checked={enabledKinds === null || enabledKinds.includes(kind)} onChange={(event) => setEnabledKinds(event.target.checked ? [...(enabledKinds || kinds), kind] : (enabledKinds || kinds).filter((item) => item !== kind))}/><span className={`gta-map-dot ${kind}`}/><span>{kind.replaceAll("_", " ")}</span><b>{data?.blips.filter((blip) => blip.kind === kind).length}</b></label>)}</>}</aside><div className={`map-canvas ${viewMode === "mission" ? "is-visible" : "is-hidden"}`} ref={container} /><div className={`map-canvas google-map-canvas ${viewMode === "google" ? "is-visible" : "is-hidden"}`} ref={googleContainer} />{selected && <aside className="glass map-detail"><button className="map-close" onClick={() => { setSelected(null); setMessage(""); }} aria-label="Close">×</button>{selected.imageUrl && <img className="map-mission-art" src={selected.imageUrl} alt=""/>}<div className="gta-map-detail-person"><CastFace keyName={selected.giverKey} size={56}/><div><p className="eyebrow">{selected.kind.replaceAll("_", " ")}</p><h2>{selected.title}</h2></div></div>{selected.brief && <p className="muted">{selected.brief}</p>}{selected.xpReward != null && <p className="gta-map-xp">+{selected.xpReward} XP</p>}{selected.placeRequired && <p className="gta-map-message">Choose or add a place on the map before starting this location-based mission.</p>}{!selected.placeId && data?.blips.some((blip) => blip.placeId && blip.id !== selected.id && (!selected.mapType || blip.kind === selected.mapType)) && <label className="gta-map-place-picker">Assign a saved place<select defaultValue="" disabled={saving} onChange={(event) => void assignPlace(event.target.value)}><option value="">Choose location…</option>{data.blips.filter((blip) => blip.placeId && blip.id !== selected.id && (!selected.mapType || blip.kind === selected.mapType)).map((blip) => <option value={blip.placeId!} key={blip.placeId}>{blip.title}</option>)}</select></label>}<div className="gta-map-detail-actions">{selected.status === "proposed" && <button className="button primary" type="button" disabled={saving} onClick={() => void acceptMission()}><Check size={15}/>{saving ? "Accepting…" : "Accept mission"}</button>}{selected.placeId && <button className="button" type="button" disabled={saving} onClick={() => void checkIn()}><MapPin size={15}/>Check in</button>}{selected.href && <Link className="button" href={selected.href}>Open {selected.kind}</Link>}<a className="button" href={`https://www.google.com/maps/dir/?api=1&destination=${selected.lat},${selected.lng}`} target="_blank" rel="noreferrer"><Route size={15}/>Set waypoint</a></div></aside>}<span className="gta-map-compass" aria-label="Map centered on Phuket">N</span></div>
     {data?.blips.length === 0 && <p className="muted"><MapPin size={15}/> No location based activity yet. Right-click the map to add your first place.</p>}
-  </div></FactoryShell>;
+  </div></>;
 }

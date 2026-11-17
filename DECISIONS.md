@@ -12,5 +12,12 @@
 - Une pièce est contrainte à une seule plateforme au moment de ses mutations et son format doit être compatible avec cette plateforme. Les transitions passent par `lib/piece-workflow.ts` et sont enregistrées dans `piece_status_events`.
 - Les scripts manuels sont sauvegardés via `/api/pieces/[id]/script` pour la première version, puis `/api/scripts/[id]` pour les autosaves. La génération et l’édition restent versionnées séparément.
 - Les fournisseurs IA désactivés ne sont plus remplacés silencieusement par un autre fournisseur : l’interface renvoie une erreur explicite demandant d’activer le fournisseur configuré.
-- LOT 17 Lifesium est bloqué avant démarrage conformément à son prérequis : `npx tsc --noEmit` passe, mais `npm run db:check-boundary` et `npm run build` ne peuvent pas valider l’état LOT 16 car la connexion Supabase configurée renvoie `tenant/user not found`. Aucune table, route ou mécanique Lifesium ne doit être ajoutée tant que la base existante n’est pas de nouveau accessible.
-- LOT 19 GTA layer est bloqué : les checkpoints LOT17 et LOT18 ne sont pas présents comme commits Git. Le HEAD est encore `658b1db` et les changements Lifesium/Skynet sont dans le working tree. Aucun overlay, HUD, téléphone, son, carte ou bulletin n’est ajouté avant commit et validation explicite des deux lots précédents.
+- Le relevé LOT17/LOT19 ci-dessus décrit un état ancien du dépôt et ne s'applique plus au HEAD actuel : L.Y.F.E et sa couche GTA sont maintenant présentes et validées par les scripts de build et d'auto-test.
+
+## Décisions L.Y.F.E — 2026-11-17
+
+- Alfred apparaît comme un personnage original de majordome, avec portrait dédié généré pour l'app. Son identité visuelle évoque un majordome élégant sans reprendre l'apparence d'un acteur ou d'un personnage protégé.
+- Alfred écrit deux messages privés au board par jour, à des horaires diurnes variables et reproductibles : un créneau le matin et un l'après-midi. Le texte est généré via `callLlm()` avec son prompt, et un message de secours s'affiche si le modèle ne répond pas. Les messages arrivent dans Cast & messages via le pulse existant ; aucun SMS/iMessage externe n'est envoyé.
+- La navigation L.Y.F.E ne présente que les sections Life et Business OS. Les routes et données Studio/Content restent dans le dépôt et en base, sans suppression ni migration.
+- Le wordmark est monochrome blanc sur noir, avec points blancs entre les lettres et une icône assortie. Les visuels Vice City restent dans les écrans de jeu, pas dans le logo.
+- Aucun changement ou ensemencement de données n'a été exécuté sur Supabase dans ce passage. Les contrôles de base sont en lecture seule.

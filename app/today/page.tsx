@@ -4,15 +4,15 @@ import useSWR from "swr";
 import Link from "next/link";
 import { Expand } from "lucide-react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
-import { FactoryShell } from "../../components/factory-shell";
+
 import { GlassCard } from "../../components/ui";
 import { CalendarView, type CalendarItem } from "../../components/calendar-view";
 import { ChartTooltip } from "../../components/chart-tooltip";
 import { Radio } from "../../components/gta/radio";
-import { NotificationStack } from "../../components/gta/notification-stack";
 import { CastFace } from "../../components/gta/cast-face";
 import { SceneBackdrop } from "../../components/gta/scene-backdrop";
 import { CountUp } from "../../components/gta/count-up";
+import { usePersistentSWR } from "../../lib/client/persistent-swr";
 
 const DOMAIN_COLORS: Record<string, string> = { business: "#65B4D4", health: "#ABEDAB", content: "#FFA357", discipline: "#ff4fa3", social: "#b36bff", learning: "#35d6e0" };
 const fetcher = (url: string) => fetch(url).then((response) => response.json());
@@ -25,17 +25,18 @@ export default function Page() {
   const today = dayKey(new Date());
   const start = new Date(`${today}T00:00:00+07:00`);
   const end = new Date(start.getTime() + 7 * 86_400_000);
-  const { data: proposed, mutate: refreshMissions } = useSWR("/api/lifesium/missions?status=proposed", fetcher);
-  const { data: cast } = useSWR("/api/lifesium/cast", fetcher);
-  const { data: hud } = useSWR("/api/lifesium/hud", fetcher);
-  const { data: habits } = useSWR("/api/lifesium/habits", fetcher);
-  const { data: business } = useSWR("/api/business", fetcher);
-  const { data: calendar } = useSWR(`/api/business/calendar?from=${encodeURIComponent(start.toISOString())}&to=${encodeURIComponent(end.toISOString())}`, fetcher);
-  const { data: rivals } = useSWR("/api/lifesium/rivals", fetcher);
-  const { data: activity } = useSWR("/api/lifesium/activity?days=30", fetcher, { refreshInterval: 30000, keepPreviousData: true });
-  const { data: content } = useSWR("/api/content/week", fetcher);
-  const { data: chatter } = useSWR("/api/lifesium/chatter", fetcher, { refreshInterval: 30000, keepPreviousData: true });
-  const { data: conditions } = useSWR("/api/lifesium/conditions", fetcher, { refreshInterval: 900000 });
+  const { data: bundle, mutate: refreshToday } = usePersistentSWR<any>("/api/lifesium/today", fetcher, { refreshInterval: 30000 });
+  const proposed = bundle?.missions;
+  const cast = bundle?.cast;
+  const hud = bundle?.hud;
+  const habits = bundle?.habits;
+  const business = bundle?.business;
+  const calendar = bundle?.calendar;
+  const rivals = bundle?.rivals;
+  const activity = bundle?.activity;
+  const content = bundle?.content;
+  const chatter = bundle?.chatter;
+  const conditions = bundle?.conditions;
   const people = Array.isArray(cast) ? cast : [];
   const calls = (Array.isArray(proposed) ? proposed : []).filter((mission: any) => dayKey(mission.createdAt) === today).slice(0, 3);
   const allHabits = Array.isArray(habits) ? habits : [];
@@ -50,9 +51,9 @@ export default function Page() {
   async function missionAction(id: string, action: "accept" | "decline") {
     setError("");
     const response = await fetch(`/api/lifesium/missions/${id}`, { method: "PATCH", headers: { "content-type": "application/json" }, body: JSON.stringify({ action }) });
-    if (response.ok) refreshMissions(); else setError("Mission could not be updated. Try again.");
+    if (response.ok) refreshToday(); else setError("Mission could not be updated. Try again.");
   }
-  return <FactoryShell><div className="today-dashboard"><NotificationStack/>
+  return <><div className="today-dashboard">
     <SceneBackdrop/><div className="page-head"><div><p className="eyebrow">L.Y.F.E · Leverage Your Full Existence</p><h1 className="lyfe-title">Live board</h1><p className="muted">Your day is the mission. Start with what matters now.</p></div><div className="today-head-actions"><Link className="button" href="/focus"><Expand size={15}/>Second screen</Link><Link className="button" href="/agenda">Open calendar</Link></div></div>
     {error && <p className="error" role="alert">{error}</p>}
     <section className="gta-live-graphs" aria-label="Living stats">
@@ -74,5 +75,5 @@ export default function Page() {
       <GlassCard className="today-content"><div className="section-head"><h2>Content Factory</h2><Link href="/production" className="text-link">Production →</Link></div><div className="today-business-numbers"><span><b>{content?.planned || 0}</b> planned this week</span><span><b>{content?.published || 0}</b> published this week</span></div><div className="chart-frame today-mini-chart"><ResponsiveContainer width="100%" height={100}><BarChart data={contentBars}><CartesianGrid vertical={false} stroke="var(--chart-grid)" /><XAxis dataKey="name" tick={{ fill: "var(--chart-text)", fontSize: 10 }} axisLine={false} tickLine={false} /><YAxis hide allowDecimals={false} /><Tooltip content={<ChartTooltip />} /><Bar dataKey="value" name="Pieces" radius={[4, 4, 0, 0]}>{contentBars.map((entry) => <Cell key={entry.name} fill={entry.fill} />)}</Bar></BarChart></ResponsiveContainer></div><p className="muted">{content?.latest ? `Last published: ${content.latest.title}` : "Nothing published yet."}</p></GlassCard>
       <GlassCard className="today-radio"><Radio compact/></GlassCard>
     </div>
-  </div></FactoryShell>;
+  </div></>;
 }

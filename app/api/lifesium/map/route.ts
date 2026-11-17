@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "../../../../lib/prisma";
+import { optimizedAssetUrl } from "../../../../lib/lifesium/images";
 export const dynamic = "force-dynamic";
 type Place = { lat: number; lng: number; label?: string };
 function place(value: unknown): Place | null { if (!value || typeof value !== "object") return null; const p = value as Record<string, unknown>; const lat = Number(p.lat), lng = Number(p.lng); return Number.isFinite(lat) && Number.isFinite(lng) && Math.abs(lat) <= 90 && Math.abs(lng) <= 180 ? { lat, lng, label: String(p.label || "") } : null; }
@@ -16,7 +17,7 @@ export async function GET() {
   const places = savedPlaces.map((item) => ({ id: item.id, kind: item.mapType, title: item.name, lat: item.lat, lng: item.lng, placeId: item.id, regionKey: item.regionKey, visitedCount: item.visitedCount, href: null }));
   return NextResponse.json({ center, mapProvider: "maplibre", googleMapsConfigured: Boolean(process.env.NEXT_PUBLIC_GOOGLE_MAPS_API_KEY), blips: [
     { id: "player-home", kind: "home", title: "Home", lat: center.lat, lng: center.lng, href: null },
-    ...missions.map((m) => { const location = place(m.location) || { lat: center.lat, lng: center.lng, label: m.mapType ? "Choose a place" : "Residence" }; return { id: m.id, kind: m.expiresAt && +m.expiresAt - Date.now() < 10800000 ? "urgent" : m.type || "challenge", title: m.title, brief: m.brief, giverKey: m.giverKey, xpReward: m.xpReward, status: m.status, imageUrl: m.imageUrl, mapType: m.mapType, placeId: m.placeId, regionKey: m.regionKey, placeRequired: !m.placeId && Boolean(m.mapType), ...location, href: `/missions?missionId=${encodeURIComponent(m.id)}` }; }),
+    ...missions.map((m) => { const location = place(m.location) || { lat: center.lat, lng: center.lng, label: m.mapType ? "Choose a place" : "Residence" }; return { id: m.id, kind: m.expiresAt && +m.expiresAt - Date.now() < 10800000 ? "urgent" : m.type || "challenge", title: m.title, brief: m.brief, giverKey: m.giverKey, xpReward: m.xpReward, status: m.status, imageUrl: optimizedAssetUrl(m.imageUrl), mapType: m.mapType, placeId: m.placeId, regionKey: m.regionKey, placeRequired: !m.placeId && Boolean(m.mapType), ...location, href: `/missions?missionId=${encodeURIComponent(m.id)}` }; }),
     ...captures.map((c) => ({ id: c.id, kind: "capture", title: `${c.kind} capture`, lat: c.lat, lng: c.lng, href: "/captures" })),
     ...places,
   ] });

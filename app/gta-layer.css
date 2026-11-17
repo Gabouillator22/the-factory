@@ -72,10 +72,10 @@
 html{-webkit-tap-highlight-color:transparent}
 body{overscroll-behavior-y:none;text-rendering:optimizeLegibility}
 /* wordmark: L.Y.F.E, dots pulse in sequence */
-.lyfe-wordmark{display:inline-flex;align-items:flex-end;font-family:var(--gta-display),sans-serif;font-size:30px;line-height:1;letter-spacing:.03em;text-transform:uppercase;transform:skewX(-8deg);transform-origin:left bottom;filter:drop-shadow(0 0 14px rgba(255,79,163,.35))}
-.lyfe-letters{display:inline-flex;align-items:flex-end;background:var(--lyfe-grad);-webkit-background-clip:text;background-clip:text;color:transparent}
+.lyfe-wordmark{display:inline-flex;align-items:flex-end;font-family:var(--gta-display),sans-serif;font-size:30px;line-height:1;letter-spacing:.045em;text-transform:uppercase;transform:skewX(-8deg);transform-origin:left bottom;color:#fff;filter:none}
+.lyfe-letters{display:inline-flex;align-items:flex-end;color:#fff}
 .lyfe-char{display:inline-flex;align-items:flex-end}
-.lyfe-dot{display:inline-block;width:.16em;height:.16em;margin:0 .09em .02em .07em;border-radius:50%;background:var(--g-vice-cyan);box-shadow:0 0 8px var(--g-vice-cyan);animation:lyfe-dot 2.4s ease-in-out infinite;animation-delay:calc(var(--d,0)*.3s)}
+.lyfe-dot{display:inline-block;width:.12em;height:.12em;margin:0 .11em .08em .1em;border-radius:50%;background:#fff;box-shadow:none;animation:none}
 .lyfe-wordmark.is-compact{font-size:22px}.lyfe-wordmark.is-compact .lyfe-dot{display:none}
 .lyfe-tagline{font:500 11px var(--gta-data);letter-spacing:.12em;text-transform:uppercase;color:var(--text-secondary);white-space:nowrap}
 @keyframes lyfe-dot{0%,70%,100%{transform:scale(1);opacity:.55}35%{transform:scale(1.7);opacity:1}}

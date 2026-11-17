@@ -1,1 +1,1 @@
-import {FactoryShell} from '../../components/factory-shell'; import IdeasDashboard from '../../components/ideas-dashboard'; import CockpitVisuals from '../../components/cockpit-visuals'; export default function Page(){return <FactoryShell><CockpitVisuals title="Ideation cockpit" compact/><IdeasDashboard/></FactoryShell>}
+import IdeasDashboard from '../../components/ideas-dashboard'; import CockpitVisuals from '../../components/cockpit-visuals'; export default function Page(){return <><CockpitVisuals title="Ideation cockpit" compact/><IdeasDashboard/></>}

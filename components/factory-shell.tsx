@@ -1,13 +1,11 @@
 "use client";
 
-import useSWR from "swr";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Search, Map, LayoutDashboard, Lightbulb, Command, ChevronDown,
-  ChevronLeft, Clapperboard, SlidersHorizontal, MessageSquareText, Menu,
-  X, Users, CheckSquare, FolderKanban, BarChart3, CalendarDays, Bell,
-  UserRound, Swords, Plus, BriefcaseBusiness, Camera } from "lucide-react";
+  Search, Map, LayoutDashboard, Command, ChevronDown,
+  ChevronLeft, MessageSquareText, Menu, X, Bell, UserRound, Plus, Camera, BriefcaseBusiness,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
 import AutonomyToggle from "./autonomy-toggle";
 import { OverlayStage } from "./gta/overlay-stage";
@@ -16,26 +14,33 @@ import { NotificationBell } from "./notification-bell";
 import { WeatherWidget } from "./gta/weather-widget";
 import { Wordmark } from "./gta/wordmark";
 import { CaptureSheet } from "./capture-sheet";
+import { NotificationStack } from "./gta/notification-stack";
 
-const fetcher = (url: string) => fetch(url).then((response) => response.json());
+declare global {
+  interface Window {
+    __factoryShellMounts?: number;
+  }
+}
+
 const lifeGroups = [
   { name: "Life", icon: LayoutDashboard, links: [{ label: "Live board", href: "/today" }, { label: "Map", href: "/map" }, { label: "Missions", href: "/missions" }, { label: "Habits", href: "/habits" }, { label: "Captures", href: "/captures" }, { label: "Cast & messages", href: "/cast" }, { label: "Alfred · Personal agent", href: "/alfred" }, { label: "Weekly brief", href: "/news" }, { label: "Newsroom", href: "/newsroom" }, { label: "Character", href: "/character" }, { label: "Body", href: "/body" }, { label: "Finance", href: "/finance" }, { label: "Properties", href: "/properties" }], section: "PLAY" },
 ];
 const businessGroups = [
-  { name: "Business", icon: BriefcaseBusiness, links: [{ label: "Tasks", href: "/tasks" }, { label: "Calendar", href: "/agenda" }, { label: "Clients", href: "/clients" }, { label: "Projects", href: "/projects" }, { label: "Revenue", href: "/revenue" }, { label: "Alerts", href: "/alerts" }], section: "BUILD" },
-];
-const contentGroups = [
-  { name: "Studio", icon: Clapperboard, links: [{ label: "Studio", href: "/studio" }, { label: "Metrics", href: "/analytics" }, { label: "Production", href: "/production" }, { label: "Pipeline", href: "/production/pipeline" }, { label: "Shoot mode", href: "/production/shoot" }, { label: "Automation", href: "/automation" }, { label: "Inbox", href: "/automation/inbox" }, { label: "Contacts", href: "/automation/contacts" }, { label: "Settings", href: "/settings" }, { label: "Life goals", href: "/settings/lifesium-goals" }, { label: "AI providers", href: "/settings/ai" }, { label: "AI agents", href: "/agents" }], section: "MAKE" },
+  { name: "Business OS", icon: BriefcaseBusiness, links: [{ label: "Tasks", href: "/tasks" }, { label: "Calendar", href: "/agenda" }, { label: "Clients", href: "/clients" }, { label: "Projects", href: "/projects" }, { label: "Revenue", href: "/revenue" }, { label: "Alerts", href: "/alerts" }], section: "BUILD" },
 ];
 
 export function FactoryShell({ children }: { children: React.ReactNode }) {
   const path = usePathname();
-  const { data } = useSWR("/api/db", fetcher);
   const [collapsed, setCollapsed] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const groups = useMemo(() => [...lifeGroups, ...businessGroups, ...contentGroups], []);
+  const groups = useMemo(() => [...lifeGroups, ...businessGroups], []);
   const [open, setOpen] = useState<string[]>([]);
   const [clock, setClock] = useState("--:--");
+  const [mountCount, setMountCount] = useState(0);
+  useEffect(() => {
+    window.__factoryShellMounts = (window.__factoryShellMounts || 0) + 1;
+    setMountCount(window.__factoryShellMounts);
+  }, []);
   useEffect(() => {
     setMobileOpen(false);
     setOpen((current) => current.length ? current : groups.filter((group) => group.links.some((link) => path === link.href.split("?")[0] || path.startsWith(`${link.href.split("?")[0]}/`))).map((group) => group.name));
@@ -58,10 +63,12 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
     items[next]?.focus();
   };
   const active = (href: string) => path === href.split("?")[0] || path.startsWith(`${href.split("?")[0]}/`);
+  if (path === "/login" || path.startsWith("/setup-required")) return <>{children}</>;
   return (
-    <div className="sky-layout min-h-screen bg-[var(--bg-base)]">
+    <div className="sky-layout min-h-screen bg-[var(--bg-base)]" data-testid="factory-shell" data-shell-mount-count={mountCount}>
       <OverlayStage />
       <CaptureSheet />
+      <NotificationStack />
       {mobileOpen && <button className="sky-mobile-scrim fixed inset-0 z-20 md:hidden" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
       <aside id="primary-navigation" className={`glass-nav fixed inset-y-4 left-4 z-30 flex flex-col rounded-[28px] transition-all duration-300 ${collapsed ? "w-[76px]" : "w-[252px]"} max-md:left-2 max-md:w-[252px] ${mobileOpen ? "max-md:translate-x-0" : "max-md:-translate-x-[110%]"}`}>
         <div className="flex h-[82px] items-center gap-3 px-5">
@@ -84,7 +91,7 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
         </nav>
         <div className="border-t border-white/10 p-3">
           <AutonomyToggle />
-          {!collapsed && <div className="mt-3 flex items-center gap-2 px-2 text-xs text-white/50"><span className="live-indicator-dot" />Live data<span className="ml-auto mono text-[10px] text-white/35">{data ? `${data.pieces || 0} pieces` : "Connecting…"}</span></div>}
+          {!collapsed && <div className="mt-3 flex items-center gap-2 px-2 text-xs text-white/50"><span className="live-indicator-dot" />L.Y.F.E board<span className="ml-auto mono text-[10px] text-white/35">Private</span></div>}
           <button type="button" onClick={() => setCollapsed((value) => !value)} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl px-2 py-2 text-xs text-white/40 hover:bg-white/[.05] hover:text-white" aria-label={collapsed ? "Expand navigation" : "Collapse navigation"}>{collapsed ? "→" : <><ChevronLeft size={14} />Collapse</>}</button>
         </div>
       </aside>
@@ -106,7 +113,6 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
             <button className="glass-control grid h-10 w-10 place-items-center rounded-xl md:hidden" type="button" aria-label="Search" onClick={() => window.dispatchEvent(new Event("factory:open-search"))}><Search size={16} /></button>
           </div>
         </header>
-        <div className="lyfe-hud-strip"><GtaHud compact /></div>
         <div className="sky-page-content min-w-0 p-8 max-md:p-4">{children}</div>
         <nav className="gta-mobile-dock" aria-label="Game navigation"><Link href="/today"><LayoutDashboard/>TODAY</Link><Link href="/map"><Map/>MAP</Link><button type="button" onClick={() => window.dispatchEvent(new CustomEvent("factory:open-capture"))}><Camera/>CAPTURE</button><Link href="/cast"><MessageSquareText/>CHAT</Link><Link href="/character"><UserRound/>ME</Link></nav>
       </main>

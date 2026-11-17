@@ -1,1 +1,1 @@
-import { FactoryShell } from '../../../components/factory-shell'; import Integrations from '../../../components/integrations'; export default function Page(){return <FactoryShell><Integrations/></FactoryShell>}
+import Integrations from '../../../components/integrations'; export default function Page(){return <><Integrations/></>}

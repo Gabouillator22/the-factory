@@ -2,7 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import { ArrowUp, Check, LoaderCircle, X } from "lucide-react";
-import { FactoryShell } from "./factory-shell";
+
 import { CastFace } from "./gta/cast-face";
 
 type ChatMessage = { role: "user" | "assistant"; text: string };
@@ -53,11 +53,11 @@ export function AlfredAssistant() {
     setNotice(`${actionNames[action.type] || "Change"} applied${action.type === "create_calendar_event" && result.syncedToGoogle === false ? " to the local calendar; connect Google Calendar to sync it" : ""}.`);
   }
 
-  return <FactoryShell><main className="lifesium-page alfred-page">
+  return <><main className="lifesium-page alfred-page">
     <header className="alfred-hero glass"><CastFace keyName="alfred" size={88} alt="Alfred"/><div><p className="eyebrow">LIFESIUM · PERSONAL OPERATIONS</p><h1>Alfred</h1><p className="muted">Your private GPT aide for the day, the campaign, and the work behind it.</p></div><span className="alfred-live">READY</span></header>
     <div className="alfred-layout"><section className="glass alfred-chat" aria-label="Chat with Alfred"><div className="alfred-conversation" aria-live="polite">{messages.map((message, index) => <article className={`alfred-message ${message.role}`} key={`${message.role}-${index}`}>{message.role === "assistant" && <CastFace keyName="alfred" size={44} alt="Alfred"/>}<p>{message.text}</p></article>)}{busy && <div className="alfred-working"><LoaderCircle size={18} className="alfred-spinner"/> Alfred is thinking…</div>}</div>
       <form className="alfred-composer" onSubmit={send}><textarea aria-label="Message Alfred" placeholder="Plan my day, add a mission, update a goal…" value={input} onChange={(event) => setInput(event.target.value)} onKeyDown={(event) => { if (event.key === "Enter" && !event.shiftKey) { event.preventDefault(); event.currentTarget.form?.requestSubmit(); } }} rows={2}/><button className="button primary" type="submit" disabled={busy || !input.trim()} aria-label="Send message"><ArrowUp size={18}/></button></form>
     </section>
     <aside className="glass alfred-actions"><p className="eyebrow">REVIEW BEFORE ACTION</p><h2>Proposed changes</h2><p className="muted">Alfred drafts changes. Nothing is written until you approve it.</p>{pending.length === 0 ? <div className="alfred-empty"><CastFace keyName="alfred" size={52} alt="Alfred"/><p>Ask Alfred to create a task or mission, adjust an active goal, or schedule an event. Changes will appear here first.</p></div> : <div className="alfred-action-list">{pending.map((action, index) => <article className="alfred-action-card" key={`${action.type}-${index}`}><p className="eyebrow">{actionNames[action.type] || action.type}</p>{actionSummary(action).map((line, i) => <p key={i}>{line}</p>)}<div className="life-actions"><button className="button primary" type="button" onClick={() => void apply(action, index)}><Check size={15}/>Approve</button><button className="button" type="button" onClick={() => setPending((items) => items.filter((_, i) => i !== index))}><X size={15}/>Dismiss</button></div></article>)}</div>}{notice && <p className="alfred-notice" role="status">{notice}</p>}</aside></div>
-  </main></FactoryShell>;
+  </main></>;
 }

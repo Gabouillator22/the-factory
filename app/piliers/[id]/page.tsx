@@ -1,4 +1,4 @@
-import { FactoryShell } from "../../../components/factory-shell";
+
 import { Breadcrumbs } from "../../../components/breadcrumbs";
 import { getPrisma } from "../../../lib/prisma";
 import PillarActions from "../../../components/pillar-actions";
@@ -17,14 +17,14 @@ export default async function Page({ params }: { params: { id: string } }) {
   });
   if (!pillar)
     return (
-      <FactoryShell>
+      <>
         <div className="empty">
           <h2>Pillar not found</h2>
         </div>
-      </FactoryShell>
+      </>
     );
   return (
-    <FactoryShell>
+    <>
       <Breadcrumbs
         items={[
           { label: "Ideation", href: "/pillars" },
@@ -120,7 +120,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           )}
         </aside>
       </div>
-    </FactoryShell>
+    </>
   );
 }
 

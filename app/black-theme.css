@@ -1,4 +1,19 @@
 /* Final theme layer: kept after Tailwind so the black-first palette wins. */
+.cast-messages-head { display:flex; align-items:flex-end; justify-content:space-between; gap:20px; margin:24px 0 14px; }
+.cast-messages-head h2 { margin:4px 0; font-size:clamp(20px,3vw,28px); }
+.cast-messages-head .button { display:inline-flex; align-items:center; gap:9px; min-height:46px; white-space:nowrap; }
+.cast-message-list { display:grid; gap:9px; margin-bottom:24px; }
+.cast-message-row { display:grid; grid-template-columns:48px minmax(0,1fr) 18px; align-items:center; gap:14px; border:1px solid var(--border); border-radius:14px; background:linear-gradient(115deg,rgba(255,255,255,.045),rgba(255,255,255,.015)); padding:14px 16px; color:var(--text-primary); text-decoration:none; transition:border-color .16s ease,background .16s ease,transform .16s ease; }
+.cast-message-row:hover { border-color:color-mix(in srgb,var(--accent) 45%,var(--border)); background:color-mix(in srgb,var(--accent) 6%,var(--surface)); transform:translateY(-1px); }
+.cast-message-meta { display:flex; align-items:center; justify-content:space-between; gap:12px; }
+.cast-message-meta strong { font-size:16px; }
+.cast-message-meta time { color:var(--text-secondary); font-variant-numeric:tabular-nums; font-size:12px; }
+.cast-message-row p { margin:5px 0 0; color:var(--text-primary); font-size:15px; line-height:1.5; }
+.cast-message-row > span:last-child { color:var(--text-secondary); font-size:24px; }
+.cast-message-empty { display:flex; align-items:center; gap:14px; min-height:90px; }
+.cast-message-empty p { margin:0; color:var(--text-secondary); font-size:15px; }
+@media(max-width:640px) { .cast-messages-head { align-items:flex-start; flex-direction:column; } .cast-messages-head .button { width:100%; justify-content:center; } .cast-message-row { grid-template-columns:44px minmax(0,1fr) 12px; gap:10px; padding:12px; } }
+
 :root {
   --black: #000000;
   --bg-base: #000000;

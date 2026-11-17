@@ -1,0 +1,464 @@
+{
+  "version": 1,
+  "source": "The Factory Lyfe — Game Bible, 17 Nov 2026 (26 pages). Single source of truth for story, economy, campaigns, atlas. Supersedes lifesium-campaign.json chapters/campaigns and the xp/points values in lifesium-content.json where they conflict (see FACTORY-PROMPT-LOT27-GAME-BIBLE.md section 1).",
+  "world": {
+    "title": "L.Y.F.E — Leverage Your Full Existence",
+    "tz": "Asia/Bangkok",
+    "base": "Chalong, Phuket",
+    "end_game": { "date": "2027-12-31", "empire": "1M USD/year (83k/month)", "icon": "100k IG followers + 100k USD/month from Instagram", "olympian": "82 kg at 8% body fat by 2027-02-28" },
+    "rules": [
+      "Every win is permanent. XP is never lost. Missed days raise Heat.",
+      "Points are spendable, XP is not. Both earned together, only points are spent.",
+      "Dopamine is a currency: shows, cheat meals, spa days, lazy mornings are bought, never taken.",
+      "The main campaign never pauses. Side quests are recovery, not hiding."
+    ]
+  },
+  "character": {
+    "codename": "Gabriel", "class": "Operator-Builder", "alter_ego": "The Operator",
+    "stats": [
+      { "key": "STR", "name": "Strength", "feeds": "Heavy sessions, pull-ups, Muay Thai", "shown_as": "Weekly volume, pull-up PR" },
+      { "key": "END", "name": "Endurance", "feeds": "Swim, cardio, morning protocol", "shown_as": "Laps, minutes, streak" },
+      { "key": "DSC", "name": "Discipline", "feeds": "Wake 06:00, lights out 21:00, No-Go clean, diet 100%", "shown_as": "Morning streak, Heat" },
+      { "key": "INF", "name": "Influence", "feeds": "Reels, carousels, tweets, followers", "shown_as": "Followers, views, posts" },
+      { "key": "TRD", "name": "Trade", "feeds": "DMs, calls, closes, revenue", "shown_as": "USD/month, pipeline" },
+      { "key": "MND", "name": "Mind", "feeds": "Belief Matrix, hypnosis, day review, reading", "shown_as": "Days logged" },
+      { "key": "CFT", "name": "Craft", "feeds": "Builds shipped, skills tree hours", "shown_as": "Systems shipped" }
+    ],
+    "weaknesses": [
+      { "key": "content_friction", "fix": "Batch shoots, pre-written scripts, points for volume" },
+      { "key": "over_engineering", "fix": "Rival boss The Tinkerer taxes points when building instead of selling" },
+      { "key": "afternoon_drift", "fix": "Side-quest generator turns it into structured play" }
+    ]
+  },
+  "cast_roles": {
+    "real_allies": [
+      { "key": "partner_mike", "name": "Mike", "role": "The Partner", "does": "Owns the keys to Leverage: office, team, credibility. Unlocks the Office as a playable location in EMPIRE chapter 1.", "needs_portrait": true },
+      { "key": "friend_mathieu", "name": "Mathieu", "role": "The Friend", "does": "Runs the Weekly Debrief. Every Sunday report to him is a mission.", "needs_portrait": true },
+      { "key": "training_partner_justin", "name": "Justin", "role": "The Training Partner", "does": "Afternoon heavy sessions. Training with him is a co-op bonus (+10).", "needs_portrait": true },
+      { "key": "crew", "name": "The Crew", "role": "10-person team", "does": "Delivery squad. Each closed client becomes a crew mission.", "needs_portrait": true }
+    ],
+    "in_world": [
+      { "key": "hermes", "name": "Hermes", "role": "Your agent", "does": "In-world AI sidekick. Runs ops at night, files reports." },
+      { "key": "alfred", "name": "Alfred", "role": "The app's butler", "does": "Morning brief, reminders, evening close." },
+      { "key": "director", "name": "The Director", "role": "The app's story engine", "does": "Issues The Call: the daily main missions." }
+    ],
+    "first_clients": [
+      { "name": "Audrey", "company": "Optimise et Vous", "vault": "case-study" },
+      { "name": "Steve", "company": "Flunter", "vault": "case-study" }
+    ],
+    "voices": {
+      "goggins": "wake-up and hard days (06:00)",
+      "jocko": "leadership, ownership, day close",
+      "hormozi": "offers, DMs, volume (DM blocks)",
+      "naval": "money and leverage",
+      "greg": "gym",
+      "creator": "content",
+      "healer": "recovery, sleep or stress slipping, lights out",
+      "muse": "balance",
+      "trainer": "pull-ups, swim, OLYMPIAN checkpoints",
+      "analyst": "day job, deep work",
+      "quest_giver": "afternoon side quest",
+      "wildcard": "one surprise Epic quest per week",
+      "officer": "Discipline Officer: Redemption mission at Heat 5",
+      "mentor": "year-end review"
+    },
+    "rivals": [
+      { "key": "old_self", "name": "The Old Self", "does": "Gains points each time a core habit is missed. Beat him on the weekly scoreboard." },
+      { "key": "market", "name": "The Market", "does": "Silence, ghosted DMs, no-shows. Defeated by volume." },
+      { "key": "environment", "name": "The Environment", "does": "Heat, nightlife, cheap sugar, beach at 14:00. Raises Heat when it wins." },
+      { "key": "tinkerer", "name": "The Tinkerer", "new": true, "does": "Each hour logged on internal tooling before EMPIRE hits 10k/month costs 50 points. Disappears at client #5." },
+      { "key": "drift", "name": "The Drift", "new": true, "does": "The empty afternoon. The side-quest generator is the weapon." }
+    ]
+  },
+  "seasons": [
+    { "key": "s1", "index": 1, "name": "ROOKIE", "start": "2026-11-17", "end": "2026-12-31", "theme": "Go live. First outbound clients. Content machine on. Cut starts.", "boss": { "key": "boss_s1", "title": "First $10k month", "reward": 3000, "campaign": "empire" } },
+    { "key": "s2", "index": 2, "name": "ASCENSION", "start": "2027-01-01", "end": "2027-02-28", "theme": "The body peaks. The sales machine reaches 10 clients a month.", "boss": { "key": "boss_s2", "title": "The Photoshoot: 82 kg at 8%, filmed for content", "reward": 10000, "campaign": "olympian" } },
+    { "key": "s3", "index": 3, "name": "THE MACHINE", "start": "2027-03-01", "end": "2027-06-30", "theme": "Prices go up, retainers stack, the team runs delivery.", "boss": { "key": "boss_s3", "title": "First $40k month", "reward": 7500, "campaign": "empire" } },
+    { "key": "s4", "index": 4, "name": "EMPIRE", "start": "2027-07-01", "end": "2027-12-31", "theme": "The brand becomes the business.", "boss": { "key": "boss_s4", "title": "$83k month + 100k followers", "reward": 25000, "campaign": "empire" } }
+  ],
+  "chapters": [
+    { "season": "s1", "index": 1, "key": "iron_discipline", "name": "Iron Discipline", "start": "2026-11-17", "end": "2026-11-30", "goal": "Morning protocol becomes automatic. 14-day morning streak. Website live, offer and payment link ready. Outreach starts." },
+    { "season": "s1", "index": 2, "key": "first_blood", "name": "First Blood", "start": "2026-12-01", "end": "2026-12-15", "goal": "Full volume, 100 touches a day. First calls held. First outbound client signed." },
+    { "season": "s1", "index": 3, "key": "the_close", "name": "The Close", "start": "2026-12-16", "end": "2026-12-31", "goal": "3-5 clients total. Year-end review with The Mentor. Boss: first $10k month." }
+  ],
+  "later_seasons_note": "S2 to S4 chapters are written by The Director when each season unlocks, from what the previous season taught. Do not invent them now.",
+  "campaigns": [
+    { "key": "empire", "name": "EMPIRE", "type": "main", "goal": "Company at $1M a year ($83k a month)", "deadline": "2027-12-31", "color": "gold", "boss": "boss_s4", "mode": "architect" },
+    { "key": "icon", "name": "ICON", "type": "campaign", "goal": "100k Instagram followers, $100k a month from Instagram alone", "deadline": "2027-12-31", "color": "gold", "mode": "vanguard" },
+    { "key": "olympian", "name": "OLYMPIAN", "type": "campaign", "goal": "82 kg at 8% body fat", "deadline": "2027-02-28", "start_weight_kg": 89.5, "start_body_fat_pct": null, "checkpoint_reward": 300, "missed_checkpoint": { "heat": 1, "review_with": "trainer" }, "mode": "athlete" },
+    { "key": "mercenary", "name": "MERCENARY", "type": "big_quest", "goal": "Land a job or contract (automation/AI or content/marketing, Thailand or remote)", "deadline": "2027-01-15", "deadline_confirm": true, "overtime": { "stays_open": true, "heat": 1, "director_issues_sharper_plan": true } },
+    { "key": "iron_discipline", "name": "IRON DISCIPLINE", "type": "always_on", "goal": "The morning protocol and daily habits, forever", "deadline": null }
+  ],
+  "rule_one_campaign": "Every mission, habit and side quest belongs to exactly one campaign.",
+  "campaign_missions": [
+    { "campaign": "empire", "season": "s1", "key": "empire_name", "title": "Name the Empire", "brief": "Company name chosen, website live", "reward": 500 },
+    { "campaign": "empire", "season": "s1", "key": "empire_offer", "title": "The Offer", "brief": "14-Day Build page, payment link, booking calendar live", "reward": 300 },
+    { "campaign": "empire", "season": "s1", "key": "empire_office", "title": "Open the Office", "brief": "First batch shoot at the Leverage office", "reward": 300, "unlocks": "location:office" },
+    { "campaign": "empire", "season": "s1", "key": "empire_first_contact", "title": "First Contact", "brief": "10 sales calls held", "reward": 500 },
+    { "campaign": "empire", "season": "s1", "key": "empire_first_blood", "title": "First Blood", "brief": "First client from outbound", "reward": 1000, "badge": "first_blood" },
+    { "campaign": "empire", "season": "s1", "key": "boss_s1", "title": "Boss: $10k month", "brief": "First month at 10k revenue", "reward": 3000, "boss": true, "triggers": "invest_transfer" },
+    { "campaign": "empire", "season": "s2", "key": "empire_ten_deep", "title": "Ten Deep", "brief": "10 clients closed in one month", "reward": 3000, "badge": "ten_deep" },
+    { "campaign": "empire", "season": "s2", "key": "empire_recurring", "title": "Recurring", "brief": "$5k a month in retainers", "reward": 2000 },
+    { "campaign": "empire", "season": "s2", "key": "empire_crew_runs_it", "title": "The Crew Runs It", "brief": "One full build shipped with zero hands-on from you", "reward": 1500 },
+    { "campaign": "empire", "season": "s3", "key": "empire_price_up", "title": "Price Up", "brief": "First build sold at $5k", "reward": 2000 },
+    { "campaign": "empire", "season": "s3", "key": "empire_company_formed", "title": "Company Formed", "brief": "Legal entity created (US, UK or Dubai)", "reward": 1500 },
+    { "campaign": "empire", "season": "s3", "key": "boss_s3", "title": "Boss: $40k month", "brief": "First month at 40k revenue", "reward": 7500, "boss": true, "triggers": "invest_transfer" },
+    { "campaign": "empire", "season": "s4", "key": "boss_s4", "title": "Boss: $83k month", "brief": "The $1M run rate", "reward": 25000, "boss": true, "triggers": "invest_transfer" },
+
+    { "campaign": "icon", "season": "s1", "key": "icon_rebrand", "title": "The Rebrand", "brief": "Bio, highlights, pins, transition reel", "reward": 300 },
+    { "campaign": "icon", "season": "s1", "key": "icon_100_posts", "title": "Signal Threshold", "brief": "100 posts published", "reward": 1000, "badge": "content_machine" },
+    { "campaign": "icon", "season": "s2", "key": "icon_reel_100k", "title": "First 100k Reel", "brief": "First reel over 100k views", "reward": 1500 },
+    { "campaign": "icon", "season": "s2", "key": "icon_f20k", "title": "20k Followers", "brief": "20k followers", "reward": 1000, "metric": { "ig_followers": 20000 } },
+    { "campaign": "icon", "season": "s3", "key": "icon_f30k", "title": "30k Followers", "brief": "30k followers", "reward": 2000, "metric": { "ig_followers": 30000 } },
+    { "campaign": "icon", "season": "s3", "key": "icon_ig_client", "title": "Found You on Instagram", "brief": "First client who found you through Instagram", "reward": 1500 },
+    { "campaign": "icon", "season": "s3", "key": "icon_10k_month", "title": "10k From Instagram", "brief": "10k per month from Instagram", "reward": 3000, "metric": { "ig_revenue_month_usd": 10000 } },
+    { "campaign": "icon", "season": "s4", "key": "icon_f50k", "title": "50k Followers", "brief": "50k followers", "reward": 4000, "metric": { "ig_followers": 50000 } },
+    { "campaign": "icon", "season": "s4", "key": "icon_f75k", "title": "75k Followers", "brief": "75k followers", "reward": 6000, "metric": { "ig_followers": 75000 } },
+    { "campaign": "icon", "season": "s4", "key": "icon_50k_month", "title": "50k From Instagram", "brief": "50k per month from Instagram", "reward": 10000, "metric": { "ig_revenue_month_usd": 50000 } },
+    { "campaign": "icon", "season": "s4", "key": "icon_reel_1m", "title": "Million-View Reel", "brief": "First reel over 1M views", "reward": 5000, "badge": "viral" },
+    { "campaign": "icon", "season": "s4", "key": "icon_final", "title": "Final: 100k + $100k", "brief": "100k followers and 100k per month from Instagram", "reward": 30000, "boss": true, "metric": { "ig_followers": 100000, "ig_revenue_month_usd": 100000 }, "badge": "six_figures" },
+
+    { "campaign": "olympian", "season": "s1", "key": "oly_weigh_weekly", "title": "Weekly Weigh-in", "brief": "Weekly weigh-in average moves toward target", "reward": 300, "repeat": "weekly" },
+    { "campaign": "olympian", "season": "s1", "key": "oly_monthly_check", "title": "Monthly Check", "brief": "Progress photos + measurements logged", "reward": 500, "repeat": "monthly" },
+    { "campaign": "olympian", "season": "s1", "key": "oly_clean_week", "title": "Clean Week", "brief": "7/7 diet days", "reward": 200, "repeat": "weekly", "unlocks": "cheat_meal" },
+    { "campaign": "olympian", "season": "s2", "key": "oly_golden_hour", "title": "Golden Hour", "brief": "Tanning session outside 11:00-15:00", "reward": 20, "repeat": "session" },
+    { "campaign": "olympian", "season": "s2", "key": "boss_s2", "title": "Boss: The Photoshoot", "brief": "82 kg at 8%, shot and turned into content (ICON crossover)", "reward": 10000, "boss": true, "badge": "olympian", "crossover": "icon" },
+
+    { "campaign": "mercenary", "season": "s1", "key": "merc_profiles", "title": "Profiles Live", "brief": "Profiles live on Malt, Fiverr, Upwork", "reward": 300 },
+    { "campaign": "mercenary", "season": "s1", "key": "merc_proposals", "title": "Proposals", "brief": "3 proposals a day", "reward": 30, "repeat": "daily" },
+    { "campaign": "mercenary", "season": "s1", "key": "merc_applications", "title": "Ten Applications", "brief": "10 applications to content/marketing roles in Thailand", "reward": 500 },
+    { "campaign": "mercenary", "season": "s1", "key": "merc_interview_1", "title": "First Interview", "brief": "First interview", "reward": 300 },
+    { "campaign": "mercenary", "season": "s1", "key": "merc_interview_3", "title": "Three Interviews", "brief": "3 interviews", "reward": 800 },
+    { "campaign": "mercenary", "season": "s1", "key": "merc_contract", "title": "Contract Signed", "brief": "Contract signed", "reward": 3000 }
+  ],
+  "side_missions": [
+    { "key": "thai_license", "title": "Thai Driving License", "campaign": "iron_discipline", "unlocks": "Legal on the road; the whole island map", "reward": 1000, "skill": "driving", "checklist_by_app": true, "deadline_ask": true },
+    { "key": "company_formation", "title": "Company Formation", "campaign": "empire", "unlocks": "Invoicing under your own entity", "reward": 1500, "checklist_by_app": true },
+    { "key": "safehouse", "title": "The Safehouse", "campaign": "iron_discipline", "brief": "A real workspace set up in the apartment", "unlocks": "Home becomes a playable work location", "reward": 500 },
+    { "key": "sauna", "title": "The Sauna", "campaign": "olympian", "brief": "Build the 2-person sauna", "unlocks": "Recovery bonus +10 per session", "reward": 1500 },
+    { "key": "regular", "title": "Regular", "campaign": "iron_discipline", "brief": "Become a known face at one pool hall", "unlocks": "Skills: Pool becomes a tracked skill", "reward": 300 },
+    { "key": "clean_house", "title": "Clean House", "campaign": "iron_discipline", "brief": "Clean the apartment", "unlocks": "Because you hate it", "reward": 50, "repeatable": true },
+    { "key": "the_batch", "title": "The Batch", "campaign": "icon", "brief": "Film 50 reels in one session", "unlocks": "A full week of content", "reward": 50, "repeatable": true },
+    { "key": "youtube_pilot", "title": "YouTube Pilot", "campaign": "icon", "brief": "First long-form video published", "unlocks": "The YouTube channel", "reward": 1000 },
+    { "key": "case_file", "title": "Case File", "campaign": "empire", "also": "icon", "brief": "Turn a shipped build into a case study", "unlocks": "Proof for outreach", "reward": 300, "note": "Bible lists EMPIRE / ICON; primary campaign = empire (rule: exactly one)." }
+  ],
+  "heat": {
+    "scale": [0, 5],
+    "plus_one_for": ["missed_core_day", "broken_no_go_rule", "missed_olympian_checkpoint", "mercenary_overtime"],
+    "minus_one_for": ["perfect_day"],
+    "shop_locked_at": 3,
+    "busted_at": 5,
+    "busted_effect": { "streak_multiplier_resets": true, "redemption": { "giver": "officer", "mission": "3 Perfect Days in a row", "reward": 500 } },
+    "never_decreases_xp": true
+  },
+  "streaks": {
+    "morning": { "definition": "wake 06:00 + weigh-in + morning protocol, all before 07:00" },
+    "perfect_day": { "definition": "every core habit done" },
+    "multiplier_applies_to": "all points earned that day",
+    "multipliers": [ { "days": 3, "x": 1.1 }, { "days": 7, "x": 1.25 }, { "days": 14, "x": 1.5 }, { "days": 30, "x": 2 } ]
+  },
+  "currencies": {
+    "xp": { "permanent": true, "drives": "level and rank", "never_spent": true, "never_lost": true },
+    "pts": { "spendable_in": "bank", "pays_same_as_xp": true },
+    "perfect_day_target_pts": 500,
+    "strong_week_pts": [3000, 4000]
+  },
+  "daily_schedule": [
+    { "time": "06:00", "block": "Wake + weigh-in, morning protocol (mirror, bed, scale, first light, workspace)", "voice": "goggins" },
+    { "time": "06:30", "block": "Morning brief: The Call, today's side quest, weather", "voice": "alfred" },
+    { "time": "06:30-07:30", "block": "Content block: record reels, approve carousels", "voice": "creator" },
+    { "time": "07:30-09:30", "block": "Outreach block A", "voice": "hormozi" },
+    { "time": "morning", "block": "Pull-ups, swim", "voice": "trainer" },
+    { "time": "day", "block": "Day job, delivery, deep work", "voice": "analyst" },
+    { "time": "afternoon", "block": "Heavy session or Muay Thai (with Justin = co-op)", "voice": "greg" },
+    { "time": "afternoon", "block": "Side quest from the generator", "voice": "quest_giver" },
+    { "time": "19:00-20:00", "block": "Outreach block B (US/UK hours)", "voice": "hormozi" },
+    { "time": "20:30", "block": "Day close: review, plan tomorrow, clothes and bag ready", "voice": "jocko" },
+    { "time": "21:00", "block": "Lights out", "voice": "healer" }
+  ],
+  "reminders": [
+    { "at": "06:00", "text": "Wake, weigh-in" },
+    { "at": ["09:00", "11:00", "13:00", "15:00", "17:00"], "text": "Water: 600 ml each (3L+ by evening)" },
+    { "at": ["07:30", "19:00"], "text": "DM block starts" },
+    { "at": "12:00", "text": "Today's side quest is live" },
+    { "at": "18:00", "text": "Task status: what's still open today" },
+    { "at": "20:30", "text": "Day close" },
+    { "at": "20:45", "text": "Screens down, lights out at 21:00" }
+  ],
+  "earn_daily": [
+    { "key": "wake_weighin", "name": "Wake 06:00 + weigh-in", "pts": 10, "core": true, "stat": "DSC", "campaign": "iron_discipline" },
+    { "key": "morning_protocol", "name": "Morning protocol (before 07:00)", "pts": 20, "core": true, "stat": "DSC", "campaign": "iron_discipline" },
+    { "key": "pullups_50", "name": "Pull-ups, 50", "pts": 10, "core": true, "stat": "STR", "campaign": "olympian" },
+    { "key": "swim_cardio", "name": "Morning swim / cardio", "pts": 20, "core": true, "stat": "END", "campaign": "olympian" },
+    { "key": "heavy_session", "name": "Heavy session (gym logged)", "pts": 30, "core": true, "stat": "STR", "campaign": "olympian", "either_of": "heavy_or_muay" },
+    { "key": "muay_thai", "name": "Muay Thai", "pts": 30, "core": true, "stat": "STR", "campaign": "olympian", "either_of": "heavy_or_muay", "skill": "muay_thai" },
+    { "key": "diet_100", "name": "Diet 100%", "pts": 30, "core": true, "stat": "DSC", "campaign": "olympian" },
+    { "key": "water_3l", "name": "Water 3L+", "pts": 10, "core": true, "stat": "DSC", "campaign": "iron_discipline" },
+    { "key": "belief_matrix", "name": "Belief Matrix", "pts": 10, "core": true, "stat": "MND", "campaign": "iron_discipline" },
+    { "key": "hypnosis_am", "name": "Hypnosis, morning", "pts": 5, "core": true, "stat": "MND", "campaign": "iron_discipline" },
+    { "key": "hypnosis_pm", "name": "Hypnosis, evening", "pts": 5, "core": true, "stat": "MND", "campaign": "iron_discipline" },
+    { "key": "deep_work_4h", "name": "Deep work, 4h", "pts": 50, "core": true, "stat": "CFT", "campaign": "empire" },
+    { "key": "reels_5", "name": "Reels, 5", "pts": 30, "core": true, "stat": "INF", "campaign": "icon" },
+    { "key": "carousels_2", "name": "Carousels, 2", "pts": 20, "core": true, "stat": "INF", "campaign": "icon" },
+    { "key": "tweets_10", "name": "Tweets, 10", "pts": 10, "core": true, "stat": "INF", "campaign": "icon" },
+    { "key": "content_10_bonus", "name": "10 content pieces published (bonus)", "pts": 30, "core": false, "stat": "INF", "campaign": "icon", "derived": "reels_5+carousels_2+tweets_10 done" },
+    { "key": "outbound_dms_100", "name": "Outbound DMs, 100 (or 15 per 25)", "pts": 50, "core": true, "stat": "TRD", "campaign": "empire", "partial": { "per": 25, "pts": 15 } },
+    { "key": "no_go_clean", "name": "No-Go list clean", "pts": 20, "core": true, "stat": "DSC", "campaign": "iron_discipline" },
+    { "key": "plan_tomorrow", "name": "Plan tomorrow", "pts": 10, "core": true, "stat": "MND", "campaign": "iron_discipline" },
+    { "key": "day_review", "name": "Written day review", "pts": 10, "core": true, "stat": "MND", "campaign": "iron_discipline" },
+    { "key": "clothes_bag", "name": "Clothes and bag ready", "pts": 5, "core": true, "stat": "DSC", "campaign": "iron_discipline" },
+    { "key": "lights_out", "name": "Lights out 21:00", "pts": 20, "core": true, "stat": "DSC", "campaign": "iron_discipline" }
+  ],
+  "perfect_day_bonus": 100,
+  "perfect_day_note": "Core set = every earn_daily row with core:true, except one of heavy_session/muay_thai (either satisfies). All-core total with both = 505 pts; with one = 475 pts incl. +100 bonus. The Bible says about 500.",
+  "earn_extras": [
+    { "key": "tinkerer_tax", "name": "Tinkerer tax: per hour on internal tooling before EMPIRE hits 10k/month", "pts": -50, "ends_at": "client_5", "pts_only": true, "floor_balance_at_zero": true },
+    { "key": "clean_apartment", "pts": 50 },
+    { "key": "batch_50_reels", "pts": 50 },
+    { "key": "clean_streak_7", "name": "7 days in a row with no cheat meal", "pts": 200, "grants": "cheat_meal_token" },
+    { "key": "weekly_photo", "name": "Weekly progress photo + measurements", "pts": 50 },
+    { "key": "tanning", "name": "Tanning session (outside 11:00-15:00)", "pts": 20 },
+    { "key": "coop_justin", "name": "Co-op session with Justin", "pts": 10, "bonus": true },
+    { "key": "weekly_debrief", "name": "Weekly Debrief sent to Mathieu", "pts": 100 },
+    { "key": "sales_call_held", "pts": 50 },
+    { "key": "client_closed", "pts": 500 },
+    { "key": "side_quest", "pts": "30-400 by rarity" },
+    { "key": "skill_hour", "pts": 10, "unit": "hour" }
+  ],
+  "bank": {
+    "locked_at_heat": 3,
+    "rules": ["Locked at Heat 3+", "Max one cheat meal per 7 days", "Anything with a real-money cost also needs Fun Vault balance", "Rewards are logged when spent so the dashboard shows what dopamine cost"],
+    "spa_note": "Spa day priced 1,500 (about three perfect days) instead of the ~500 sketched.",
+    "items": [
+      { "key": "yt_30", "tier": "quick", "name": "30 min YouTube / scrolling", "cost": 100 },
+      { "key": "episode", "tier": "quick", "name": "One episode", "cost": 150 },
+      { "key": "show_2h", "tier": "quick", "name": "2h of a show or movie", "cost": 300 },
+      { "key": "gaming_1h", "tier": "quick", "name": "1h gaming", "cost": 200 },
+      { "key": "sleep_in", "tier": "quick", "name": "Sleep in to 08:00", "cost": 400, "weekend_only": true },
+      { "key": "cheat_meal", "tier": "mid", "name": "Cheat meal", "cost": 200, "needs": "clean_streak_7", "limit_per_7_days": 1, "real_money": true },
+      { "key": "pool_night", "tier": "mid", "name": "Pool night, 3h", "cost": 400, "real_money": true },
+      { "key": "thai_massage", "tier": "mid", "name": "Thai massage, 1h", "cost": 500, "real_money": true },
+      { "key": "beach_afternoon", "tier": "mid", "name": "Beach afternoon off", "cost": 600 },
+      { "key": "gear_item", "tier": "mid", "name": "Gear item (Fun Vault)", "cost": 1000, "real_money": true, "vault": "fun" },
+      { "key": "spa_day", "tier": "big", "name": "Spa day", "cost": 1500, "real_money": true },
+      { "key": "rest_day_pass", "tier": "big", "name": "Rest Day Pass (no habits, streak protected)", "cost": 1500, "limit_per_week": 1 },
+      { "key": "full_day_off", "tier": "big", "name": "Full day off", "cost": 2500 },
+      { "key": "island_trip", "tier": "big", "name": "Island day trip", "cost": 4000, "real_money": true },
+      { "key": "weekend_away", "tier": "big", "name": "Weekend away", "cost": 8000, "real_money": true },
+      { "key": "new_tech", "tier": "big", "name": "New tech", "cost": 10000, "real_money": true, "vault": "fun" }
+    ],
+    "discounts": [
+      { "source": "legendary_quest_island_trip", "item": "island_trip", "pct": -50 },
+      { "source": "rank_commander", "tier": "big", "pct": -10 }
+    ]
+  },
+  "vaults": {
+    "split_on_income": true,
+    "template_note": "Starting template for Gabriel to set, not financial advice.",
+    "items": [
+      { "key": "tax_buffer", "name": "Tax & Buffer", "default_pct": 25, "for": "Taxes and an emergency cushion" },
+      { "key": "life", "name": "Life", "default_pct": 40, "for": "Rent, food, transport, day-to-day" },
+      { "key": "invest", "name": "Invest", "default_pct": 20, "for": "Long-term investing, untouched" },
+      { "key": "fun", "name": "Fun Vault", "default_pct": 10, "for": "Small pleasures, unlocked only by points" },
+      { "key": "arsenal", "name": "Arsenal", "default_pct": 5, "for": "Gear, tools, software for the business" }
+    ],
+    "boss_triggers_invest_mission": { "reward": 500, "brief": "Move a set amount into Invest" },
+    "money_missions": [
+      { "key": "five_vaults_funded", "brief": "First month with all five vaults funded", "reward": 300 },
+      { "key": "buffer_3_months", "brief": "Tax & Buffer covers 3 months of expenses", "reward": 1000 },
+      { "key": "invested_1k", "brief": "First $1,000 invested", "reward": 500 },
+      { "key": "invested_10k", "brief": "First $10,000 invested", "reward": 2000 }
+    ],
+    "app_never_moves_money": true
+  },
+  "generator": {
+    "daily_roll_at": "12:00",
+    "always_live": 3,
+    "featured_per_day": 1,
+    "respawn_on_complete": true,
+    "rarity": [
+      { "key": "common", "chance": 60, "pts": 30 },
+      { "key": "rare", "chance": 25, "pts": 75 },
+      { "key": "epic", "chance": 12, "pts": 150 },
+      { "key": "legendary", "chance": 3, "pts": 400, "extra": "island day trip also unlocks shop discount -50% on that reward" }
+    ],
+    "pools": {
+      "explore": "New beach (Nai Harn, Kata Noi, Freedom Beach, Ya Nui), sunset at Laem Phromthep, Big Buddha hike, Old Town walk, Khao Rang viewpoint",
+      "cafe_switch": "Deep-work block from a new cafe; rate it and pin it on the map",
+      "social": "Talk to one founder or stranger, networking event, get a contact's number",
+      "body": "Sunrise swim, beach run, new Muay Thai gym for one session, tanning session",
+      "skill": "1h of pool, 20 Thai phrases, one new editing technique",
+      "content": "Film 5 reels in a location you've never used"
+    },
+    "formula": "Template x Location x Modifier x Condition",
+    "templates_target": 50,
+    "modifiers": ["before 07:00", "without your phone", "alone", "with a stranger", "in Thai", "film it", "in under 60 min", "on foot", "twice in one week", "in the rain"],
+    "modifiers_target": 15,
+    "conditions": ["weather (waves, rain, UV)", "time of day", "distance from you", "energy", "Heat", "campaign gaps"],
+    "template_seeds": [
+      "Work a deep-work block at {cafe}", "Swim at {beach}", "Watch sunset from {viewpoint}", "Talk to a stranger at {place}",
+      "Film {n} reels at {place}", "Sit in silence at {temple}", "Eat at a {cuisine} spot you've never tried"
+    ],
+    "unvisited_weighted_first": true,
+    "weighting": {
+      "campaign_aware": { "icon_behind": "content-flavored up", "olympian_behind": "body up", "mercenary_deadline_close": "social and networking up" },
+      "state_aware": { "high_heat": "calm, short missions that rebuild the streak", "long_perfect_streak": "better odds of Epic and Legendary" }
+    },
+    "safety": { "no_sea_when_waves_unsafe": true, "outdoor_avoid_hours": ["11:00", "15:00"], "uv_aware": true, "nothing_after_lights_out": "21:00" },
+    "no_repeat": { "place_days": 14, "template_days": 3 },
+    "chains": { "same_place_completions": 3, "spawns": "encounter at that place" },
+    "reroll": { "cost_pts": 20, "max_per_day": 2 },
+    "skip": { "cost": 0, "respawn_hours": 2 },
+    "wildcard": { "surprise_epic_per_week": 1 },
+    "map_rule": "Every completed quest pins a new location. Goal: light up the whole island."
+  },
+  "atlas": {
+    "pin_types": [
+      { "key": "main", "glyph": "◆", "color": "gold", "marks": "EMPIRE, ICON, OLYMPIAN missions (office, gym, shoot locations)" },
+      { "key": "encounter", "glyph": "●", "color": "purple", "marks": "A stranger with a story chain" },
+      { "key": "activity", "glyph": "▲", "color": "blue", "marks": "Repeatable: beach, swim, hike, pool, cafe" },
+      { "key": "collectible", "glyph": "★", "color": "white", "marks": "A place to collect: beach, viewpoint, temple, cafe, market" },
+      { "key": "random_event", "glyph": "⚡", "color": "red", "marks": "Pops up near you, expires fast" },
+      { "key": "safehouse", "glyph": "⌂", "color": "green", "marks": "Home, office, future properties" }
+    ],
+    "rarity_pts": { "C": 30, "R": 75, "E": 150, "L": 400 },
+    "encounters": [
+      { "key": "nomad", "name": "The Nomad", "where": "Any coworking cafe", "parts": [["Talk to a remote worker", "R"], ["Offer a free 15-min workflow audit", "E"], ["Turn it into a case study or referral", "L"]], "unlock": "EMPIRE lead source" },
+      { "key": "fighter", "name": "The Fighter", "where": "Soi Ta-iad, Chalong", "parts": [["Train one class at a new camp", "R"], ["Spar 3 rounds", "E"], ["Film a session with a pro", "L"]], "unlock": "Muay Thai +1 rank" },
+      { "key": "monk", "name": "The Monk", "where": "Wat Chalong", "parts": [["15-min silent sit on the grounds", "C"], ["Come back at sunrise", "R"], ["A full morning offline at the temple", "E"]], "unlock": "MND stat boost" },
+      { "key": "fisherman", "name": "The Fisherman", "where": "Rawai fishing pier", "parts": [["Ask what's in today's catch", "C"], ["Buy it and cook it at home", "R"], ["Go out on a longtail boat", "E"]], "unlock": "Rawai zone unlocked" },
+      { "key": "founder", "name": "The Founder", "where": "Networking events, coworkings", "parts": [["Meet one founder and get their number", "R"], ["Coffee 1:1", "E"], ["Founder intro leads to a call", "L"]], "unlock": "The Networker" },
+      { "key": "creator", "name": "The Creator", "where": "Anywhere", "parts": [["DM a Phuket creator", "C"], ["Meet in person", "R"], ["Publish a collab reel", "E"]], "unlock": "ICON reach boost" },
+      { "key": "driver", "name": "The Driver", "where": "Any taxi or tuk-tuk", "parts": [["Learn 5 Thai phrases from a driver", "C"], ["Hold a 2-min conversation in Thai", "R"], ["Order a full meal in Thai", "E"]], "unlock": "Thai +1 rank" },
+      { "key": "vendor", "name": "The Vendor", "where": "Any market", "parts": [["Ask a vendor to recommend one dish", "C"], ["Learn the name and how it's made", "R"], ["Film a reel with them", "E"]], "unlock": "Market pins x2" },
+      { "key": "shark", "name": "The Shark", "where": "A pool hall", "parts": [["Play a regular", "C"], ["Win 3 of 5", "R"], ["Beat the house champ", "L"]], "unlock": "Pool rank Shark" },
+      { "key": "local_owner", "name": "The Local Owner", "where": "An expat-run business", "parts": [["Ask the owner their biggest headache", "R"], ["Sketch the fix on paper", "E"], ["They pay for it", "L"]], "unlock": "EMPIRE side income" },
+      { "key": "elder", "name": "The Elder", "where": "Old Town", "parts": [["Ask an old shop owner about the town's history", "R"], ["Film the story", "E"], ["Publish a mini-doc", "L"]], "unlock": "ICON series idea" },
+      { "key": "lost_tourist", "name": "The Lost Tourist", "where": "Anywhere", "parts": [["Help someone lost or stuck", "C"], ["Become their guide for an hour", "R"]], "unlock": "+100 karma bonus (no third part in the Bible)" }
+    ],
+    "zones": [
+      { "key": "south", "name": "South · Home zone", "areas": "Chalong, Rawai, Nai Harn, Promthep", "missions": [
+        ["Run the Nai Harn lake loop", "Nai Harn lake", "C"], ["Sunrise swim", "Nai Harn beach", "R"], ["Sunset at the cape", "Laem Phromthep", "R"],
+        ["Hike to Black Rock viewpoint", "Nai Harn / Promthep", "R"], ["Windmill viewpoint at golden hour", "Ya Nui", "C"], ["Snorkel the reef", "Ya Nui beach", "R"],
+        ["Seafood dinner, picked at the market and cooked on site", "Rawai seafood market", "C"], ["Walk Chalong Pier at dawn", "Chalong Pier", "C"],
+        ["Deep work from a cafe in Rawai you've never tried", "Rawai", "C"], ["Kitesurf intro lesson (dry season spot)", "Rawai", "E"], ["Cycle or run up to Big Buddha", "Big Buddha", "E"] ] },
+      { "key": "west", "name": "West coast", "areas": "Kata, Karon, Patong, Kamala, Surin", "missions": [
+        ["Swim Kata Noi end to end", "Kata Noi", "R"], ["Surf lesson (monsoon season)", "Kata", "E"], ["Three-beaches view at sunrise", "Karon Viewpoint", "R"],
+        ["Long beach run", "Karon", "C"], ["Get to Freedom Beach", "Freedom Beach", "E"], ["Paradise Beach afternoon", "Patong", "C"],
+        ["Sunset session + 3 reels", "Kamala", "R"], ["Swim + work session", "Surin", "C"] ] },
+      { "key": "north", "name": "North", "areas": "Bang Tao, Nai Thon, Nai Yang, Mai Khao", "missions": [
+        ["Planes landing over the beach (film it)", "Mai Khao", "R"], ["Walk Sirinat National Park", "Nai Yang", "C"], ["Kitesurf session (monsoon season spot)", "Nai Yang", "E"],
+        ["The quietest beach on the island", "Nai Thon", "C"], ["Long walk on Bang Tao beach", "Bang Tao", "C"] ] },
+      { "key": "town_east", "name": "Phuket Town & East", "areas": "Old Town, Khao Rang, Saphan Hin, Cape Panwa", "missions": [
+        ["Walk the Old Town at 07:00, before the crowds", "Thalang Road", "C"], ["Sunday walking street (Lard Yai)", "Thalang Road", "R"], ["City view at sunset", "Khao Rang", "C"],
+        ["Hike Monkey Hill", "Toh Sae", "R"], ["Run Saphan Hin park", "Saphan Hin", "C"], ["Fresh market at opening", "Banzaan / town markets", "C"],
+        ["Chillva Market night", "Phuket Town", "C"], ["Weekend market haul (no junk food)", "Naka market", "R"], ["Visit Jui Tui shrine", "Old Town", "C"], ["Quiet coast + work block", "Cape Panwa", "C"] ] },
+      { "key": "inland", "name": "Inland & nature", "areas": "Khao Phra Thaeo, Kathu", "missions": [
+        ["Waterfall hike", "Bang Pae (Khao Phra Thaeo)", "R"], ["Ton Sai waterfall loop", "Khao Phra Thaeo", "R"], ["Kathu waterfall", "Kathu", "C"],
+        ["Wakeboard session", "Kathu wake park", "E"], ["Zipline course", "Kathu", "E"] ] },
+      { "key": "islands", "name": "Islands & day trips", "areas": "Legendary when booked with the Bank", "missions": [
+        ["Snorkel day", "Coral Island", "E"], ["Dive or snorkel trip", "Racha Island", "L"], ["Island day + film a full week of content", "Phi Phi", "L"],
+        ["Kayak the karsts", "Phang Nga Bay", "L"], ["Slow island day, no phone", "Koh Yao Noi", "L"], ["Liveaboard (in season)", "Similan Islands", "L"] ] }
+    ],
+    "challenges": {
+      "social": [
+        ["Talk to a stranger", "daily", "C"], ["Ask a stranger for a recommendation", "daily", "C"], ["Give 3 genuine compliments", "daily", "C"], ["Call someone instead of texting", "daily", "C"],
+        ["Eat alone at a restaurant, no phone", "weekly", "R"], ["Rejection therapy: get 3 \"no\"s in a day", "weekly", "R"], ["Ask a business owner their biggest headache", "weekly", "R"],
+        ["Introduce yourself to a regular at the gym", "weekly", "C"], ["Invite someone new for coffee", "weekly", "R"],
+        ["Street interview on camera: one business question to a stranger", "weekly", "E"], ["Speak 2 min on camera to a stranger's face", "weekly", "E"] ],
+      "mind": [
+        ["Stare at a wall for 15 minutes", "daily", "C"], ["10 min of silence before the first screen", "daily", "C"], ["20-min walk without the phone", "daily", "C"],
+        ["One handwritten journal page", "daily", "C"], ["Read 20 pages", "daily", "C"], ["10 min box breathing", "daily", "C"], ["Phone in another room for deep work", "daily", "C"],
+        ["Eat one meal in total silence", "weekly", "C"], ["Watch the sunrise with no phone", "weekly", "R"], ["3 hours fully offline", "weekly", "R"],
+        ["Delete one app for 7 days", "monthly", "E"], ["24-hour dopamine fast", "monthly", "L"] ],
+      "body": [
+        ["10,000 steps", "daily", "C"], ["3-min cold shower", "daily", "C"], ["100 burpees", "weekly", "R"], ["5-min plank (cumulative)", "weekly", "R"],
+        ["Swim 1 km without stopping", "weekly", "E"], ["Ice bath", "weekly", "R"], ["New personal record in any lift", "weekly", "E"], ["300 pull-ups in a day", "monthly", "L"] ],
+      "content_business": [
+        ["Film in 3 places you've never filmed", "weekly", "R"], ["One-take reel, no edits", "daily", "C"], ["Sunset timelapse", "weekly", "C"], ["Reel from a market", "weekly", "R"],
+        ["DM 10 creators for collabs", "weekly", "R"], ["Go to a founder or business meetup", "monthly", "E"], ["Walk into an expat business and offer a free audit", "monthly", "E"] ],
+      "skills": [
+        ["1h of pool", "weekly", "C"], ["50 pool games in a month", "monthly", "E"], ["5 new Thai words", "daily", "C"], ["Cook a new high-protein meal", "weekly", "C"],
+        ["Ride a new route on the scooter (once licensed)", "weekly", "C"] ]
+    },
+    "collectibles": [
+      { "key": "beaches", "name": "Beaches", "count": 20, "bonus": 2000 },
+      { "key": "viewpoints", "name": "Viewpoints", "count": 10, "bonus": 1000 },
+      { "key": "temples", "name": "Temples & shrines", "count": 10, "bonus": 1000 },
+      { "key": "cafes", "name": "Cafés worked from", "count": 30, "bonus": 1500 },
+      { "key": "gyms", "name": "Gyms & camps trained at", "count": 10, "bonus": 1000 },
+      { "key": "markets", "name": "Markets", "count": 8, "bonus": 800 },
+      { "key": "islands", "name": "Islands", "count": 6, "bonus": 3000 },
+      { "key": "every_pin", "name": "Every pin on the island", "count": "all", "bonus": 10000, "badge": "island_map" }
+    ],
+    "random_events": {
+      "expire_minutes": [60, 90],
+      "items": [
+        { "key": "golden_window", "name": "Golden window", "when": "sunset in 40 min and a viewpoint is 15 min away", "rarity": "R" },
+        { "key": "glass_sea", "name": "Glass sea", "when": "waves flat this morning; swim before 08:00", "rarity": "R" },
+        { "key": "rain_check", "name": "Rain check", "when": "heavy rain coming; indoor quest (pool hall or new cafe)", "rarity": "C" },
+        { "key": "youre_close", "name": "You're close", "when": "within 1 km of an uncollected pin", "rarity": "C" },
+        { "key": "wildcard", "name": "Wildcard", "when": "once a week, surprise Epic", "rarity": "E" },
+        { "key": "rival_sighting", "name": "Rival sighting", "when": "The Old Self ahead on the weekly board; double points on one habit", "rarity": "R" }
+      ]
+    }
+  },
+  "skills": {
+    "hour_pts": 10,
+    "rank_rewards_pts": [200, 500, 1500, 4000],
+    "thresholds_hours": [10, 50, 150, 400],
+    "items": [
+      { "key": "pool", "name": "Pool", "logs": "Games played, hours, wins", "ranks": ["Novice", "Hustler", "Shark", "Legend"] },
+      { "key": "swimming", "name": "Swimming", "logs": "Laps, minutes", "ranks": ["Floater", "Swimmer", "Fish", "Shark"] },
+      { "key": "muay_thai", "name": "Muay Thai", "logs": "Sessions, rounds", "ranks": ["Student", "Fighter", "Nak Muay", "Kru"] },
+      { "key": "on_camera_english", "name": "On-camera English", "logs": "Takes recorded, hours live", "ranks": ["Nervous", "Natural", "Host", "Icon"] },
+      { "key": "sales", "name": "Sales", "logs": "Calls held, closes", "ranks": ["Caller", "Closer", "Dealmaker", "Kingpin"] },
+      { "key": "ai_building", "name": "AI Building", "logs": "Systems shipped, hours", "ranks": ["Tinker", "Builder", "Architect", "Master"] },
+      { "key": "video_editing", "name": "Video & Editing", "logs": "Reels edited", "ranks": ["Cutter", "Editor", "Director", "Auteur"] },
+      { "key": "thai", "name": "Thai", "logs": "Phrases, lessons", "ranks": ["Tourist", "Local", "Speaker", "Fluent"] },
+      { "key": "driving", "name": "Driving", "logs": "License + hours", "ranks": ["Learner", "Licensed", "Rider", "Island Pro"] }
+    ]
+  },
+  "ranks": [
+    { "level": 1, "title": "Rookie", "xp": 0, "unlocks": "Core cast, Safehouse 1 (the apartment)" },
+    { "level": 2, "title": "Hustler", "xp": 2500, "unlocks": "The Builder, The Librarian, The Networker, The Strategist" },
+    { "level": 3, "title": "Operator", "xp": 7500, "unlocks": "The Hacker, The Investor" },
+    { "level": 4, "title": "Specialist", "xp": 15000, "unlocks": "The Traveler, Safehouse 2 (the office)" },
+    { "level": 5, "title": "Captain", "xp": 30000, "unlocks": "Legendary quest odds doubled", "effect": { "legendary_chance_x": 2 } },
+    { "level": 6, "title": "Commander", "xp": 50000, "unlocks": "Shop -10% on Big tier", "effect": { "bank_big_discount_pct": 10 } },
+    { "level": 7, "title": "Kingpin", "xp": 75000, "unlocks": "Safehouse 3 (a better apartment)" },
+    { "level": 8, "title": "Titan", "xp": 105000, "unlocks": "Custom title in the HUD" },
+    { "level": 9, "title": "Legend", "xp": 140000, "unlocks": "Legend skin on the command center" },
+    { "level": 10, "title": "Icon", "xp": 180000, "unlocks": "The end credits" }
+  ],
+  "badges": [
+    { "key": "first_light", "name": "First Light", "when": "7-day morning streak" },
+    { "key": "iron_month", "name": "Iron Month", "when": "30-day morning streak" },
+    { "key": "ghost", "name": "Ghost", "when": "30 days No-Go clean" },
+    { "key": "hydrated", "name": "Hydrated", "when": "30 days of 3L+" },
+    { "key": "content_machine", "name": "Content Machine", "when": "100 posts published" },
+    { "key": "viral", "name": "Viral", "when": "A reel over 1M views" },
+    { "key": "first_blood", "name": "First Blood", "when": "First outbound client" },
+    { "key": "ten_deep", "name": "Ten Deep", "when": "10 clients in a month" },
+    { "key": "six_figures", "name": "Six Figures", "when": "A $100k month" },
+    { "key": "olympian", "name": "Olympian", "when": "82 kg at 8%" },
+    { "key": "island_map", "name": "Island Map", "when": "50 locations pinned" },
+    { "key": "shark", "name": "Shark", "when": "150h of pool" },
+    { "key": "never_busted", "name": "Never Busted", "when": "90 days without hitting Heat 5" }
+  ],
+  "command_center": {
+    "layout": {
+      "top_bar": "Level, XP to next rank, PTS balance, Heat (0-5), Perfect Day streak, multiplier, Phuket weather",
+      "left": "The Call: today's missions with check-off, then today's side quest",
+      "center": "Five campaign bars: EMPIRE ($ this month vs target), ICON (followers, IG revenue), OLYMPIAN (weight trend vs checkpoint, days to Feb 28), MERCENARY (countdown), IRON DISCIPLINE (habits done today)",
+      "right": "The Bank (balance, last purchase, Fun Vault), the map with today's pins",
+      "bottom_ticker": "Cast messages and reminders, Lifesium Radio"
+    },
+    "modes": [
+      { "key": "morning", "from": "06:00", "to": "09:30", "shows": "Full brightness, The Call and the morning protocol checklist front and center" },
+      { "key": "day", "from": "09:30", "to": "20:30", "shows": "Campaign bars and the side quest" },
+      { "key": "close", "from": "20:30", "to": "21:00", "shows": "Day review and tomorrow's plan, nothing else" },
+      { "key": "night", "from": "21:00", "to": "06:00", "shows": "Dims to today's score and the streak count. No other information until 06:00" }
+    ]
+  }
+}

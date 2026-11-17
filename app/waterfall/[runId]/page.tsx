@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { FactoryShell } from '../../../components/factory-shell';
+
 import { Breadcrumbs } from '../../../components/breadcrumbs';
 import WaterfallGraph from '../../../components/waterfall-graph';
 import { getPrisma } from '../../../lib/prisma';
@@ -19,5 +19,5 @@ export default async function Page({ params }: { params: { runId: string } }) {
   if(input.sourceType==='piece'){const item=await db.piece.findUnique({where:{id:input.sourceId}});if(item)root={type:'piece',id:item.id,title:displayTitle(item),angle:item.hookText||''};}
   if(input.sourceType==='pillar'){const item=await db.pillar.findUnique({where:{id:input.sourceId}});if(item)root={type:'pillar',id:item.id,title:item.title,angle:item.beliefStatement||''};}
   const data={root,branches:[...groups.entries()].map(([platform,items])=>({platform,items}))};
-  return <FactoryShell><Breadcrumbs items={[{ label: 'Cockpit', href: '/' }, { label: 'Pillars', href: '/piliers' }, { label: 'Waterfall result' }]} /><div className="page-head"><div><p className="eyebrow">IDEATION · WATERFALL</p><h1>Waterfall result</h1><p className="muted">Ideas generated from {data.root.title}.</p></div></div><WaterfallGraph data={data}/></FactoryShell>;
+  return <><Breadcrumbs items={[{ label: 'Cockpit', href: '/' }, { label: 'Pillars', href: '/piliers' }, { label: 'Waterfall result' }]} /><div className="page-head"><div><p className="eyebrow">IDEATION · WATERFALL</p><h1>Waterfall result</h1><p className="muted">Ideas generated from {data.root.title}.</p></div></div><WaterfallGraph data={data}/></>;
 }

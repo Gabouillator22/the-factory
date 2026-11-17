@@ -1,1 +1,1 @@
-import { FactoryShell } from '../../components/factory-shell'; import { CarouselList } from '../../components/carousel-builder'; export default function Page(){return <FactoryShell><CarouselList/></FactoryShell>}
+import { CarouselList } from '../../components/carousel-builder'; export default function Page(){return <><CarouselList/></>}

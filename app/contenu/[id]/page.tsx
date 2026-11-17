@@ -1,4 +1,4 @@
-import { FactoryShell } from "../../../components/factory-shell";
+
 import { getPrisma } from "../../../lib/prisma";
 import { Breadcrumbs } from "../../../components/breadcrumbs";
 import HooksPanel from "../../../components/hooks-panel";
@@ -42,11 +42,11 @@ export default async function Page({ params }: { params: { id: string } }) {
   });
   if (!p)
     return (
-      <FactoryShell>
+      <>
         <div className="empty">
           <h2>Content not found</h2>
         </div>
-      </FactoryShell>
+      </>
     );
   const siblings = p.parentPieceId
     ? await db.piece.findMany({
@@ -104,7 +104,7 @@ export default async function Page({ params }: { params: { id: string } }) {
     "posted",
   ].includes(p.status);
   return (
-    <FactoryShell>
+    <>
       <Breadcrumbs
         items={[
           { label: "Production", href: "/production" },
@@ -221,7 +221,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           </section>
         </div>
       </div>
-    </FactoryShell>
+    </>
   );
 }
 

@@ -1,1 +1,1 @@
-import { Suspense } from 'react'; import { FactoryShell } from '../../../components/factory-shell'; import CompetitorsList from '../../../components/competitors-list'; export default function Page(){return <FactoryShell><Suspense fallback={<div className="skeleton-block"/>}><CompetitorsList/></Suspense></FactoryShell>}
+import { Suspense } from 'react'; import CompetitorsList from '../../../components/competitors-list'; export default function Page(){return <><Suspense fallback={<div className="skeleton-block"/>}><CompetitorsList/></Suspense></>}

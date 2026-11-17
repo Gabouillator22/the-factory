@@ -1,4 +1,4 @@
-import { FactoryShell } from "../../../../components/factory-shell";
+
 import { Breadcrumbs } from "../../../../components/breadcrumbs";
 import { getPrisma } from "../../../../lib/prisma";
 import { displayCreator, displayTitle } from "../../../../lib/display";
@@ -15,11 +15,11 @@ export default async function Page({ params }: { params: { id: string } }) {
   });
   if (!c)
     return (
-      <FactoryShell>
+      <>
         <div className="empty">
           <h2>Creator not found</h2>
         </div>
-      </FactoryShell>
+      </>
     );
   const views = c.scraped.map((p) => p.views || 0),
     avg = views.length
@@ -32,7 +32,7 @@ export default async function Page({ params }: { params: { id: string } }) {
       : 0,
     best = c.scraped[0];
   return (
-    <FactoryShell>
+    <>
       <Breadcrumbs
         items={[
           { label: "Cockpit", href: "/" },
@@ -163,7 +163,7 @@ export default async function Page({ params }: { params: { id: string } }) {
           </table>
         </div>
       </section>
-    </FactoryShell>
+    </>
   );
 }
 
