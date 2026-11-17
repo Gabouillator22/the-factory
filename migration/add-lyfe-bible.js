@@ -26,10 +26,10 @@ const sql = (s, ...vars) => ({ text: s, values: vars });
     await db.query(sql(`
       CREATE TABLE IF NOT EXISTS life_seasons (
         key TEXT PRIMARY KEY,
-        index INT NOT NULL,
+        "index" INT NOT NULL,
         name TEXT NOT NULL,
         start DATE NOT NULL,
-        end DATE NOT NULL,
+        "end" DATE NOT NULL,
         theme TEXT,
         boss_key TEXT,
         created_at TIMESTAMP DEFAULT NOW()
@@ -41,10 +41,10 @@ const sql = (s, ...vars) => ({ text: s, values: vars });
       CREATE TABLE IF NOT EXISTS life_chapters (
         key TEXT PRIMARY KEY,
         season_key TEXT NOT NULL,
-        index INT NOT NULL,
+        "index" INT NOT NULL,
         name TEXT NOT NULL,
         start DATE NOT NULL,
-        end DATE NOT NULL,
+        "end" DATE NOT NULL,
         goal TEXT,
         created_at TIMESTAMP DEFAULT NOW()
       )
