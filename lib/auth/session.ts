@@ -49,5 +49,5 @@ export function sameOrigin(request: Request) {
   }
 }
 
-/** Opt-out for a private instance: AUTH_DISABLED=true removes the login. Everyone who knows the address can then use the app. */
-export const authDisabled = () => process.env.AUTH_DISABLED === "true";
+/** The login is OFF unless AUTH_ENABLED=true. While it is off, everyone who knows the address can use the app. */
+export const authDisabled = () => process.env.AUTH_ENABLED !== "true";

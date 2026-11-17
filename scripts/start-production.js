@@ -4,7 +4,7 @@ const { spawn } = require("node:child_process");
 
 const args = process.argv.slice(2);
 if (!args.includes("dev")) {
-  const authOff = process.env.AUTH_DISABLED === "true";
+  const authOff = process.env.AUTH_ENABLED !== "true";
   const missing = [
     ...(authOff ? [] : [["ADMIN_PASSWORD_HASH", (process.env.ADMIN_PASSWORD_HASH || "").trim()]]),
     ...(authOff ? [] : [["SESSION_SECRET or NEXTAUTH_SECRET", process.env.SESSION_SECRET || process.env.NEXTAUTH_SECRET]]),

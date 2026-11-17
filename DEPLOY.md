@@ -55,7 +55,7 @@ Colle le résultat dans Render comme `ADMIN_PASSWORD_HASH` (dans le tableau de b
 ## Mot de passe refusé, ou pas de mot de passe
 - Ouvre `/api/health` : la ligne `hashFormat` dit si le hash enregistré dans Render est bien formé (60 caractères, il commence par `$2b$12$`). S'il est trop long, c'est qu'un retour à la ligne ou une espace a été collé avec. Depuis le 17/11 le site ignore ces espaces ; sinon recolle le hash.
 - Test automatique : `npm run test:auth`.
-- **Désactiver la connexion** : dans Render, ajoute la variable `AUTH_DISABLED` avec la valeur `true`, puis « Save, rebuild, and deploy ». Toute personne qui connaît l'adresse du site peut alors lire tes données et utiliser ta clé OpenAI. Pour remettre la connexion, supprime la variable et redéploie. Les crons restent protégés par `CRON_SECRET`.
+- **La connexion est désactivée par défaut** (décision du 17/11, app privée pour l'instant). Quiconque connaît l'adresse du site peut lire tes données et utiliser ta clé OpenAI. **Pour la remettre** : dans Render, ajoute `AUTH_ENABLED` avec la valeur `true`, puis « Save, rebuild, and deploy » ; `ADMIN_PASSWORD_HASH` et `SESSION_SECRET` doivent alors être présents. Les crons restent protégés par `CRON_SECRET` dans tous les cas.
 
 ## 6. Retour arrière et migrations
 - Render, Deploys, **Rollback** sur le déploiement précédent.
