@@ -2,6 +2,7 @@
 import { useState } from "react";
 import useSWR from "swr";
 import Link from "next/link";
+import { Expand } from "lucide-react";
 import { Area, AreaChart, Bar, BarChart, CartesianGrid, Cell, ResponsiveContainer, Tooltip, XAxis, YAxis } from "recharts";
 import { FactoryShell } from "../../components/factory-shell";
 import { GlassCard } from "../../components/ui";
@@ -52,7 +53,7 @@ export default function Page() {
     if (response.ok) refreshMissions(); else setError("Mission could not be updated. Try again.");
   }
   return <FactoryShell><div className="today-dashboard"><NotificationStack/>
-    <SceneBackdrop/><div className="page-head"><div><p className="eyebrow">L.Y.F.E · Leverage Your Full Existence</p><h1 className="lyfe-title">Live board</h1><p className="muted">Your day is the mission. Start with what matters now.</p></div><Link className="button" href="/agenda">Open calendar</Link></div>
+    <SceneBackdrop/><div className="page-head"><div><p className="eyebrow">L.Y.F.E · Leverage Your Full Existence</p><h1 className="lyfe-title">Live board</h1><p className="muted">Your day is the mission. Start with what matters now.</p></div><div className="today-head-actions"><Link className="button" href="/focus"><Expand size={15}/>Second screen</Link><Link className="button" href="/agenda">Open calendar</Link></div></div>
     {error && <p className="error" role="alert">{error}</p>}
     <section className="gta-live-graphs" aria-label="Living stats">
       <GlassCard className="life-card gta-live-chart"><div className="section-head"><div><p className="eyebrow">PROGRESSION</p><h2>XP · 30 days</h2></div><span className="gta-chart-value"><CountUp value={xpChart.reduce((sum, day) => sum + day.xp, 0)} /> XP</span></div><div className="gta-chart-wrap">{xpChart.every((day) => !day.xp) && <div className="gta-chart-hint">Your first XP starts the line</div>}<ResponsiveContainer width="100%" height={166}><AreaChart data={xpChart} margin={{ top: 8, right: 4, left: -24, bottom: 0 }}><defs><linearGradient id="xpFill" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stopColor="var(--g-vice-pink)" stopOpacity={0.5}/><stop offset="60%" stopColor="var(--g-vice-orange)" stopOpacity={0.12}/><stop offset="100%" stopColor="var(--g-vice-orange)" stopOpacity={0}/></linearGradient><linearGradient id="xpStroke" x1="0" y1="0" x2="1" y2="0"><stop offset="0%" stopColor="var(--g-vice-pink)"/><stop offset="55%" stopColor="var(--g-vice-orange)"/><stop offset="100%" stopColor="var(--g-challenge)"/></linearGradient></defs><CartesianGrid vertical={false} stroke="var(--chart-grid)" strokeDasharray="3 6"/><XAxis dataKey="day" interval={6} tick={{ fill: "var(--chart-text)", fontSize: 9 }} axisLine={false} tickLine={false}/><YAxis allowDecimals={false} tick={{ fill: "var(--chart-text)", fontSize: 9 }} axisLine={false} tickLine={false}/><Tooltip content={<ChartTooltip/>}/><Area type="monotone" dataKey="xp" name="XP" stroke="url(#xpStroke)" fill="url(#xpFill)" strokeWidth={3} isAnimationActive animationDuration={1100} activeDot={{ r: 5, fill: "#fff", stroke: "var(--g-vice-pink)", strokeWidth: 2 }}/></AreaChart></ResponsiveContainer></div></GlassCard>

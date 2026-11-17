@@ -2,7 +2,7 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import * as maplibregl from "maplibre-gl";
-import { Check, Crosshair, MapPin, Moon, Route, Sun, Target, Map as MapIcon, Gamepad2 } from "lucide-react";
+import { Check, Crosshair, LocateFixed, MapPin, Moon, Route, Sun, Target, Map as MapIcon, Gamepad2 } from "lucide-react";
 import { FactoryShell } from "./factory-shell";
 import { CastFace } from "./gta/cast-face";
 import { loadGoogleMaps } from "../lib/gta/google-maps";
@@ -16,6 +16,9 @@ export function LifesiumMap() {
   const container = useRef<HTMLDivElement>(null);
   const googleContainer = useRef<HTMLDivElement>(null);
   const map = useRef<maplibregl.Map | null>(null);
+  const playerMarker = useRef<maplibregl.Marker | null>(null);
+  const googlePlayerMarker = useRef<any>(null);
+  const geolocationWatch = useRef<number | null>(null);
   const googleMap = useRef<any>(null);
   const googleMarkersRef = useRef<any[]>([]);
   const dataRef = useRef<Data | null>(null);
@@ -31,6 +34,9 @@ export function LifesiumMap() {
   const [enabledKinds, setEnabledKinds] = useState<string[] | null>(null);
   const [search, setSearch] = useState("");
   const [message, setMessage] = useState("");
+  const [player, setPlayer] = useState<{ lat: number; lng: number; accuracy: number } | null>(null);
+  const [tracking, setTracking] = useState(false);
+  const [followPlayer, setFollowPlayer] = useState(true);
   const [saving, setSaving] = useState(false);
   dataRef.current = data;
   const kinds = useMemo(() => [...new Set((data?.blips || []).map((blip) => blip.kind))], [data]);
@@ -49,6 +55,25 @@ export function LifesiumMap() {
     finally { setSaving(false); }
   }
   useEffect(() => { void reloadMap(); const timer = window.setInterval(() => { if (document.visibilityState === "visible") void reloadMap(); }, 15000); return () => window.clearInterval(timer); }, []);
+  useEffect(() => () => { if (geolocationWatch.current !== null && navigator.geolocation) navigator.geolocation.clearWatch(geolocationWatch.current); }, []);
+  useEffect(() => () => { googlePlayerMarker.current?.setMap(null); googlePlayerMarker.current = null; }, []);
+  function toggleLocationTracking() {
+    if (geolocationWatch.current !== null) {
+      navigator.geolocation.clearWatch(geolocationWatch.current);
+      geolocationWatch.current = null;
+      setTracking(false);
+      setPlayer(null);
+      setMessage("Live location stopped. Your coordinates were not saved.");
+      return;
+    }
+    if (!navigator.geolocation) { setMessage("This browser does not provide location access."); return; }
+    setMessage("Waiting for your location permission…");
+    geolocationWatch.current = navigator.geolocation.watchPosition(
+      ({ coords }) => { setPlayer({ lat: coords.latitude, lng: coords.longitude, accuracy: coords.accuracy }); setTracking(true); setFollowPlayer(true); setMessage("Live location is active for this session only."); },
+      (error) => { if (geolocationWatch.current !== null) navigator.geolocation.clearWatch(geolocationWatch.current); geolocationWatch.current = null; setTracking(false); setMessage(error.code === error.PERMISSION_DENIED ? "Location permission was denied. Enable it in your browser to show your player marker." : "Could not read your location. Check device location services and try again."); },
+      { enableHighAccuracy: true, maximumAge: 5000, timeout: 20000 },
+    );
+  }
   useEffect(() => {
     const timer = window.setInterval(async () => {
       if (document.visibilityState !== "visible") return;
@@ -79,6 +104,18 @@ export function LifesiumMap() {
     return () => { window.clearTimeout(resize); instance.off("contextmenu", addPlace); markersRef.current.forEach((marker) => marker.remove()); markersRef.current = []; instance.remove(); map.current = null; };
   }, [Boolean(data)]);
   useEffect(() => { map.current?.setStyle(`https://tiles.openfreemap.org/styles/${night ? "dark" : "positron"}`); }, [night]);
+  useEffect(() => {
+    const instance = map.current;
+    if (!player || !instance) { playerMarker.current?.remove(); playerMarker.current = null; return; }
+    if (!playerMarker.current) {
+      const element = document.createElement("div");
+      element.className = "gta-player-marker";
+      element.setAttribute("role", "img");
+      element.setAttribute("aria-label", "Your current location");
+      playerMarker.current = new maplibregl.Marker({ element, anchor: "center" }).setLngLat([player.lng, player.lat]).addTo(instance);
+    } else playerMarker.current.setLngLat([player.lng, player.lat]);
+    if (followPlayer) instance.easeTo({ center: [player.lng, player.lat], duration: 650 });
+  }, [player, followPlayer, Boolean(data)]);
   useEffect(() => {
     if (viewMode !== "google" || !data || !googleContainer.current || googleMap.current || !data.googleMapsConfigured) return;
     let cancelled = false;
@@ -187,6 +224,27 @@ export function LifesiumMap() {
     ] : [] });
   }, [night]);
   useEffect(() => {
+    const api = window.google;
+    if (!api || !googleMap.current) return;
+    if (!player) { googlePlayerMarker.current?.setMap(null); googlePlayerMarker.current = null; return; }
+    const position = new api.maps.LatLng(player.lat, player.lng);
+    const maps = api.maps;
+    if (!googlePlayerMarker.current) {
+      class CurrentPlayerOverlay extends (maps.OverlayView as any) {
+        element = document.createElement("div");
+        location = position;
+        constructor() { super(); this.element.className = "gta-player-marker"; this.element.setAttribute("role", "img"); this.element.setAttribute("aria-label", "Your current location"); }
+        onAdd() { this.getPanes()?.overlayMouseTarget.appendChild(this.element); }
+        draw() { const pixel = this.getProjection()?.fromLatLngToDivPixel(this.location); if (!pixel) return; this.element.style.position = "absolute"; this.element.style.left = `${pixel.x}px`; this.element.style.top = `${pixel.y}px`; this.element.style.transform = "translate(-50%, -50%)"; }
+        onRemove() { this.element.remove(); }
+        setPosition(next: any) { this.location = next; this.draw(); }
+      }
+      googlePlayerMarker.current = new CurrentPlayerOverlay();
+      googlePlayerMarker.current.setMap(googleMap.current);
+    } else googlePlayerMarker.current.setPosition(position);
+    if (followPlayer) googleMap.current.panTo(position);
+  }, [player, followPlayer, googleReady, viewMode]);
+  useEffect(() => {
     const instance = map.current;
     if (!instance || !data) return;
     markersRef.current.forEach((marker) => marker.remove());
@@ -264,6 +322,7 @@ export function LifesiumMap() {
 
   return <FactoryShell><div className="lifesium-page gta-map-page">
     <div className="gta-map-heading"><div><p className="eyebrow">L.Y.F.E / PHUKET</p><h1 className="gta-title">The Map</h1><p className="muted">{data?.center.label || "Phuket"} · {visibleBlips.length} active locations</p></div><div className="gta-map-tools"><label className="gta-map-search"><MapPin size={14}/><input aria-label="Search map locations" placeholder="Search locations" value={search} onChange={(event) => setSearch(event.target.value)}/></label><button type="button" className={`glass-control ${missionsOnly ? "is-selected" : ""}`} onClick={() => setMissionsOnly(!missionsOnly)}><Target size={15}/>Missions only</button><button type="button" className="glass-control" onClick={() => setNight(!night)}>{night ? <Sun size={15}/> : <Moon size={15}/>}Night mode</button><button type="button" className="glass-control" onClick={() => { if (!data) return; if (viewMode === "google" && googleMap.current) { googleMap.current.panTo(data.center); googleMap.current.setZoom(13); } else map.current?.flyTo({ center: [data.center.lng, data.center.lat], zoom: 12, essential: true }); }}><Crosshair size={15}/>Home</button></div></div>
+    <div className="gta-location-controls"><button type="button" className={`glass-control ${tracking ? "is-selected is-live" : ""}`} onClick={toggleLocationTracking}><LocateFixed size={16}/>{tracking ? "Stop live location" : "Show my location"}</button>{player && <span role="status">PLAYER · ±{Math.max(1, Math.round(player.accuracy))} m</span>}</div>
     <div className="gta-map-mode-switch" role="tablist" aria-label="Map view"><button type="button" role="tab" aria-selected={viewMode === "mission"} className={viewMode === "mission" ? "is-active" : ""} onClick={() => setViewMode("mission")}><Gamepad2 size={16}/>Mission map<span>Skynet locations, missions and routes</span></button><button type="button" role="tab" aria-selected={viewMode === "google"} className={viewMode === "google" ? "is-active" : ""} disabled={!data?.googleMapsConfigured} title={!data?.googleMapsConfigured ? "Add NEXT_PUBLIC_GOOGLE_MAPS_API_KEY to enable the Google Maps layer" : undefined} onClick={() => { if (data?.googleMapsConfigured) { setGoogleError(""); setViewMode("google"); } }}><MapIcon size={16}/>Google Maps<span>{data?.googleMapsConfigured ? "Google map with mission overlay" : "API key required"}</span></button></div>
     {!data?.googleMapsConfigured && <p className="gta-map-message">Google Maps mode needs a restricted browser key with Maps JavaScript API enabled. The mission map remains available.</p>}
     {googleError && <p className="gta-map-message" role="alert">{googleError}</p>}
