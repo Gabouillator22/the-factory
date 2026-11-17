@@ -20,14 +20,12 @@ Colle le résultat dans Render comme `ADMIN_PASSWORD_HASH` (dans le tableau de b
 - Avant de mettre des données sensibles (finances, photos), verrouille les tables Factory avec `migration/lock-factory-rls.js` (RLS sans politique). Ne désactive pas l'API de données du projet entier si Nerve l'utilise.
 
 ## 3. Render
-1. render.com, New, **Blueprint**, connecte GitHub en n'autorisant que ce dépôt. Render lit `render.yaml` et crée deux services : `the-factory-lyfe` (web) et `the-factory-scheduler` (worker).
-2. Renseigne les variables marquées "à saisir" : `DATABASE_URL`, `DIRECT_URL`, `ADMIN_PASSWORD_HASH`, `OPENAI_API_KEY` (et les clés Cloudinary seulement si tu utilises la Content Factory avec des médias). `SESSION_SECRET` et `CRON_SECRET` sont générés automatiquement et partagés par les deux services.
-3. **Avant le premier build** (ces deux valeurs sont figées dans le code au build) : `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` et `NEXT_PUBLIC_VAPID_PUBLIC_KEY`. Facultatifs au départ, la carte et les notifications resteront en repli sinon.
-4. Notifications : `npx web-push generate-vapid-keys`, puis `VAPID_PUBLIC_KEY` et `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (la même clé publique), `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT` (`mailto:ton@email`).
-5. Après le premier déploiement, note l'URL publique du service web (`https://….onrender.com`) et mets-la dans `NEXTAUTH_URL` (web) et `FACTORY_URL` (worker). Le worker doit appeler l'URL **publique en https**. Redéploie le worker.
-6. Clé Google Maps : dans Google Cloud, ajoute l'URL Render aux référents autorisés de la clé.
-7. Coût : deux services de type starter. Vérifie la grille tarifaire de Render avant de valider.
-
+1. render.com, New, **Blueprint**, connecte GitHub en n'autorisant que ce dépôt, branche `main`. Render lit `render.yaml` et crée deux services : `the-factory-lyfe` (le site) et `the-factory-scheduler` (les crons).
+2. Render te demande **trois valeurs** : `DATABASE_URL` (l'URL du pooler Supabase, port 6543), `ADMIN_PASSWORD_HASH` (le hash de l'étape 1, collé tel quel) et `OPENAI_API_KEY`. `SESSION_SECRET` et `CRON_SECRET` sont générés ; le scheduler lit `CRON_SECRET` sur le site.
+3. L'adresse publique est supposée être `https://the-factory-lyfe.onrender.com` (déjà dans `NEXTAUTH_URL` et `FACTORY_URL`). Si Render ajoute un suffixe au nom, corrige ces deux variables avec la vraie adresse et redéploie le scheduler.
+4. Plus tard, dans le tableau de bord du site : `NEXT_PUBLIC_GOOGLE_MAPS_API_KEY` et `NEXT_PUBLIC_VAPID_PUBLIC_KEY` (figées au build, donc un nouveau déploiement), puis `VAPID_PUBLIC_KEY`, `VAPID_PRIVATE_KEY`, `VAPID_SUBJECT`. Génère les clés avec `npx web-push generate-vapid-keys`. `DIRECT_URL` ne sert qu'aux migrations lancées depuis ton Mac.
+5. Clé Google Maps : dans Google Cloud, ajoute l'adresse Render aux référents autorisés de la clé.
+6. Coût : deux services de type starter. Vérifie la grille tarifaire de Render avant de valider.
 
 ## 3b. Ce qu'il faut pour que les photos et les agents marchent
 - **Photos** : elles sont envoyées à l'app, lues par l'agent de vision (OpenAI) puis stockées dans ta base, derrière la connexion. Aucun compte tiers, aucune URL publique. Lance une fois `node migration/add-lifesium-capture-images.js` sur la base (déjà fait sur l'actuelle). Une photo réduite pèse environ 100 Ko ; surveille la taille de la base.

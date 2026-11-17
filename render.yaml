@@ -1,23 +1,6 @@
-envVarGroups:
-  - name: the-factory-private-data
-    envVars:
-      - key: DATABASE_URL
-        sync: false
-      - key: DIRECT_URL
-        sync: false
-      - key: ADMIN_PASSWORD_HASH
-        sync: false
-      - key: CLOUDINARY_CLOUD_NAME
-        sync: false
-      - key: CLOUDINARY_API_KEY
-        sync: false
-      - key: CLOUDINARY_API_SECRET
-        sync: false
-      - key: OPENAI_API_KEY
-        sync: false
-      - key: CRON_SECRET
-        generateValue: true
-
+# L.Y.F.E on Render: one web service and one scheduler worker.
+# Secrets use `sync: false` on the service itself (Render ignores it inside environment groups).
+# Optional keys (Google Maps, VAPID push, Cloudinary, DIRECT_URL) are added later in the dashboard.
 services:
   - type: web
     name: the-factory-lyfe
@@ -29,27 +12,24 @@ services:
     buildCommand: npm ci && npx prisma generate && npm run build
     startCommand: npm start
     healthCheckPath: /api/health
-    envVarGroups:
-      - name: the-factory-private-data
     envVars:
       - key: NODE_VERSION
-        value: 24.22.1
+        value: 22.14.0
       - key: NODE_ENV
         value: production
       - key: SESSION_SECRET
         generateValue: true
+      - key: CRON_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
+      - key: ADMIN_PASSWORD_HASH
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+      # Public address of this service. If Render adds a suffix to the name, correct it here and on the worker.
       - key: NEXTAUTH_URL
-        sync: false
-      - key: NEXT_PUBLIC_GOOGLE_MAPS_API_KEY
-        sync: false
-      - key: NEXT_PUBLIC_VAPID_PUBLIC_KEY
-        sync: false
-      - key: VAPID_PUBLIC_KEY
-        sync: false
-      - key: VAPID_PRIVATE_KEY
-        sync: false
-      - key: VAPID_SUBJECT
-        sync: false
+        value: https://the-factory-lyfe.onrender.com
 
   - type: worker
     name: the-factory-scheduler
@@ -58,14 +38,17 @@ services:
     plan: starter
     branch: main
     autoDeploy: true
-    buildCommand: npm ci && npx prisma generate
+    buildCommand: npm ci
     startCommand: node scripts/scheduler.js
-    envVarGroups:
-      - name: the-factory-private-data
     envVars:
       - key: NODE_VERSION
-        value: 24.22.1
-      # Set to the public https URL of the web service, e.g. https://the-factory-lyfe.onrender.com
-      # (the private-network host has no TLS and a port, which the scheduler does not handle)
+        value: 22.14.0
+      # Same secret as the web service, read from it so the crons are authorised.
+      - key: CRON_SECRET
+        fromService:
+          type: web
+          name: the-factory-lyfe
+          envVarKey: CRON_SECRET
+      # The scheduler calls the public https address (the private network host has no TLS).
       - key: FACTORY_URL
-        sync: false
+        value: https://the-factory-lyfe.onrender.com
