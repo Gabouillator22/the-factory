@@ -1,2 +1,2 @@
-import { LifesiumMap } from "../../components/lifesium-map";
-export default function Page() { return <LifesiumMap />; }
+import { LyfeMap } from "../../components/lyfe-map";
+export default function Page() { return <LyfeMap />; }

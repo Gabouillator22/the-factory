@@ -15,6 +15,7 @@ import { WeatherWidget } from "./gta/weather-widget";
 import { Wordmark } from "./gta/wordmark";
 import { CaptureSheet } from "./capture-sheet";
 import { NotificationStack } from "./gta/notification-stack";
+import { LyfeDock } from "./lyfe-dock";
 
 declare global {
   interface Window {
@@ -64,6 +65,7 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
   };
   const active = (href: string) => path === href.split("?")[0] || path.startsWith(`${href.split("?")[0]}/`);
   if (path === "/login" || path.startsWith("/setup-required")) return <>{children}</>;
+  if (path === "/map") return <div className="lyfe-fullscreen" data-testid="factory-shell" data-shell-mount-count={mountCount}><OverlayStage /><CaptureSheet /><NotificationStack />{children}<LyfeDock always /></div>;
   return (
     <div className="sky-layout min-h-screen bg-[var(--bg-base)]" data-testid="factory-shell" data-shell-mount-count={mountCount}>
       <OverlayStage />
@@ -107,14 +109,14 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
             <div className="lyfe-hud-header"><GtaHud compact /></div>
             <NotificationBell />
             <span className="gta-clock hidden sm:block">{clock}</span>
-            <WeatherWidget />
+            <span className="hidden xl:block"><WeatherWidget /></span>
             <span className="hidden items-center gap-2 text-xs text-white/45 lg:flex"><span className="live-indicator-dot" />System live</span>
             <button className="glass-control hidden items-center gap-2 rounded-xl px-3 py-2 text-xs text-accent sm:flex" type="button" onClick={() => window.dispatchEvent(new Event("factory:open-capture"))}><Plus size={15} />Capture</button>
             <button className="glass-control grid h-10 w-10 place-items-center rounded-xl md:hidden" type="button" aria-label="Search" onClick={() => window.dispatchEvent(new Event("factory:open-search"))}><Search size={16} /></button>
           </div>
         </header>
         <div className="sky-page-content min-w-0 p-8 max-md:p-4">{children}</div>
-        <nav className="gta-mobile-dock" aria-label="Game navigation"><Link href="/today"><LayoutDashboard/>TODAY</Link><Link href="/map"><Map/>MAP</Link><button type="button" onClick={() => window.dispatchEvent(new CustomEvent("factory:open-capture"))}><Camera/>CAPTURE</button><Link href="/cast"><MessageSquareText/>CHAT</Link><Link href="/character"><UserRound/>ME</Link></nav>
+        <LyfeDock />
       </main>
     </div>
   );

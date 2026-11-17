@@ -2,6 +2,7 @@ import "./globals.css";
 import "maplibre-gl/dist/maplibre-gl.css";
 import "./black-theme.css";
 import "./gta-layer.css";
+import "./lyfe-mobile.css";
 import { GeistSans } from "geist/font/sans";
 import { GeistMono } from "geist/font/mono";
 import { Anton } from "next/font/google";

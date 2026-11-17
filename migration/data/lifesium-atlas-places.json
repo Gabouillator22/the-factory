@@ -1,0 +1,998 @@
+{
+ "nai_harn_lake": {
+  "name": "Nai Harn Lake",
+  "category": "nature",
+  "zone": "south",
+  "lat": 7.7782,
+  "lng": 98.30959,
+  "osm": "Nai Harn Lake, ราไวย์, ตำบลราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Run the Nai Harn lake loop",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": null,
+  "pin": "activity"
+ },
+ "nai_harn_beach": {
+  "name": "Nai Harn Beach",
+  "category": "beach",
+  "zone": "south",
+  "lat": 7.77571,
+  "lng": 98.30582,
+  "osm": "หาดในหาน, ราไวย์, ตำบลราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Sunrise swim",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "laem_phromthep": {
+  "name": "Laem Phromthep",
+  "category": "viewpoint",
+  "zone": "south",
+  "lat": 7.75887,
+  "lng": 98.30339,
+  "osm": "แหลมพรหมเทพ, ทางเดินไปชมพระอาทิตย์ตกดิน, ราไวย์, ตำบลราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83130, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Sunset at the cape",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": "viewpoints",
+  "pin": "activity"
+ },
+ "black_rock_viewpoint": {
+  "name": "Black Rock Viewpoint",
+  "category": "viewpoint",
+  "zone": "south",
+  "lat": 7.78299,
+  "lng": 98.29758,
+  "osm": "Black rock viewpoint, Soi Leammumnai, ตำบลกะรน, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83100, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Hike to Black Rock viewpoint",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": "viewpoints",
+  "pin": "activity"
+ },
+ "windmill_viewpoint": {
+  "name": "Windmill Viewpoint",
+  "category": "viewpoint",
+  "zone": "south",
+  "lat": 7.76965,
+  "lng": 98.30628,
+  "osm": "Windmill Viewpoint, ถนนวิเศษ, ในหาน, ราไวย์, ตำบลราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83130, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Windmill viewpoint at golden hour",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "viewpoints",
+  "pin": "activity"
+ },
+ "ya_nui_beach": {
+  "name": "Ya Nui Beach",
+  "category": "beach",
+  "zone": "south",
+  "lat": 7.76762,
+  "lng": 98.30617,
+  "osm": "หาดยะนุ้ย, ราไวย์, ตำบลราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Snorkel the reef",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "rawai_seafood_market": {
+  "name": "Rawai Seafood Market",
+  "category": "market",
+  "zone": "south",
+  "lat": 7.77572,
+  "lng": 98.3288,
+  "osm": "Rawai Seafood Market, Nai Luang Sadet Road, บ้านราไวย์, ราไวย์, ตำบลราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83130, ประเ",
+  "missions": [
+   {
+    "title": "Seafood dinner, picked at the market and cooked on site",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "markets",
+  "pin": "activity"
+ },
+ "chalong_pier": {
+  "name": "Chalong Pier",
+  "category": "pier",
+  "zone": "south",
+  "lat": 7.81971,
+  "lng": 98.35048,
+  "osm": "Chalong Pier, ถนนซันไรซ์, ตำบลราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83230, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Walk Chalong Pier at dawn",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": null,
+  "pin": "activity"
+ },
+ "rawai_beach": {
+  "name": "Rawai",
+  "category": "cafe",
+  "zone": "south",
+  "lat": 7.77028,
+  "lng": 98.3193,
+  "osm": "Rawai Beach, บ้านราไวย์, ราไวย์, ตำบลราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Deep work from a cafe in Rawai you've never tried",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "cafes",
+  "pin": "activity"
+ },
+ "rawai_kite": {
+  "name": "Rawai kite spot",
+  "category": "watersport",
+  "zone": "south",
+  "lat": 7.77028,
+  "lng": 98.3193,
+  "osm": "Rawai Beach, บ้านราไวย์, ราไวย์, ตำบลราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Kitesurf intro lesson (dry season spot)",
+    "rarity": "E",
+    "pts": 150,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "E",
+  "collection": null,
+  "pin": "activity"
+ },
+ "big_buddha": {
+  "name": "Big Buddha",
+  "category": "temple",
+  "zone": "south",
+  "lat": 7.82774,
+  "lng": 98.31281,
+  "osm": "พระพุทธมิ่งมงคลเอกเนาคคีรี, ซอยยอดเสน่ห์ 1, ฉลอง, ตำบลกะรน, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83100, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Cycle or run up to Big Buddha",
+    "rarity": "E",
+    "pts": 150,
+    "zone": "south"
+   }
+  ],
+  "encounter": null,
+  "rarity": "E",
+  "collection": "temples",
+  "pin": "activity"
+ },
+ "wat_chalong": {
+  "name": "Wat Chalong",
+  "category": "temple",
+  "zone": "south",
+  "lat": 7.84626,
+  "lng": 98.33747,
+  "osm": "Wat Chalong, ถนนเจ้าฟ้าตะวันตก, บ้านฉลอง, ฉลอง, ตำบลฉลอง, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83000, ประเทศไทย",
+  "missions": [],
+  "encounter": {
+   "key": "monk",
+   "name": "The Monk",
+   "parts": [
+    [
+     "15-min silent sit on the grounds",
+     "C"
+    ],
+    [
+     "Come back at sunrise",
+     "R"
+    ],
+    [
+     "A full morning offline at the temple",
+     "E"
+    ]
+   ],
+   "unlock": "MND stat boost"
+  },
+  "rarity": "R",
+  "collection": "temples",
+  "pin": "encounter"
+ },
+ "soi_ta_iad": {
+  "name": "Soi Ta-iad Muay Thai",
+  "category": "gym",
+  "zone": "south",
+  "lat": 7.85318,
+  "lng": 98.34608,
+  "osm": "ซอยตาเอียด, บ้านฉลอง, บ้านนากก, ตำบลฉลอง, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83230, ประเทศไทย",
+  "missions": [],
+  "encounter": {
+   "key": "fighter",
+   "name": "The Fighter",
+   "parts": [
+    [
+     "Train one class at a new camp",
+     "R"
+    ],
+    [
+     "Spar 3 rounds",
+     "E"
+    ],
+    [
+     "Film a session with a pro",
+     "L"
+    ]
+   ],
+   "unlock": "Muay Thai +1 rank"
+  },
+  "rarity": "R",
+  "collection": "gyms",
+  "pin": "encounter"
+ },
+ "rawai_pier": {
+  "name": "Rawai fishing pier",
+  "category": "pier",
+  "zone": "south",
+  "lat": 7.7736,
+  "lng": 98.3281,
+  "osm": "ท่าเรือราไวย์, บ้านราไวย์, ราไวย์, จังหวัดภูเก็ต, 83130, ประเทศไทย",
+  "missions": [],
+  "encounter": {
+   "key": "fisherman",
+   "name": "The Fisherman",
+   "parts": [
+    [
+     "Ask what's in today's catch",
+     "C"
+    ],
+    [
+     "Buy it and cook it at home",
+     "R"
+    ],
+    [
+     "Go out on a longtail boat",
+     "E"
+    ]
+   ],
+   "unlock": "Rawai zone unlocked"
+  },
+  "rarity": "R",
+  "collection": null,
+  "pin": "encounter"
+ },
+ "kata_noi_beach": {
+  "name": "Kata Noi Beach",
+  "category": "beach",
+  "zone": "west",
+  "lat": 7.80634,
+  "lng": 98.29874,
+  "osm": "หาดกะตะน้อย, ตำบลกะรน, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Swim Kata Noi end to end",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "west"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "kata_beach": {
+  "name": "Kata Beach",
+  "category": "watersport",
+  "zone": "west",
+  "lat": 7.81631,
+  "lng": 98.30011,
+  "osm": "Kata beach, ถนนปากบาง, บ้านกะตะคีรี, บ้านกะตะ, กะรน, ตำบลกะรน, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83100, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Surf lesson (monsoon season)",
+    "rarity": "E",
+    "pts": 150,
+    "zone": "west"
+   }
+  ],
+  "encounter": null,
+  "rarity": "E",
+  "collection": null,
+  "pin": "activity"
+ },
+ "karon_viewpoint": {
+  "name": "Karon Viewpoint",
+  "category": "viewpoint",
+  "zone": "west",
+  "lat": 7.79725,
+  "lng": 98.30218,
+  "osm": "Karon View Point, กะตะใสยวน, หาดกะตะน้อย, บ้านกะตะ, กะรน, ตำบลกะรน, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83100, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Three-beaches view at sunrise",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "west"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": "viewpoints",
+  "pin": "activity"
+ },
+ "karon_beach": {
+  "name": "Karon Beach",
+  "category": "beach",
+  "zone": "west",
+  "lat": 7.84396,
+  "lng": 98.29342,
+  "osm": "หาดกะรน, กะรน, ตำบลกะรน, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Long beach run",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "west"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "freedom_beach": {
+  "name": "Freedom Beach",
+  "category": "beach",
+  "zone": "west",
+  "lat": 7.87483,
+  "lng": 98.27556,
+  "osm": "Freedom Beach, กะรน, ตำบลกะรน, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Get to Freedom Beach",
+    "rarity": "E",
+    "pts": 150,
+    "zone": "west"
+   }
+  ],
+  "encounter": null,
+  "rarity": "E",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "paradise_beach": {
+  "name": "Paradise Beach",
+  "category": "beach",
+  "zone": "west",
+  "lat": 7.89108,
+  "lng": 98.26522,
+  "osm": "Paradise Beach, ป่าตอง, ตำบลป่าตอง, อำเภอกะทู้, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Paradise Beach afternoon",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "west"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "kamala_beach": {
+  "name": "Kamala Beach",
+  "category": "beach",
+  "zone": "west",
+  "lat": 7.94768,
+  "lng": 98.27065,
+  "osm": "Kamala Rock Beach, ตำบลกมลา, อำเภอกะทู้, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Sunset session + 3 reels",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "west"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "surin_beach": {
+  "name": "Surin Beach",
+  "category": "beach",
+  "zone": "west",
+  "lat": 7.97604,
+  "lng": 98.27836,
+  "osm": "หาดสุรินทร์, บ้านบางเทา, ตำบลเชิงทะเล, ศรีสุนทร, อำเภอถลาง, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Swim + work session",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "west"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "mai_khao_beach": {
+  "name": "Mai Khao Beach",
+  "category": "beach",
+  "zone": "north",
+  "lat": 8.14556,
+  "lng": 98.29718,
+  "osm": "หาดไม้ขาว, ตำบลสาคู, ศรีสุนทร, อำเภอถลาง, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Planes landing over the beach (film it)",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "north"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "sirinat_park": {
+  "name": "Sirinat National Park",
+  "category": "nature",
+  "zone": "north",
+  "lat": 8.11488,
+  "lng": 98.27828,
+  "osm": "อุทยานแห่งชาติสิรินาถ, ตำบลสาคู, ศรีสุนทร, อำเภอถลาง, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Walk Sirinat National Park",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "north"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": null,
+  "pin": "activity"
+ },
+ "nai_yang_beach": {
+  "name": "Nai Yang Beach",
+  "category": "watersport",
+  "zone": "north",
+  "lat": 8.09035,
+  "lng": 98.29773,
+  "osm": "Nai Yang Beach, ตำบลสาคู, ศรีสุนทร, อำเภอถลาง, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Kitesurf session (monsoon season spot)",
+    "rarity": "E",
+    "pts": 150,
+    "zone": "north"
+   }
+  ],
+  "encounter": null,
+  "rarity": "E",
+  "collection": null,
+  "pin": "activity"
+ },
+ "nai_thon_beach": {
+  "name": "Nai Thon Beach",
+  "category": "beach",
+  "zone": "north",
+  "lat": 8.05786,
+  "lng": 98.27761,
+  "osm": "หาดในทอน, ตำบลสาคู, ศรีสุนทร, อำเภอถลาง, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "The quietest beach on the island",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "north"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "bang_tao_beach": {
+  "name": "Bang Tao Beach",
+  "category": "beach",
+  "zone": "north",
+  "lat": 8.0083,
+  "lng": 98.29224,
+  "osm": "หาดบางเทา, บ้านบางเทา, ตำบลเชิงทะเล, ศรีสุนทร, อำเภอถลาง, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Long walk on Bang Tao beach",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "north"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "beaches",
+  "pin": "activity"
+ },
+ "thalang_road": {
+  "name": "Thalang Road",
+  "category": "landmark",
+  "zone": "town_east",
+  "lat": 7.88456,
+  "lng": 98.39207,
+  "osm": "ถนนถลาง, เมืองเก่าภูเก็ต, ชุมชนสามัคคีสามกอง, เทศบาลนครภูเก็ต, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83000, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Walk the Old Town at 07:00, before the crowds",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "town_east"
+   },
+   {
+    "title": "Sunday walking street (Lard Yai)",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "town_east"
+   }
+  ],
+  "encounter": {
+   "key": "elder",
+   "name": "The Elder",
+   "parts": [
+    [
+     "Ask an old shop owner about the town's history",
+     "R"
+    ],
+    [
+     "Film the story",
+     "E"
+    ],
+    [
+     "Publish a mini-doc",
+     "L"
+    ]
+   ],
+   "unlock": "ICON series idea"
+  },
+  "rarity": "R",
+  "collection": null,
+  "pin": "encounter"
+ },
+ "khao_rang": {
+  "name": "Khao Rang Viewpoint",
+  "category": "viewpoint",
+  "zone": "town_east",
+  "lat": 7.89347,
+  "lng": 98.37996,
+  "osm": "เขารัง, ตำบลรัษฎา, เทศบาลตำบลรัษฎา, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83000, ประเทศไทย",
+  "missions": [
+   {
+    "title": "City view at sunset",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "town_east"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "viewpoints",
+  "pin": "activity"
+ },
+ "monkey_hill": {
+  "name": "Monkey Hill",
+  "category": "nature",
+  "zone": "town_east",
+  "lat": null,
+  "lng": null,
+  "missions": [
+   {
+    "title": "Hike Monkey Hill",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "town_east"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": null,
+  "pin": "activity"
+ },
+ "saphan_hin": {
+  "name": "Saphan Hin Park",
+  "category": "park",
+  "zone": "town_east",
+  "lat": 7.86486,
+  "lng": 98.40014,
+  "osm": "สวนสะพานหิน, เทศบาลนครภูเก็ต, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Run Saphan Hin park",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "town_east"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": null,
+  "pin": "activity"
+ },
+ "banzaan_market": {
+  "name": "Banzaan Fresh Market",
+  "category": "market",
+  "zone": "town_east",
+  "lat": 7.89129,
+  "lng": 98.30174,
+  "osm": "ตลาดสดบันซ้าน ตลาดสดป่าตอง, ป่าตอง, ตำบลป่าตอง, อำเภอกะทู้, จังหวัดภูเก็ต, 83150, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Fresh market at opening",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "town_east"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "markets",
+  "pin": "activity"
+ },
+ "chillva_market": {
+  "name": "Chillva Market",
+  "category": "market",
+  "zone": "town_east",
+  "lat": 7.90734,
+  "lng": 98.37348,
+  "osm": "ตลาดนัดชิลล์วา, 141/2, ถนนเยาวราช, ชุมชนสามัคคีสามกอง, เทศบาลนครภูเก็ต, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83000, ประเทศไท",
+  "missions": [
+   {
+    "title": "Chillva Market night",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "town_east"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "markets",
+  "pin": "activity"
+ },
+ "naka_market": {
+  "name": "Naka Weekend Market",
+  "category": "market",
+  "zone": "town_east",
+  "lat": 7.88053,
+  "lng": 98.36633,
+  "osm": "ตลาดนาคา, ถนนวิรัชหงษ์หยก, บ้านตีนเขา, ตำบลวิชิต, เทศบาลตำบลวิชิต, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83000, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Weekend market haul (no junk food)",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "town_east"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": "markets",
+  "pin": "activity"
+ },
+ "jui_tui_shrine": {
+  "name": "Jui Tui Shrine",
+  "category": "temple",
+  "zone": "town_east",
+  "lat": 7.88318,
+  "lng": 98.38338,
+  "osm": "Jui Tui Shrine, ซอยภูธร, ตำบลตลาดเหนือ, เทศบาลนครภูเก็ต, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, 83000, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Visit Jui Tui shrine",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "town_east"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "temples",
+  "pin": "activity"
+ },
+ "cape_panwa": {
+  "name": "Cape Panwa",
+  "category": "cafe",
+  "zone": "town_east",
+  "lat": 7.79978,
+  "lng": 98.40841,
+  "osm": "แหลมพันวา, ตำบลวิชิต, เทศบาลตำบลวิชิต, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Quiet coast + work block",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "town_east"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": "cafes",
+  "pin": "activity"
+ },
+ "bang_pae_waterfall": {
+  "name": "Bang Pae Waterfall",
+  "category": "nature",
+  "zone": "inland",
+  "lat": 8.03823,
+  "lng": 98.39041,
+  "osm": "น้ำตกบางแป, ตำบลป่าคลอก, ป่าคลอก, อำเภอถลาง, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Waterfall hike",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "inland"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": null,
+  "pin": "activity"
+ },
+ "ton_sai_waterfall": {
+  "name": "Ton Sai Waterfall",
+  "category": "nature",
+  "zone": "inland",
+  "lat": 8.02818,
+  "lng": 98.36533,
+  "osm": "น้ำตก, ถลาง, ตำบลเทพกระษัตรี, ป่าคลอก, อำเภอถลาง, จังหวัดภูเก็ต, 83110, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Ton Sai waterfall loop",
+    "rarity": "R",
+    "pts": 75,
+    "zone": "inland"
+   }
+  ],
+  "encounter": null,
+  "rarity": "R",
+  "collection": null,
+  "pin": "activity"
+ },
+ "kathu_waterfall": {
+  "name": "Kathu Waterfall",
+  "category": "nature",
+  "zone": "inland",
+  "lat": 7.93544,
+  "lng": 98.32363,
+  "osm": "Kathu Waterfall, กะทู้, ตำบลกะทู้, อำเภอกะทู้, จังหวัดภูเก็ต, 83120, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Kathu waterfall",
+    "rarity": "C",
+    "pts": 30,
+    "zone": "inland"
+   }
+  ],
+  "encounter": null,
+  "rarity": "C",
+  "collection": null,
+  "pin": "activity"
+ },
+ "kathu_wake_park": {
+  "name": "Phuket Wake Park",
+  "category": "watersport",
+  "zone": "inland",
+  "lat": 7.92738,
+  "lng": 98.3299,
+  "osm": "Wasserski, ภก.3030, กะทู้, ตำบลกะทู้, อำเภอกะทู้, จังหวัดภูเก็ต, 83120, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Wakeboard session",
+    "rarity": "E",
+    "pts": 150,
+    "zone": "inland"
+   }
+  ],
+  "encounter": null,
+  "rarity": "E",
+  "collection": null,
+  "pin": "activity"
+ },
+ "kathu_zipline": {
+  "name": "Kathu zipline",
+  "category": "adventure",
+  "zone": "inland",
+  "lat": 7.92482,
+  "lng": 98.32267,
+  "osm": "Flying Hanuman, กะทู้, ตำบลกะทู้, อำเภอกะทู้, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Zipline course",
+    "rarity": "E",
+    "pts": 150,
+    "zone": "inland"
+   }
+  ],
+  "encounter": null,
+  "rarity": "E",
+  "collection": null,
+  "pin": "activity"
+ },
+ "coral_island": {
+  "name": "Coral Island",
+  "category": "island",
+  "zone": "islands",
+  "lat": 7.74137,
+  "lng": 98.36547,
+  "osm": "เกาะเฮ, ราไวย์, อำเภอเมืองภูเก็ต, จังหวัดภูเก็ต, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Snorkel day",
+    "rarity": "E",
+    "pts": 150,
+    "zone": "islands"
+   }
+  ],
+  "encounter": null,
+  "rarity": "E",
+  "collection": "islands",
+  "pin": "activity"
+ },
+ "racha_island": {
+  "name": "Racha Island",
+  "category": "island",
+  "zone": "islands",
+  "lat": 7.60568,
+  "lng": 98.37116,
+  "osm": "Ra Ya Father Resort, Koh Racha Yai, จังหวัดภูเก็ต, 83100, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Dive or snorkel trip",
+    "rarity": "L",
+    "pts": 400,
+    "zone": "islands"
+   }
+  ],
+  "encounter": null,
+  "rarity": "L",
+  "collection": "islands",
+  "pin": "activity"
+ },
+ "phi_phi": {
+  "name": "Phi Phi",
+  "category": "island",
+  "zone": "islands",
+  "lat": 7.75224,
+  "lng": 98.77668,
+  "osm": "เกาะพีพีดอน, ตำบลอ่าวนาง, อำเภอเมืองกระบี่, จังหวัดกระบี่, 81210, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Island day + film a full week of content",
+    "rarity": "L",
+    "pts": 400,
+    "zone": "islands"
+   }
+  ],
+  "encounter": null,
+  "rarity": "L",
+  "collection": "islands",
+  "pin": "activity"
+ },
+ "phang_nga_bay": {
+  "name": "Phang Nga Bay",
+  "category": "island",
+  "zone": "islands",
+  "lat": 8.29167,
+  "lng": 98.55277,
+  "osm": "Phang Nga Bay, จังหวัดพังงา, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Kayak the karsts",
+    "rarity": "L",
+    "pts": 400,
+    "zone": "islands"
+   }
+  ],
+  "encounter": null,
+  "rarity": "L",
+  "collection": "islands",
+  "pin": "activity"
+ },
+ "koh_yao_noi": {
+  "name": "Koh Yao Noi",
+  "category": "island",
+  "zone": "islands",
+  "lat": 8.1147,
+  "lng": 98.62376,
+  "osm": "Coastal Escape Koh Yao Noi, accessible when low tide, หาดท่าเขา, เกาะยาวใหญ่, จังหวัดพังงา, 82160, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Slow island day, no phone",
+    "rarity": "L",
+    "pts": 400,
+    "zone": "islands"
+   }
+  ],
+  "encounter": null,
+  "rarity": "L",
+  "collection": "islands",
+  "pin": "activity"
+ },
+ "similan_islands": {
+  "name": "Similan Islands",
+  "category": "island",
+  "zone": "islands",
+  "lat": 8.57713,
+  "lng": 97.64635,
+  "osm": "อุทยานแห่งชาติหมู่เกาะสิมิลัน, เกาะห้า, จังหวัดพังงา, ประเทศไทย",
+  "missions": [
+   {
+    "title": "Liveaboard (in season)",
+    "rarity": "L",
+    "pts": 400,
+    "zone": "islands"
+   }
+  ],
+  "encounter": null,
+  "rarity": "L",
+  "collection": "islands",
+  "pin": "activity"
+ }
+}

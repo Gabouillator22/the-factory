@@ -23,7 +23,8 @@
     "test:capture": "tsx tests/capture-anti-cheat.test.ts",
     "predeploy": "bash scripts/predeploy-check.sh",
     "images:optimize": "tsx scripts/optimize-images.ts",
-    "validate:bible": "node scripts/validate-bible.js"
+    "validate:bible": "node scripts/validate-bible.js",
+    "test:bible": "tsx tests/bible.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",

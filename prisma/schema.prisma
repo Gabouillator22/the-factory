@@ -1916,6 +1916,10 @@ model LifePlace {
   visitedCount   Int @default(0) @map("visited_count")
   lastVisitedAt  DateTime? @map("last_visited_at")
   createdAt      DateTime @default(now()) @map("created_at")
+  pinType        String? @map("pin_type")
+  zoneKey        String? @map("zone_key")
+  rarity         String?
+  collectionKey  String? @map("collection_key")
   region         LifeRegion? @relation(fields: [regionKey], references: [key], onDelete: SetNull)
   missions       LifeMission[]
   visits         LifePlaceVisit[]
