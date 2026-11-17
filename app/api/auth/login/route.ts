@@ -26,7 +26,7 @@ export async function POST(request: Request) {
   const parsed = loginSchema.safeParse(body);
   if (!parsed.success) return NextResponse.json({ error: "Invalid email or password." }, { status: 401 });
   const { password } = parsed.data;
-  const hash = process.env.ADMIN_PASSWORD_HASH || "";
+  const hash = (process.env.ADMIN_PASSWORD_HASH || "").trim();
   let valid = false;
   try { valid = await compare(password, hash); } catch { valid = false; }
   if (!valid) {

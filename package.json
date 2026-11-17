@@ -14,7 +14,7 @@
     "smoke": "tsx scripts/smoke.ts",
     "review": "tsx scripts/review.ts",
     "test": "npm run test:auth && npm run test:dm && npm run test:writing && npm run test:carousel",
-    "test:auth": "tsx tests/auth.test.ts",
+    "test:auth": "tsx tests/auth-login.test.ts",
     "test:writing": "tsx tests/writing-lint.test.ts",
     "test:carousel": "tsx tests/carousel-studio.test.ts",
     "test:dm": "tsx tests/dm-core.test.ts && tsx tests/webhook-signature.test.ts && tsx tests/flow-schema.test.ts",

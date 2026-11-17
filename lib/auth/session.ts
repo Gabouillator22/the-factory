@@ -8,7 +8,7 @@ function sessionSecret() {
 }
 
 export function hasAuthConfiguration() {
-  return Boolean(process.env.ADMIN_PASSWORD_HASH && sessionSecret());
+  return Boolean((process.env.ADMIN_PASSWORD_HASH || "").trim() && sessionSecret());
 }
 
 export function createSessionToken(now = Date.now()) {
@@ -48,3 +48,6 @@ export function sameOrigin(request: Request) {
     return false;
   }
 }
+
+/** Opt-out for a private instance: AUTH_DISABLED=true removes the login. Everyone who knows the address can then use the app. */
+export const authDisabled = () => process.env.AUTH_DISABLED === "true";

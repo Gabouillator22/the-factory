@@ -51,6 +51,12 @@ Colle le résultat dans Render comme `ADMIN_PASSWORD_HASH` (dans le tableau de b
 4. **Ne clique pas sur Manual Deploy pendant qu'un déploiement tourne.** Avec la règle par défaut de ton espace de travail, un nouveau déploiement annule celui en cours. Dans Render : Workspace Settings, **Overlapping Deploy Policy**, choisis **Wait** : le déploiement en cours se termine, puis Render passe au dernier commit.
 5. Une URL `/api/health` qui répond veut dire que le site tourne ; un statut "Deploy failed" garde l'ancienne version en ligne si elle existait.
 
+
+## Mot de passe refusé, ou pas de mot de passe
+- Ouvre `/api/health` : la ligne `hashFormat` dit si le hash enregistré dans Render est bien formé (60 caractères, il commence par `$2b$12$`). S'il est trop long, c'est qu'un retour à la ligne ou une espace a été collé avec. Depuis le 17/11 le site ignore ces espaces ; sinon recolle le hash.
+- Test automatique : `npm run test:auth`.
+- **Désactiver la connexion** : dans Render, ajoute la variable `AUTH_DISABLED` avec la valeur `true`, puis « Save, rebuild, and deploy ». Toute personne qui connaît l'adresse du site peut alors lire tes données et utiliser ta clé OpenAI. Pour remettre la connexion, supprime la variable et redéploie. Les crons restent protégés par `CRON_SECRET`.
+
 ## 6. Retour arrière et migrations
 - Render, Deploys, **Rollback** sur le déploiement précédent.
 - Les migrations ne s'exécutent **jamais** automatiquement : lance-les à la main depuis ton Mac (`node migration/<script>.js`), puis `npx prisma generate`.
