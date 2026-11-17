@@ -24,7 +24,8 @@
     "predeploy": "bash scripts/predeploy-check.sh",
     "images:optimize": "tsx scripts/optimize-images.ts",
     "validate:bible": "node scripts/validate-bible.js",
-    "test:bible": "tsx tests/bible.test.ts"
+    "test:bible": "tsx tests/bible.test.ts",
+    "test:day": "tsx tests/day-executed.test.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",
