@@ -69,13 +69,13 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
   if (path === "/login" || path.startsWith("/setup-required")) return <>{children}</>;
   return (
     <div className={`sky-layout min-h-screen bg-[var(--bg-base)]${isLyfeScreen ? " is-lyfe-screen" : ""}`} data-testid="factory-shell" data-shell-mount-count={mountCount}>
-      <OverlayStage />
+      {!isLyfeScreen && <OverlayStage />}
       <CaptureSheet />
-      <NotificationStack />
+      {!isLyfeScreen && <NotificationStack />}
       {mobileOpen && <button className="sky-mobile-scrim fixed inset-0 z-20 md:hidden" aria-label="Close navigation" onClick={() => setMobileOpen(false)} />}
       <aside id="primary-navigation" className={`glass-nav fixed inset-y-4 left-4 z-30 flex flex-col rounded-[28px] transition-all duration-300 ${collapsed ? "w-[76px]" : "w-[252px]"} max-md:left-2 max-md:w-[252px] ${mobileOpen ? "max-md:translate-x-0" : "max-md:-translate-x-[110%]"}`}>
         <div className="flex h-[82px] items-center gap-3 px-5">
-          <Link href="/" className={`flex min-w-0 items-center gap-3 ${collapsed ? "justify-center" : ""}`} aria-label="L.Y.F.E home">
+          <Link href="/" prefetch={!isLyfeScreen} className={`flex min-w-0 items-center gap-3 ${collapsed ? "justify-center" : ""}`} aria-label="L.Y.F.E home">
             {collapsed ? <Wordmark compact /> : <span className="min-w-0"><Wordmark className="block"/><small className="lyfe-tagline mt-1 block">Leverage Your Full Existence</small></span>}
           </Link>
           <button className="ml-auto rounded-lg p-2 text-white/40 hover:bg-white/[.06] hover:text-white md:hidden" aria-label="Close navigation" onClick={() => setMobileOpen(false)}><X size={17} /></button>
@@ -87,8 +87,8 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
             const previous = index ? groups[index - 1].section : "";
             return <section key={group.name} className="mb-2">
               {group.section !== previous && <p className={`label mb-2 mt-4 px-3 ${collapsed ? "hidden" : ""}`}>{group.section}</p>}
-              {group.links.length === 1 ? <Link href={group.links[0].href} onClick={() => setMobileOpen(false)} aria-current={groupActive ? "page" : undefined} className={`glass-control flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm ${groupActive ? "border-accent/50 text-accent" : "text-white/65"} ${collapsed ? "justify-center" : ""}`} title={collapsed ? group.name : undefined}><group.icon size={17} strokeWidth={1.8}/>{!collapsed && <span className="min-w-0 flex-1 truncate">{group.name}</span>}</Link> : <div className="flex gap-1"><Link href={group.links[0].href} onClick={() => setMobileOpen(false)} aria-current={groupActive ? "page" : undefined} className={`glass-control flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm ${groupActive ? "border-accent/50 text-accent" : "text-white/65"}`}><group.icon size={17} strokeWidth={1.8}/>{!collapsed && <span className="min-w-0 flex-1 truncate">{group.name}</span>}</Link>{!collapsed && <button type="button" aria-label={`Show ${group.name} pages`} aria-expanded={expanded} onClick={() => setOpen((current) => expanded ? current.filter((x) => x !== group.name) : [...current, group.name])} className="glass-control rounded-xl px-2 text-white/60"><ChevronDown size={14} className={expanded ? "rotate-180 transition-transform" : "transition-transform"}/></button>}</div>}
-              {expanded && !collapsed && <div className="ml-3 mt-1 border-l border-white/10 pl-3">{group.links.map((link) => <Link key={link.href} href={link.href} onClick={() => setMobileOpen(false)} className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs transition ${active(link.href) ? "bg-accent/10 text-accent" : "text-white/45 hover:bg-white/[.05] hover:text-white"}`}><span>{link.label}</span>{"count" in link && typeof link.count === "number" ? <small className="mono text-[10px] opacity-60">{link.count}</small> : null}</Link>)}</div>}
+              {group.links.length === 1 ? <Link href={group.links[0].href} prefetch={!isLyfeScreen} onClick={() => setMobileOpen(false)} aria-current={groupActive ? "page" : undefined} className={`glass-control flex w-full items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm ${groupActive ? "border-accent/50 text-accent" : "text-white/65"} ${collapsed ? "justify-center" : ""}`} title={collapsed ? group.name : undefined}><group.icon size={17} strokeWidth={1.8}/>{!collapsed && <span className="min-w-0 flex-1 truncate">{group.name}</span>}</Link> : <div className="flex gap-1"><Link href={group.links[0].href} prefetch={!isLyfeScreen} onClick={() => setMobileOpen(false)} aria-current={groupActive ? "page" : undefined} className={`glass-control flex min-w-0 flex-1 items-center gap-3 rounded-2xl px-3 py-3 text-left text-sm ${groupActive ? "border-accent/50 text-accent" : "text-white/65"}`}><group.icon size={17} strokeWidth={1.8}/>{!collapsed && <span className="min-w-0 flex-1 truncate">{group.name}</span>}</Link>{!collapsed && <button type="button" aria-label={`Show ${group.name} pages`} aria-expanded={expanded} onClick={() => setOpen((current) => expanded ? current.filter((x) => x !== group.name) : [...current, group.name])} className="glass-control rounded-xl px-2 text-white/60"><ChevronDown size={14} className={expanded ? "rotate-180 transition-transform" : "transition-transform"}/></button>}</div>}
+              {expanded && !collapsed && <div className="ml-3 mt-1 border-l border-white/10 pl-3">{group.links.map((link) => <Link key={link.href} href={link.href} prefetch={!isLyfeScreen} onClick={() => setMobileOpen(false)} className={`flex items-center justify-between rounded-xl px-3 py-2 text-xs transition ${active(link.href) ? "bg-accent/10 text-accent" : "text-white/45 hover:bg-white/[.05] hover:text-white"}`}><span>{link.label}</span>{"count" in link && typeof link.count === "number" ? <small className="mono text-[10px] opacity-60">{link.count}</small> : null}</Link>)}</div>}
             </section>;
           })}
         </nav>
@@ -99,7 +99,7 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
         </div>
       </aside>
       <main className={`min-h-screen transition-[margin] duration-300 ${collapsed ? "md:ml-[100px]" : "md:ml-[276px]"}`}>
-        <header className="glass-nav sticky top-0 z-20 flex min-h-[82px] items-center justify-between rounded-none border-x-0 border-t-0 px-8 max-md:px-4">
+        {!isLyfeScreen && <header className="glass-nav sticky top-0 z-20 flex min-h-[82px] items-center justify-between rounded-none border-x-0 border-t-0 px-8 max-md:px-4">
           <div className="flex min-w-0 items-center gap-3">
             <button className="glass-control grid h-10 w-10 place-items-center rounded-xl md:hidden" type="button" aria-label="Open navigation" onClick={() => setMobileOpen(true)}><Menu size={17} /></button>
             <button className="glass-control hidden items-center gap-1 rounded-xl px-3 py-2 text-xs text-white/55 md:flex" type="button" onClick={() => { if (window.history.length > 1) window.history.back(); else window.location.assign("/"); }}><ChevronLeft size={15} />Back</button>
@@ -115,7 +115,7 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
             <button className="glass-control hidden items-center gap-2 rounded-xl px-3 py-2 text-xs text-accent sm:flex" type="button" onClick={() => window.dispatchEvent(new Event("factory:open-capture"))}><Plus size={15} />Capture</button>
             <button className="glass-control grid h-10 w-10 place-items-center rounded-xl md:hidden" type="button" aria-label="Search" onClick={() => window.dispatchEvent(new Event("factory:open-search"))}><Search size={16} /></button>
           </div>
-        </header>
+        </header>}
         <div className="sky-page-content min-w-0 p-8 max-md:p-4">{isLyfeScreen ? <LyfeAppShell>{children}</LyfeAppShell> : children}</div>
         {!isLyfeScreen && <LyfeDock />}
       </main>
