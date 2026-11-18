@@ -1,11 +1,12 @@
 "use client";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Camera, Crosshair, LayoutDashboard, Map as MapIcon, UserRound } from "lucide-react";
+import { BriefcaseBusiness, Camera, Crosshair, LayoutDashboard, Map as MapIcon, UserRound } from "lucide-react";
 
 const TABS = [
   { href: "/today", label: "Today", icon: LayoutDashboard, match: ["/today", "/"] },
   { href: "/map", label: "Map", icon: MapIcon, match: ["/map"] },
+  { href: "/tasks", label: "Work", icon: BriefcaseBusiness, match: ["/tasks", "/projects", "/clients", "/agenda", "/revenue"] },
   { href: "/missions", label: "Missions", icon: Crosshair, match: ["/missions", "/habits", "/goals", "/objectifs"] },
   { href: "/character", label: "Me", icon: UserRound, match: ["/character", "/cast", "/body", "/finance", "/properties", "/settings"] },
 ];

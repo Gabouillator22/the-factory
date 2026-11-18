@@ -1,2 +1,5 @@
-import { BusinessOsPage } from "../../components/business-os-page";
-export default function Page() { return <BusinessOsPage entity="tasks" />; }
+import { WorkPage } from "../../components/work-page";
+
+export default function TasksPage() {
+  return <WorkPage />;
+}

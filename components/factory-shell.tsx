@@ -24,10 +24,10 @@ declare global {
 }
 
 const lifeGroups = [
-  { name: "Life", icon: LayoutDashboard, links: [{ label: "Live board", href: "/today" }, { label: "Map", href: "/map" }, { label: "Missions", href: "/missions" }, { label: "Habits", href: "/habits" }, { label: "Captures", href: "/captures" }, { label: "Cast & messages", href: "/cast" }, { label: "Alfred · Personal agent", href: "/alfred" }, { label: "Weekly brief", href: "/news" }, { label: "Newsroom", href: "/newsroom" }, { label: "Character", href: "/character" }, { label: "Body", href: "/body" }, { label: "Finance", href: "/finance" }, { label: "Properties", href: "/properties" }], section: "PLAY" },
+  { name: "Life", icon: LayoutDashboard, links: [{ label: "Live board", href: "/today" }, { label: "Work · Tasks & projects", href: "/tasks" }, { label: "Map", href: "/map" }, { label: "Missions", href: "/missions" }, { label: "Habits", href: "/habits" }, { label: "Captures", href: "/captures" }, { label: "Cast & messages", href: "/cast" }, { label: "Alfred · Personal agent", href: "/alfred" }, { label: "Weekly brief", href: "/news" }, { label: "Newsroom", href: "/newsroom" }, { label: "Character", href: "/character" }, { label: "Body", href: "/body" }, { label: "Finance", href: "/finance" }, { label: "Properties", href: "/properties" }], section: "PLAY" },
 ];
 const businessGroups = [
-  { name: "Business OS", icon: BriefcaseBusiness, links: [{ label: "Tasks", href: "/tasks" }, { label: "Calendar", href: "/agenda" }, { label: "Clients", href: "/clients" }, { label: "Projects", href: "/projects" }, { label: "Revenue", href: "/revenue" }, { label: "Alerts", href: "/alerts" }], section: "BUILD" },
+  { name: "Business OS", icon: BriefcaseBusiness, links: [{ label: "Calendar", href: "/agenda" }, { label: "Clients", href: "/clients" }, { label: "Projects", href: "/projects" }, { label: "Revenue", href: "/revenue" }, { label: "Alerts", href: "/alerts" }], section: "BUILD" },
 ];
 
 export function FactoryShell({ children }: { children: React.ReactNode }) {

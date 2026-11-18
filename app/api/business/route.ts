@@ -46,12 +46,23 @@ export async function GET(request: Request) {
 }
 
 export async function POST(request: Request) {
-  const body = await request.json();
+  let body: any;
+  try { body = await request.json(); } catch { return NextResponse.json({ error: "Invalid request body" }, { status: 400 }); }
   const p = prisma();
   try {
     if (body.entity === "client") return NextResponse.json(await p.bizClient.create({ data: { name: body.name, status: body.status || "prospect", mrrCents: Number(body.mrrCents || 0), startDate: body.startDate ? new Date(body.startDate) : new Date(), notes: body.notes || null } }));
     if (body.entity === "project") return NextResponse.json(await p.bizProject.create({ data: { name: body.name, clientId: body.clientId || null, status: body.status || "idee", startDate: body.startDate ? new Date(body.startDate) : new Date(), dueDate: body.dueDate ? new Date(body.dueDate) : null } }));
-    if (body.entity === "task") return NextResponse.json(await p.bizTask.create({ data: { title: body.title, description: body.description || null, clientId: body.clientId || null, projectId: body.projectId || null, status: body.status || "a_faire", priority: body.priority || "normale", source: body.source || "manuel", dueDate: body.dueDate ? new Date(body.dueDate) : null, completedAt: body.status === "fait" ? new Date() : null } }));
+    if (body.entity === "task") {
+      const title = typeof body.title === "string" ? body.title.trim().slice(0, 200) : "";
+      const priorities = ["basse", "normale", "haute", "urgente"];
+      const dueDate = body.dueDate ? new Date(body.dueDate) : null;
+      if (!title || (body.priority && !priorities.includes(body.priority)) || (dueDate && !Number.isFinite(+dueDate))) return NextResponse.json({ error: "Enter a task title, valid priority and due date." }, { status: 400 });
+      const project = body.projectId ? await p.bizProject.findUnique({ where: { id: body.projectId }, select: { id: true, clientId: true } }) : null;
+      const client = body.clientId ? await p.bizClient.findUnique({ where: { id: body.clientId }, select: { id: true } }) : null;
+      if ((body.projectId && !project) || (body.clientId && !client)) return NextResponse.json({ error: "That project or client could not be found." }, { status: 400 });
+      if (project?.clientId && body.clientId && project.clientId !== body.clientId) return NextResponse.json({ error: "Choose the client attached to that project." }, { status: 400 });
+      return NextResponse.json(await p.bizTask.create({ data: { title, description: typeof body.description === "string" ? body.description.trim().slice(0, 2000) || null : null, clientId: body.clientId || project?.clientId || null, projectId: project?.id || null, status: "a_faire", priority: body.priority || "normale", source: "manuel", dueDate, completedAt: null }, include: { client: true, project: true } }), { status: 201 });
+    }
     if (body.entity === "event") {
       const title = String(body.title || "").trim().slice(0, 200); const start = new Date(body.start); const end = body.end ? new Date(body.end) : null;
       if (!title || !Number.isFinite(+start) || (end && (!Number.isFinite(+end) || end <= start || +end - +start > 24 * 3600000))) return NextResponse.json({ error: "Enter a title and valid event time." }, { status: 400 });
