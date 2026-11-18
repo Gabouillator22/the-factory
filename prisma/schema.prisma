@@ -1752,6 +1752,16 @@ model LifeXpEvent {
   @@map("life_xp_events")
 }
 
+model LifeIdempotency {
+  idempotencyKey String   @id @map("idempotency_key")
+  response       Json
+  createdAt      DateTime @default(now()) @map("created_at")
+  expiresAt      DateTime @default(dbgenerated("(now() + interval '48 hours')")) @map("expires_at")
+
+  @@index([expiresAt])
+  @@map("life_idempotency")
+}
+
 model LifeCast {
   id          String   @id
   key         String   @unique

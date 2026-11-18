@@ -1,5 +1,6 @@
-import { FactoryShell } from "../../components/factory-shell";
+import "@fontsource-variable/inter";
+import "../lyfe.css";
 
 export default function GameLayout({ children }: { children: React.ReactNode }) {
-  return <FactoryShell>{children}</FactoryShell>;
+  return <div className="lyfe-route-root">{children}</div>;
 }

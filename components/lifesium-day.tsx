@@ -3,27 +3,38 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight, ArrowUp, CalendarDays, Check, ChevronsRight, ChevronLeft, ChevronRight, Circle, Flame, ImagePlus, ListChecks, Sun, Target, X } from "lucide-react";
 import { haptic } from "../lib/client/haptics";
+import { today as localDay } from "../lib/lifesium/clock";
+import { mutateLyfe } from "../lib/client/offline-mutations";
+import { dayExecuted } from "../lib/lifesium/day-executed";
 
-const localDay = (date=new Date()) => new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Bangkok",year:"numeric",month:"2-digit",day:"2-digit"}).format(date);
 const plus=(key:string,n:number)=>new Date(Date.UTC(+key.slice(0,4),+key.slice(5,7)-1,+key.slice(8,10)+n)).toISOString().slice(0,10);
 const dayLabel=(key:string, options:Intl.DateTimeFormatOptions)=>new Intl.DateTimeFormat("en-US",{...options,timeZone:"Asia/Bangkok"}).format(new Date(`${key}T12:00:00+07:00`));
 type Item={title:string;source:"manual"|"mission"|"calendar";refId?:string|null};
+function applyOptimistic(data:any, area:"morning"|"actions"|"goals", id?:string) {
+ if(!data)return data;
+ const morning=area==="morning"?data.morning.map((item:any)=>item.id===id?{...item,done:!item.done}:item):data.morning;
+ const five=area==="actions"?data.five.map((item:any)=>item.id===id?{...item,done:!item.done}:item):data.five;
+ const goalsRead=area==="goals"?!data.goalsRead:data.goalsRead;
+ const countsDetail={goals:{...data.countsDetail.goals,done:goalsRead?1:0},morning:{...data.countsDetail.morning,done:morning.filter((x:any)=>x.done).length},actions:{...data.countsDetail.actions,done:five.filter((x:any)=>x.done).length}};
+ const score=dayExecuted({goals:countsDetail.goals,morning:countsDetail.morning,actions:countsDetail.actions});
+ return {...data,morning,five,goalsRead,countsDetail,pct:score.pct,counts:score.counts,parts:score.parts,left:Math.max(0,countsDetail.actions.total-countsDetail.actions.done)+Math.max(0,countsDetail.morning.total-countsDetail.morning.done)+(goalsRead?0:1)};
+}
 function Ring({value,color,size,stroke,glyph:Glyph,label}:{value:number;color:string;size:number;stroke:number;glyph:any;label:string}) { const r=(size-stroke)/2,c=2*Math.PI*r,off=c*(1-Math.max(0,Math.min(value,1))); return <g><circle cx={size/2} cy={size/2} r={r} fill="none" stroke="rgba(255,255,255,.13)" strokeWidth={stroke}/><circle cx={size/2} cy={size/2} r={r} fill="none" stroke={color} strokeWidth={stroke} strokeLinecap="round" strokeDasharray={c} strokeDashoffset={off} transform={`rotate(-90 ${size/2} ${size/2})`} className="lyfe-ring-progress"/><foreignObject x={size/2-13} y={stroke/2} width="26" height="26"><span className="lyfe-ring-glyph" style={{color, borderColor:color}}><Glyph size={14}/></span></foreignObject></g> }
 function ExecutionRings({data}:{data:any}) { const action=data.countsDetail?.actions, morning=data.countsDetail?.morning,prog=data.program; const p=(a:any)=>a?.total? a.done/a.total:0; const size=228; const label=`Day executed ${data.pct||0} percent: five ${action?.done||0} of ${action?.total||0}, morning ${morning?.done||0} of ${morning?.total||0}, program day ${prog?.day||0} of ${prog?.total||0}`; return <svg className="lyfe-execution-rings" viewBox={`0 0 ${size} ${size}`} role="img" aria-label={label}><Ring value={p(action)} color="#FCB131" size={size} stroke={16} glyph={ArrowRight} label="Actions"/><Ring value={p(morning)} color="#B36BFF" size={size-38} stroke={14} glyph={ChevronsRight} label="Morning"/><Ring value={prog?.total?(prog.elapsed||0)/prog.total:0} color="#65B4D4" size={size-72} stroke={12} glyph={ArrowUp} label="Program"/><text x="114" y="107" textAnchor="middle" className="lyfe-ring-center">{data.pct||0}%</text><text x="114" y="128" textAnchor="middle" className="lyfe-ring-sub">EXECUTED</text></svg> }
 
 export default function LifesiumDay(){
  const today=localDay(),[selected,setSelected]=useState(today),[sheet,setSheet]=useState<"morning"|"five"|"setup"|null>(null),[tab,setTab]=useState<"today"|"tomorrow">("today"),[error,setError]=useState(""),[busy,setBusy]=useState(false),[draft,setDraft]=useState<Item[]>([]),[input,setInput]=useState(""),[setupStep,setSetupStep]=useState(0),[length,setLength]=useState(45),[wake,setWake]=useState("06:00"),[directions,setDirections]=useState<Record<string,string>>({}),[screenTime,setScreenTime]=useState(false);
  const [data,setData]=useState<any>(null),[isLoading,setIsLoading]=useState(true),[loadError,setLoadError]=useState("");
- const load=useCallback(async()=>{try{const r=await fetch(`/api/lifesium/day?date=${selected}`,{cache:"no-store"});const b=await r.json();if(!r.ok)throw new Error(b.error||"Could not load Today.");setData(b);setLoadError("")}catch(e:any){setLoadError(e.message||"Could not load Today.")}finally{setIsLoading(false)}},[selected]);
+ const load=useCallback(async()=>{try{const r=await fetch(`/api/lifesium/today?day=${selected}`,{cache:"no-store"});const b=await r.json();if(!r.ok)throw new Error(b.error||"Could not load Today.");setData(b);setLoadError("")}catch(e:any){setLoadError(e.message||"Could not load Today.")}finally{setIsLoading(false)}},[selected]);
  useEffect(()=>{void load();const timer=window.setInterval(()=>void load(),45000);return()=>window.clearInterval(timer)},[load]);
  const todayFive=selected===today; const editingDate=tab==="today"?today:plus(today,1);
  useEffect(()=>{if(data && !data.setupComplete) setSheet("setup")},[data]);
  useEffect(()=>{if(typeof window!=="undefined"&&new URLSearchParams(location.search).get("sheet")==="morning")setSheet("morning")},[]);
  const refresh=useCallback(async()=>{await load()},[load]);
- async function post(url:string,method="POST",body:unknown={}){setError("");const res=await fetch(url,{method,headers:{"content-type":"application/json"},body:JSON.stringify(body)});const b=await res.json().catch(()=>({}));if(!res.ok)throw new Error(b.error||"Not saved. Tap again.");await refresh();return b}
- async function toggleMorning(id:string){if(!todayFive){setError("Past days are read-only.");return}const was=data?.morning?.find((s:any)=>s.id===id)?.done;try{await post(`/api/lifesium/day/morning/${encodeURIComponent(id)}`);haptic(was?"tick":"done")}catch(e:any){setError(e.message)}}
- async function markGoals(){try{await post("/api/lifesium/day/goals-read");haptic("done")}catch(e:any){setError(e.message)}}
- async function toggleAction(id:string){if(!todayFive)return;const was=data.five.find((a:any)=>a.id===id)?.done;try{await post(`/api/lifesium/day/five/${encodeURIComponent(id)}`);haptic(was?"tick":"done")}catch(e:any){setError(e.message)}}
+ async function post(url:string,method="POST",body:unknown={}){setError("");const result=await mutateLyfe(url,body,{method});if(result.queued){setError("Saved offline · will sync when you reconnect.");return result}await refresh();return result.data}
+ async function toggleMorning(id:string){if(!todayFive){setError("Past days are read-only.");return}const was=data?.morning?.find((s:any)=>s.id===id)?.done;setData((prev:any)=>applyOptimistic(prev,"morning",id));haptic(was?"tick":"done");try{await post(`/api/lifesium/day/morning/${encodeURIComponent(id)}`)}catch(e:any){await load();setError(e.message)}}
+ async function markGoals(){setData((prev:any)=>applyOptimistic(prev,"goals"));try{await post("/api/lifesium/day/goals-read");haptic("done")}catch(e:any){await load();setError(e.message)}}
+ async function toggleAction(id:string){if(!todayFive)return;const was=data.five.find((a:any)=>a.id===id)?.done;setData((prev:any)=>applyOptimistic(prev,"actions",id));haptic(was?"tick":"done");try{await post(`/api/lifesium/day/five/${encodeURIComponent(id)}`)}catch(e:any){await load();setError(e.message)}}
  function openFive(which:"today"|"tomorrow"){setTab(which);const day=which==="today"?today:plus(today,1);setDraft(day===today?(data?.five||[]).map((a:any)=>({title:a.title,source:a.source,refId:a.refId})):[]);setSheet("five")}
  async function saveFive(){try{setBusy(true);await post("/api/lifesium/day/five","PUT",{date:editingDate,items:draft});if(editingDate===today)await refresh();setSheet(null)}catch(e:any){setError(e.message)}finally{setBusy(false)}}
  const calendar=(data?.calendar||[]).filter((e:any)=>localDay(e.start)===editingDate);

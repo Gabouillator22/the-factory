@@ -16,6 +16,7 @@ import { Wordmark } from "./gta/wordmark";
 import { CaptureSheet } from "./capture-sheet";
 import { NotificationStack } from "./gta/notification-stack";
 import { LyfeDock } from "./lyfe-dock";
+import { LyfeAppShell } from "./lyfe/app-shell";
 
 declare global {
   interface Window {
@@ -64,10 +65,10 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
     items[next]?.focus();
   };
   const active = (href: string) => path === href.split("?")[0] || path.startsWith(`${href.split("?")[0]}/`);
+  const isLyfeScreen = ["/today", "/plan", "/map", "/body", "/shop", "/history", "/character"].some((route) => path === route || path.startsWith(`${route}/`));
   if (path === "/login" || path.startsWith("/setup-required")) return <>{children}</>;
-  if (path === "/map") return <div className="lyfe-fullscreen" data-testid="factory-shell" data-shell-mount-count={mountCount}><OverlayStage /><CaptureSheet /><NotificationStack />{children}<LyfeDock always /></div>;
   return (
-    <div className="sky-layout min-h-screen bg-[var(--bg-base)]" data-testid="factory-shell" data-shell-mount-count={mountCount}>
+    <div className={`sky-layout min-h-screen bg-[var(--bg-base)]${isLyfeScreen ? " is-lyfe-screen" : ""}`} data-testid="factory-shell" data-shell-mount-count={mountCount}>
       <OverlayStage />
       <CaptureSheet />
       <NotificationStack />
@@ -115,8 +116,8 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
             <button className="glass-control grid h-10 w-10 place-items-center rounded-xl md:hidden" type="button" aria-label="Search" onClick={() => window.dispatchEvent(new Event("factory:open-search"))}><Search size={16} /></button>
           </div>
         </header>
-        <div className="sky-page-content min-w-0 p-8 max-md:p-4">{children}</div>
-        <LyfeDock />
+        <div className="sky-page-content min-w-0 p-8 max-md:p-4">{isLyfeScreen ? <LyfeAppShell>{children}</LyfeAppShell> : children}</div>
+        {!isLyfeScreen && <LyfeDock />}
       </main>
     </div>
   );

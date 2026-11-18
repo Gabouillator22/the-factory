@@ -73,6 +73,7 @@
     "life_goals",
     "life_habit_logs",
     "life_habits",
+    "life_idempotency",
     "life_heat_events",
     "life_missions",
     "life_news_items",
