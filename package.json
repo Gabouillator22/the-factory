@@ -25,7 +25,8 @@
     "images:optimize": "tsx scripts/optimize-images.ts",
     "validate:bible": "node scripts/validate-bible.js",
     "test:bible": "tsx tests/bible.test.ts",
-    "test:day": "tsx tests/day-executed.test.ts"
+    "test:day": "tsx tests/day-executed.test.ts && tsx tests/day-api.test.ts",
+    "db:migrate:day": "node migration/add-lifesium-daily-execution.js"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",

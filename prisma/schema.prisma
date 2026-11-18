@@ -217,49 +217,49 @@ enum CreatedBy {
 // ── Cœur éditorial ──────────────────────────────────────
 
 model Idea {
-  id               String     @id @default(cuid())
-  title            String
-  rawText          String?    @map("raw_text")
-  sourceType       SourceType @default(organic) @map("source_type")
-  platform         Platform?
-  sourceRef        String?    @map("source_ref")
-  funnel           Funnel?
-  who              String?
-  pain             String?
-  why              String?
-  coreBelief       String?    @map("core_belief")
-  strongIdea       String?    @map("strong_idea")
-  suggestedDestiny String?    @map("suggested_destiny")
-  score            Int?
-  scoreBreakdown   Json?      @map("score_breakdown")
-  status           IdeaStatus @default(captured)
-  parentIdeaId     String?    @map("parent_idea_id")
-  parentIdea       Idea?      @relation("IdeaChildren", fields: [parentIdeaId], references: [id])
-  children         Idea[]     @relation("IdeaChildren")
-  pillarId         String?    @map("pillar_id")
-  pillar           Pillar?    @relation(fields: [pillarId], references: [id])
-  sourceScrapedId  String?    @map("source_scraped_id")
-  sourceScraped    ScrapedPost? @relation(fields: [sourceScrapedId], references: [id])
-  waterfallRunId   String?     @map("waterfall_run_id")
-  waterfallRun     WaterfallRun? @relation(fields: [waterfallRunId], references: [id])
-  angle              String?
-  hookCandidates     String[]    @default([]) @map("hook_candidates")
-  primaryPlatform    String?     @map("primary_platform")
-  priority           String?
-  formatHint         String?     @map("format_hint")
-  contentLevel       String?     @map("content_level")
-  sourceLabel        String?     @map("source_label")
-  sourceCompetitorId String?     @map("source_competitor_id")
-  sourceCompetitor   Competitor? @relation(fields: [sourceCompetitorId], references: [id])
-  promotedFromPieceId String?    @map("promoted_from_piece_id")
-  promotedFromPiece   Piece?     @relation("PromotedFromPiece", fields: [promotedFromPieceId], references: [id])
-  pieces           Piece[]     @relation("IdeaPieces")
-  tags             String[]
-  notes            String?
-  createdBy        CreatedBy  @default(human) @map("created_by")
-  deletedAt        DateTime?  @map("deleted_at")
-  createdAt        DateTime   @default(now()) @map("created_at")
-  updatedAt        DateTime   @updatedAt @map("updated_at")
+  id                  String        @id @default(cuid())
+  title               String
+  rawText             String?       @map("raw_text")
+  sourceType          SourceType    @default(organic) @map("source_type")
+  platform            Platform?
+  sourceRef           String?       @map("source_ref")
+  funnel              Funnel?
+  who                 String?
+  pain                String?
+  why                 String?
+  coreBelief          String?       @map("core_belief")
+  strongIdea          String?       @map("strong_idea")
+  suggestedDestiny    String?       @map("suggested_destiny")
+  score               Int?
+  scoreBreakdown      Json?         @map("score_breakdown")
+  status              IdeaStatus    @default(captured)
+  parentIdeaId        String?       @map("parent_idea_id")
+  parentIdea          Idea?         @relation("IdeaChildren", fields: [parentIdeaId], references: [id])
+  children            Idea[]        @relation("IdeaChildren")
+  pillarId            String?       @map("pillar_id")
+  pillar              Pillar?       @relation(fields: [pillarId], references: [id])
+  sourceScrapedId     String?       @map("source_scraped_id")
+  sourceScraped       ScrapedPost?  @relation(fields: [sourceScrapedId], references: [id])
+  waterfallRunId      String?       @map("waterfall_run_id")
+  waterfallRun        WaterfallRun? @relation(fields: [waterfallRunId], references: [id])
+  angle               String?
+  hookCandidates      String[]      @default([]) @map("hook_candidates")
+  primaryPlatform     String?       @map("primary_platform")
+  priority            String?
+  formatHint          String?       @map("format_hint")
+  contentLevel        String?       @map("content_level")
+  sourceLabel         String?       @map("source_label")
+  sourceCompetitorId  String?       @map("source_competitor_id")
+  sourceCompetitor    Competitor?   @relation(fields: [sourceCompetitorId], references: [id])
+  promotedFromPieceId String?       @map("promoted_from_piece_id")
+  promotedFromPiece   Piece?        @relation("PromotedFromPiece", fields: [promotedFromPieceId], references: [id])
+  pieces              Piece[]       @relation("IdeaPieces")
+  tags                String[]
+  notes               String?
+  createdBy           CreatedBy     @default(human) @map("created_by")
+  deletedAt           DateTime?     @map("deleted_at")
+  createdAt           DateTime      @default(now()) @map("created_at")
+  updatedAt           DateTime      @updatedAt @map("updated_at")
 
   @@map("ideas")
 }
@@ -276,131 +276,131 @@ model PillarTheme {
 }
 
 model Pillar {
-  id               String       @id @default(cuid())
-  title            String
-  beliefStatement  String?      @map("belief_statement")
-  angle            String?
-  originType       String       @default("manual") @map("origin_type")
-  originScrapedId  String?      @map("origin_scraped_id")
-  originPieceId    String?      @map("origin_piece_id")
-  enemy            String?
-  cost             String?
-  pillarThemeId    String?      @map("pillar_theme_id")
-  pillarTheme      PillarTheme? @relation(fields: [pillarThemeId], references: [id])
-  icpSegment       String?      @map("icp_segment")
-  status           PillarStatus @default(draft)
-  proofSources     String[]     @map("proof_sources")
-  enrichment       Json?
-  enrichedAt       DateTime?    @map("enriched_at")
-  waterfallStatus  String?      @map("waterfall_status")
-  plannedWeek      String?      @map("planned_week")
-  ideas            Idea[]
-  pieces           Piece[]
-  tags             String[]
-  notes            String?
-  createdAt        DateTime     @default(now()) @map("created_at")
-  updatedAt        DateTime     @updatedAt @map("updated_at")
-  deletedAt        DateTime?    @map("deleted_at")
+  id              String       @id @default(cuid())
+  title           String
+  beliefStatement String?      @map("belief_statement")
+  angle           String?
+  originType      String       @default("manual") @map("origin_type")
+  originScrapedId String?      @map("origin_scraped_id")
+  originPieceId   String?      @map("origin_piece_id")
+  enemy           String?
+  cost            String?
+  pillarThemeId   String?      @map("pillar_theme_id")
+  pillarTheme     PillarTheme? @relation(fields: [pillarThemeId], references: [id])
+  icpSegment      String?      @map("icp_segment")
+  status          PillarStatus @default(draft)
+  proofSources    String[]     @map("proof_sources")
+  enrichment      Json?
+  enrichedAt      DateTime?    @map("enriched_at")
+  waterfallStatus String?      @map("waterfall_status")
+  plannedWeek     String?      @map("planned_week")
+  ideas           Idea[]
+  pieces          Piece[]
+  tags            String[]
+  notes           String?
+  createdAt       DateTime     @default(now()) @map("created_at")
+  updatedAt       DateTime     @updatedAt @map("updated_at")
+  deletedAt       DateTime?    @map("deleted_at")
 
   @@map("pillars")
 }
 
 model Piece {
-  id             String      @id @default(cuid())
-  pillarId       String?     @map("pillar_id")
-  pillar         Pillar?     @relation(fields: [pillarId], references: [id])
-  ideaId         String?     @map("idea_id")
-  idea           Idea?       @relation("IdeaPieces", fields: [ideaId], references: [id])
-  parentPieceId  String?     @map("parent_piece_id")
-  format         String
-  platform       Platform[]
-  title          String?
-  hookText       String?     @map("hook_text")
-  hookCandidatesJson Json?    @default("[]") @map("hook_candidates")
-  hookId         String?     @map("hook_id")
-  hook           Hook?       @relation(fields: [hookId], references: [id])
-  ctaId          String?     @map("cta_id")
-  cta            Cta?        @relation(fields: [ctaId], references: [id])
-  structureId    String?     @map("structure_id")
-  structure      ScriptStructureLib? @relation(fields: [structureId], references: [id])
-  category       String?
-  status         PieceStatus @default(backlog)
-  funnel         Funnel?
-  tier           Tier?
-  language       String      @default("EN")
-  ctaText        String?     @map("cta_text")
-  proofSource    String?     @map("proof_source")
-  isIllustrative Boolean     @default(false) @map("is_illustrative")
-  lintReport     Json?       @map("lint_report")
-  plannedPublishAt DateTime? @map("planned_publish_at")
-  productionDate DateTime?   @map("production_date")
-  publishedAt    DateTime?   @map("published_at")
-  postUrl        String?     @map("post_url")
+  id                 String              @id @default(cuid())
+  pillarId           String?             @map("pillar_id")
+  pillar             Pillar?             @relation(fields: [pillarId], references: [id])
+  ideaId             String?             @map("idea_id")
+  idea               Idea?               @relation("IdeaPieces", fields: [ideaId], references: [id])
+  parentPieceId      String?             @map("parent_piece_id")
+  format             String
+  platform           Platform[]
+  title              String?
+  hookText           String?             @map("hook_text")
+  hookCandidatesJson Json?               @default("[]") @map("hook_candidates")
+  hookId             String?             @map("hook_id")
+  hook               Hook?               @relation(fields: [hookId], references: [id])
+  ctaId              String?             @map("cta_id")
+  cta                Cta?                @relation(fields: [ctaId], references: [id])
+  structureId        String?             @map("structure_id")
+  structure          ScriptStructureLib? @relation(fields: [structureId], references: [id])
+  category           String?
+  status             PieceStatus         @default(backlog)
+  funnel             Funnel?
+  tier               Tier?
+  language           String              @default("EN")
+  ctaText            String?             @map("cta_text")
+  proofSource        String?             @map("proof_source")
+  isIllustrative     Boolean             @default(false) @map("is_illustrative")
+  lintReport         Json?               @map("lint_report")
+  plannedPublishAt   DateTime?           @map("planned_publish_at")
+  productionDate     DateTime?           @map("production_date")
+  publishedAt        DateTime?           @map("published_at")
+  postUrl            String?             @map("post_url")
 
   // pipeline média (Cloudinary)
-  videoUrl       String?     @map("video_url")
-  thumbnailUrl   String?     @map("thumbnail_url")
-  durationSec    Int?        @map("duration_sec")
+  videoUrl     String? @map("video_url")
+  thumbnailUrl String? @map("thumbnail_url")
+  durationSec  Int?    @map("duration_sec")
 
-  hashtags       String?
-  likes          Int?        @default(0)
-  comments       Int?        @default(0)
-  shares         Int?        @default(0)
-  saves          Int?        @default(0)
-  views          Int?        @default(0)
+  hashtags String?
+  likes    Int?    @default(0)
+  comments Int?    @default(0)
+  shares   Int?    @default(0)
+  saves    Int?    @default(0)
+  views    Int?    @default(0)
 
-  batchId        String?     @map("batch_id")
-  batch          Batch?      @relation(fields: [batchId], references: [id])
-  shootSessionId String?     @map("shoot_session_id")
+  batchId        String?       @map("batch_id")
+  batch          Batch?        @relation(fields: [batchId], references: [id])
+  shootSessionId String?       @map("shoot_session_id")
   shootSession   ShootSession? @relation(fields: [shootSessionId], references: [id])
 
-  owner          String?
-  priority       Int?
-  qualityScore   Float?      @map("quality_score")
-  humanRating    Int?        @map("human_rating")
+  owner        String?
+  priority     Int?
+  qualityScore Float?  @map("quality_score")
+  humanRating  Int?    @map("human_rating")
 
-  airtableRecId  String?     @map("airtable_rec_id")
-  legacyIdeaId   String?     @unique @map("legacy_idea_id")
-  waterfallRunId  String?     @map("waterfall_run_id")
-  waterfallRun    WaterfallRun? @relation(fields: [waterfallRunId], references: [id])
-  angle          String?
-  who            String?
-  pain           String?
-  why            String?
-  resolution     String?
-  archetype      String?
-  deliveryMode   String?     @map("delivery_mode")
-  notesText      String?     @map("notes_text")
-  coreIdea       Json?       @map("core_idea")
-  coreIdeaVersion Int        @default(0) @map("core_idea_version")
-  coreIdeaUpdatedAt DateTime? @map("core_idea_updated_at")
-  hooksIdeaVersion Int?      @map("hooks_idea_version")
-  hooksGeneratedAt DateTime? @map("hooks_generated_at")
-  promotedPillars Idea[]     @relation("PromotedFromPiece")
-  sourceScrapedId  String?     @map("source_scraped_id")
-  sourceScraped    ScrapedPost? @relation(fields: [sourceScrapedId], references: [id])
-  productionWeekId String?     @map("production_week_id")
-  productionWeek   WeeklyPlan? @relation(fields: [productionWeekId], references: [id])
+  airtableRecId     String?       @map("airtable_rec_id")
+  legacyIdeaId      String?       @unique @map("legacy_idea_id")
+  waterfallRunId    String?       @map("waterfall_run_id")
+  waterfallRun      WaterfallRun? @relation(fields: [waterfallRunId], references: [id])
+  angle             String?
+  who               String?
+  pain              String?
+  why               String?
+  resolution        String?
+  archetype         String?
+  deliveryMode      String?       @map("delivery_mode")
+  notesText         String?       @map("notes_text")
+  coreIdea          Json?         @map("core_idea")
+  coreIdeaVersion   Int           @default(0) @map("core_idea_version")
+  coreIdeaUpdatedAt DateTime?     @map("core_idea_updated_at")
+  hooksIdeaVersion  Int?          @map("hooks_idea_version")
+  hooksGeneratedAt  DateTime?     @map("hooks_generated_at")
+  promotedPillars   Idea[]        @relation("PromotedFromPiece")
+  sourceScrapedId   String?       @map("source_scraped_id")
+  sourceScraped     ScrapedPost?  @relation(fields: [sourceScrapedId], references: [id])
+  productionWeekId  String?       @map("production_week_id")
+  productionWeek    WeeklyPlan?   @relation(fields: [productionWeekId], references: [id])
 
-  scripts        Script[]
-  carousels      Carousel[]
-  notes          Note[]
-  links          ContentLink[]
-  assets         Asset[]
-  takes          Take[]
-  editJobs       EditJob[]
-  tasks          Task[]
-  posts          Post[]
-  pointsEvents   PointsLedger[]
-  outcomes       PieceOutcome[]
-  recycleItems   RecycleQueue[]
-  statusEvents   PieceStatusEvent[]
+  scripts      Script[]
+  carousels    Carousel[]
+  notes        Note[]
+  links        ContentLink[]
+  assets       Asset[]
+  takes        Take[]
+  editJobs     EditJob[]
+  tasks        Task[]
+  posts        Post[]
+  pointsEvents PointsLedger[]
+  outcomes     PieceOutcome[]
+  recycleItems RecycleQueue[]
+  statusEvents PieceStatusEvent[]
 
-  tags           String[]
-  createdBy      CreatedBy   @default(human) @map("created_by")
-  deletedAt      DateTime?   @map("deleted_at")
-  createdAt      DateTime    @default(now()) @map("created_at")
-  updatedAt      DateTime    @updatedAt @map("updated_at")
+  tags      String[]
+  createdBy CreatedBy @default(human) @map("created_by")
+  deletedAt DateTime? @map("deleted_at")
+  createdAt DateTime  @default(now()) @map("created_at")
+  updatedAt DateTime  @updatedAt @map("updated_at")
 
   @@map("pieces")
 }
@@ -408,7 +408,7 @@ model Piece {
 model PieceStatusEvent {
   id         String   @id @default(cuid())
   pieceId    String   @map("piece_id")
-  piece      Piece   @relation(fields: [pieceId], references: [id], onDelete: Cascade)
+  piece      Piece    @relation(fields: [pieceId], references: [id], onDelete: Cascade)
   fromStatus String?  @map("from_status")
   toStatus   String   @map("to_status")
   actor      String   @default("human")
@@ -420,49 +420,49 @@ model PieceStatusEvent {
 }
 
 model Script {
-  id            String   @id @default(cuid())
-  pieceId       String   @map("piece_id")
-  piece         Piece    @relation(fields: [pieceId], references: [id])
-  structureLibId String?  @map("structure_lib_id")
-  structureLib   ScriptStructureLib? @relation(fields: [structureLibId], references: [id])
-  body          String?
-  beats         Json?
-  onScreenText  String[] @map("on_screen_text")
-  brollNotes    String?  @map("broll_notes")
-  wordCount     Int?     @map("word_count")
-  estDurationS  Int?     @map("est_duration_s")
-  version       Int      @default(1)
-  hookType      String?  @map("hook_type")
-  flags         String[] @default([])
-  hookOptionsJson Json?  @default("[]") @map("hook_options")
-  reviewReport  Json?    @map("review_report")
-  basedOnIdeaVersion Int? @map("based_on_idea_version")
-  outputMode    String   @default("script") @map("output_mode")
-  frame         Json?
-  frameText     String?  @map("frame_text")
-  createdAt     DateTime @default(now()) @map("created_at")
+  id                 String              @id @default(cuid())
+  pieceId            String              @map("piece_id")
+  piece              Piece               @relation(fields: [pieceId], references: [id])
+  structureLibId     String?             @map("structure_lib_id")
+  structureLib       ScriptStructureLib? @relation(fields: [structureLibId], references: [id])
+  body               String?
+  beats              Json?
+  onScreenText       String[]            @map("on_screen_text")
+  brollNotes         String?             @map("broll_notes")
+  wordCount          Int?                @map("word_count")
+  estDurationS       Int?                @map("est_duration_s")
+  version            Int                 @default(1)
+  hookType           String?             @map("hook_type")
+  flags              String[]            @default([])
+  hookOptionsJson    Json?               @default("[]") @map("hook_options")
+  reviewReport       Json?               @map("review_report")
+  basedOnIdeaVersion Int?                @map("based_on_idea_version")
+  outputMode         String              @default("script") @map("output_mode")
+  frame              Json?
+  frameText          String?             @map("frame_text")
+  createdAt          DateTime            @default(now()) @map("created_at")
 
   @@map("scripts")
 }
 
 model Hook {
-  id               String   @id @default(cuid())
+  id               String       @id @default(cuid())
   text             String
   type             String?
-  funnelFit        Funnel?  @map("funnel_fit")
+  funnelFit        Funnel?      @map("funnel_fit")
   source           String?
-  sourceRef        String?  @map("source_ref")
-  sourceScrapedId  String?  @map("source_scraped_id")
+  sourceRef        String?      @map("source_ref")
+  sourceScrapedId  String?      @map("source_scraped_id")
   sourceScraped    ScrapedPost? @relation(fields: [sourceScrapedId], references: [id])
   category         String?
-  isTemplate       Boolean  @default(false) @map("is_template")
-  placeholders     String[] @default([])
-  performanceScore Float?   @map("performance_score")
-  usesCount        Int      @default(0) @map("uses_count")
-  avgRetention     Float?   @map("avg_retention")
+  isTemplate       Boolean      @default(false) @map("is_template")
+  placeholders     String[]     @default([])
+  performanceScore Float?       @map("performance_score")
+  usesCount        Int          @default(0) @map("uses_count")
+  avgRetention     Float?       @map("avg_retention")
   tags             String[]
   pieces           Piece[]
-  createdAt        DateTime @default(now()) @map("created_at")
+  createdAt        DateTime     @default(now()) @map("created_at")
 
   @@map("hooks")
 }
@@ -515,11 +515,11 @@ model Task {
 }
 
 model TaskTemplate {
-  id          String   @id @default(cuid())
-  format      String
-  status      PieceStatus
-  tasks       Json
-  createdAt   DateTime @default(now()) @map("created_at")
+  id        String      @id @default(cuid())
+  format    String
+  status    PieceStatus
+  tasks     Json
+  createdAt DateTime    @default(now()) @map("created_at")
 
   @@map("task_templates")
 }
@@ -539,14 +539,14 @@ model Batch {
 }
 
 model ShootSession {
-  id             String   @id @default(cuid())
-  date           DateTime
-  location       String?
-  setup          String?
-  takesExpected  Int?     @map("takes_expected")
-  status         String?
-  pieces         Piece[]
-  createdAt      DateTime @default(now()) @map("created_at")
+  id            String   @id @default(cuid())
+  date          DateTime
+  location      String?
+  setup         String?
+  takesExpected Int?     @map("takes_expected")
+  status        String?
+  pieces        Piece[]
+  createdAt     DateTime @default(now()) @map("created_at")
 
   @@map("shoot_sessions")
 }
@@ -585,33 +585,33 @@ model Take {
 }
 
 model EditJob {
-  id             String        @id @default(cuid())
-  pieceId        String        @map("piece_id")
-  piece          Piece         @relation(fields: [pieceId], references: [id])
-  inputAssetIds  String[]      @map("input_asset_ids")
-  status         EditJobStatus @default(queued)
-  cutListJson    Json?         @map("cut_list_json")
-  outputAssetId  String?       @map("output_asset_id")
-  logs           String?
-  errors         String?
-  createdAt      DateTime      @default(now()) @map("created_at")
-  updatedAt      DateTime      @updatedAt @map("updated_at")
+  id            String        @id @default(cuid())
+  pieceId       String        @map("piece_id")
+  piece         Piece         @relation(fields: [pieceId], references: [id])
+  inputAssetIds String[]      @map("input_asset_ids")
+  status        EditJobStatus @default(queued)
+  cutListJson   Json?         @map("cut_list_json")
+  outputAssetId String?       @map("output_asset_id")
+  logs          String?
+  errors        String?
+  createdAt     DateTime      @default(now()) @map("created_at")
+  updatedAt     DateTime      @updatedAt @map("updated_at")
 
   @@map("edit_jobs")
 }
 
 model Transcript {
-  id         String               @id @default(cuid())
-  assetId    String?              @map("asset_id")
-  externalRef String?             @map("external_ref")
-  language   String?
-  words      Json?
-  text       String?
-  summary    String?
-  topics     String[]
-  sourceType TranscriptSourceType @default(own_rush) @map("source_type")
+  id           String               @id @default(cuid())
+  assetId      String?              @map("asset_id")
+  externalRef  String?              @map("external_ref")
+  language     String?
+  words        Json?
+  text         String?
+  summary      String?
+  topics       String[]
+  sourceType   TranscriptSourceType @default(own_rush) @map("source_type")
   scrapedPosts ScrapedPost[]
-  createdAt  DateTime             @default(now()) @map("created_at")
+  createdAt    DateTime             @default(now()) @map("created_at")
 
   @@map("transcripts")
 }
@@ -619,18 +619,18 @@ model Transcript {
 // ── Publication & stats (V1 minimal) ──────────────────────
 
 model Post {
-  id           String    @id @default(cuid())
-  pieceId      String    @map("piece_id")
-  piece        Piece     @relation(fields: [pieceId], references: [id])
+  id           String       @id @default(cuid())
+  pieceId      String       @map("piece_id")
+  piece        Piece        @relation(fields: [pieceId], references: [id])
   platform     Platform
-  externalId   String?   @map("external_id")
+  externalId   String?      @map("external_id")
   url          String?
-  publishedAt  DateTime? @map("published_at")
+  publishedAt  DateTime?    @map("published_at")
   caption      String?
-  thumbnailUrl String?   @map("thumbnail_url")
+  thumbnailUrl String?      @map("thumbnail_url")
   status       String?
   metrics      PostMetric[]
-  createdAt    DateTime  @default(now()) @map("created_at")
+  createdAt    DateTime     @default(now()) @map("created_at")
 
   @@map("posts")
 }
@@ -689,74 +689,76 @@ model StreakDay {
 // ── Agents & système ───────────────────────────────────────
 
 model Agent {
-  id            String        @id @default(cuid())
-  name          String        @unique
-  role          String?
-  systemPromptId String?      @map("system_prompt_id")
-  defaultModel  AgentModel    @default(haiku) @map("default_model")
-  allowedTools  String[]      @map("allowed_tools")
-  autonomyLevel AgentAutonomy @default(suggest) @map("autonomy_level")
-  budgetDaily   Float?        @map("budget_daily")
-  status        String?
-  lastRunAt     DateTime?     @map("last_run_at")
-  runs          AgentRun[]
+  id             String        @id @default(cuid())
+  name           String        @unique
+  role           String?
+  systemPromptId String?       @map("system_prompt_id")
+  defaultModel   AgentModel    @default(haiku) @map("default_model")
+  allowedTools   String[]      @map("allowed_tools")
+  autonomyLevel  AgentAutonomy @default(suggest) @map("autonomy_level")
+  budgetDaily    Float?        @map("budget_daily")
+  status         String?
+  lastRunAt      DateTime?     @map("last_run_at")
+  runs           AgentRun[]
 
   @@map("agents")
 }
 
 model AgentRun {
-  id         String         @id @default(cuid())
-  agentId    String         @map("agent_id")
-  agent      Agent          @relation(fields: [agentId], references: [id])
-  trigger    String?
-  inputRef   Json?          @map("input_ref")
-  outputRef  Json?          @map("output_ref")
-  model      AgentModel
-  tokensIn   Int?           @map("tokens_in")
-  tokensOut  Int?           @map("tokens_out")
-  cacheWriteTokens Int?     @map("cache_write_tokens")
-  cacheReadTokens  Int?     @map("cache_read_tokens")
-  cost       Float?
-  duration   Int?
-  status     AgentRunStatus @default(queued)
-  error      String?
-  chainId    String?        @map("chain_id")
-  providerId String?        @map("provider_id")
-  modelName  String?         @map("model_name")
-  createdAt  DateTime       @default(now()) @map("created_at")
+  id               String         @id @default(cuid())
+  agentId          String         @map("agent_id")
+  agent            Agent          @relation(fields: [agentId], references: [id])
+  trigger          String?
+  inputRef         Json?          @map("input_ref")
+  outputRef        Json?          @map("output_ref")
+  model            AgentModel
+  tokensIn         Int?           @map("tokens_in")
+  tokensOut        Int?           @map("tokens_out")
+  cacheWriteTokens Int?           @map("cache_write_tokens")
+  cacheReadTokens  Int?           @map("cache_read_tokens")
+  cost             Float?
+  duration         Int?
+  status           AgentRunStatus @default(queued)
+  error            String?
+  chainId          String?        @map("chain_id")
+  providerId       String?        @map("provider_id")
+  modelName        String?        @map("model_name")
+  createdAt        DateTime       @default(now()) @map("created_at")
 
   @@map("agent_runs")
 }
 
 model ScriptStructureLib {
-  id            String   @id
-  name          String
-  category      String?
-  beats         String?
-  template      String?
+  id             String   @id
+  name           String
+  category       String?
+  beats          String?
+  template       String?
   bestForFormats String[] @map("best_for_formats")
-  usesCount     Int      @default(0) @map("uses_count")
-  active        Boolean  @default(true)
-  spec          Json?
-  airtableId    String?  @map("airtable_id")
-  createdAt     DateTime @default(now()) @map("created_at")
-  scripts       Script[]
-  pieces        Piece[]
+  usesCount      Int      @default(0) @map("uses_count")
+  active         Boolean  @default(true)
+  spec           Json?
+  airtableId     String?  @map("airtable_id")
+  createdAt      DateTime @default(now()) @map("created_at")
+  scripts        Script[]
+  pieces         Piece[]
+
   @@map("script_structures_lib")
 }
 
 model Resource {
-  id         String   @id
-  name       String
-  kind       String
+  id          String   @id
+  name        String
+  kind        String
   description String?
-  url        String?
-  keyword    String?
-  tags       String[]
-  usesCount  Int      @default(0) @map("uses_count")
-  active     Boolean  @default(true)
-  createdAt  DateTime @default(now()) @map("created_at")
-  ctas       Cta[]
+  url         String?
+  keyword     String?
+  tags        String[]
+  usesCount   Int      @default(0) @map("uses_count")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at")
+  ctas        Cta[]
+
   @@map("resources")
 }
 
@@ -774,53 +776,57 @@ model Cta {
   resource    Resource? @relation(fields: [resourceId], references: [id])
   pieces      Piece[]
   createdAt   DateTime  @default(now()) @map("created_at")
+
   @@map("ctas")
 }
 
 model AiProvider {
-  id              String    @id
-  displayName     String    @map("display_name")
-  enabled         Boolean   @default(false)
-  apiKeyEnvVar    String?   @map("api_key_env_var")
-  baseUrl         String?   @map("base_url")
+  id               String    @id
+  displayName      String    @map("display_name")
+  enabled          Boolean   @default(false)
+  apiKeyEnvVar     String?   @map("api_key_env_var")
+  baseUrl          String?   @map("base_url")
   monthlyBudgetUsd Float     @default(0) @map("monthly_budget_usd")
-  createdAt       DateTime  @default(now()) @map("created_at")
-  models          AiModel[]
+  createdAt        DateTime  @default(now()) @map("created_at")
+  models           AiModel[]
+
   @@map("ai_providers")
 }
 
 model AiModel {
-  id              String     @id
-  providerId      String     @map("provider_id")
-  provider        AiProvider @relation(fields: [providerId], references: [id])
-  modelName       String     @map("model_name")
-  displayName     String     @map("display_name")
-  inputPricePer1m Float?     @map("input_price_per_1m")
-  outputPricePer1m Float?    @map("output_price_per_1m")
-  contextWindow   Int?       @map("context_window")
-  tier            String?
-  active          Boolean    @default(true)
-  bindings        AgentModelBinding[]
+  id               String              @id
+  providerId       String              @map("provider_id")
+  provider         AiProvider          @relation(fields: [providerId], references: [id])
+  modelName        String              @map("model_name")
+  displayName      String              @map("display_name")
+  inputPricePer1m  Float?              @map("input_price_per_1m")
+  outputPricePer1m Float?              @map("output_price_per_1m")
+  contextWindow    Int?                @map("context_window")
+  tier             String?
+  active           Boolean             @default(true)
+  bindings         AgentModelBinding[]
+
   @@map("ai_models")
 }
 
 model AgentModelBinding {
-  agentName    String  @id @map("agent_name")
-  modelId      String  @map("model_id")
-  model        AiModel @relation(fields: [modelId], references: [id])
-  temperature  Float   @default(0.7)
-  maxTokens    Int     @default(2000) @map("max_tokens")
+  agentName   String  @id @map("agent_name")
+  modelId     String  @map("model_id")
+  model       AiModel @relation(fields: [modelId], references: [id])
+  temperature Float   @default(0.7)
+  maxTokens   Int     @default(2000) @map("max_tokens")
+
   @@map("agent_model_bindings")
 }
 
 model Channel {
-  id              String   @id @default(cuid())
-  platform        Platform
-  accountName     String?  @map("account_name")
-  followers       Int?
-  totalPosts      Int?     @map("total_posts")
-  engagementRate  Float?   @map("engagement_rate")
-  createdAt       DateTime @default(now()) @map("created_at")
+  id             String   @id @default(cuid())
+  platform       Platform
+  accountName    String?  @map("account_name")
+  followers      Int?
+  totalPosts     Int?     @map("total_posts")
+  engagementRate Float?   @map("engagement_rate")
+  createdAt      DateTime @default(now()) @map("created_at")
 
   @@map("channels")
 }
@@ -836,44 +842,44 @@ model Setting {
 // ── Veille / scraping / carrousels (import Helios Content OS) ──
 
 model Competitor {
-  id         String   @id @default(cuid())
+  id         String              @id @default(cuid())
   name       String
   handle     String?
-  profileUrl String?  @map("profile_url")
+  profileUrl String?             @map("profile_url")
   website    String?
   notes      String?
-  airtableId String?  @map("airtable_id")
+  airtableId String?             @map("airtable_id")
   scraped    ScrapedPost[]
   ideas      Idea[]
   accounts   CompetitorAccount[]
-  createdAt  DateTime @default(now()) @map("created_at")
+  createdAt  DateTime            @default(now()) @map("created_at")
 
   @@map("competitors")
 }
 
 model ScrapedPost {
-  id           String      @id @default(cuid())
-  competitorId String?     @map("competitor_id")
-  competitor   Competitor? @relation(fields: [competitorId], references: [id])
-  platform     Platform
-  title        String?
-  url          String?
-  summary      String?
+  id            String      @id @default(cuid())
+  competitorId  String?     @map("competitor_id")
+  competitor    Competitor? @relation(fields: [competitorId], references: [id])
+  platform      Platform
+  title         String?
+  url           String?
+  summary       String?
   reusableAngle String?     @map("reusable_angle")
-  aiAnalysis   Json?        @map("ai_analysis")
-  aiAnalyzedAt DateTime?    @map("ai_analyzed_at")
-  views        Int?
-  likes        Int?
-  comments     Int?
-  publishedAt  DateTime?  @map("published_at")
-  airtableId   String?     @map("airtable_id")
-  transcriptId String?     @map("transcript_id")
-  transcript   Transcript? @relation(fields: [transcriptId], references: [id])
-  ideas        Idea[]
-  sourceHooks  Hook[]
+  aiAnalysis    Json?       @map("ai_analysis")
+  aiAnalyzedAt  DateTime?   @map("ai_analyzed_at")
+  views         Int?
+  likes         Int?
+  comments      Int?
+  publishedAt   DateTime?   @map("published_at")
+  airtableId    String?     @map("airtable_id")
+  transcriptId  String?     @map("transcript_id")
+  transcript    Transcript? @relation(fields: [transcriptId], references: [id])
+  ideas         Idea[]
+  sourceHooks   Hook[]
   derivedPieces Piece[]
-  deletedAt    DateTime?   @map("deleted_at")
-  createdAt    DateTime    @default(now()) @map("created_at")
+  deletedAt     DateTime?   @map("deleted_at")
+  createdAt     DateTime    @default(now()) @map("created_at")
 
   @@map("scraped_posts")
 }
@@ -892,39 +898,39 @@ model Playbook {
 }
 
 model Carousel {
-  id         String   @id @default(cuid())
-  pieceId    String?  @map("piece_id")
-  piece      Piece?   @relation(fields: [pieceId], references: [id])
-  title      String?
-  archetype  String?
-  caption    String?
-  airtableId String?  @map("airtable_id")
-  slides     Slide[]
-  designSystemId String? @map("design_system_id")
-  status     String?
-  aspect     String?
-  creditsSpent Float   @default(0) @map("credits_spent")
-  runs       CarouselRun[]
-  chatMessages CarouselChatMessage[]
-  createdAt  DateTime @default(now()) @map("created_at")
+  id             String                @id @default(cuid())
+  pieceId        String?               @map("piece_id")
+  piece          Piece?                @relation(fields: [pieceId], references: [id])
+  title          String?
+  archetype      String?
+  caption        String?
+  airtableId     String?               @map("airtable_id")
+  slides         Slide[]
+  designSystemId String?               @map("design_system_id")
+  status         String?
+  aspect         String?
+  creditsSpent   Float                 @default(0) @map("credits_spent")
+  runs           CarouselRun[]
+  chatMessages   CarouselChatMessage[]
+  createdAt      DateTime              @default(now()) @map("created_at")
 
   @@map("carousels")
 }
 
 model Slide {
-  id          String   @id @default(cuid())
-  carouselId  String   @map("carousel_id")
-  carousel    Carousel @relation(fields: [carouselId], references: [id])
-  position    Int?
-  headline    String?
-  body        String?
-  beat        String?
-  status      String?
-  layoutNotes String?  @map("layout_notes")
-  mode        String?
-  locked      Boolean  @default(false)
-  currentVersionId String? @map("current_version_id")
-  versions    SlideVersion[]
+  id               String         @id @default(cuid())
+  carouselId       String         @map("carousel_id")
+  carousel         Carousel       @relation(fields: [carouselId], references: [id])
+  position         Int?
+  headline         String?
+  body             String?
+  beat             String?
+  status           String?
+  layoutNotes      String?        @map("layout_notes")
+  mode             String?
+  locked           Boolean        @default(false)
+  currentVersionId String?        @map("current_version_id")
+  versions         SlideVersion[]
 
   @@map("slides")
 }
@@ -956,19 +962,19 @@ model ReferenceAsset {
 }
 
 model CarouselRun {
-  id           String   @id @default(cuid())
-  carouselId   String   @map("carousel_id")
-  carousel     Carousel @relation(fields: [carouselId], references: [id])
-  mode         String   @default("gated-production")
-  stage        String   @default("intake")
-  status       String   @default("draft")
-  state        Json     @default("{}")
-  settings     Json     @default("{}")
-  creditsSpent Float    @default(0) @map("credits_spent")
+  id           String             @id @default(cuid())
+  carouselId   String             @map("carousel_id")
+  carousel     Carousel           @relation(fields: [carouselId], references: [id])
+  mode         String             @default("gated-production")
+  stage        String             @default("intake")
+  status       String             @default("draft")
+  state        Json               @default("{}")
+  settings     Json               @default("{}")
+  creditsSpent Float              @default(0) @map("credits_spent")
   steps        CarouselRunStep[]
   artifacts    CarouselArtifact[]
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  createdAt    DateTime           @default(now()) @map("created_at")
+  updatedAt    DateTime           @updatedAt @map("updated_at")
 
   @@map("carousel_runs")
 }
@@ -1065,16 +1071,16 @@ model CarouselMemory {
 // get-or-create defensively instead (prefers an existing row with linked pieces over creating a new
 // one) rather than requiring a DB-level cleanup of historical import data.
 model WeeklyPlan {
-  id             String   @id @default(cuid())
-  weekLabel      String?  @map("week_label")
-  startDate      DateTime? @map("start_date")
-  endDate        DateTime? @map("end_date")
-  postingGoal    Int?     @map("posting_goal")
-  instagramGoal  Int?     @map("instagram_goal")
-  instagramDone  Int?     @map("instagram_done")
-  airtableId     String?  @map("airtable_id")
+  id               String           @id @default(cuid())
+  weekLabel        String?          @map("week_label")
+  startDate        DateTime?        @map("start_date")
+  endDate          DateTime?        @map("end_date")
+  postingGoal      Int?             @map("posting_goal")
+  instagramGoal    Int?             @map("instagram_goal")
+  instagramDone    Int?             @map("instagram_done")
+  airtableId       String?          @map("airtable_id")
   productionPieces Piece[]
-  goals          ProductionGoal[]
+  goals            ProductionGoal[]
 
   @@map("weekly_plans")
 }
@@ -1194,28 +1200,28 @@ model AgentMemory {
 // ── DM automation ─────────────────────────────────────────
 
 model Contact {
-  id                 String   @id @default(cuid())
+  id                 String    @id @default(cuid())
   channel            String
-  externalId         String   @map("external_id")
+  externalId         String    @map("external_id")
   username           String?
   name               String?
-  avatarUrl          String?  @map("avatar_url")
-  isFollower         Boolean? @map("is_follower")
+  avatarUrl          String?   @map("avatar_url")
+  isFollower         Boolean?  @map("is_follower")
   followerCheckedAt  DateTime? @map("follower_checked_at")
   email              String?
   phone              String?
-  tags               String[] @default([])
-  customFields       Json     @default("{}") @map("custom_fields")
-  points             Int      @default(0)
-  referralCode       String?  @unique @map("referral_code")
-  referredById       String?  @map("referred_by_id")
+  tags               String[]  @default([])
+  customFields       Json      @default("{}") @map("custom_fields")
+  points             Int       @default(0)
+  referralCode       String?   @unique @map("referral_code")
+  referredById       String?   @map("referred_by_id")
   lastInboundAt      DateTime? @map("last_inbound_at")
-  humanTakeover      Boolean  @default(false) @map("human_takeover")
-  optedOut           Boolean  @default(false) @map("opted_out")
-  trustScore         Int      @default(100) @map("trust_score")
-  sourceAutomationId String?  @map("source_automation_id")
-  sourcePieceId      String?  @map("source_piece_id")
-  createdAt          DateTime @default(now()) @map("created_at")
+  humanTakeover      Boolean   @default(false) @map("human_takeover")
+  optedOut           Boolean   @default(false) @map("opted_out")
+  trustScore         Int       @default(100) @map("trust_score")
+  sourceAutomationId String?   @map("source_automation_id")
+  sourcePieceId      String?   @map("source_piece_id")
+  createdAt          DateTime  @default(now()) @map("created_at")
 
   @@unique([channel, externalId])
   @@index([createdAt])
@@ -1224,35 +1230,35 @@ model Contact {
 }
 
 model Automation {
-  id             String   @id @default(cuid())
-  name           String
-  channel        String   @default("instagram")
-  status         String   @default("draft")
-  triggerType    String   @map("trigger_type")
-  triggerConfig  Json     @default("{}") @map("trigger_config")
-  flow           Json     @default("{\"nodes\":[],\"edges\":[]}")
-  ctaId          String?  @map("cta_id")
-  pieceId        String?  @map("piece_id")
-  followerGate   Boolean  @default(false) @map("follower_gate")
-  triggered      Int      @default(0)
-  delivered      Int      @default(0)
-  converted      Int      @default(0)
-  createdAt      DateTime @default(now()) @map("created_at")
-  updatedAt      DateTime @updatedAt @map("updated_at")
+  id            String   @id @default(cuid())
+  name          String
+  channel       String   @default("instagram")
+  status        String   @default("draft")
+  triggerType   String   @map("trigger_type")
+  triggerConfig Json     @default("{}") @map("trigger_config")
+  flow          Json     @default("{\"nodes\":[],\"edges\":[]}")
+  ctaId         String?  @map("cta_id")
+  pieceId       String?  @map("piece_id")
+  followerGate  Boolean  @default(false) @map("follower_gate")
+  triggered     Int      @default(0)
+  delivered     Int      @default(0)
+  converted     Int      @default(0)
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
 
   @@index([status, channel])
   @@map("automations")
 }
 
 model ConversationState {
-  id            String   @id @default(cuid())
-  contactId     String   @map("contact_id")
-  automationId  String   @map("automation_id")
-  currentNodeId String?  @map("current_node_id")
-  vars          Json     @default("{}")
-  status        String   @default("waiting_input")
+  id            String    @id @default(cuid())
+  contactId     String    @map("contact_id")
+  automationId  String    @map("automation_id")
+  currentNodeId String?   @map("current_node_id")
+  vars          Json      @default("{}")
+  status        String    @default("waiting_input")
   resumeAt      DateTime? @map("resume_at")
-  updatedAt     DateTime @updatedAt @map("updated_at")
+  updatedAt     DateTime  @updatedAt @map("updated_at")
 
   @@index([contactId, status])
   @@index([status, resumeAt])
@@ -1260,31 +1266,31 @@ model ConversationState {
 }
 
 model DmMessage {
-  id                 String   @id @default(cuid())
-  contactId          String   @map("contact_id")
-  direction          String
-  channel             String
-  text               String?
-  payload            Json     @default("{}")
-  externalMessageId  String?  @unique @map("external_message_id")
-  automationId       String?  @map("automation_id")
-  aiGenerated        Boolean  @default(false) @map("ai_generated")
-  status             String   @default("queued")
-  error              String?
-  createdAt          DateTime @default(now()) @map("created_at")
+  id                String   @id @default(cuid())
+  contactId         String   @map("contact_id")
+  direction         String
+  channel           String
+  text              String?
+  payload           Json     @default("{}")
+  externalMessageId String?  @unique @map("external_message_id")
+  automationId      String?  @map("automation_id")
+  aiGenerated       Boolean  @default(false) @map("ai_generated")
+  status            String   @default("queued")
+  error             String?
+  createdAt         DateTime @default(now()) @map("created_at")
 
   @@index([contactId, createdAt])
   @@map("dm_messages")
 }
 
 model WebhookEvent {
-  id          String   @id @default(cuid())
+  id          String    @id @default(cuid())
   source      String
-  externalId  String   @map("external_id")
+  externalId  String    @map("external_id")
   payload     Json
-  status      String   @default("received")
+  status      String    @default("received")
   error       String?
-  receivedAt  DateTime @default(now()) @map("received_at")
+  receivedAt  DateTime  @default(now()) @map("received_at")
   processedAt DateTime? @map("processed_at")
 
   @@unique([source, externalId])
@@ -1320,15 +1326,15 @@ model KnowledgeDoc {
 }
 
 model Contest {
-  id        String   @id @default(cuid())
-  name      String
-  rules     Json     @default("{}")
-  startAt   DateTime? @map("start_at")
-  endAt     DateTime? @map("end_at")
-  prize     String?
-  publicSlug String? @unique @map("public_slug")
-  active    Boolean  @default(false)
-  createdAt DateTime @default(now()) @map("created_at")
+  id         String    @id @default(cuid())
+  name       String
+  rules      Json      @default("{}")
+  startAt    DateTime? @map("start_at")
+  endAt      DateTime? @map("end_at")
+  prize      String?
+  publicSlug String?   @unique @map("public_slug")
+  active     Boolean   @default(false)
+  createdAt  DateTime  @default(now()) @map("created_at")
 
   @@map("contests")
 }
@@ -1348,15 +1354,15 @@ model PointsEvent {
 }
 
 model Broadcast {
-  id            String   @id @default(cuid())
+  id            String    @id @default(cuid())
   name          String
-  audience      Json     @default("{}")
-  message       Json     @default("{}")
+  audience      Json      @default("{}")
+  message       Json      @default("{}")
   scheduledAt   DateTime? @map("scheduled_at")
-  status        String   @default("draft")
-  eligibleCount Int      @default(0) @map("eligible_count")
-  sentCount     Int      @default(0) @map("sent_count")
-  createdAt     DateTime @default(now()) @map("created_at")
+  status        String    @default("draft")
+  eligibleCount Int       @default(0) @map("eligible_count")
+  sentCount     Int       @default(0) @map("sent_count")
+  createdAt     DateTime  @default(now()) @map("created_at")
 
   @@index([status, scheduledAt])
   @@map("broadcasts")
@@ -1383,12 +1389,12 @@ model Course {
 }
 
 model CourseEnrollment {
-  id        String   @id @default(cuid())
-  contactId String   @map("contact_id")
-  courseId  String   @map("course_id")
-  progress  Json     @default("{}")
+  id        String    @id @default(cuid())
+  contactId String    @map("contact_id")
+  courseId  String    @map("course_id")
+  progress  Json      @default("{}")
   nextAt    DateTime? @map("next_at")
-  createdAt DateTime @default(now()) @map("created_at")
+  createdAt DateTime  @default(now()) @map("created_at")
 
   @@unique([contactId, courseId])
   @@map("course_enrollments")
@@ -1450,12 +1456,12 @@ model OutboundWebhook {
 }
 
 model PaymentLink {
-  id           String   @id @default(cuid())
-  name         String
-  stripePriceId String? @map("stripe_price_id")
-  url          String
-  active       Boolean  @default(true)
-  createdAt    DateTime @default(now()) @map("created_at")
+  id            String   @id @default(cuid())
+  name          String
+  stripePriceId String?  @map("stripe_price_id")
+  url           String
+  active        Boolean  @default(true)
+  createdAt     DateTime @default(now()) @map("created_at")
 
   @@map("payment_links")
 }
@@ -1499,16 +1505,16 @@ model RecycleQueue {
 // ── AI fields engine (Airtable-style AI fields, apply on one row or a selection) ──
 
 model AiFieldDefinition {
-  id         String   @id
+  id         String         @id
   entity     String
   key        String
   label      String
-  outputType String   @map("output_type")
-  options    String[] @default([])
+  outputType String         @map("output_type")
+  options    String[]       @default([])
   prompt     String
-  model      String   @default("haiku")
-  active     Boolean  @default(true)
-  createdAt  DateTime @default(now()) @map("created_at")
+  model      String         @default("haiku")
+  active     Boolean        @default(true)
+  createdAt  DateTime       @default(now()) @map("created_at")
   values     AiFieldValue[]
 
   @@unique([entity, key])
@@ -1516,15 +1522,15 @@ model AiFieldDefinition {
 }
 
 model AiFieldValue {
-  fieldId    String   @map("field_id")
+  fieldId    String            @map("field_id")
   field      AiFieldDefinition @relation(fields: [fieldId], references: [id], onDelete: Cascade)
   entity     String
-  entityId   String   @map("entity_id")
+  entityId   String            @map("entity_id")
   value      Json?
   reason     String?
-  status     String?  @default("done")
-  agentRunId String?  @map("agent_run_id")
-  computedAt DateTime @default(now()) @map("computed_at")
+  status     String?           @default("done")
+  agentRunId String?           @map("agent_run_id")
+  computedAt DateTime          @default(now()) @map("computed_at")
 
   @@id([fieldId, entityId])
   @@index([entity, entityId])
@@ -1553,6 +1559,7 @@ enum BizClientStatus {
   pause
   churn
 }
+
 enum BizProjectStatus {
   idee
   en_cours
@@ -1560,6 +1567,7 @@ enum BizProjectStatus {
   termine
   annule
 }
+
 enum BizTaskStatus {
   a_faire
   en_cours
@@ -1567,88 +1575,97 @@ enum BizTaskStatus {
   fait
   annule
 }
+
 enum BizTaskPriority {
   basse
   normale
   haute
   urgente
 }
+
 enum BizTaskSource {
   manuel
   agent
   calendrier
 }
+
 enum BizPaymentStatus {
   attendu
   paye
   en_retard
   annule
 }
+
 enum BizAlertType {
   paiement_retard
   tache_bloquee
   echeance_proche
   anomalie
 }
+
 enum BizAlertSeverity {
   info
   attention
   critique
 }
+
 enum BizCalendarSource {
   google
   manuel
 }
 
 model BizClient {
-  id         String          @id @default(cuid())
-  name       String          @map("nom")
-  status     BizClientStatus @default(prospect) @map("statut")
-  mrrCents   Int             @default(0) @map("mrr_cents")
-  startDate  DateTime        @map("date_debut")
-  endDate    DateTime?       @map("date_fin")
-  notes      String?
-  createdAt  DateTime        @default(now()) @map("created_at")
-  updatedAt  DateTime        @updatedAt @map("updated_at")
-  projects   BizProject[]
-  tasks      BizTask[]
-  payments   BizPayment[]
-  events     BizCalendarEvent[]
+  id        String             @id @default(cuid())
+  name      String             @map("nom")
+  status    BizClientStatus    @default(prospect) @map("statut")
+  mrrCents  Int                @default(0) @map("mrr_cents")
+  startDate DateTime           @map("date_debut")
+  endDate   DateTime?          @map("date_fin")
+  notes     String?
+  createdAt DateTime           @default(now()) @map("created_at")
+  updatedAt DateTime           @updatedAt @map("updated_at")
+  projects  BizProject[]
+  tasks     BizTask[]
+  payments  BizPayment[]
+  events    BizCalendarEvent[]
+
   @@map("biz_clients")
 }
 
 model BizProject {
-  id         String           @id @default(cuid())
-  clientId   String?          @map("client_id")
-  name       String           @map("nom")
-  status     BizProjectStatus @default(idee) @map("statut")
-  startDate  DateTime         @map("date_debut")
-  dueDate    DateTime?        @map("date_echeance")
-  owner      String           @default("Gabriel")
-  createdAt  DateTime         @default(now()) @map("created_at")
-  updatedAt  DateTime         @updatedAt @map("updated_at")
-  client     BizClient?       @relation(fields: [clientId], references: [id])
-  tasks      BizTask[]
+  id        String           @id @default(cuid())
+  clientId  String?          @map("client_id")
+  name      String           @map("nom")
+  status    BizProjectStatus @default(idee) @map("statut")
+  startDate DateTime         @map("date_debut")
+  dueDate   DateTime?        @map("date_echeance")
+  owner     String           @default("Gabriel")
+  createdAt DateTime         @default(now()) @map("created_at")
+  updatedAt DateTime         @updatedAt @map("updated_at")
+  client    BizClient?       @relation(fields: [clientId], references: [id])
+  tasks     BizTask[]
+
   @@index([clientId])
   @@map("biz_projects")
 }
 
 model BizTask {
-  id          String          @id @default(cuid())
-  projectId   String?         @map("project_id")
-  clientId    String?         @map("client_id")
-  title       String          @map("titre")
+  id          String             @id @default(cuid())
+  projectId   String?            @map("project_id")
+  clientId    String?            @map("client_id")
+  title       String             @map("titre")
   description String?
-  status      BizTaskStatus   @default(a_faire) @map("statut")
-  priority    BizTaskPriority @default(normale) @map("priorite")
-  dueDate     DateTime?       @map("echeance")
-  source      BizTaskSource   @default(manuel)
-  createdAt   DateTime        @default(now()) @map("created_at")
-  updatedAt   DateTime        @updatedAt @map("updated_at")
-  completedAt DateTime?       @map("completed_at")
-  project     BizProject?     @relation(fields: [projectId], references: [id])
-  client      BizClient?      @relation(fields: [clientId], references: [id])
+  status      BizTaskStatus      @default(a_faire) @map("statut")
+  priority    BizTaskPriority    @default(normale) @map("priorite")
+  dueDate     DateTime?          @map("echeance")
+  source      BizTaskSource      @default(manuel)
+  createdAt   DateTime           @default(now()) @map("created_at")
+  updatedAt   DateTime           @updatedAt @map("updated_at")
+  completedAt DateTime?          @map("completed_at")
+  project     BizProject?        @relation(fields: [projectId], references: [id])
+  client      BizClient?         @relation(fields: [clientId], references: [id])
   events      BizCalendarEvent[]
+
   @@index([status, dueDate])
   @@index([projectId])
   @@index([clientId])
@@ -1666,6 +1683,7 @@ model BizPayment {
   description String
   createdAt   DateTime         @default(now()) @map("created_at")
   client      BizClient        @relation(fields: [clientId], references: [id])
+
   @@index([clientId, status])
   @@map("biz_payments")
 }
@@ -1680,6 +1698,7 @@ model BizAlert {
   resolved    Boolean          @default(false) @map("resolu")
   createdAt   DateTime         @default(now()) @map("created_at")
   resolvedAt  DateTime?        @map("resolved_at")
+
   @@index([resolved, createdAt])
   @@map("biz_alerts")
 }
@@ -1696,6 +1715,7 @@ model BizCalendarEvent {
   createdAt  DateTime          @default(now()) @map("created_at")
   client     BizClient?        @relation(fields: [clientId], references: [id])
   task       BizTask?          @relation(fields: [taskId], references: [id])
+
   @@index([start])
   @@index([taskId])
   @@map("biz_calendar_events")
@@ -1713,6 +1733,7 @@ model LifeCharacter {
   meta        Json     @default("{}")
   createdAt   DateTime @default(now()) @map("created_at")
   updatedAt   DateTime @updatedAt @map("updated_at")
+
   @@map("life_character")
 }
 
@@ -1720,110 +1741,116 @@ model LifeXpEvent {
   id          String   @id
   sourceType  String   @map("source_type")
   sourceId    String   @map("source_id")
-  xpDelta    Int      @map("xp_delta")
+  xpDelta     Int      @map("xp_delta")
   pointsDelta Int      @map("points_delta")
   domain      String
   verified    Boolean  @default(false)
   reason      String
   createdAt   DateTime @default(now()) @map("created_at")
+
   @@unique([sourceType, sourceId])
   @@map("life_xp_events")
 }
 
 model LifeCast {
-  id           String   @id
-  key          String   @unique
-  name         String
-  title        String
-  circle       String
-  domain       String
-  inspiration  String?
-  voice        String
-  frameworks   Json     @default("{}")
-  triggers     Json     @default("[]")
-  affinity     Int      @default(0)
-  unlockLevel  Int      @default(1) @map("unlock_level")
-  portraitUrl  String?  @map("portrait_url")
-  playlistUrl  String?  @map("playlist_url")
-  active       Boolean  @default(true)
-  createdAt    DateTime @default(now()) @map("created_at")
+  id          String   @id
+  key         String   @unique
+  name        String
+  title       String
+  circle      String
+  domain      String
+  inspiration String?
+  voice       String
+  frameworks  Json     @default("{}")
+  triggers    Json     @default("[]")
+  affinity    Int      @default(0)
+  unlockLevel Int      @default(1) @map("unlock_level")
+  portraitUrl String?  @map("portrait_url")
+  playlistUrl String?  @map("playlist_url")
+  active      Boolean  @default(true)
+  createdAt   DateTime @default(now()) @map("created_at")
+
   @@map("life_cast")
 }
 
 model LifeChallengeTemplate {
-  id          String  @id
-  key         String  @unique
-  titleSeed   String  @map("title_seed")
-  description String
-  castKey     String  @map("cast_key")
-  domain      String
-  discomfort  Int
-  proof       String
+  id           String  @id
+  key          String  @unique
+  titleSeed    String  @map("title_seed")
+  description  String
+  castKey      String  @map("cast_key")
+  domain       String
+  discomfort   Int
+  proof        String
   verification String
-  xp          Int
-  points      Int
-  windowHours Int     @map("window_hours")
-  conditions  Json    @default("{}")
-  active      Boolean @default(true)
+  xp           Int
+  points       Int
+  windowHours  Int     @map("window_hours")
+  conditions   Json    @default("{}")
+  active       Boolean @default(true)
+
   @@map("life_challenge_templates")
 }
 
 model LifeMission {
-  id                  String   @id
+  id                  String          @id
   title               String
   brief               String
-  giverKey            String   @map("giver_key")
+  giverKey            String          @map("giver_key")
   type                String
   domain              String
   source              String
-  challengeTemplateId String?  @map("challenge_template_id")
-  entityLink          String?  @map("entity_link")
+  challengeTemplateId String?         @map("challenge_template_id")
+  entityLink          String?         @map("entity_link")
   proof               String
-  xpReward            Int      @map("xp_reward")
-  pointsReward        Int      @map("points_reward")
-  status              String   @default("proposed")
-  expiresAt           DateTime? @map("expires_at")
-  verified            Boolean  @default(false)
-  createdAt           DateTime @default(now()) @map("created_at")
-  acceptedAt          DateTime? @map("accepted_at")
-  completedAt         DateTime? @map("completed_at")
+  xpReward            Int             @map("xp_reward")
+  pointsReward        Int             @map("points_reward")
+  status              String          @default("proposed")
+  expiresAt           DateTime?       @map("expires_at")
+  verified            Boolean         @default(false)
+  createdAt           DateTime        @default(now()) @map("created_at")
+  acceptedAt          DateTime?       @map("accepted_at")
+  completedAt         DateTime?       @map("completed_at")
   location            Json?
-  imageUrl            String?  @map("image_url")
-  placeId             String?  @map("place_id")
-  mapType             String?  @map("map_type")
-  regionKey           String?  @map("region_key")
-  bounty              Boolean  @default(false)
-  place               LifePlace? @relation(fields: [placeId], references: [id], onDelete: SetNull)
-  region              LifeRegion? @relation(fields: [regionKey], references: [key], onDelete: SetNull)
+  imageUrl            String?         @map("image_url")
+  placeId             String?         @map("place_id")
+  mapType             String?         @map("map_type")
+  regionKey           String?         @map("region_key")
+  bounty              Boolean         @default(false)
+  place               LifePlace?      @relation(fields: [placeId], references: [id], onDelete: SetNull)
+  region              LifeRegion?     @relation(fields: [regionKey], references: [key], onDelete: SetNull)
   spawnSlots          LifeSpawnSlot[]
+
   @@index([status, expiresAt])
   @@map("life_missions")
 }
 
 model LifeHabit {
-  id                    String   @id
-  key                   String?  @unique
-  name                  String
-  category              String
-  cadence               String
-  pointsPerCompletion   Int      @map("points_per_completion")
-  xpPerCompletion       Int      @map("xp_per_completion")
-  proof                 String
-  castKey               String?  @map("cast_key")
-  active                Boolean  @default(true)
-  rules                 Json     @default("{}")
-  createdAt             DateTime @default(now()) @map("created_at")
+  id                  String   @id
+  key                 String?  @unique
+  name                String
+  category            String
+  cadence             String
+  pointsPerCompletion Int      @map("points_per_completion")
+  xpPerCompletion     Int      @map("xp_per_completion")
+  proof               String
+  castKey             String?  @map("cast_key")
+  active              Boolean  @default(true)
+  rules               Json     @default("{}")
+  createdAt           DateTime @default(now()) @map("created_at")
+
   @@map("life_habits")
 }
 
 model LifeHabitLog {
-  id         String   @id
-  habitId    String   @map("habit_id")
-  day        DateTime @db.Date
-  captureId  String?  @map("capture_id")
-  note       String?
-  verified   Boolean  @default(false)
-  createdAt  DateTime @default(now()) @map("created_at")
+  id        String   @id
+  habitId   String   @map("habit_id")
+  day       DateTime @db.Date
+  captureId String?  @map("capture_id")
+  note      String?
+  verified  Boolean  @default(false)
+  createdAt DateTime @default(now()) @map("created_at")
+
   @@unique([habitId, day])
   @@map("life_habit_logs")
 }
@@ -1838,8 +1865,85 @@ model LifeCapture {
   lat        Float?
   lng        Float?
   usedFor    Json     @default("[]") @map("used_for")
+  dailyProof Boolean  @default(false) @map("daily_proof")
   createdAt  DateTime @default(now()) @map("created_at")
+
   @@map("life_captures")
+}
+
+model LifeProgram {
+  id         String   @id
+  startDay   DateTime @map("start_day") @db.Date
+  lengthDays Int      @map("length_days")
+  status     String   @default("active")
+  createdAt  DateTime @default(now()) @map("created_at")
+
+  @@index([status])
+  @@map("life_programs")
+}
+
+model LifeDirection {
+  campaignKey String   @id @map("campaign_key")
+  line        String   @default("")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@map("life_directions")
+}
+
+model LifeMorningStep {
+  id      String  @id
+  label   String
+  why     String?
+  hard    Boolean @default(false)
+  icon    String  @default("Circle")
+  habitId String? @map("habit_id")
+  sort    Int     @default(0)
+  active  Boolean @default(true)
+
+  @@index([active, sort])
+  @@map("life_morning_steps")
+}
+
+model LifeMorningLog {
+  id     String   @id
+  day    DateTime @db.Date
+  stepId String   @map("step_id")
+  doneAt DateTime @default(now()) @map("done_at")
+
+  @@unique([day, stepId])
+  @@map("life_morning_logs")
+}
+
+model LifeDayPlan {
+  day         DateTime  @id @db.Date
+  goalsReadAt DateTime? @map("goals_read_at")
+  plannedAt   DateTime? @map("planned_at")
+
+  @@map("life_day_plans")
+}
+
+model LifeDayAction {
+  id       String    @id
+  day      DateTime  @db.Date
+  position Int
+  title    String
+  source   String    @default("manual")
+  refId    String?   @map("ref_id")
+  doneAt   DateTime? @map("done_at")
+
+  @@unique([day, position])
+  @@index([day])
+  @@map("life_day_actions")
+}
+
+model LifeDayScore {
+  day      DateTime  @id @db.Date
+  pct      Int       @default(0)
+  parts    Json      @default("{}")
+  counts   Boolean   @default(false)
+  closedAt DateTime? @map("closed_at")
+
+  @@map("life_day_scores")
 }
 
 model LifeCaptureImage {
@@ -1847,22 +1951,25 @@ model LifeCaptureImage {
   mime      String
   bytes     Bytes
   createdAt DateTime @default(now()) @map("created_at")
+
   @@map("life_capture_images")
 }
 
 model LifeRivalScore {
-  rivalKey   String   @id @map("rival_key")
-  points     Int      @default(0)
-  updatedAt  DateTime @updatedAt @map("updated_at")
+  rivalKey  String   @id @map("rival_key")
+  points    Int      @default(0)
+  updatedAt DateTime @updatedAt @map("updated_at")
+
   @@map("life_rival_scores")
 }
 
 model LifeRivalEvent {
-  id         String   @id
-  rivalKey   String   @map("rival_key")
-  reasonKey  String   @unique @map("reason_key")
-  points     Int
-  createdAt  DateTime @default(now()) @map("created_at")
+  id        String   @id
+  rivalKey  String   @map("rival_key")
+  reasonKey String   @unique @map("reason_key")
+  points    Int
+  createdAt DateTime @default(now()) @map("created_at")
+
   @@map("life_rival_events")
 }
 
@@ -1878,6 +1985,7 @@ model LifeCastChatter {
   scheduledAt DateTime  @map("scheduled_at")
   seenAt      DateTime? @map("seen_at")
   createdAt   DateTime  @default(now()) @map("created_at")
+
   @@unique([day, threadKey, speakerKey])
   @@index([scheduledAt, seenAt])
   @@map("life_cast_chatter")
@@ -1886,106 +1994,113 @@ model LifeCastChatter {
 model LifePulseRun {
   slot      String   @id
   createdAt DateTime @default(now()) @map("created_at")
+
   @@map("life_pulse_runs")
 }
 
 model LifeRegion {
-  key       String @id
+  key       String        @id
   name      String
-  tagline   String @default("")
+  tagline   String        @default("")
   lat       Float
   lng       Float
-  approx    Boolean @default(true)
-  createdAt DateTime @default(now()) @map("created_at")
+  approx    Boolean       @default(true)
+  createdAt DateTime      @default(now()) @map("created_at")
   places    LifePlace[]
   missions  LifeMission[]
+
   @@map("life_regions")
 }
 
 model LifePlace {
-  id             String @id
-  name           String
-  mapType        String @map("map_type")
-  lat            Float
-  lng            Float
-  regionKey      String? @map("region_key")
-  source         String @default("manual")
-  googlePlaceId  String? @unique @map("google_place_id")
-  rating         Float?
-  favorite       Boolean @default(false)
-  visitedCount   Int @default(0) @map("visited_count")
-  lastVisitedAt  DateTime? @map("last_visited_at")
-  createdAt      DateTime @default(now()) @map("created_at")
-  pinType        String? @map("pin_type")
-  zoneKey        String? @map("zone_key")
-  rarity         String?
-  collectionKey  String? @map("collection_key")
-  region         LifeRegion? @relation(fields: [regionKey], references: [key], onDelete: SetNull)
-  missions       LifeMission[]
-  visits         LifePlaceVisit[]
+  id            String           @id
+  name          String
+  mapType       String           @map("map_type")
+  lat           Float
+  lng           Float
+  regionKey     String?          @map("region_key")
+  source        String           @default("manual")
+  googlePlaceId String?          @unique @map("google_place_id")
+  rating        Float?
+  favorite      Boolean          @default(false)
+  visitedCount  Int              @default(0) @map("visited_count")
+  lastVisitedAt DateTime?        @map("last_visited_at")
+  createdAt     DateTime         @default(now()) @map("created_at")
+  pinType       String?          @map("pin_type")
+  zoneKey       String?          @map("zone_key")
+  rarity        String?
+  collectionKey String?          @map("collection_key")
+  region        LifeRegion?      @relation(fields: [regionKey], references: [key], onDelete: SetNull)
+  missions      LifeMission[]
+  visits        LifePlaceVisit[]
+
   @@map("life_places")
 }
 
 model LifePlaceVisit {
-  id        String   @id
-  placeId   String   @map("place_id")
-  day       DateTime @db.Date
+  id        String    @id
+  placeId   String    @map("place_id")
+  day       DateTime  @db.Date
   lat       Float
   lng       Float
-  verified  Boolean  @default(false)
-  captureId String?  @map("capture_id")
-  createdAt DateTime @default(now()) @map("created_at")
+  verified  Boolean   @default(false)
+  captureId String?   @map("capture_id")
+  createdAt DateTime  @default(now()) @map("created_at")
   place     LifePlace @relation(fields: [placeId], references: [id], onDelete: Cascade)
+
   @@unique([placeId, day])
   @@map("life_place_visits")
 }
 
 model LifeSpawnSlot {
-  id         String @id
-  day        DateTime @db.Date
-  plannedAt  DateTime @map("planned_at")
+  id         String       @id
+  day        DateTime     @db.Date
+  plannedAt  DateTime     @map("planned_at")
   kind       String
-  consumedAt DateTime? @map("consumed_at")
-  missionId  String? @map("mission_id")
-  source     String @default("director")
+  consumedAt DateTime?    @map("consumed_at")
+  missionId  String?      @map("mission_id")
+  source     String       @default("director")
   mission    LifeMission? @relation(fields: [missionId], references: [id], onDelete: SetNull)
+
   @@unique([day, plannedAt, kind])
   @@index([plannedAt, consumedAt])
   @@map("life_spawn_slots")
 }
 
 model LifeStoryMission {
-  id           String    @id
-  key          String    @unique
-  chapter      Int
-  titleSeed    String    @map("title_seed")
-  giverKey     String    @map("giver_key")
-  domain       String
-  proof        String
-  xp           Int
-  points       Int
-  description  String
-  completesWhen Json     @map("completes_when")
-  proofData     Json?    @map("proof_data")
-  status       String    @default("locked")
-  completedAt  DateTime? @map("completed_at")
-  createdAt    DateTime  @default(now()) @map("created_at")
+  id            String    @id
+  key           String    @unique
+  chapter       Int
+  titleSeed     String    @map("title_seed")
+  giverKey      String    @map("giver_key")
+  domain        String
+  proof         String
+  xp            Int
+  points        Int
+  description   String
+  completesWhen Json      @map("completes_when")
+  proofData     Json?     @map("proof_data")
+  status        String    @default("locked")
+  completedAt   DateTime? @map("completed_at")
+  createdAt     DateTime  @default(now()) @map("created_at")
+
   @@index([chapter, status])
   @@map("life_story_missions")
 }
 
 model LifeGoal {
-  id           String   @id
-  key          String   @unique
-  metric       String
-  target       Float
-  direction    String
-  horizonMonths Int     @map("horizon_months")
-  castKey      String   @map("cast_key")
-  note         String?
-  status       String   @default("active")
-  createdAt    DateTime @default(now()) @map("created_at")
-  updatedAt    DateTime @updatedAt @map("updated_at")
+  id            String   @id
+  key           String   @unique
+  metric        String
+  target        Float
+  direction     String
+  horizonMonths Int      @map("horizon_months")
+  castKey       String   @map("cast_key")
+  note          String?
+  status        String   @default("active")
+  createdAt     DateTime @default(now()) @map("created_at")
+  updatedAt     DateTime @updatedAt @map("updated_at")
+
   @@index([metric, status])
   @@map("life_goals")
 }
@@ -1994,6 +2109,7 @@ model LifeProtocolRun {
   day       DateTime @id @db.Date
   habitKeys Json     @map("habit_keys")
   createdAt DateTime @default(now()) @map("created_at")
+
   @@map("life_protocol_runs")
 }
 
@@ -2005,38 +2121,42 @@ model LifeNewsSource {
   weight    Int      @default(1)
   active    Boolean  @default(true)
   createdAt DateTime @default(now()) @map("created_at")
+
   @@map("life_news_sources")
 }
 
 model LifeNewsItem {
-  id            String    @id
-  sourceId      String    @map("source_id")
-  url           String    @unique
-  title         String
-  publishedAt   DateTime? @map("published_at")
-  rawSummary    String?   @map("raw_summary")
-  score         Int       @default(0)
-  headline      String?
-  whyItMatters  String?   @map("why_it_matters")
-  tags          Json      @default("[]")
-  state         String    @default("new")
-  createdAt     DateTime  @default(now()) @map("created_at")
+  id           String    @id
+  sourceId     String    @map("source_id")
+  url          String    @unique
+  title        String
+  publishedAt  DateTime? @map("published_at")
+  rawSummary   String?   @map("raw_summary")
+  score        Int       @default(0)
+  headline     String?
+  whyItMatters String?   @map("why_it_matters")
+  tags         Json      @default("[]")
+  state        String    @default("new")
+  createdAt    DateTime  @default(now()) @map("created_at")
+
   @@index([state, publishedAt])
   @@map("life_news_items")
 }
 
 model LifeBadge {
-  id          String   @id
-  key         String   @unique
+  id          String @id
+  key         String @unique
   name        String
   description String
   icon        String
+
   @@map("life_badges")
 }
 
 model LifeBadgeAward {
   badgeId   String   @id @map("badge_id")
   awardedAt DateTime @default(now()) @map("awarded_at")
+
   @@map("life_badge_awards")
 }
 
@@ -2046,5 +2166,6 @@ model LifePushSubscription {
   keys        Json
   deviceLabel String?  @map("device_label")
   createdAt   DateTime @default(now()) @map("created_at")
+
   @@map("life_push_subscriptions")
 }

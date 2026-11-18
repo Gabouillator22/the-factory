@@ -38,9 +38,9 @@ function localHour(date = new Date()) {
 /** Quiet hours 21:00 to 06:00 local (Gabriel sleeps at 21:00). */
 export function inQuietHours(date = new Date()) { const h = localHour(date); return h >= 21 || h < 6; }
 
-const CRITICAL = new Set<string>(["cast_call", "level_up"]);
-const LABELS: Record<string, string> = { cast_call: "Incoming call", mission_proposed: "New mission", cast_message: "Message", level_up: "LEVEL UP", news_breaking: "Breaking", streak_risk: "Streak check", weekly_bulletin: "The Weekly", morning_brief: "Morning brief" };
-const URLS: Record<string, string> = { cast_call: "/missions", mission_proposed: "/missions", cast_message: "/cast", level_up: "/character", news_breaking: "/newsroom", weekly_bulletin: "/news", morning_brief: "/today" };
+const CRITICAL = new Set<string>(["cast_call", "level_up", "daily_wake"]);
+const LABELS: Record<string, string> = { cast_call: "Incoming call", mission_proposed: "New mission", cast_message: "Message", level_up: "LEVEL UP", news_breaking: "Breaking", streak_risk: "Streak check", weekly_bulletin: "The Weekly", morning_brief: "Morning brief", daily_wake: "Morning is open", plan_tomorrow: "Plan tomorrow's five", five_left: "Today's five" };
+const URLS: Record<string, string> = { cast_call: "/missions", mission_proposed: "/missions", cast_message: "/cast", level_up: "/character", news_breaking: "/newsroom", weekly_bulletin: "/news", morning_brief: "/today", daily_wake: "/today?sheet=morning", plan_tomorrow: "/today?sheet=five&tab=tomorrow", five_left: "/today?sheet=five" };
 
 /** Pushes notifications created since the last cursor. Held during quiet hours (except critical kinds), then delivered together. */
 export async function deliverNewNotifications() {

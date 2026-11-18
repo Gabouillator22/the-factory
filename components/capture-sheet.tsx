@@ -4,7 +4,7 @@ import { mutate } from "swr";
 import { Camera, Check, ImageIcon, RefreshCw, X } from "lucide-react";
 import { useGtaOverlayStore } from "../lib/gta/overlay-store";
 
-export type CaptureDetail = { kind?: string; missionId?: string; habitId?: string; phase?: "start" | "proof"; title?: string };
+export type CaptureDetail = { kind?: string; missionId?: string; habitId?: string; phase?: "start" | "proof"; title?: string; dailyProof?: boolean };
 type Suggestion = { type: "habit" | "mission"; id: string; label: string; confidence: number };
 type Capture = { id: string; kind: string; confidence: number | string; analysis: { suggestions?: Suggestion[]; flags?: string[]; phase?: string; error?: string; extracted?: Record<string, unknown> } };
 type Step = "pick" | "busy" | "result" | "done";
@@ -63,6 +63,17 @@ export function CaptureSheet() {
       const response = await fetch("/api/lifesium/captures", { method: "POST", body: form });
       const body = await response.json();
       if (!response.ok) throw new Error(body.error || "The photo could not be checked.");
+      if (ctx.dailyProof) {
+        const proofResponse = await fetch("/api/lifesium/day/proof", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ captureId: body.id }) });
+        const proofBody = await proofResponse.json();
+        if (!proofResponse.ok) throw new Error(proofBody.error || "Today's proof could not be saved.");
+        setSummary(["Today's proof saved."]);
+        setStep("done");
+        void mutate(() => true);
+        window.dispatchEvent(new Event("factory:daily-proof-updated"));
+        window.setTimeout(() => setOpen(false), 1800);
+        return;
+      }
       setCapture(body);
       setPicked((body.analysis?.suggestions || []).filter((s: Suggestion) => s.confidence >= 0.6).map((s: Suggestion) => `${s.type}:${s.id}`));
       setStep("result");
