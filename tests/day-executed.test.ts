@@ -1,14 +1,16 @@
 import assert from "node:assert/strict";
 import { countingStreak, dayExecuted, programAverage, programDay, tierFor } from "../lib/lifesium/day-executed";
 
-const full = dayExecuted({ goals: { done: 1, total: 1 }, morning: { done: 4, total: 4 }, actions: { done: 5, total: 5 } });
+const full = dayExecuted({ body: { done: 1, total: 1 }, morning: { done: 4, total: 4 }, actions: { done: 5, total: 5 } });
 assert.deepEqual([full.pct, full.counts], [100, true]);
-assert.equal(dayExecuted({ goals: { done: 1, total: 1 }, morning: { done: 0, total: 4 }, actions: { done: 0, total: 5 } }).pct, 33, "one part done = 33%");
-const partial = dayExecuted({ goals: { done: 1, total: 1 }, morning: { done: 2, total: 4 }, actions: { done: 5, total: 5 } });
+assert.equal(dayExecuted({ body: { done: 1, total: 1 }, morning: { done: 0, total: 4 }, actions: { done: 0, total: 5 } }).pct, 33, "one part done = 33%");
+const partial = dayExecuted({ body: { done: 1, total: 1 }, morning: { done: 2, total: 4 }, actions: { done: 5, total: 5 } });
 assert.equal(partial.pct, 83);
 assert.equal(partial.counts, false, "one unfinished part: the day does not count");
-assert.equal(dayExecuted({ goals: { done: 1, total: 1 }, morning: { done: 4, total: 4 }, actions: { done: 0, total: 0 } }).counts, false, "an unplanned day never counts");
-assert.equal(dayExecuted({ goals: { done: 9, total: 1 }, morning: { done: -3, total: 4 }, actions: { done: 5, total: 5 } }).parts.morning, 0, "values are clamped");
+assert.equal(dayExecuted({ body: { done: 1, total: 1 }, morning: { done: 4, total: 4 }, actions: { done: 0, total: 0 } }).counts, false, "an unplanned day never counts");
+assert.equal(dayExecuted({ body: { done: 0, total: 0 }, morning: { done: 4, total: 4 }, actions: { done: 5, total: 5 } }).counts, false, "a missing body plan cannot count as a completed day");
+assert.equal(dayExecuted({ body: { done: 0, total: 0 }, morning: { done: 4, total: 4 }, actions: { done: 5, total: 5 } }).pct, 67, "an unplanned body part contributes zero until it is planned");
+assert.equal(dayExecuted({ body: { done: 9, total: 1 }, morning: { done: -3, total: 4 }, actions: { done: 5, total: 5 } }).parts.morning, 0, "values are clamped");
 assert.deepEqual(programDay("2026-11-18", "2026-11-17", "2026-12-31"), { day: 2, total: 45, started: true, finished: false });
 assert.equal(programDay("2027-01-02", "2026-11-17", "2026-12-31").finished, true);
 assert.equal(programDay("2026-11-10", "2026-11-17", "2026-12-31").started, false);

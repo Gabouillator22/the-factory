@@ -1,10 +1,10 @@
 // "Day executed": the one number of the day (545-style loop adapted to L.Y.F.E).
-// Three parts: the goals review, the morning steps, the five actions. Each PART weighs a third
+// Three parts: Today's 5, the morning protocol, and Body. Each PART weighs a third
 // (the reference shows 33% with one part complete), items share their part's third.
 // The percentage moves continuously; the day only COUNTS (streak, Perfect Day) when all three parts are complete.
 export type Part = { done: number; total: number };
-export type DayInput = { goals: Part; morning: Part; actions: Part };
-export type DayExecuted = { pct: number; counts: boolean; parts: { goals: number; morning: number; actions: number }; done: number; total: number };
+export type DayInput = { morning: Part; actions: Part; body: Part };
+export type DayExecuted = { pct: number; counts: boolean; parts: { morning: number; actions: number; body: number }; done: number; total: number };
 
 const clamp = (part: Part): Part => {
   const total = Math.max(0, Math.floor(part.total));
@@ -13,13 +13,13 @@ const clamp = (part: Part): Part => {
 const ratio = (part: Part) => (part.total === 0 ? 0 : part.done / part.total);
 
 export function dayExecuted(input: DayInput): DayExecuted {
-  const goals = clamp(input.goals), morning = clamp(input.morning), actions = clamp(input.actions);
-  const total = goals.total + morning.total + actions.total;
-  const done = goals.done + morning.done + actions.done;
-  // A part with nothing planned cannot be completed, so an unplanned day never counts.
-  const counts = [goals, morning, actions].every((part) => part.total > 0 && part.done === part.total);
-  const pct = Math.round(((ratio(goals) + ratio(morning) + ratio(actions)) / 3) * 100);
-  return { pct, counts, parts: { goals: ratio(goals), morning: ratio(morning), actions: ratio(actions) }, done, total };
+  const morning = clamp(input.morning), actions = clamp(input.actions), body = clamp(input.body);
+  const total = morning.total + actions.total + body.total;
+  const done = morning.done + actions.done + body.done;
+  // An unplanned part cannot count as completed; setup is intentionally not a scoring part.
+  const counts = [morning, actions, body].every((part) => part.total > 0 && part.done === part.total);
+  const pct = Math.round(((ratio(actions) + ratio(morning) + ratio(body)) / 3) * 100);
+  return { pct, counts, parts: { morning: ratio(morning), actions: ratio(actions), body: ratio(body) }, done, total };
 }
 
 // "Day 12 of 180": position inside a program window, in Bangkok calendar days.

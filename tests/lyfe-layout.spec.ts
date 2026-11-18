@@ -29,6 +29,10 @@ async function main() {
       assert.ok(result.scrollWidth <= result.innerWidth, `${route} overflows at ${width}px: ${result.scrollWidth}px`);
       assert.equal(result.tabVisible, result.mobile, `${route} tab bar visibility is wrong at ${width}px`);
       if (result.mobile) assert.ok(result.contentBottom <= result.tabTop + 1, `${route} content overlaps tab bar at ${width}px`);
+      if (route === "/today" && (width === 390 || width === 1440)) {
+        const closeSetup = page.locator(".lyfe-setup").locator("xpath=ancestor::section[@role='dialog']").getByRole("button", { name: "Close" });
+        if (await closeSetup.count()) await closeSetup.click();
+      }
       if (width === 390 || width === 1440) await page.screenshot({ path: `review/lot30/${route.slice(1)}-${width}.png`, fullPage: true });
     }
     console.log(`LYFE layout OK: ${routes.length} routes × ${widths.length} widths.`);

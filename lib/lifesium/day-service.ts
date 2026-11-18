@@ -27,7 +27,7 @@ export async function recalculateDay(day: string) {
     prisma.lifeDayScore.findUnique({ where: { day: date } }),
   ]);
   const current = dayExecuted({
-    goals: { done: plan?.goalsReadAt ? 1 : 0, total: 1 },
+    body: { done: 0, total: 3 },
     morning: { done: logs.length, total: steps.length },
     actions: { done: actions.filter((item) => item.doneAt).length, total: actions.length },
   });
@@ -40,7 +40,7 @@ export async function recalculateDay(day: string) {
     goalsRead: Boolean(plan?.goalsReadAt),
     morning: steps.map((step) => ({ id: step.id, label: step.label, why: step.why, hard: step.hard, icon: step.icon, done: logs.some((log) => log.stepId === step.id) })),
     five: actions.map((item) => ({ id: item.id, position: item.position, title: item.title, source: item.source, refId: item.refId, done: Boolean(item.doneAt) })),
-    countsDetail: { goals: { done: plan?.goalsReadAt ? 1 : 0, total: 1 }, morning: { done: logs.length, total: steps.length }, actions: { done: actions.filter((item) => item.doneAt).length, total: actions.length } },
+    countsDetail: { body: { done: 0, total: 3 }, morning: { done: logs.length, total: steps.length }, actions: { done: actions.filter((item) => item.doneAt).length, total: actions.length } },
   };
 }
 
@@ -55,7 +55,7 @@ async function buildDailyBundle(selectedDay: string) {
   const weekEnd = addDays(weekStart, 7);
   const rangeStart = new Date(`${weekStart}T00:00:00+07:00`);
   const rangeEnd = new Date(`${weekEnd}T00:00:00+07:00`);
-  const [state, directions, programScores, weekScores, missions, calendarRows, cast, rivalEvents, captures, xpEvents, setupRow, calendarSelection] = await Promise.all([
+  const [state, directions, programScores, weekScores, missions, calendarRows, cast, rivalEvents, captures, xpEvents, setupRow, calendarSelection, character] = await Promise.all([
     recalculateDay(selectedDay),
     prisma.lifeDirection.findMany(),
     prisma.lifeDayScore.findMany({ where: { day: { gte: utcDate(programStart), lte: utcDate(selectedDay) } }, orderBy: { day: "asc" } }),
@@ -68,6 +68,7 @@ async function buildDailyBundle(selectedDay: string) {
     prisma.lifeXpEvent.findMany({ where: { createdAt: { gte: new Date(`${addDays(nowKey, -29)}T00:00:00+07:00`) }, xpDelta: { gt: 0 } }, select: { createdAt: true, xpDelta: true } }),
     prisma.setting.findUnique({ where: { key: "lifesium_daily_setup_complete" }, select: { value: true } }),
     prisma.setting.findUnique({ where: { key: "google_calendar_selection" }, select: { value: true } }),
+    prisma.lifeCharacter.findFirst({ select: { rankTitle: true } }),
   ]);
   const gameDay = programDay(selectedDay, programStart, programEnd);
   const elapsed = selectedDay < programStart ? 0 : Math.min(activeProgram.lengthDays, gameDay.day);
@@ -119,6 +120,8 @@ async function buildDailyBundle(selectedDay: string) {
   const morningTotal = state.countsDetail.morning.total;
   return {
     setupComplete: setupRow?.value === "true",
+    rankTitle: character?.rankTitle || "Rookie",
+    weekAverage: Math.round(dailyHistory.slice(-7).reduce((sum, row) => sum + row.pct, 0) / Math.max(1, dailyHistory.slice(-7).length)),
     program: { day: gameDay.day, total: activeProgram.lengthDays, start: programStart, end: programEnd, average, tier: tierFor(average), elapsed },
     ...state,
     streak,
@@ -130,7 +133,7 @@ async function buildDailyBundle(selectedDay: string) {
     missions: missions.map((mission) => ({ id: mission.id, title: mission.titleSeed, brief: mission.description, giver: mission.giverKey, status: mission.status, points: mission.points, xp: mission.xp })),
     calendar,
     rivals: rivalRows.map((row) => ({ ...row, points: row.weekPoints })),
-    left: Math.max(0, actionsTotal - actionsDone) + Math.max(0, morningTotal - morningDone) + (state.goalsRead ? 0 : 1),
+    left: Math.max(0, actionsTotal - actionsDone) + Math.max(0, morningTotal - morningDone) + Math.max(0, (state.countsDetail.body?.total || 0) - (state.countsDetail.body?.done || 0)),
     generatedAt: new Date().toISOString(),
   };
 }
