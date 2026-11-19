@@ -1,2 +1,4 @@
 import { CharacterPage } from "../../../components/lifesium-page";
-export default function Page(){return <CharacterPage/>}
+export default function Page() {
+  return <CharacterPage />;
+}

@@ -28,7 +28,8 @@
     "test:day": "tsx tests/day-executed.test.ts && tsx tests/day-api.test.ts",
     "test:lyfe-layout": "tsx tests/lyfe-layout.spec.ts",
     "db:migrate:day": "node migration/add-lifesium-daily-execution.js",
-    "db:migrate:plan": "node migration/add-lifesium-plan-tomorrow.js"
+    "db:migrate:plan": "node migration/add-lifesium-plan-tomorrow.js",
+    "format:check": "prettier --check \"app/\\\\(game\\\\)/**/*.{ts,tsx,css}\" \"components/lyfe/**/*.{ts,tsx,css}\" \"components/lyfe-*.{ts,tsx}\" app/lyfe.css"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.135.0",
@@ -82,6 +83,7 @@
     "@types/react-dom": "^18.3.7",
     "@types/web-push": "^3.6.4",
     "playwright-core": "^1.65.1",
+    "prettier": "^3.10.1",
     "sharp": "^0.35.5",
     "tsx": "^4.19.2",
     "typescript": "^5.6.3"
