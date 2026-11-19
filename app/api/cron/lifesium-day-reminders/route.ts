@@ -13,7 +13,7 @@ export async function GET(request: Request) {
   const wakeTime = typeof wake?.value === "string" ? wake.value : (bible.reminders[0] as any).at;
   const reminders: { kind: string; title: string; message: string; url: string }[] = [];
   if (time === wakeTime) reminders.push({ kind: "daily_wake", title: "Morning is open", message: "Morning is open. Your steps are ready.", url: "/today?sheet=morning" });
-  if (time === "20:30") reminders.push({ kind: "plan_tomorrow", title: "Plan tomorrow's five", message: "Choose tomorrow's five actions.", url: "/today?sheet=five&tab=tomorrow" });
+  if (time === "20:30") reminders.push({ kind: "plan_tomorrow", title: "Plan tomorrow's five", message: "Choose tomorrow's five actions.", url: "/plan" });
   if (time === "18:00") {
     const actions = await prisma.lifeDayAction.findMany({ where: { day: new Date(`${day}T00:00:00.000Z`) }, select: { doneAt: true } });
     const remaining = actions.length - actions.filter((item) => item.doneAt).length;

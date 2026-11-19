@@ -19,6 +19,7 @@ async function main() {
       assert.ok(response && response.status() < 400, `${route} at ${width}px must load (got ${response?.status()})`);
       await page.locator("[data-lyfe-shell]").waitFor();
       if (route === "/today") await page.locator(".lyfe-score-card").waitFor({ timeout: 15000 });
+      if (route === "/plan") await page.locator(".lyfe-plan-steps").waitFor({ timeout: 15000 });
       const result = await page.evaluate(() => {
         const root = document.documentElement;
         const tab = document.querySelector<HTMLElement>(".lyfe-tabbar");
@@ -34,6 +35,14 @@ async function main() {
         if (await closeSetup.count()) await closeSetup.click();
       }
       if (width === 390 || width === 1440) await page.screenshot({ path: `review/lot30/${route.slice(1)}-${width}.png`, fullPage: true });
+      if (route === "/plan" && width === 390) {
+        await page.getByRole("button", { name: "Choose the hard one" }).click();
+        await page.getByRole("heading", { name: "Which one is the hard one?" }).waitFor();
+        await page.getByRole("button", { name: "Set up your body", exact: true }).click();
+        await page.getByRole("heading", { name: "Make the morning easy." }).waitFor();
+        await page.getByRole("button", { name: "Back", exact: true }).click();
+        await page.getByRole("heading", { name: "Which one is the hard one?" }).waitFor();
+      }
     }
     console.log(`LYFE layout OK: ${routes.length} routes × ${widths.length} widths.`);
   } finally { await browser.close(); }

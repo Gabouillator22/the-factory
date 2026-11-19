@@ -1925,21 +1925,29 @@ model LifeMorningLog {
 }
 
 model LifeDayPlan {
-  day         DateTime  @id @db.Date
-  goalsReadAt DateTime? @map("goals_read_at")
-  plannedAt   DateTime? @map("planned_at")
+  day             DateTime  @id @db.Date
+  goalsReadAt     DateTime? @map("goals_read_at")
+  plannedAt       DateTime? @map("planned_at")
+  wakeTime        String?   @map("wake_time") @db.VarChar(5)
+  workoutType     String?   @map("workout_type") @db.VarChar(24)
+  workoutTime     String?   @map("workout_time") @db.VarChar(5)
+  mealPlanVariant String?   @map("meal_plan_variant") @db.VarChar(40)
+  clothesBagReady Boolean   @default(false) @map("clothes_bag_ready")
 
   @@map("life_day_plans")
 }
 
 model LifeDayAction {
-  id       String    @id
-  day      DateTime  @db.Date
-  position Int
-  title    String
-  source   String    @default("manual")
-  refId    String?   @map("ref_id")
-  doneAt   DateTime? @map("done_at")
+  id          String    @id
+  day         DateTime  @db.Date
+  position    Int
+  title       String
+  source      String    @default("manual")
+  refId       String?   @map("ref_id")
+  doneAt      DateTime? @map("done_at")
+  slot        String?   @db.VarChar(16)
+  plannedTime DateTime? @map("planned_time") @db.Time(0)
+  isHard      Boolean   @default(false) @map("is_hard")
 
   @@unique([day, position])
   @@index([day])
