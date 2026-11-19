@@ -4,6 +4,7 @@ import { today } from "../../../../../../lib/lifesium/clock";
 import { awardXp } from "../../../../../../lib/lifesium/xp-engine";
 import { runMorningProtocol } from "../../../../../../lib/lifesium/story";
 import { CAPTURE_WINDOW_MS, MIN_CONFIDENCE, habitDomain } from "../../../../../../lib/lifesium/vision";
+import { captureCategoryAllows, isCaptureCategory } from "../../../../../../lib/lifesium/capture-policy";
 
 export const dynamic = "force-dynamic";
 
@@ -16,6 +17,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
   if (Array.isArray(capture.usedFor) && capture.usedFor.length) return NextResponse.json({ error: "Capture already applied." }, { status: 409 });
   if (Date.now() - capture.takenAt.getTime() > CAPTURE_WINDOW_MS) return NextResponse.json({ error: "This capture is outside the 2-hour validation window." }, { status: 422 });
   const analysis = (capture.analysis || {}) as any;
+  if (!analysis.rewardsAllowed && analysis.phase !== "start") return NextResponse.json({ error: "Choose a category to link this photo to a mission or habit." }, { status: 422 });
   const flags: string[] = Array.isArray(analysis.flags) ? analysis.flags : [];
   const confidence = Number(capture.confidence);
 
@@ -32,6 +34,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
   if (confidence < MIN_CONFIDENCE) return NextResponse.json({ error: "Not clear enough to validate anything." }, { status: 422 });
   const suggestions: any[] = Array.isArray(analysis.suggestions) ? analysis.suggestions : [];
   const requested: any[] = Array.isArray(body.suggestions) ? body.suggestions : [];
+  const category = analysis.categoryChosen && isCaptureCategory(analysis.category) ? analysis.category : null;
   const allowed = requested.filter((item) => suggestions.some((s) => s.type === item?.type && s.id === item?.id));
   const day = new Date(`${today()}T00:00:00Z`);
   const applied: any[] = [], rejected: any[] = [];
@@ -40,6 +43,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
     if (item.type === "habit") {
       const habit = await prisma.lifeHabit.findUnique({ where: { id: item.id } });
       if (!habit || !habit.active) { rejected.push({ ...item, reason: "Habit is not active." }); continue; }
+      if (category && !captureCategoryAllows(category, { type: "habit", category: habit.category, title: habit.name })) { rejected.push({ ...item, reason: "This habit does not match the category you chose." }); continue; }
       const sameCategory = await prisma.lifeHabit.findMany({ where: { category: habit.category }, select: { id: true } });
       const already = await prisma.lifeHabitLog.count({ where: { day, habitId: { in: sameCategory.map((h) => h.id) } } });
       if (already) { rejected.push({ ...item, reason: `Already validated today for ${habit.category}.` }); continue; }
@@ -52,6 +56,7 @@ export async function POST(request: Request, { params }: { params: { id: string 
     if (item.type === "mission") {
       const mission = await prisma.lifeMission.findUnique({ where: { id: item.id } });
       if (!mission || mission.status !== "active") { rejected.push({ ...item, reason: "Mission is not active." }); continue; }
+      if (category && !captureCategoryAllows(category, { type: "mission", domain: mission.domain, title: mission.title })) { rejected.push({ ...item, reason: "This mission does not match the category you chose." }); continue; }
       if (mission.proof === "two_photos") {
         const starts = await prisma.lifeCapture.findMany({ where: { takenAt: { gte: mission.acceptedAt || new Date(0), lt: capture.takenAt } }, orderBy: { takenAt: "asc" } });
         const start = starts.find((c) => (c.analysis as any)?.phase === "start" && (c.analysis as any)?.missionId === mission.id && Array.isArray(c.usedFor) && c.usedFor.length);

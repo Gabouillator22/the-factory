@@ -3,6 +3,7 @@ import path from "node:path";
 import { getPrisma } from "../prisma";
 import { callLlm } from "../llm/call";
 import { today, timezone } from "./clock";
+import { captureCategoryAllows, type CaptureCategory } from "./capture-policy";
 
 export const CAPTURE_WINDOW_MS = 2 * 60 * 60 * 1000;
 export const MIN_CONFIDENCE = 0.6;
@@ -35,7 +36,7 @@ export function sanitizeVision(raw: unknown, ctx: { habits: { id: string; name: 
   const flags = Array.isArray(o.flags) ? o.flags.filter((f: unknown) => typeof f === "string").slice(0, 8) : [];
   let confidence = clamp(o.confidence);
   if (flags.some((f: string) => ["screenshot", "date_mismatch", "stock_photo"].includes(f))) confidence = Math.min(confidence, 0.5);
-  const kind = (CAPTURE_KINDS as readonly string[]).includes(o.kind) ? o.kind : hintKind && (CAPTURE_KINDS as readonly string[]).includes(hintKind) ? hintKind : "other";
+  const kind = hintKind && (CAPTURE_KINDS as readonly string[]).includes(hintKind) ? hintKind : (CAPTURE_KINDS as readonly string[]).includes(o.kind) ? o.kind : "other";
   const habits = new Map(ctx.habits.map((h) => [h.id, h.name]));
   const missions = new Map(ctx.missions.map((m) => [m.id, m.title]));
   const suggestions: Suggestion[] = [];
@@ -48,25 +49,32 @@ export function sanitizeVision(raw: unknown, ctx: { habits: { id: string; name: 
   return { kind, confidence, extracted: o.extracted && typeof o.extracted === "object" ? o.extracted : {}, suggestions, flags };
 }
 
-async function context(missionId?: string | null) {
+async function context(missionId?: string | null, category?: CaptureCategory, habitId?: string | null) {
   const prisma = getPrisma();
   const day = new Date(`${today()}T00:00:00Z`);
   const [habits, logs, missions] = await Promise.all([
-    prisma.lifeHabit.findMany({ where: { active: true }, select: { id: true, name: true, category: true, proof: true } }),
+    prisma.lifeHabit.findMany({ where: { active: true, ...(habitId ? { id: habitId } : {}) }, select: { id: true, name: true, category: true, proof: true } }),
     prisma.lifeHabitLog.findMany({ where: { day }, select: { habitId: true } }),
     prisma.lifeMission.findMany({ where: { status: "active", ...(missionId ? { id: missionId } : {}) }, select: { id: true, title: true, proof: true, domain: true, mapType: true } }),
   ]);
   const done = new Set(logs.map((l) => l.habitId));
-  return { habits: habits.filter((h) => !done.has(h.id)), missions };
+  const openHabits = habits.filter((h) => !done.has(h.id));
+  if (missionId) return { habits: [], missions };
+  if (habitId) return { habits: openHabits, missions: [] };
+  if (!category) return { habits: openHabits, missions };
+  return {
+    habits: openHabits.filter((h) => captureCategoryAllows(category, { type: "habit", category: h.category, title: h.name })),
+    missions: missions.filter((m) => captureCategoryAllows(category, { type: "mission", domain: m.domain, title: m.title })),
+  };
 }
 
-export async function analyzeCapture(input: { imageUrl: string; takenAt: Date; hintKind?: string; phase?: string; missionId?: string | null }): Promise<VisionResult> {
-  const ctx = await context(input.missionId);
+export async function analyzeCapture(input: { imageUrl: string; takenAt: Date; hintKind?: string; category?: CaptureCategory; phase?: string; missionId?: string | null; habitId?: string | null }): Promise<VisionResult> {
+  const ctx = await context(input.missionId, input.category, input.habitId);
   const fallback: VisionResult = { kind: input.hintKind || "other", confidence: 0, extracted: {}, suggestions: [], flags: ["vision_unavailable"] };
   try {
     const system = await readFile(path.join(process.cwd(), "prompts", "lifesium", "agents", "vision.md"), "utf8");
     const local = new Intl.DateTimeFormat("en-GB", { timeZone: timezone(), dateStyle: "medium", timeStyle: "short" }).format(input.takenAt);
-    const user = JSON.stringify({ server_time_utc: input.takenAt.toISOString(), local_time: local, hint_kind: input.hintKind || null, phase: input.phase || "proof", open_habits: ctx.habits, active_missions: ctx.missions, instruction: "Return only the JSON object described in your instructions." });
+    const user = JSON.stringify({ server_time_utc: input.takenAt.toISOString(), local_time: local, user_selected_category: input.category || null, hint_kind: input.hintKind || null, phase: input.phase || "proof", open_habits: ctx.habits, active_missions: ctx.missions, instruction: "Return only the JSON object described in your instructions. The user-selected category is authoritative; assess evidence and suggest only compatible listed targets." });
     const out = await callLlm({ agentName: "lifesium-vision", systemPrompt: system, userMessages: [{ role: "user", content: user, images: [input.imageUrl] }], maxTokens: 700, temperature: 0.1, trigger: "capture" });
     const text = out.text || "";
     const start = text.indexOf("{"), end = text.lastIndexOf("}");

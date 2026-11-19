@@ -1,6 +1,7 @@
 // Regression test: nothing can be validated with a forged or invented capture. Read-only against the database.
 import dotenv from "dotenv";
 import { sanitizeVision, validateImage } from "../lib/lifesium/vision";
+import { captureCategoryAllows, categoryForCaptureKind, resolveCaptureCategory } from "../lib/lifesium/capture-policy";
 dotenv.config({ path: ".env.local", quiet: true });
 
 let failures = 0;
@@ -19,6 +20,13 @@ async function main() {
   check("suggestion confidence capped by overall", a.suggestions.every((s) => s.confidence <= 0.9));
   check("screenshot flag keeps confidence under 0.6", sanitizeVision({ confidence: 0.95, flags: ["screenshot"] }, context).confidence < 0.6);
   check("garbage output yields no validation", sanitizeVision(null, context).suggestions.length === 0);
+  check("selected category is preserved when vision disagrees", sanitizeVision({ kind: "gym", confidence: 0.9 }, context, "meal").kind === "meal");
+  check("place category cannot validate a habit", !captureCategoryAllows("Social", { type: "habit", category: "gym", title: "Workout" }));
+  check("place category cannot validate a mission by default", !captureCategoryAllows("Social", { type: "mission", domain: "business", title: "Quarterly planning" }));
+  check("work category matches business habits", captureCategoryAllows("Work", { type: "habit", category: "business", title: "Client outreach" }));
+  check("legacy nutrition capture opens as Food", categoryForCaptureKind("nutrition") === "Food");
+  check("missing category resolves to Other with no rewards", resolveCaptureCategory(null).category === "Other" && !resolveCaptureCategory(null).rewardsAllowed);
+  check("chosen Social category remains user-owned", resolveCaptureCategory("Social").category === "Social");
 
   const captures = await import("../app/api/lifesium/captures/route");
   const asJson = await captures.POST(request({ imageUrl: "https://evil.example/x.jpg", analysis: { suggestions: [{ type: "habit", id: "x" }] }, confidence: 1 }));

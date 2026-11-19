@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getPrisma } from "../../../../lib/prisma";
 import { analyzeCapture, CAPTURE_KINDS, toDataUrl, validateImage } from "../../../../lib/lifesium/vision";
+import { resolveCaptureCategory } from "../../../../lib/lifesium/capture-policy";
 
 export const dynamic = "force-dynamic";
 export const maxDuration = 60;
@@ -8,7 +9,7 @@ const recent: number[] = [];
 
 export async function GET() { return NextResponse.json(await getPrisma().lifeCapture.findMany({ orderBy: { takenAt: "desc" }, take: 100 })); }
 
-/** The client sends only the photo file and where it came from. Kind, confidence and suggestions are decided here, by the vision agent. */
+/** The user owns the category. Vision may score evidence and propose only compatible targets. */
 export async function POST(request: Request) {
   const form = await request.formData().catch(() => null);
   const file = form?.get("file");
@@ -25,17 +26,20 @@ export async function POST(request: Request) {
   if (recent.length >= 40) return NextResponse.json({ error: "Too many captures this hour. Try again later." }, { status: 429 });
   recent.push(now);
   const text = (key: string) => { const raw = form.get(key); return typeof raw === "string" && raw ? raw : null; };
+  const missionId = text("missionId"), habitId = text("habitId");
+  const resolved = resolveCaptureCategory(text("category"));
+  const { category, categoryChosen } = resolved;
+  const rewardsAllowed = resolved.rewardsAllowed || Boolean(missionId || habitId);
   const kindField = text("kind");
   const hintKind = kindField && (CAPTURE_KINDS as readonly string[]).includes(kindField) ? kindField : undefined;
   const phase = text("phase") === "start" ? "start" : "proof";
-  const missionId = text("missionId"), habitId = text("habitId");
   const prisma = getPrisma();
   const id = crypto.randomUUID(), takenAt = new Date();
   await prisma.$transaction([
-    prisma.lifeCapture.create({ data: { id, imageUrl: `/api/lifesium/captures/${id}/image`, takenAt, kind: hintKind || "other", analysis: { phase, missionId, habitId }, confidence: 0, lat, lng } }),
+    prisma.lifeCapture.create({ data: { id, imageUrl: `/api/lifesium/captures/${id}/image`, takenAt, kind: category, analysis: { phase, missionId, habitId, category, categoryChosen }, confidence: 0, lat, lng } }),
     prisma.lifeCaptureImage.create({ data: { captureId: id, mime, bytes } }),
   ]);
-  const result = await analyzeCapture({ imageUrl: toDataUrl(bytes, mime), takenAt, hintKind, phase, missionId });
-  const updated = await prisma.lifeCapture.update({ where: { id }, data: { kind: result.kind, confidence: result.confidence, analysis: { ...result, phase, missionId, habitId } as any } });
+  const result = await analyzeCapture({ imageUrl: toDataUrl(bytes, mime), takenAt, hintKind, category: categoryChosen || missionId || habitId ? (categoryChosen ? category : undefined) : "Other", phase, missionId, habitId });
+  const updated = await prisma.lifeCapture.update({ where: { id }, data: { kind: category, confidence: result.confidence, analysis: { ...result, ai_category: result.kind, category, categoryChosen, rewardsAllowed, phase, missionId, habitId } as any } });
   return NextResponse.json(updated, { status: 201 });
 }

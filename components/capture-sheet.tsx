@@ -3,13 +3,13 @@ import { useEffect, useState } from "react";
 import { mutate } from "swr";
 import { Camera, Check, ImageIcon, RefreshCw, X } from "lucide-react";
 import { useGtaOverlayStore } from "../lib/gta/overlay-store";
+import { CAPTURE_CATEGORIES, categoryForCaptureKind, type CaptureCategory } from "../lib/lifesium/capture-policy";
 
 export type CaptureDetail = { kind?: string; missionId?: string; habitId?: string; phase?: "start" | "proof"; title?: string; dailyProof?: boolean };
 type Suggestion = { type: "habit" | "mission"; id: string; label: string; confidence: number };
-type Capture = { id: string; kind: string; confidence: number | string; analysis: { suggestions?: Suggestion[]; flags?: string[]; phase?: string; error?: string; extracted?: Record<string, unknown> } };
+type Capture = { id: string; kind: string; confidence: number | string; analysis: { category?: CaptureCategory; suggestions?: Suggestion[]; flags?: string[]; phase?: string; error?: string; extracted?: Record<string, unknown> } };
 type Step = "pick" | "busy" | "result" | "done";
 
-const KINDS = [["auto", "Auto"], ["meal", "Meal"], ["scale", "Scale"], ["gym", "Gym"], ["receipt", "Receipt"], ["desk", "Desk"], ["place", "Place"]] as const;
 const FLAG_TEXT: Record<string, string> = { vision_unavailable: "The photo checker is offline right now. Try again in a minute.", unreadable_analysis: "The checker could not read this photo.", screenshot: "This looks like a screenshot of a photo.", stock_photo: "This does not look like a real photo.", date_mismatch: "The date on the photo does not match today.", too_dark: "The photo is too dark." };
 
 async function shrink(file: File): Promise<Blob> {
@@ -29,7 +29,7 @@ const position = () => new Promise<{ lat: number; lng: number } | null>((resolve
 export function CaptureSheet() {
   const [open, setOpen] = useState(false);
   const [ctx, setCtx] = useState<CaptureDetail>({});
-  const [kind, setKind] = useState("auto");
+  const [kind, setKind] = useState<CaptureCategory | null>(null);
   const [step, setStep] = useState<Step>("pick");
   const [error, setError] = useState("");
   const [capture, setCapture] = useState<Capture | null>(null);
@@ -40,7 +40,8 @@ export function CaptureSheet() {
   useEffect(() => {
     const onOpen = (event: Event) => {
       const detail = ((event as CustomEvent).detail || {}) as CaptureDetail;
-      setCtx(detail); setKind(detail.kind || "auto"); setStep("pick"); setError(""); setCapture(null); setSummary([]); setOpen(true);
+      const category = categoryForCaptureKind(detail.kind);
+      setCtx(detail); setKind(detail.kind ? category : null); setStep("pick"); setError(""); setCapture(null); setPicked([]); setSummary([]); setOpen(true);
     };
     window.addEventListener("factory:open-capture", onOpen);
     return () => window.removeEventListener("factory:open-capture", onOpen);
@@ -55,7 +56,7 @@ export function CaptureSheet() {
       const [blob, where] = await Promise.all([shrink(file), ctx.missionId ? position() : Promise.resolve(null)]);
       const form = new FormData();
       form.append("file", blob, "photo.jpg");
-      if (kind !== "auto") form.append("kind", kind);
+      if (kind) form.append("category", kind);
       form.append("phase", ctx.phase || "proof");
       if (ctx.missionId) form.append("missionId", ctx.missionId);
       if (ctx.habitId) form.append("habitId", ctx.habitId);
@@ -75,7 +76,7 @@ export function CaptureSheet() {
         return;
       }
       setCapture(body);
-      setPicked((body.analysis?.suggestions || []).filter((s: Suggestion) => s.confidence >= 0.6).map((s: Suggestion) => `${s.type}:${s.id}`));
+      setPicked([]);
       setStep("result");
     } catch (reason: any) { setError(reason?.message || "Something went wrong. Try again."); setStep("pick"); }
   }
@@ -108,18 +109,18 @@ export function CaptureSheet() {
       <header><div><p className="eyebrow">{ctx.phase === "start" ? "MISSION START" : ctx.missionId ? "MISSION PROOF" : ctx.habitId ? "HABIT PROOF" : "CAPTURE"}</p><h2>{title}</h2></div><button className="icon-button" type="button" aria-label="Close" onClick={() => setOpen(false)}><X size={22} /></button></header>
       {step === "pick" && <>
         {ctx.phase === "start" ? <p className="muted">Show where you are and what you are about to do. The checker records the start; the reward comes at the finish.</p> : ctx.missionId ? <p className="muted">Show the result. The checker compares it with what this mission asks for.</p> : null}
-        {!ctx.missionId && !ctx.habitId && <div className="capture-kinds" role="radiogroup" aria-label="What are you capturing">{KINDS.map(([value, label]) => <button key={value} type="button" role="radio" aria-checked={kind === value} className={kind === value ? "is-on" : ""} onClick={() => setKind(value)}>{label}</button>)}</div>}
+        {!ctx.missionId && !ctx.habitId && <div className="capture-kinds" role="radiogroup" aria-label="Choose what this photo is about">{CAPTURE_CATEGORIES.map((value) => <button key={value} type="button" role="radio" aria-checked={kind === value} className={kind === value ? "is-on" : ""} onClick={() => setKind(value)}>{value}</button>)}</div>}
         <label className="button primary capture-sheet-main"><Camera size={20} /> Take photo<input type="file" accept="image/*" capture="environment" onChange={(event) => void onFile(event.target.files?.[0])} /></label>
         <label className="button capture-sheet-alt"><ImageIcon size={18} /> Choose from library<input type="file" accept="image/*" onChange={(event) => void onFile(event.target.files?.[0])} /></label>
         {error && <p className="error" role="alert">{error}</p>}
       </>}
       {step === "busy" && <div className="capture-sheet-busy" role="status"><span className="live-indicator-dot" /><p>Checking your photo…</p><small className="muted">The checker reads it. About ten seconds.</small></div>}
       {step === "result" && capture && <>
-        <p className="muted">Seen: <strong>{capture.kind}</strong> · confidence {Math.round(confidence * 100)}%</p>
+        <p className="muted">Your category: <strong>{capture.analysis.category || capture.kind}</strong> · photo confidence {Math.round(confidence * 100)}%</p>
         <div className="capture-confidence" aria-hidden="true"><i style={{ width: `${Math.round(confidence * 100)}%` }} /></div>
         {flags.map((flag) => FLAG_TEXT[flag] ? <p key={flag} className="muted">{FLAG_TEXT[flag]}</p> : null)}
         {capture.analysis.phase === "start" && confidence >= 0.4 ? <p>Ready to record the start of this mission.</p> : null}
-        {suggestions.length ? <ul className="capture-suggestions">{suggestions.map((s) => <li key={`${s.type}:${s.id}`}><label><input type="checkbox" checked={picked.includes(`${s.type}:${s.id}`)} disabled={confidence < 0.6} onChange={(event) => setPicked((now) => event.target.checked ? [...now, `${s.type}:${s.id}`] : now.filter((id) => id !== `${s.type}:${s.id}`))} /> Validates {s.type}: <b>{s.label}</b></label></li>)}</ul> : capture.analysis.phase !== "start" && <p>This photo does not validate anything today. Retake it, closer and with better light.</p>}
+        {suggestions.length ? <><p className="muted">Possible matches for {capture.analysis.category || capture.kind}. Select only what you want to validate.</p><ul className="capture-suggestions">{suggestions.map((s) => <li key={`${s.type}:${s.id}`}><label><input type="checkbox" checked={picked.includes(`${s.type}:${s.id}`)} disabled={confidence < 0.6} onChange={(event) => setPicked((now) => event.target.checked ? [...now, `${s.type}:${s.id}`] : now.filter((id) => id !== `${s.type}:${s.id}`))} /> Validates {s.type}: <b>{s.label}</b></label></li>)}</ul></> : capture.analysis.phase !== "start" && <p>This photo does not validate anything in the selected category. Retake it or change the category.</p>}
         {error && <p className="error" role="alert">{error}</p>}
         <div className="life-actions">
           {(capture.analysis.phase === "start" ? confidence >= 0.4 : picked.length > 0) && <button className="button primary" type="button" onClick={() => void confirm()}><Check size={18} /> Confirm</button>}
