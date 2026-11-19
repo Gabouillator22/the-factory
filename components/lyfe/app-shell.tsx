@@ -2,10 +2,9 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Camera, Map, ShoppingBag, UserRound, Zap } from "lucide-react";
+import { Camera, Map, Menu, ShoppingBag, UserRound, Zap } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { pendingMutationCount, replayOfflineMutations } from "../../lib/client/offline-mutations";
-import { gsap, registerLyfeMotion, useGSAP } from "../../lib/client/gsap";
 
 const tabs = [
   { href: "/today", label: "Today", Icon: Zap },
@@ -19,21 +18,6 @@ export function LyfeAppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const contentRef = useRef<HTMLElement>(null);
   const [pending, setPending] = useState(0);
-  const context = pathname === "/today" ? { kicker: "TODAY'S RUN", title: "Keep the day moving", detail: "Your timeline, proof and progress stay together on the live board.", href: "/tasks", action: "Open Work" }
-    : pathname === "/shop" ? { kicker: "REWARD DETAIL", title: "Choose your next unlock", detail: "Reward details and your wallet activity will appear alongside the catalog.", href: "/character", action: "View character" }
-    : pathname === "/history" ? { kicker: "DAY DETAIL", title: "Your record, in context", detail: "Select a day to review execution, training and proof photos.", href: "/today", action: "Back to Today" }
-    : pathname === "/map" ? { kicker: "WORLD STATUS", title: "Your next location", detail: "Open a mission pin to see its brief and destination.", href: "/today", action: "View today's missions" }
-    : { kicker: "L.Y.F.E", title: "One day at a time", detail: "Build the next action, then log it from the live board.", href: "/today", action: "Go to Today" };
-
-  useGSAP(() => {
-    const node = contentRef.current;
-    if (!node) return;
-    const media = gsap.matchMedia(node);
-    media.add("(prefers-reduced-motion: no-preference)", () => {
-      gsap.from(node.children, { y: 10, autoAlpha: 0, duration: 0.25, stagger: 0.035, ease: "lyfe.out", clearProps: "all" });
-    });
-    return () => media.revert();
-  }, { dependencies: [pathname], scope: contentRef, revertOnUpdate: true });
 
   useEffect(() => {
     const node = contentRef.current;
@@ -46,7 +30,6 @@ export function LyfeAppShell({ children }: { children: React.ReactNode }) {
   }, [pathname]);
 
   useEffect(() => {
-    registerLyfeMotion();
     void pendingMutationCount().then(setPending);
     const update = (event: Event) => setPending(Number((event as CustomEvent).detail) || 0);
     window.addEventListener("lyfe:queue-count", update);
@@ -58,11 +41,12 @@ export function LyfeAppShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="lyfe-app" data-lyfe-shell>
       <header className="lyfe-topbar">
+        <button type="button" className="lyfe-menu-trigger" aria-label="Open all pages" onClick={() => window.dispatchEvent(new Event("factory:open-navigation"))}><Menu size={20} /></button>
         <Link href="/today" className="lyfe-mark" aria-label="L.Y.F.E Today">L<span>.</span>Y<span>.</span>F<span>.</span>E</Link>
         <span className="lyfe-topbar-title">{pathname === "/today" ? "TODAY" : pathname.slice(1).replaceAll("/", " · ").toUpperCase()}{pending > 0 && <small className="lyfe-pending-pill">{pending} pending</small>}</span>
         <Link href="/tasks" className="lyfe-work-link">WORK <span aria-hidden="true">↗</span></Link>
       </header>
-      <main ref={contentRef} className="lyfe-scroll-content"><div className="lyfe-main-column">{children}</div><aside className="lyfe-context-panel" aria-label="Context panel"><p className="lyfe-kicker">{context.kicker}</p><h2>{context.title}</h2><p>{context.detail}</p><Link className="lyfe-context-link" href={context.href}>{context.action}<span aria-hidden="true"> ↗</span></Link></aside></main>
+      <main ref={contentRef} className="lyfe-scroll-content"><div className="lyfe-main-column">{children}</div></main>
       <nav className="lyfe-tabbar" aria-label="Main navigation">
         {tabs.map(({ href, label, Icon }) => href === "capture" ? (
           <button key={href} type="button" className="lyfe-tab lyfe-capture-tab" aria-label="Capture a photo" onClick={() => window.dispatchEvent(new Event("factory:open-capture"))}>

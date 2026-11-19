@@ -12,6 +12,20 @@ import { CastFace, CastTile } from "./gta/cast-face";
 const getJson = (url: string) => fetch(url).then(r => r.json());
 function SectionHeader({ title, action }: { title: string; action?: React.ReactNode }) { return <div className="page-head"><div><p className="eyebrow">Life</p><h1>{title}</h1></div>{action}</div>; }
 function Card({ children }: { children: React.ReactNode }) { return <GlassCard className="life-card">{children}</GlassCard>; }
+function MeNavigation() {
+  const rows = [
+    ["History", "/history"],
+    ["Campaigns", "/campaigns"],
+    ["Work · Business", "/tasks"],
+    ["Body", "/body"],
+    ["Settings", "/settings"],
+    ["Inbox", "/cast"],
+  ];
+  return <nav className="lyfe-me-nav" aria-label="Me navigation">
+    {rows.map(([label, href]) => <Link key={href} href={href}><span>{label}</span><span aria-hidden="true">›</span></Link>)}
+    <button type="button" onClick={() => window.dispatchEvent(new Event("factory:open-navigation"))}><span>All Factory pages</span><span aria-hidden="true">›</span></button>
+  </nav>;
+}
 
 export function CharacterPage() {
   const { data } = useSWR("/api/lifesium/character", getJson);
@@ -20,7 +34,7 @@ export function CharacterPage() {
   const { data: habits } = useSWR("/api/lifesium/habits", getJson);
   const { data: story } = useSWR("/api/lifesium/story", getJson, { refreshInterval: 30000 });
   const { data: protocol } = useSWR("/api/lifesium/protocol", getJson, { refreshInterval: 30000 });
-  if (!data?.character) return <><div className="lifesium-page"><SectionHeader title="Character" /><Card>Loading character…</Card></div></>;
+  if (!data?.character) return <><div className="lifesium-page"><MeNavigation/><SectionHeader title="Character" /><Card>Loading character…</Card></div></>;
   const c = data.character;
   const rankKey = String(c.rankTitle || "rookie").toLowerCase();
   const splash = c.meta?.splashUrls?.[rankKey] || c.meta?.splash_urls?.[rankKey];
@@ -30,6 +44,7 @@ export function CharacterPage() {
   const rivalRows = (data.rivals || []).map((r: any) => ({ ...r, person: castRows.find((person: any) => person.key === r.rivalKey) }));
   const done = (Array.isArray(habits) ? habits : []).filter((h: any) => h.loggedToday).length;
   return <><div className="lifesium-page character-page">
+    <MeNavigation/>
     <SectionHeader title="Character" />
     <section className="glass life-card character-hero" style={splash ? { backgroundImage: `linear-gradient(rgba(0,0,0,.7),rgba(0,0,0,.86)),url(${splash})` } : undefined}>
       <div className="character-medallion">{c.portraitUrl ? <img src={c.portraitUrl} alt="Your character portrait" /> : <span className="character-silhouette" aria-label="Portrait not uploaded" />}</div>
@@ -135,4 +150,3 @@ export function MissionsPage() {
 }
 export function HabitsPage() { const [habits,setHabits]=useState<any[]>([]); const refresh=()=>getJson('/api/lifesium/habits').then(setHabits); useEffect(()=>{void refresh()},[]); async function log(id:string){await fetch(`/api/lifesium/habits/${id}/log`,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({note:'Logged from Habits'})});refresh()} return <><div className="lifesium-page"><SectionHeader title="Habits" /><NewHabitForm onCreated={refresh} /><div className="life-habit-list">{habits.map(h=><Card key={h.id}><div className="mission-head"><div><p className="eyebrow">{h.category} · {h.proof} proof</p><h2>{h.name}</h2></div><span className="status">{h.streak} day streak</span></div><p className="muted">{h.loggedToday?'Logged today':'Ready for today'} · +{h.xpPerCompletion} XP</p><button className="button primary" disabled={h.loggedToday} onClick={()=>h.proof==='photo'?window.dispatchEvent(new CustomEvent('factory:open-capture',{detail:{habitId:h.id,kind:h.category==='nutrition'?'meal':undefined,title:h.name}})):log(h.id)}>{h.loggedToday?'Logged':h.proof==='photo'?'Take photo':'Log today'}</button></Card>)}</div></div></>; }
 export function CapturesPage() { const [captures,setCaptures]=useState<any[]>([]); const [url,setUrl]=useState(''); const refresh=()=>getJson('/api/lifesium/captures').then(setCaptures); useEffect(()=>{void refresh()},[]); async function capture(){if(!url)return;await fetch('/api/lifesium/captures',{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({imageUrl:url,kind:'other',confidence:0})});setUrl('');refresh()} return <><div className="lifesium-page"><SectionHeader title="Captures" action={<button className="button primary" type="button" onClick={()=>window.dispatchEvent(new CustomEvent("factory:open-capture"))}>Capture</button>} /><Card><p className="muted">Every proof starts here. Add a Cloudinary URL after upload, then apply only the suggestions returned by verification.</p><div className="life-inline-form"><input value={url} onChange={e=>setUrl(e.target.value)} placeholder="Image URL"/><button className="button primary" onClick={capture}>Save capture</button></div></Card><div className="life-capture-grid">{captures.map(c=><Card key={c.id}><img className="capture-image" src={c.imageUrl} alt="Capture proof"/><p className="eyebrow">{c.kind} · confidence {c.confidence}</p><small>{new Date(c.takenAt).toLocaleString()}</small></Card>)}</div></div></>; }
-

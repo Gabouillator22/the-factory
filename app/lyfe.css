@@ -53,10 +53,11 @@
   -webkit-tap-highlight-color: transparent;
 }
 body:has(.lyfe-app) { background: #000; }
+body:has(.lyfe-app) .helios-fab { display: none !important; }
 .lyfe-app *, .lyfe-app *::before, .lyfe-app *::after { box-sizing: border-box; }
 .lyfe-app :is(button, input, textarea, select) { font: inherit; }
 .lyfe-app :is(button, a, input, textarea, select) { -webkit-tap-highlight-color: transparent; }
-.lyfe-app :is(button, a, input[type="checkbox"], input[type="radio"]) { min-width: 44px; min-height: 44px; }
+.lyfe-app :is(button, [role="button"], input[type="checkbox"], input[type="radio"], .lyfe-list-row, .lyfe-check-row) { min-width: 44px; min-height: 44px; }
 .lyfe-app :is(button, input, textarea, select) { color: inherit; }
 .lyfe-app :is(button, [role="button"], .lyfe-tab) { user-select: none; }
 .lyfe-app :is(button, a, input, textarea, select):focus-visible { outline: 2px solid var(--blue); outline-offset: 3px; }
@@ -64,14 +65,15 @@ body:has(.lyfe-app) { background: #000; }
 .is-lyfe-screen > main > header { display: none !important; }
 .is-lyfe-screen .sky-page-content { height: 100dvh; min-height: 0; padding: 0 !important; overflow: hidden; }
 .is-lyfe-screen > main { min-height: 0; height: 100dvh; }
-.lyfe-topbar { display: flex; align-items: center; justify-content: space-between; flex: 0 0 auto; min-height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 20px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+.lyfe-topbar { display: grid; grid-template-columns: 44px auto minmax(0,1fr) auto; align-items: center; gap: 8px; flex: 0 0 auto; min-height: calc(56px + env(safe-area-inset-top)); padding: env(safe-area-inset-top) 16px 0; border-bottom: 1px solid var(--line); background: var(--bg); }
+.lyfe-menu-trigger { display: grid; width: 44px; height: 44px; place-items: center; border: 0; border-radius: 14px; background: transparent; color: var(--text-2); }
 .lyfe-mark { min-width: 44px; min-height: 44px; display: inline-flex; align-items: center; color: var(--text); text-decoration: none; font-size: 20px; font-weight: 800; letter-spacing: .035em; }
 .lyfe-mark span { padding-inline: 1px; }
 .lyfe-topbar-title { color: var(--text-2); font-size: 12px; font-weight: 650; letter-spacing: .12em; }
 .lyfe-work-link { display: inline-flex; align-items: center; justify-content: center; gap: 4px; min-width: 52px; min-height: 44px; color: var(--text-2); font-size: 12px; font-weight: 650; letter-spacing: .06em; text-decoration: none; }
 .lyfe-pending-pill { margin-left: 8px; padding: 3px 7px; border: 1px solid var(--gold); border-radius: 999px; color: var(--gold); font-size: 11px; letter-spacing: 0; white-space: nowrap; }
 .lyfe-scroll-content { flex: 1 1 auto; width: 100%; min-width: 0; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 16px 16px calc(20px + env(safe-area-inset-bottom)); scrollbar-width: thin; }
-.lyfe-main-column { width: 100%; min-width: 0; }
+.lyfe-main-column { width: 100%; max-width: 480px; min-width: 0; margin-inline: auto; }
 .lyfe-main-column main { width: 100%; max-width: none; min-width: 0; margin: 0; padding: 0; flex: none; }
 .lyfe-context-panel { display: none; }
 .lyfe-tabbar { position: relative; z-index: 40; display: grid; grid-template-columns: repeat(5, 1fr); flex: 0 0 auto; min-height: calc(64px + env(safe-area-inset-bottom)); padding: 5px 8px max(5px, env(safe-area-inset-bottom)); border-top: 1px solid var(--line); background: rgba(8,8,10,.97); }
@@ -116,18 +118,23 @@ body:has(.lyfe-app) { background: #000; }
 .lyfe-skeleton { width:100%; border-radius:12px; background:linear-gradient(90deg,var(--surface),var(--surface-2),var(--surface)); background-size:200% 100%; }
 .lyfe-hold-button { position:relative; min-height:52px!important; padding:10px 20px; overflow:hidden; border:1px solid var(--line); border-radius:999px; background:var(--surface-2); }.lyfe-hold-button::before { position:absolute; inset:0 auto 0 0; width:0; content:""; background:rgba(255,255,255,.22); }.lyfe-hold-button.is-holding::before { width:100%; transition:width .8s linear; }.lyfe-hold-button>span { position:relative; }
 .lyfe-photo-thumb { width:44px; height:44px; object-fit:cover; border-radius:10px; }.lyfe-photo-empty { display:grid; place-items:center; background:var(--surface-3); color:var(--text-2); }.lyfe-icon-tile { display:grid; width:40px; height:40px; flex:none; place-items:center; border-radius:12px; background:color-mix(in srgb,var(--tile-color) 16%,var(--surface)); color:var(--tile-color); }
+.lyfe-me-nav { display: grid; margin: 0 0 28px; border-block: 1px solid var(--line); }
+.lyfe-me-nav :is(a,button) { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 16px; padding: 0 4px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--text); text-align: left; text-decoration: none; }
+.lyfe-me-nav :is(a,button):last-child { border-bottom: 0; }
+.lyfe-me-nav :is(a,button)>span:last-child { color: var(--text-3); font-size: 22px; }
 @keyframes lyfe-sheet-in { from { transform:translateY(20px); opacity:.7; } to { transform:translateY(0); opacity:1; } }
 @keyframes lyfe-skeleton { to { background-position:-200% 0; } }
-@media (min-width: 700px) and (max-width: 1099px) { .lyfe-scroll-content { padding-inline: 24px; } }
-@media (min-width: 1100px) {
+@media (min-width: 768px) and (max-width: 1023px) { .lyfe-scroll-content { padding-inline: 24px; } }
+@media (min-width: 1024px) {
+  .lyfe-app { max-width: 1080px; margin-inline: 0; }
+  .lyfe-menu-trigger,.lyfe-mark { display: none; }
+  .lyfe-topbar { grid-template-columns: minmax(0,1fr) auto; padding-inline: 32px; }
   .lyfe-tabbar { display: none; }
-  .lyfe-scroll-content { display: grid; grid-template-columns: minmax(400px,480px) minmax(0,1fr); align-content: start; gap: 24px; padding: 32px; }
-  .lyfe-context-panel { position: sticky; top: 32px; display: block; align-self: start; min-height: 220px; padding: 24px; border: 1px solid var(--line); border-radius: var(--lyfe-radius-xl); background: var(--surface); }
-  .lyfe-context-panel h2 { max-width: 320px; margin: 8px 0; font-size: 24px; font-weight: 650; }
-  .lyfe-context-panel>p:not(.lyfe-kicker) { max-width: 400px; color: var(--text-2); }
-  .lyfe-context-link { display: inline-flex; align-items: center; min-height: 44px; color: var(--text); font-weight: 600; text-decoration: none; }
-  .lyfe-page { margin: 0; }
+  .lyfe-scroll-content { padding: 32px; }
+  .lyfe-main-column { max-width: 720px; margin: 0; }
+  .lyfe-page { max-width: 720px; margin: 0; }
   .lyfe-work-link { visibility: hidden; }
+  .lyfe-me-nav { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .lyfe-app *, .lyfe-app *::before, .lyfe-app *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; } }
 
