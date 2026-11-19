@@ -1973,6 +1973,139 @@ model LifeCaptureImage {
   @@map("life_capture_images")
 }
 
+model LifeExercise {
+  id                String                  @id
+  name              String
+  kind              String
+  musclePrimary     String                  @map("muscle_primary")
+  musclesSecondary  String[]                @default([]) @map("muscles_secondary")
+  equipment         String
+  defaultRestS      Int                     @default(90) @map("default_rest_s")
+  isCustom          Boolean                 @default(false) @map("is_custom")
+  archived          Boolean                 @default(false)
+  workoutExercises  LifeWorkoutExercise[]
+  templateItems     LifeWorkoutTemplateItem[]
+  records           LifePersonalRecord[]
+
+  @@index([name])
+  @@map("life_exercises")
+}
+
+model LifeWorkout {
+  id                   String                  @id
+  day                  DateTime                @db.Date
+  type                 String
+  title                String
+  status               String                  @default("active")
+  startedAt            DateTime                @default(now()) @map("started_at")
+  endedAt              DateTime?               @map("ended_at")
+  durationMin          Int?                    @map("duration_min")
+  placeId              String?                 @map("place_id")
+  withPartner          String?                 @map("with_partner")
+  energyBefore         Int?                    @map("energy_before")
+  intensitySatisfaction Int?                   @map("intensity_satisfaction")
+  notes                String?
+  distanceM            Int?                    @map("distance_m")
+  calories             Int?
+  avgHr                Int?                    @map("avg_hr")
+  templateId           String?                 @map("template_id")
+  missionId            String?                 @map("mission_id")
+  createdAt            DateTime                @default(now()) @map("created_at")
+  exercises            LifeWorkoutExercise[]
+
+  @@index([day])
+  @@index([status, startedAt])
+  @@map("life_workouts")
+}
+
+model LifeWorkoutExercise {
+  id             String          @id
+  workoutId      String          @map("workout_id")
+  exerciseId     String          @map("exercise_id")
+  sort           Int
+  supersetGroup  Int?            @map("superset_group")
+  notes          String?
+  workout        LifeWorkout     @relation(fields: [workoutId], references: [id], onDelete: Cascade)
+  exercise       LifeExercise    @relation(fields: [exerciseId], references: [id])
+  sets           LifeWorkoutSet[]
+
+  @@index([workoutId, sort])
+  @@map("life_workout_exercises")
+}
+
+model LifeWorkoutSet {
+  id                 String              @id
+  workoutExerciseId  String              @map("workout_exercise_id")
+  sort               Int
+  kind               String              @default("working")
+  weightKg           Decimal?            @map("weight_kg") @db.Decimal(6, 2)
+  reps               Int?
+  durationS          Int?                @map("duration_s")
+  distanceM          Int?                @map("distance_m")
+  rounds             Int?
+  rpe                Decimal?            @db.Decimal(3, 1)
+  done               Boolean             @default(false)
+  doneAt             DateTime?           @map("done_at")
+  workoutExercise    LifeWorkoutExercise @relation(fields: [workoutExerciseId], references: [id], onDelete: Cascade)
+
+  @@index([workoutExerciseId, sort])
+  @@map("life_workout_sets")
+}
+
+model LifeWorkoutTemplate {
+  id        String                     @id
+  name      String
+  type      String
+  createdAt DateTime                   @default(now()) @map("created_at")
+  items     LifeWorkoutTemplateItem[]
+
+  @@map("life_workout_templates")
+}
+
+model LifeWorkoutTemplateItem {
+  id            String              @id
+  templateId    String              @map("template_id")
+  exerciseId    String              @map("exercise_id")
+  sort          Int
+  targetSets    Int                 @map("target_sets")
+  repsMin       Int?                @map("reps_min")
+  repsMax       Int?                @map("reps_max")
+  targetRestS   Int                 @map("target_rest_s")
+  template      LifeWorkoutTemplate @relation(fields: [templateId], references: [id], onDelete: Cascade)
+  exercise      LifeExercise        @relation(fields: [exerciseId], references: [id])
+
+  @@map("life_workout_template_items")
+}
+
+model LifePersonalRecord {
+  id          String       @id
+  exerciseId  String       @map("exercise_id")
+  kind        String
+  value       Decimal      @db.Decimal(10, 2)
+  setId       String       @map("set_id")
+  achievedAt  DateTime     @default(now()) @map("achieved_at")
+  exercise    LifeExercise @relation(fields: [exerciseId], references: [id])
+
+  @@index([exerciseId, kind])
+  @@map("life_personal_records")
+}
+
+model LifeBodyMetric {
+  id             String   @id @default(cuid())
+  day            DateTime @unique @db.Date
+  weightKg       Decimal? @map("weight_kg") @db.Decimal(5, 2)
+  bodyFatPct     Decimal? @map("body_fat_pct") @db.Decimal(5, 2)
+  waistCm        Decimal? @map("waist_cm") @db.Decimal(5, 2)
+  chestCm        Decimal? @map("chest_cm") @db.Decimal(5, 2)
+  armCm          Decimal? @map("arm_cm") @db.Decimal(5, 2)
+  thighCm        Decimal? @map("thigh_cm") @db.Decimal(5, 2)
+  photoCaptureIds String[] @default([]) @map("photo_capture_ids")
+  note           String?
+
+  @@index([day])
+  @@map("life_body_metrics")
+}
+
 model LifeRivalScore {
   rivalKey  String   @id @map("rival_key")
   points    Int      @default(0)
