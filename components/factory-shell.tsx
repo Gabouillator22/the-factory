@@ -90,7 +90,7 @@ export function FactoryShell({ children }: { children: React.ReactNode }) {
     if (window.matchMedia("(min-width: 768px) and (max-width: 1023px)").matches) setTabletRail((value) => !value);
     else setCollapsed((value) => !value);
   };
-  if (path === "/login" || path.startsWith("/setup-required")) return <>{children}</>;
+  if (path === "/login" || path.startsWith("/setup-required") || path === "/tv") return <>{children}</>;
   return (
     <div className={`sky-layout min-h-screen bg-[var(--bg-base)]${isLyfeScreen ? " is-lyfe-screen" : ""}`} data-testid="factory-shell" data-shell-mount-count={mountCount}>
       {!isLyfeScreen && <OverlayStage />}

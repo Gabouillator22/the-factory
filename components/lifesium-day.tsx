@@ -19,7 +19,7 @@ function applyOptimistic(data:any, area:"morning"|"actions"|"goals", id?:string)
  const score=dayExecuted({body:countsDetail.body,morning:countsDetail.morning,actions:countsDetail.actions});
  return {...data,morning,five,goalsRead,countsDetail,pct:score.pct,counts:score.counts,parts:score.parts,left:Math.max(0,countsDetail.actions.total-countsDetail.actions.done)+Math.max(0,countsDetail.morning.total-countsDetail.morning.done)+Math.max(0,countsDetail.body.total-countsDetail.body.done)};
 }
-function ExecutionRings({data}:{data:any}) {
+export function ExecutionRings({data}:{data:any}) {
  const action=data.countsDetail?.actions, morning=data.countsDetail?.morning, body=data.countsDetail?.body;
  const rings=[{key:"five",value:action?.total?action.done/action.total:0,color:"#FF3B4E",radius:108,stroke:24},{key:"morning",value:morning?.total?morning.done/morning.total:0,color:"#A66BFF",radius:84,stroke:20},{key:"body",value:body?.total?body.done/body.total:0,color:"#3DDC84",radius:60,stroke:16}];
  const arcs=useRef<(SVGCircleElement|null)[]>([]);

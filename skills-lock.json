@@ -1,0 +1,11 @@
+{
+  "version": 1,
+  "skills": {
+    "mobile-developer": {
+      "source": "lingxling/awesome-skills-cn",
+      "sourceType": "github",
+      "skillPath": "antigravity-awesome-skills/plugins/agentic-awesome-skills/skills/mobile-developer/SKILL.md",
+      "computedHash": "9e57c60105dccd3e20e696361ca57424118fb8c48d79c1b55d6fd4a06d12b458"
+    }
+  }
+}

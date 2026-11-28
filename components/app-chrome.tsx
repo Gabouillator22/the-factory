@@ -81,7 +81,7 @@ export default function AppChrome({ children }: { children: React.ReactNode }) {
       },
     ]);
   }
-  if (pathname === "/login") return <>{children}</>;
+  if (pathname === "/login" || pathname === "/tv") return <>{children}</>;
   return (
     <div>
       {children}
