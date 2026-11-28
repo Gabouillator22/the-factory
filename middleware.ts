@@ -42,7 +42,9 @@ function hasSameOrigin(request: NextRequest) {
 
 export async function middleware(request: NextRequest) {
   const { pathname } = request.nextUrl;
-  const authEnabled = process.env.NODE_ENV === "production" || process.env.AUTH_ENABLED === "true";
+  // Login is opt-in everywhere (Gabriel's decision, 2026-11-28): set AUTH_ENABLED=true to require the password again.
+  // Same switch as scripts/start-production.js and /api/health.
+  const authEnabled = process.env.AUTH_ENABLED === "true";
   if (!authEnabled && pathname === "/login") return NextResponse.redirect(new URL("/today", request.url));
   const publicPaths = ["/login", "/setup-required", "/manifest.webmanifest", "/sw.js", "/offline.html", "/api/health"];
   if (publicPaths.some((path) => pathname === path || pathname.startsWith(`${path}/`)) || pathname.startsWith("/_next/") || pathname.startsWith("/icons/")) return NextResponse.next();
